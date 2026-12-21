@@ -5,7 +5,7 @@
 | From | Workplace team (product line The Five Workplace) |
 | To | HR team (owner of schema `core` and `lib/core`, HR v5 plan section 8 "S1.8 Shared core") |
 | Tracking issue | [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) |
-| Status | Open, 16 Dec 2026. Items H1 to H5 added 21 Dec 2026 for the own repo: requested, not yet sent to the HR team |
+| Status | Open, 16 Dec 2026. Items H1 to H5 added 21 Dec 2026 for the own repo: sent to the HR team on bassam1998new-ops/the-five-hr#2247 |
 | Repos | Workplace: `bassam1998new-ops/the-five-workplace` (own repo since 21 Dec 2026, owner decision Q32). HR and the shared core: `bassam1998new-ops/the-five-hr` |
 | Read against | the-five-hr `staging` at `a8d623f3`, migration `supabase/migrations/20261215112136_hr_v5_core_schema.sql` and `lib/core/public.ts` |
 
@@ -46,11 +46,11 @@ So the Workplace team does **not** build the core. It uses it. This page says ex
 | F1 | `hr_api.leave_today` view and `hr.leave.*` events | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) | Open | WP Sprint 6 |
 | F2 | HR imports approved Workplace timesheets for payroll | none | Not planned | WP Sprint 6 |
 | G1 | Merge two companies (`core.merge_orgs`) | none | Not planned; after general availability | WP Sprint 13 |
-| H1 | Publish `@thefive/core-client` by git tag | none | Requested 21 Dec 2026, not yet sent | WP Sprint 1 |
-| H2 | Migration order rule and `core.contract_version()` | none | Requested 21 Dec 2026, not yet sent | WP Sprint 1 |
-| H3 | Database role for Workplace's migration runner, limited to Workplace schemas | none | Requested 21 Dec 2026, not yet sent | WP Sprint 1 |
-| H4 | Delete the old Workplace and old Teams chat in the HR repo (WP-92, WP-93) | none | Requested 21 Dec 2026, not yet sent | WP Sprint 1 |
-| H5 | Workplace runs its own event consumers from its own repo | none | Requested 21 Dec 2026, not yet sent | WP Sprint 4 |
+| H1 | Publish `@thefive/core-client` by git tag | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 1 |
+| H2 | Migration order rule and `core.contract_version()` | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 1 |
+| H3 | Database role for Workplace's migration runner, limited to Workplace schemas | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 1 |
+| H4 | Delete the old Workplace and old Teams chat in the HR repo (WP-92, WP-93) | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 1 |
+| H5 | Workplace runs its own event consumers from its own repo | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 4 |
 
 ## A. Data and functions
 
@@ -288,7 +288,7 @@ Monitoring captures (screenshots, app and site activity) are never shared with H
 
 ## H. Own repo for Workplace (added 21 Dec 2026)
 
-On 21 Dec 2026 the owner moved Workplace into its own repo, `bassam1998new-ops/the-five-workplace` (SPEC.md Q32, ADR-12). The database and the login stay shared. These five items let the two repos work together. **State of all five: Requested 21 Dec 2026, not yet sent to the HR team.** The owner decides when to send them (together with the other open items on [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247)).
+On 21 Dec 2026 the owner moved Workplace into its own repo, `bassam1998new-ops/the-five-workplace` (SPEC.md Q32, ADR-12). The database and the login stay shared. These five items let the two repos work together. **State of all five: Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 to the HR team.** The owner decides when to send them (together with the other open items on [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247)).
 
 ### H1. Publish `@thefive/core-client` by git tag
 

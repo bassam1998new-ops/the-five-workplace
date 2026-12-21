@@ -44,7 +44,7 @@ Workplace and HR are two teams with their own product lines. The HR team owns th
 | Request | Issue | Contract |
 | --- | --- | --- |
 | Shared core that Workplace relies on (people, groups, access, invites, sign-in, app on and off, plans, events, leave view, timesheet import) | [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) | [requests/hr-core-contract.md](requests/hr-core-contract.md) |
-| Own-repo items: core-client package, migration order and core contract version, migration role, deleting the old code in the HR repo, own event consumers (H1 to H5) | Requested 21 Dec 2026, not yet sent | [requests/hr-core-contract.md](requests/hr-core-contract.md#h-own-repo-for-workplace-added-21-dec-2026) |
+| Own-repo items: core-client package, migration order and core contract version, migration role, deleting the old code in the HR repo, own event consumers (H1 to H5) | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | [requests/hr-core-contract.md](requests/hr-core-contract.md#h-own-repo-for-workplace-added-21-dec-2026) |
 
 Workplace's old CORE stories that would have built the core again (CORE-1, 2, 3, 5, 6, 8, 9, 10, 11, 14) are closed and point to [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247). CORE-12, CORE-13 and CORE-15 became WPC-3 ([#95](https://github.com/bassam1998new-ops/the-five-workplace/issues/95)), WPC-1 ([#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96), with WPC-1-b [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113)) and WPC-2 ([#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97)).
 
