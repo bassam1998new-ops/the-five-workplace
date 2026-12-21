@@ -2,7 +2,7 @@
 
 Checked against current practice on 19 Dec 2026: see 00-RESEARCH-LATE-2026.md.
 
-Written 18 Dec 2026, updated 19 Dec 2026. Extends SPEC 13 "Evals" and WP-57 ([#2021](https://github.com/bassam1998new-ops/the-five-hr/issues/2021)), which keeps the eval runner and becomes "AI eval framework and CI gate". An eval is a fixed set of inputs with a known good result; a model, prompt, tool, context or route change must pass the suites it touches before it reaches anyone.
+Written 18 Dec 2026, updated 19 Dec 2026. Extends SPEC 13 "Evals" and WP-57 ([#72](https://github.com/bassam1998new-ops/the-five-workplace/issues/72)), which keeps the eval runner and becomes "AI eval framework and CI gate". An eval is a fixed set of inputs with a known good result; a model, prompt, tool, context or route change must pass the suites it touches before it reaches anyone.
 
 Method (current practice, [Husain and Shankar](https://hamel.dev/blog/posts/evals-faq/); [Anthropic, demystifying evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)): start from real failures found by reading traces (04, section 8), not imagined ones; one binary pass or fail check per failure mode; code checks first, judges only where code cannot decide; grade the end state, not the exact tool path; several trials for customer-facing agents.
 

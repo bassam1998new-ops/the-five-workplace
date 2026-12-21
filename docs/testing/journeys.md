@@ -1,6 +1,6 @@
 # Workplace journeys: step-by-step checks per role on staging
 
-Each journey is a short script a person or an agent follows on `staging` with the seed companies in [test-companies.md](test-companies.md). Each one also becomes a Playwright test in `tests/wp/e2e/journeys/J-<nn>.spec.ts` (issue QA-2 [#2274](https://github.com/bassam1998new-ops/the-five-hr/issues/2274)), run in English and in Arabic.
+Each journey is a short script a person or an agent follows on `staging` with the seed companies in [test-companies.md](test-companies.md). Each one also becomes a Playwright test in `tests/wp/e2e/journeys/J-<nn>.spec.ts` (issue QA-2 [#115](https://github.com/bassam1998new-ops/the-five-workplace/issues/115)), run in English and in Arabic.
 
 Rules for every journey:
 

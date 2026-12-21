@@ -335,7 +335,7 @@ alter table workplace.ai_holds
   add column allowance_units_held int not null default 0 check (allowance_units_held >= 0);
 ```
 
-Built by story WP-123 ([#2633](https://github.com/bassam1998new-ops/the-five-hr/issues/2633)). Changes to the meter functions (section 6):
+Built by story WP-123 ([#142](https://github.com/bassam1998new-ops/the-five-workplace/issues/142)). Changes to the meter functions (section 6):
 - `ai_hold` new step 1b, inside the same company lock: read the plan's live `ai_feature_allowances` row for the action. If units are left in this period, take the hold's units from the allowance first (`allowance_units_held`), and only the rest from credits. A hold fully covered by the allowance has `credits_held = 0` and writes no ledger credit row.
 - `ai_hold_extend`: the same order for each new unit (allowance first, then credits). A Free trial meeting stops using the allowance after `units_per_run_cap`.
 - `ai_settle`: moves used allowance units into `ai_feature_allowance_use` (and `runs_used` + 1 for 'run' allowances), returns unused allowance units, and writes the run's model cost with `cost_bucket` so reports split allowance cost from credit margin.

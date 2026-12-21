@@ -42,34 +42,34 @@ Nothing. All 8 choices were decided on 20 and 21 Dec 2026.
 
 ## Stories
 
-Epic E7 AI and agents ([#1950](https://github.com/bassam1998new-ops/the-five-hr/issues/1950)), lane L6. New stories WP-100 to WP-123 are listed in [backlog.csv](../backlog.csv) and on GitHub with the `workplace-v2` label. 
+Epic E7 AI and agents ([#9](https://github.com/bassam1998new-ops/the-five-workplace/issues/9)), lane L6. New stories WP-100 to WP-123 are listed in [backlog.csv](../backlog.csv) and on GitHub with the `workplace-v2` label. 
 | Key | Issue | Story |
 | --- | --- | --- |
-| WP-100 | [#2599](https://github.com/bassam1998new-ops/the-five-hr/issues/2599) | AI action catalog, model classes and gateway pipeline |
-| WP-101 | [#2600](https://github.com/bassam1998new-ops/the-five-hr/issues/2600) | Prompt and tool registry with versions and approval |
-| WP-102 | [#2601](https://github.com/bassam1998new-ops/the-five-hr/issues/2601) | Context builder: read as the person, allowlist, thread summary, audience guard, job tokens, reply language |
-| WP-103 | [#2602](https://github.com/bassam1998new-ops/the-five-hr/issues/2602) | Prompt caching layout and response cache |
-| WP-104 | [#2603](https://github.com/bassam1998new-ops/the-five-hr/issues/2603) | AI credits: plan terms, grants, holds and step holds, per-person weekly meter |
-| WP-104-b | [#2604](https://github.com/bassam1998new-ops/the-five-hr/issues/2604) | AI credits: Ask for more, team reserve, packs, company AI key, meter screens |
-| WP-105 | [#2605](https://github.com/bassam1998new-ops/the-five-hr/issues/2605) | AI jobs on DBOS: workflows, queues, schedules, versioning and Dina "Working on" |
-| WP-106 | [#2606](https://github.com/bassam1998new-ops/the-five-hr/issues/2606) | AI traces, rollups, dashboards and alerts |
-| WP-107 | [#2607](https://github.com/bassam1998new-ops/the-five-hr/issues/2607) | Feedback, judge sampling, review queue and eval cases from real runs |
-| WP-108 | [#2608](https://github.com/bassam1998new-ops/the-five-hr/issues/2608) | Prompt and model experiments, shadow runs and model swap approval |
-| WP-109 | [#2609](https://github.com/bassam1998new-ops/the-five-hr/issues/2609) | Weekly AI report, margin and invoice checks, purge |
-| WP-110 | [#2610](https://github.com/bassam1998new-ops/the-five-hr/issues/2610) | Shared safety and language eval sets, judge calibration, nightly evals |
-| WP-111 | [#2611](https://github.com/bassam1998new-ops/the-five-hr/issues/2611) | Catch up on a channel and summarise a thread |
-| WP-112 | [#2612](https://github.com/bassam1998new-ops/the-five-hr/issues/2612) | Morning brief and suggested focus time |
-| WP-113 | [#2613](https://github.com/bassam1998new-ops/the-five-hr/issues/2613) | Chat workflows: engine, Plan it with Dina, Collect weekly updates |
-| WP-113-b | [#2614](https://github.com/bassam1998new-ops/the-five-hr/issues/2614) | Chat workflows: unanswered questions, deadline check, meeting prep and follow-up, away cover |
-| WP-114 | [#2615](https://github.com/bassam1998new-ops/the-five-hr/issues/2615) | Channel watchers ("Watching #support for urgent asks") |
-| WP-115 | [#2616](https://github.com/bassam1998new-ops/the-five-hr/issues/2616) | Dina at the office front desk |
-| WP-116 | [#2617](https://github.com/bassam1998new-ops/the-five-hr/issues/2617) | Call Dina by voice |
-| WP-117 | [#2618](https://github.com/bassam1998new-ops/the-five-hr/issues/2618) | Ask for a report in Work |
-| WP-118 | [#2619](https://github.com/bassam1998new-ops/the-five-hr/issues/2619) | Transcribe a voice note in chat |
-| WP-119 | [#2620](https://github.com/bassam1998new-ops/the-five-hr/issues/2620) | Ask Dina to change a setting |
-| WP-120 | [#2621](https://github.com/bassam1998new-ops/the-five-hr/issues/2621) | AI safety pack and security review (launch blocker) |
-| WP-121 | [#2622](https://github.com/bassam1998new-ops/the-five-hr/issues/2622) | Play a round with Dina (room app) |
-| WP-122 | [#2626](https://github.com/bassam1998new-ops/the-five-hr/issues/2626) | Self-hosted Langfuse for AI traces and review (owner pick D3) |
-| WP-123 | [#2633](https://github.com/bassam1998new-ops/the-five-hr/issues/2633) | Free meeting notes hours per plan, outside credits (owner pick P1) |
+| WP-100 | [#117](https://github.com/bassam1998new-ops/the-five-workplace/issues/117) | AI action catalog, model classes and gateway pipeline |
+| WP-101 | [#118](https://github.com/bassam1998new-ops/the-five-workplace/issues/118) | Prompt and tool registry with versions and approval |
+| WP-102 | [#119](https://github.com/bassam1998new-ops/the-five-workplace/issues/119) | Context builder: read as the person, allowlist, thread summary, audience guard, job tokens, reply language |
+| WP-103 | [#120](https://github.com/bassam1998new-ops/the-five-workplace/issues/120) | Prompt caching layout and response cache |
+| WP-104 | [#121](https://github.com/bassam1998new-ops/the-five-workplace/issues/121) | AI credits: plan terms, grants, holds and step holds, per-person weekly meter |
+| WP-104-b | [#122](https://github.com/bassam1998new-ops/the-five-workplace/issues/122) | AI credits: Ask for more, team reserve, packs, company AI key, meter screens |
+| WP-105 | [#123](https://github.com/bassam1998new-ops/the-five-workplace/issues/123) | AI jobs on DBOS: workflows, queues, schedules, versioning and Dina "Working on" |
+| WP-106 | [#124](https://github.com/bassam1998new-ops/the-five-workplace/issues/124) | AI traces, rollups, dashboards and alerts |
+| WP-107 | [#125](https://github.com/bassam1998new-ops/the-five-workplace/issues/125) | Feedback, judge sampling, review queue and eval cases from real runs |
+| WP-108 | [#126](https://github.com/bassam1998new-ops/the-five-workplace/issues/126) | Prompt and model experiments, shadow runs and model swap approval |
+| WP-109 | [#127](https://github.com/bassam1998new-ops/the-five-workplace/issues/127) | Weekly AI report, margin and invoice checks, purge |
+| WP-110 | [#128](https://github.com/bassam1998new-ops/the-five-workplace/issues/128) | Shared safety and language eval sets, judge calibration, nightly evals |
+| WP-111 | [#129](https://github.com/bassam1998new-ops/the-five-workplace/issues/129) | Catch up on a channel and summarise a thread |
+| WP-112 | [#130](https://github.com/bassam1998new-ops/the-five-workplace/issues/130) | Morning brief and suggested focus time |
+| WP-113 | [#131](https://github.com/bassam1998new-ops/the-five-workplace/issues/131) | Chat workflows: engine, Plan it with Dina, Collect weekly updates |
+| WP-113-b | [#132](https://github.com/bassam1998new-ops/the-five-workplace/issues/132) | Chat workflows: unanswered questions, deadline check, meeting prep and follow-up, away cover |
+| WP-114 | [#133](https://github.com/bassam1998new-ops/the-five-workplace/issues/133) | Channel watchers ("Watching #support for urgent asks") |
+| WP-115 | [#134](https://github.com/bassam1998new-ops/the-five-workplace/issues/134) | Dina at the office front desk |
+| WP-116 | [#135](https://github.com/bassam1998new-ops/the-five-workplace/issues/135) | Call Dina by voice |
+| WP-117 | [#136](https://github.com/bassam1998new-ops/the-five-workplace/issues/136) | Ask for a report in Work |
+| WP-118 | [#137](https://github.com/bassam1998new-ops/the-five-workplace/issues/137) | Transcribe a voice note in chat |
+| WP-119 | [#138](https://github.com/bassam1998new-ops/the-five-workplace/issues/138) | Ask Dina to change a setting |
+| WP-120 | [#139](https://github.com/bassam1998new-ops/the-five-workplace/issues/139) | AI safety pack and security review (launch blocker) |
+| WP-121 | [#140](https://github.com/bassam1998new-ops/the-five-workplace/issues/140) | Play a round with Dina (room app) |
+| WP-122 | [#141](https://github.com/bassam1998new-ops/the-five-workplace/issues/141) | Self-hosted Langfuse for AI traces and review (owner pick D3) |
+| WP-123 | [#142](https://github.com/bassam1998new-ops/the-five-workplace/issues/142) | Free meeting notes hours per plan, outside credits (owner pick P1) |
 
 Existing stories WP-44, WP-50, WP-54, WP-55, WP-55-b, WP-56 and WP-57 carry a comment that says what changed (02 section 16).

@@ -54,7 +54,7 @@ A story may be taken only when every box is true. The issue template [story.md](
 - [ ] Every changed screen has a screenshot beside the matching prototype board, in English and in Arabic, attached to the pull request.
 - [ ] The journeys the issue names pass on `staging` with the seed companies.
 - [ ] Analytics events named in SPEC.md section 27 fire.
-- [ ] If the story adds a new area (for example chat, office, tasks), it adds that area's seed module to `scripts/wp/seed/` so the seed companies show it (QA-1 [#2273](https://github.com/bassam1998new-ops/the-five-hr/issues/2273)).
+- [ ] If the story adds a new area (for example chat, office, tasks), it adds that area's seed module to `scripts/wp/seed/` so the seed companies show it (QA-1 [#114](https://github.com/bassam1998new-ops/the-five-workplace/issues/114)).
 - [ ] A feature flag guards only work that is still unfinished on `staging`; when the story finishes a feature, its flag is deleted.
 - [ ] No secret, key, token, `.env` value, real customer data or personal email is in the pull request (this repo is public); the `secret-scan` check passed.
 - [ ] The builder has posted the "Proof of done" comment below.
@@ -99,7 +99,7 @@ The builder posts exactly this comment on the issue, filled in, when the pull re
    then close the issue as completed.
 6. If anything fails, comment what failed with the step, label `needs-review`, and leave the issue open. The builder fixes it in a new pull request and posts a new proof.
 
-Only the checker closes a Workplace story. A builder agent never closes an issue, never merges its own pull request, and never marks its own proof as checked. Until GitHub enforces this (issue QA-3 [#2275](https://github.com/bassam1998new-ops/the-five-hr/issues/2275)), it is a written rule; the checker reopens any story closed without a "Checked" comment.
+Only the checker closes a Workplace story. A builder agent never closes an issue, never merges its own pull request, and never marks its own proof as checked. Until GitHub enforces this (issue QA-3 [#116](https://github.com/bassam1998new-ops/the-five-workplace/issues/116)), it is a written rule; the checker reopens any story closed without a "Checked" comment.
 
 ## Shared-core requests
 

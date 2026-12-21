@@ -8,7 +8,7 @@ All names, emails and data are made up. No real person's data is ever used.
 
 | Part | Rule |
 | --- | --- |
-| Script | `scripts/wp/seed-test-companies.ts` (built by issue QA-1 [#2273](https://github.com/bassam1998new-ops/the-five-hr/issues/2273)), run with `pnpm wp:seed` |
+| Script | `scripts/wp/seed-test-companies.ts` (built by issue QA-1 [#114](https://github.com/bassam1998new-ops/the-five-workplace/issues/114)), run with `pnpm wp:seed` |
 | How it writes | only through the shared core functions (`core.create_company`, `core.add_person`, `core.create_group`, `core.set_group_members`, `core.add_access_rule`, `core.grant_access`, `core.turn_on_product`) and Workplace's own application services. It never inserts `core.*` rows with plain SQL |
 | Repeatable | running it twice gives the same result: it deletes the four seed companies by their fixed slugs first, then creates them again |
 | Where it may run | local, preview, `staging`. It refuses to run when `NEXT_PUBLIC_ENV=production` |

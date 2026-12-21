@@ -46,7 +46,7 @@ Workplace and HR are two teams with their own product lines. The HR team owns th
 | Shared core that Workplace relies on (people, groups, access, invites, sign-in, app on and off, plans, events, leave view, timesheet import) | [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) | [requests/hr-core-contract.md](requests/hr-core-contract.md) |
 | Own-repo items: core-client package, migration order and core contract version, migration role, deleting the old code in the HR repo, own event consumers (H1 to H5) | Requested 21 Dec 2026, not yet sent | [requests/hr-core-contract.md](requests/hr-core-contract.md#h-own-repo-for-workplace-added-21-dec-2026) |
 
-Workplace's old CORE stories that would have built the core again (CORE-1, 2, 3, 5, 6, 8, 9, 10, 11, 14) are closed and point to [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247). CORE-12, CORE-13 and CORE-15 became WPC-3 ([#2188](https://github.com/bassam1998new-ops/the-five-hr/issues/2188)), WPC-1 ([#2189](https://github.com/bassam1998new-ops/the-five-hr/issues/2189), with WPC-1-b [#2272](https://github.com/bassam1998new-ops/the-five-hr/issues/2272)) and WPC-2 ([#2191](https://github.com/bassam1998new-ops/the-five-hr/issues/2191)).
+Workplace's old CORE stories that would have built the core again (CORE-1, 2, 3, 5, 6, 8, 9, 10, 11, 14) are closed and point to [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247). CORE-12, CORE-13 and CORE-15 became WPC-3 ([#95](https://github.com/bassam1998new-ops/the-five-workplace/issues/95)), WPC-1 ([#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96), with WPC-1-b [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113)) and WPC-2 ([#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97)).
 
 Issue links below still point to the the-five-hr repo, where the tickets were first written. The tickets are being copied into this repo; a later pass rewrites these links to the new numbers.
 
@@ -54,18 +54,18 @@ Issue links below still point to the the-five-hr repo, where the tickets were fi
 
 | Epic | Issue |
 |---|---|
-| E0 Platform core (Workplace side: WPC stories) | [#1942](https://github.com/bassam1998new-ops/the-five-hr/issues/1942) · [screens](epics/E0.md) |
-| E1 Platform foundations | [#1943](https://github.com/bassam1998new-ops/the-five-hr/issues/1943) · [screens](epics/E1.md) |
-| E2 HR integration | [#1944](https://github.com/bassam1998new-ops/the-five-hr/issues/1944) · [screens](epics/E2.md) |
-| E3 Office and presence | [#1945](https://github.com/bassam1998new-ops/the-five-hr/issues/1945) · [screens](epics/E3.md) |
-| E11 Office engine | [#1946](https://github.com/bassam1998new-ops/the-five-hr/issues/1946) · [screens](epics/E11.md) |
-| E4 Communication | [#1947](https://github.com/bassam1998new-ops/the-five-hr/issues/1947) · [screens](epics/E4.md) |
-| E5 Calls and media | [#1948](https://github.com/bassam1998new-ops/the-five-hr/issues/1948) · [screens](epics/E5.md) |
-| E6 Work | [#1949](https://github.com/bassam1998new-ops/the-five-hr/issues/1949) · [screens](epics/E6.md) |
-| E7 AI and agents | [#1950](https://github.com/bassam1998new-ops/the-five-hr/issues/1950) · [screens](epics/E7.md) |
-| E8 App shell and desktop | [#1951](https://github.com/bassam1998new-ops/the-five-hr/issues/1951) · [screens](epics/E8.md) |
-| E9 Native phone apps | [#1952](https://github.com/bassam1998new-ops/the-five-hr/issues/1952) · [screens](epics/E9.md) |
-| E10 Launch and removal | [#1953](https://github.com/bassam1998new-ops/the-five-hr/issues/1953) · [screens](epics/E10.md) |
+| E0 Platform core (Workplace side: WPC stories) | [#1](https://github.com/bassam1998new-ops/the-five-workplace/issues/1) · [screens](epics/E0.md) |
+| E1 Platform foundations | [#2](https://github.com/bassam1998new-ops/the-five-workplace/issues/2) · [screens](epics/E1.md) |
+| E2 HR integration | [#3](https://github.com/bassam1998new-ops/the-five-workplace/issues/3) · [screens](epics/E2.md) |
+| E3 Office and presence | [#4](https://github.com/bassam1998new-ops/the-five-workplace/issues/4) · [screens](epics/E3.md) |
+| E11 Office engine | [#5](https://github.com/bassam1998new-ops/the-five-workplace/issues/5) · [screens](epics/E11.md) |
+| E4 Communication | [#6](https://github.com/bassam1998new-ops/the-five-workplace/issues/6) · [screens](epics/E4.md) |
+| E5 Calls and media | [#7](https://github.com/bassam1998new-ops/the-five-workplace/issues/7) · [screens](epics/E5.md) |
+| E6 Work | [#8](https://github.com/bassam1998new-ops/the-five-workplace/issues/8) · [screens](epics/E6.md) |
+| E7 AI and agents | [#9](https://github.com/bassam1998new-ops/the-five-workplace/issues/9) · [screens](epics/E7.md) |
+| E8 App shell and desktop | [#10](https://github.com/bassam1998new-ops/the-five-workplace/issues/10) · [screens](epics/E8.md) |
+| E9 Native phone apps | [#11](https://github.com/bassam1998new-ops/the-five-workplace/issues/11) · [screens](epics/E9.md) |
+| E10 Launch and removal | [#12](https://github.com/bassam1998new-ops/the-five-workplace/issues/12) · [screens](epics/E10.md) |
 
 ## Changing this plan
 
