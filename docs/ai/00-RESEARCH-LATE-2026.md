@@ -122,7 +122,7 @@ The second insight is about learning over time. The plan built a lot of machiner
 5. **Local outside agents (SPEC 13).** (a) Keep the custom "local runner" design, or (b) treat local agents as normal MCP clients that sign in with OAuth. **Recommended: (b)**. It is the standard MCP pattern and removes a custom security surface.
 6. **Early learning source.** Customer content review is off by default, so (a) launch with error analysis on internal companies only, or (b) also ask customers to opt in. **Recommended: (a) with The Five's own teams using Workplace daily as the main source**, and track how many customers opt in over time.
 
-**Owner decision, 20 Dec:** D3 = self-hosted Langfuse v4 (open-source edition) on its own Coolify box. See 02 section 0 and story WP-122.
+**Owner decision, 20 Dec:** D3 = self-hosted Langfuse v4 (open-source edition) on its own Coolify box. See 02 section 0 and story WP-122. **Updated 21 Dec (owner decision 6):** start on Langfuse Cloud's free Hobby plan, EU region, no server; self-host on the owner's existing Hetzner server later, when there are users.
 
 **Owner decision, 21 Dec:** D4 = a provider streaming speech-to-text at launch; the self-hosted Arabic route stays a later option picked by evals.
 

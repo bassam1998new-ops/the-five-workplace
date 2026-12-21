@@ -27,7 +27,7 @@ Workplace AI is Workplace's own system. It uses nothing from The Five HR's AI co
 | 150 credits per person a month on paid plans; Free 200 per company split equally | 19 Dec |
 | Fixed credits per action (not real cost) | 19 Dec |
 | Call Dina price: 8 credits a started minute (D2) | 20 Dec |
-| Trace viewer and review: self-hosted Langfuse on its own box (D3) | 20 Dec |
+| Trace viewer and review: Langfuse, free cloud plan now, self-hosted on the Hetzner server later (D3, updated 21 Dec) | 20 Dec |
 | Speech to text: a provider streaming speech-to-text at launch; self-hosted Cohere Transcribe Arabic only if evals or volume call for it (D4) | 21 Dec |
 | Local AI apps (for example Claude Desktop, Cursor) connect as normal MCP clients with standard OAuth sign-in; no custom local runner (D5) | 21 Dec |
 | At launch we read real Dina chats only from our own teams and test companies; nobody reads customer chats; errors, latency, cost and failures are tracked for every company with no chat text (D6 and owner rule) | 21 Dec |
@@ -69,7 +69,7 @@ Epic E7 AI and agents ([#9](https://github.com/bassam1998new-ops/the-five-workpl
 | WP-119 | [#138](https://github.com/bassam1998new-ops/the-five-workplace/issues/138) | Ask Dina to change a setting |
 | WP-120 | [#139](https://github.com/bassam1998new-ops/the-five-workplace/issues/139) | AI safety pack and security review (launch blocker) |
 | WP-121 | [#140](https://github.com/bassam1998new-ops/the-five-workplace/issues/140) | Play a round with Dina (room app) |
-| WP-122 | [#141](https://github.com/bassam1998new-ops/the-five-workplace/issues/141) | Self-hosted Langfuse for AI traces and review (owner pick D3) |
+| WP-122 | [#141](https://github.com/bassam1998new-ops/the-five-workplace/issues/141) | Langfuse (free cloud now, self-host later) for AI traces and review (owner pick D3) |
 | WP-123 | [#142](https://github.com/bassam1998new-ops/the-five-workplace/issues/142) | Free meeting notes hours per plan, outside credits (owner pick P1) |
 
 Existing stories WP-44, WP-50, WP-54, WP-55, WP-55-b, WP-56 and WP-57 carry a comment that says what changed (02 section 16).

@@ -120,7 +120,7 @@ Options on 21 Dec: (a) keep Workplace in the the-five-hr repo next to HR; (b) gi
 | Rust office engine and Rust office server | `engine/` |
 | Office 3D assets (Blender sources in Git LFS, built glb and ktx2) | `assets/office/` |
 | AI worker `wp-ai-worker` (DBOS Transact), AI gateway and harness | `lib/wp/ai`, `worker.ts` (ai/02-AI-HARNESS.md) |
-| Langfuse setup (self-hosted, own server, WP-122) | `ops/langfuse/` (Assumed name; WP-122 sets it) |
+| Langfuse setup (free cloud now, self-host later, WP-122) | `ops/langfuse/` (Assumed name; WP-122 sets it) |
 | LiveKit, egress, Redis, coturn and nginx config for calls | `ops/wp-media/` |
 | Desktop shell (Tauri) | `desktop/` (Assumed name; the desktop shell story in lane L7 sets it) |
 | Workplace ops: deploy files, runbooks, seed scripts | `ops/`, `docs/runbooks/`, `scripts/wp/` |
@@ -281,7 +281,7 @@ tests/wp/{unit,integration,rls,e2e}/
 docs/{SPEC.md,adr/,runbooks/,prd/,rfc/} # this plan (moved here from the the-five-hr repo on 21 Dec 2026)
 prototype/                         # the owner's prototype, the binding design (V332)
 ops/wp-media/                      # LiveKit, egress, Redis, coturn, nginx configs for the new box
-ops/langfuse/                      # self-hosted Langfuse (WP-122; Assumed name)
+ops/langfuse/                      # Langfuse setup notes: cloud now, self-host later (WP-122; Assumed name)
 .github/workflows/                 # CI, secret scan and deploy jobs (WP-124, WP-125)
 AGENTS.md  CLAUDE.md               # rules for builder agents (AGENTS.md is the one source)
 ```
