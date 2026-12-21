@@ -89,7 +89,7 @@ This repo is public: anyone can read every file, commit, issue, pull request and
 - Use environment variables. Values live only in the stores named in [docs/ACCESS-AND-SECRETS.md](docs/ACCESS-AND-SECRETS.md) (Coolify, the VPS env files, this repo's GitHub Actions secrets, Supabase Vault). `.env.example` lists names only.
 - Example data uses `example.com` emails, made-up names and obvious fake values (for example `sk-test-REPLACE-ME`). Seed people are the fake companies in [docs/testing/test-companies.md](docs/testing/test-companies.md).
 - Never print a secret in a CI log or a test output.
-- CI runs gitleaks on every push and pull request (`.github/workflows/secret-scan.yml`), and GitHub push protection blocks known secret types. A failing secret scan is never bypassed or silenced; fix the commit. If a real secret was pushed, stop, tell the owner in the issue (without the value), and let the owner rotate it.
+- CI runs gitleaks on every push and pull request (`.github/workflows/secret-scan.yml`), and GitHub secret scanning with push protection blocks known secret types once the owner turns it on (docs/ACCESS-AND-SECRETS.md, section 1). A failing secret scan is never bypassed or silenced; fix the commit. If a real secret was pushed, stop, tell the owner in the issue (without the value), and let the owner rotate it.
 - Agents never change GitHub settings (rulesets, required checks, repository secrets). Write the exact change in the pull request; the owner applies it.
 
 ## Pull request
