@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Workplace mini mode</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>/*scoped*/
+
+body{margin:0;background:#E8E6E0;overflow:hidden}
+.wp.b-mini{--page:#F3F2EE;--surface:#FFFFFF;--surface2:#F4F4F6;--hover:#EEEEF2;--line:#E6E4DD;--text:#2B2B28;--quiet:#6B6A63;--head:#111111;--ink:#111111;
+--butter:#F6D06A;--lime:#D5E39C;--coral:#E8574B;--cloud:#E6E5DF;--peach:#F5CBB6;--lilac:#D3CDF6;--sky:#C3D9F1;--mint:#CBE9D3;--ok:#3E9B4F;--away:#9A998F;
+--glass:#1F2024;--glass-2:#2A2B30;--glass-line:#3A3B40;--glass-fg:#E6E6E1;--glass-q:#9A9BA0;
+--f-head:'Inter Tight',sans-serif;--f-ui:'Poppins',sans-serif;--soft:0 1px 2px rgb(17 17 17 / 5%),0 10px 30px rgb(17 17 17 / 6%);--shadow:0 24px 60px rgb(0 0 0 / 28%)}
+.wp.b-mini{background:var(--page);color:var(--text);font-family:var(--f-ui)}
+.wp.b-mini *{box-sizing:border-box}
+/* a weightless reset (like the Office board), so each button keeps its own colours */
+.wp.b-mini :where(button,a.btnlike){font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;text-decoration:none;transition:background-color .18s,transform .2s cubic-bezier(.22,1,.36,1),color .18s,opacity .18s,filter .18s}
+.wp.b-mini button:active{transform:scale(.96)}
+.wp.b-mini button:focus-visible,.wp.b-mini a:focus-visible{outline:3px solid #111;outline-offset:3px}
+.b-mini .h{font-family:var(--f-head);font-weight:700;letter-spacing:-0.02em;color:var(--head);margin:0}
+.b-mini .q{color:var(--quiet)}
+.b-mini .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.b-mini .ic.sm{width:16px;height:16px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes morph{from{opacity:0;transform:scale(.92) translateY(12px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ripple{0%{transform:translate(-50%,-50%) scale(.2);opacity:.55}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@keyframes talk{0%,100%{box-shadow:0 0 0 2px var(--lime)}50%{box-shadow:0 0 0 4px var(--lime)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes drift{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 3px))}}
+
+/* ---- the other app (stand-in) ---- */
+.b-mini .desk{position:relative;flex:1;min-width:0;border-radius:32px;overflow:hidden;background:#D9D6CE}
+.b-mini .app{position:absolute;inset:28px 28px 28px 28px;background:#FFFFFF;border-radius:14px;box-shadow:0 30px 80px rgb(0 0 0 / 18%);display:flex;flex-direction:column;overflow:hidden}
+.b-mini .app-top{height:44px;background:#F2F2F0;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #E4E3DF;flex:none}
+.b-mini .app-top i{width:11px;height:11px;border-radius:999px;background:#D0CEC8;display:block}
+.b-mini .app-tab{margin-left:18px;height:30px;padding:0 14px;border-radius:8px 8px 0 0;background:#FFFFFF;display:flex;align-items:center;gap:8px;font:500 12px var(--f-ui);color:#3C3C38;align-self:flex-end}
+.b-mini .app-tool{height:42px;border-bottom:1px solid #EEEDE9;display:flex;align-items:center;gap:10px;padding:0 18px;flex:none}
+.b-mini .app-tool span{height:10px;border-radius:4px;background:#E7E6E1;display:block}
+.b-mini .page{flex:1;background:#F6F6F4;display:flex;justify-content:center;padding:26px 0;overflow:hidden}
+.b-mini .sheet{width:620px;background:#FFFFFF;box-shadow:0 1px 3px rgb(0 0 0 / 8%);padding:46px 64px;display:flex;flex-direction:column;gap:10px}
+.b-mini .sheet .ln{height:9px;border-radius:4px;background:#E9E8E3}
+.b-mini .sheet h3{font:700 22px var(--f-head);color:#22221F;margin:0 0 10px}
+.b-mini .sheet p{margin:0 0 6px;font-size:13px;color:#55554F;line-height:1.6}
+.b-mini .caret{display:inline-block;width:2px;height:15px;background:#22221F;vertical-align:-3px;animation:pulse 1s steps(1) infinite}
+
+/* ---- mini window: shared ---- */
+.b-mini .mini{position:absolute;z-index:10;color:var(--glass-fg);animation:morph .5s cubic-bezier(.22,1,.36,1) both}
+.b-mini .mbtn{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;color:var(--glass-fg);position:relative}
+.b-mini .mbtn:hover{background:var(--glass-2)}
+.b-mini .mbtn.off{color:var(--coral)}
+.b-mini .mbtn.leave{background:#3A1F1D;color:var(--coral)}
+.b-mini [data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px);background:#FFFFFF;color:#111;font:600 12px var(--f-ui);padding:6px 11px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s,transform .25s cubic-bezier(.22,1,.36,1);box-shadow:0 8px 20px rgb(0 0 0 / 20%);z-index:30}
+.b-mini [data-tip]:hover::after{opacity:1;transform:translateX(-50%)}
+.b-mini .mface{border-radius:999px;display:grid;place-items:center;color:#111;position:relative;flex:none}
+.b-mini .mface .sd{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:999px;border:2px solid var(--glass)}
+.b-mini .st-available{background:var(--ok)}.b-mini .st-call{background:var(--coral)}.b-mini .st-focus{background:var(--lilac)}.b-mini .st-away{background:var(--away)}
+
+/* ---- call window ---- */
+.b-mini .callwin{left:50%;top:22px;margin-left:-215px;width:430px;background:var(--glass);border-radius:22px;padding:8px;box-shadow:var(--shadow)}
+.b-mini .cw-head{display:flex;align-items:center;gap:8px;height:34px;padding:0 4px 0 10px;font:600 12px var(--f-ui)}
+.b-mini .cw-head .grip{width:26px;height:4px;border-radius:4px;background:var(--glass-line);margin-right:4px}
+.b-mini .cw-head .live{width:8px;height:8px;border-radius:999px;background:var(--coral);animation:pulse 2s infinite}
+.b-mini .cw-head .mbtn{width:30px;height:30px}
+.b-mini .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 0 8px}
+.b-mini .tile{position:relative;height:150px;border-radius:16px;display:grid;place-items:center;overflow:hidden}
+.b-mini .tile.talking{animation:talk 1.2s ease-in-out infinite}
+.b-mini .tile .who{position:absolute;left:8px;bottom:8px;height:24px;padding:0 10px;border-radius:999px;background:rgb(17 17 17 / 70%);color:#fff;font:600 11px var(--f-ui);display:flex;align-items:center;gap:6px}
+.b-mini .tile .mut{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:999px;background:rgb(17 17 17 / 70%);color:var(--coral);display:grid;place-items:center}
+.b-mini .cw-bar{display:flex;align-items:center;justify-content:center;gap:4px;padding:2px 0}
+.b-mini .cw-bar .sep{width:1px;height:22px;background:var(--glass-line);margin:0 4px}
+
+/* ---- desk radar ---- */
+.b-mini .radar{right:26px;bottom:26px;width:300px;height:300px}
+.b-mini .disc{position:absolute;inset:0;border-radius:999px;background:var(--glass);box-shadow:var(--shadow);overflow:hidden}
+.b-mini .disc .room{position:absolute;border:1px solid rgb(255 255 255 / 14%);border-radius:3px}
+.b-mini .disc .ring{position:absolute;left:50%;top:50%;border-radius:999px;border:1px solid rgb(255 255 255 / 9%);transform:translate(-50%,-50%)}
+.b-mini .disc .rip{position:absolute;left:50%;top:50%;width:300px;height:300px;border-radius:999px;border:1.5px solid rgb(203 233 211 / 60%);animation:ripple 3.2s ease-out infinite}
+.b-mini .disc .rip.b{animation-delay:1.6s}
+.b-mini .dot{position:absolute;transform:translate(-50%,-50%);z-index:3;animation:drift 4s ease-in-out infinite}
+.b-mini .dot .mface{width:38px;height:38px;box-shadow:0 0 0 2px var(--glass)}
+.b-mini .dot .pair{display:flex}
+.b-mini .dot .pair .mface + .mface{margin-left:-12px}
+.b-mini .dot.on .mface{box-shadow:0 0 0 2px var(--glass),0 0 0 4px #FFFFFF}
+.b-mini .dot .edge{position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);font:600 10px var(--f-ui);color:var(--glass-q);white-space:nowrap}
+.b-mini .me{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4}
+.b-mini .me .mface{width:46px;height:46px;background:var(--butter);box-shadow:0 0 0 3px var(--glass),0 0 0 5px rgb(246 208 106 / 55%)}
+.b-mini .r-acts{position:absolute;right:-6px;top:6px;display:flex;flex-direction:column;gap:6px;z-index:6}
+.b-mini .r-acts .mbtn{background:var(--glass);box-shadow:0 6px 16px rgb(0 0 0 / 25%)}
+.b-mini .r-acts .mbtn:hover{background:var(--glass-2);transform:scale(1.06)}
+.b-mini .r-leave{position:absolute;right:16px;bottom:10px;z-index:6}
+.b-mini .pcard{position:absolute;left:50%;top:calc(50% + 34px);margin-left:-106px;z-index:8;background:var(--glass-2);border-radius:18px;padding:10px;width:212px;box-shadow:0 12px 30px rgb(0 0 0 / 35%);animation:rise .3s cubic-bezier(.22,1,.36,1) both;text-align:center}
+.b-mini .pcard strong{display:block;font:600 13px var(--f-ui);color:#fff}
+.b-mini .pcard small{display:block;font-size:11px;color:var(--glass-q);margin-bottom:8px}
+.b-mini .pcard .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.b-mini .pcard .two button{height:32px;border-radius:999px;font:600 12px var(--f-ui);display:flex;align-items:center;justify-content:center;gap:6px}
+.b-mini .pcard .pri{background:#FFFFFF;color:#111}
+.b-mini .pcard .sec{background:var(--glass-line);color:var(--glass-fg)}
+.b-mini .kcard{position:absolute;right:calc(100% + 16px);bottom:96px;width:252px;z-index:12;background:var(--glass);color:var(--glass-fg);border-radius:20px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;animation:knockin .5s cubic-bezier(.22,1.4,.36,1) both}
+.b-mini .kcard .kt{display:flex;align-items:center;gap:10px;text-align:left}
+.b-mini .kcard .kt .mface{width:36px;height:36px;flex:none;animation:knockhead .9s ease-in-out 2}
+.b-mini .kcard strong{display:block;font:600 14px var(--f-ui)}
+.b-mini .kcard small{display:block;font:500 12px var(--f-ui);color:var(--glass-q);margin-top:2px}
+.b-mini .kcard .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.b-mini .kcard .two button{height:34px;border-radius:999px;font:600 12px var(--f-ui);display:flex;align-items:center;justify-content:center}
+.b-mini .kcard .pri{background:#FFFFFF;color:#111}
+.b-mini .kcard .sec{background:var(--glass-line);color:var(--glass-fg)}
+.b-mini .dot.knocks .mface{animation:knockring 1.2s ease-out infinite}
+@keyframes knockin{0%{opacity:0;transform:translateX(18px) scale(.9)}60%{opacity:1;transform:translateX(-4px) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes knockhead{0%,100%{transform:none}20%{transform:rotate(-10deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+@keyframes knockring{0%{box-shadow:0 0 0 2px var(--glass),0 0 0 2px rgb(255 255 255 / 70%)}100%{box-shadow:0 0 0 2px var(--glass),0 0 0 14px rgb(255 255 255 / 0%)}}
+@media (prefers-reduced-motion: reduce){.b-mini .kcard,.b-mini .kcard .kt .mface,.b-mini .dot.knocks .mface{animation:none}}
+
+/* ---- settings panel ---- */
+.b-mini .side{width:380px;flex:none;background:var(--surface);border-radius:32px;box-shadow:var(--soft);padding:28px 26px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.b-mini .lab{font:600 11px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--quiet);margin:0}
+.b-mini .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border-radius:999px;padding:4px;height:46px}
+.b-mini .seg .th{position:absolute;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:999px;background:#FFFFFF;box-shadow:0 2px 8px rgb(17 17 17 / 12%);transition:left .35s cubic-bezier(.22,1,.36,1)}
+.b-mini .seg button{position:relative;z-index:1;border-radius:999px;font:600 13px var(--f-ui);color:var(--quiet);display:flex;align-items:center;justify-content:center;gap:8px}
+.b-mini .seg button.on{color:#111}
+.b-mini .trow{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.b-mini .trow strong{display:block;font:600 15px var(--f-ui);color:var(--head)}
+.b-mini .trow span.q{display:block;font-size:13px;margin-top:2px}
+.b-mini .sw{width:52px;height:30px;border-radius:999px;background:#D7D5CE;position:relative;flex:none;margin-top:2px}
+.b-mini .sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 3px rgb(0 0 0 / 20%);transition:left .3s cubic-bezier(.22,1,.36,1)}
+.b-mini .sw.on{background:#111}
+.b-mini .sw.on::after{left:25px}
+.b-mini .howto{background:var(--surface2);border-radius:20px;padding:14px 16px;font-size:13px;display:flex;flex-direction:column;gap:8px}
+.b-mini .howto div{display:flex;gap:10px;align-items:flex-start}
+.b-mini .howto b{width:22px;height:22px;border-radius:999px;background:#111;color:#fff;font:600 11px var(--f-ui);display:grid;place-items:center;flex:none}
+.b-mini .cta{height:48px;border-radius:999px;background:#111;color:#fff !important;font:600 14px var(--f-ui);display:flex;align-items:center;justify-content:center;gap:8px}
+.b-mini .reopen{position:absolute;right:26px;bottom:26px;z-index:10;height:44px;padding:0 18px;border-radius:999px;background:var(--glass);color:var(--glass-fg);font:600 13px var(--f-ui);display:flex;align-items:center;gap:8px;box-shadow:var(--shadow);animation:rise .3s both}
+.b-mini .toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:#111;color:#fff;font:600 14px var(--f-ui);padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);z-index:50;white-space:nowrap;animation:rise .3s both}
+.wp.b-mini input:focus,.wp.b-mini input:focus-visible,.wp.b-mini textarea:focus,.wp.b-mini textarea:focus-visible{outline:none !important;box-shadow:none !important}
+/* box look tweak (owner 20 Nov) */
+.wp.b-mini.bx-line:not(.t-night){--surface2:#FFFFFF;--ac-tint:#F3F3F5;--hover:#F6F6F8}
+.wp.b-mini.bx-mist:not(.t-night){--surface2:#F4F4F6;--ac-tint:#ECECF0;--hover:#EEEEF2}
+.wp.b-mini.bx-blue:not(.t-night){--surface2:#EEF3FB;--ac-tint:#E2EAF7;--hover:#F3F6FC}
+.wp.b-mini.bx-lilac:not(.t-night){--surface2:#F1EFFB;--ac-tint:#E7E3F8;--hover:#F6F5FD}
+.wp.b-mini.bx-old:not(.t-night){--surface2:#F0EFEA;--ac-tint:#F0EFEA;--hover:#F6F5F1}
+.wp.b-mini.bx-line:not(.t-night) [style*="background: var(--surface2)"],.wp.b-mini.bx-line:not(.t-night) .seg,.wp.b-mini.bx-line:not(.t-night) .howto{box-shadow:inset 0 0 0 1px var(--line)}
+.b-mini .mpw{position:relative;display:inline-flex;flex:none}
+.wp.b-mini .mplat{height:28px;padding:0 8px 0 12px;border-radius:999px;background:var(--glass-2);color:var(--glass-fg);display:inline-flex;align-items:center;gap:4px;font:600 12px var(--f-ui)}
+.wp.b-mini .mplat:hover{background:var(--glass-line)}
+.b-mini .mplat .ic{width:14px;height:14px}
+.b-mini .radar .mpw{position:absolute;left:0;right:0;top:-44px;justify-content:center}
+.b-mini .mpsw{position:absolute;left:0;top:calc(100% + 10px);width:290px;background:var(--glass);border-radius:22px;box-shadow:var(--shadow);padding:8px;z-index:40;display:flex;flex-direction:column;gap:2px;animation:morph .3s cubic-bezier(.22,1,.36,1) both}
+.b-mini .radar .mpsw{left:50%;top:auto;bottom:calc(100% + 10px);margin-left:-145px}
+.b-mini .mpr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;color:var(--glass-fg);text-decoration:none}
+.b-mini a.mpr:hover{background:var(--glass-2)}
+.b-mini .mpr .f{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#111;flex:none}
+.b-mini .mpr .f .ic{width:18px;height:18px}
+.b-mini .mpr .t{flex:1;min-width:0;font:600 13px var(--f-ui)}
+.b-mini .mpr .t small{display:block;font:400 11px var(--f-ui);color:var(--glass-q)}
+.b-mini .mpr .c{font:600 11px var(--f-ui);padding:3px 9px;border-radius:999px;background:var(--glass-2);color:var(--glass-fg)}
+.b-mini .mpr .c.add{background:#F6D06A;color:#111}
+
+/* ===== v154 polish (all boards): quiet scrollbars, no beige fills ===== */
+.b-mini *::-webkit-scrollbar{width:6px;height:6px}
+.b-mini *::-webkit-scrollbar-track,.b-mini *::-webkit-scrollbar-corner{background:transparent}
+.b-mini *::-webkit-scrollbar-button{display:none;width:0;height:0}
+.b-mini *::-webkit-scrollbar-thumb{background:transparent;border-radius:999px}
+.b-mini *:hover::-webkit-scrollbar-thumb{background:color-mix(in srgb,currentColor 18%,transparent)}
+.b-mini *::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,currentColor 34%,transparent)}
+@supports selector(::-webkit-scrollbar){.b-mini *{scrollbar-width:auto !important;scrollbar-color:auto !important}}
+@supports not selector(::-webkit-scrollbar){.b-mini *{scrollbar-width:thin;scrollbar-color:transparent transparent}.b-mini *:hover{scrollbar-color:color-mix(in srgb,currentColor 20%,transparent) transparent}}
+.wp.b-mini .x-nl,.wp.b-mini .x-nl:hover{background:#fff}
+</style>
+</helmet>
+<div class="wp {{bxCls}} b-mini" style="zoom: .82; height: calc(100vh / .82); box-sizing: border-box; padding: 16px; display: flex; gap: 16px">
+
+<section class="desk" aria-label="Preview: you are working in another app">
+<div class="app" aria-hidden="true">
+<div class="app-top"><i></i><i></i><i></i><span class="app-tab"><svg class="ic sm" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"></path></svg>Q4 plan · Docs</span></div>
+<div class="app-tool"><span style="width: 60px"></span><span style="width: 90px"></span><span style="width: 40px"></span><span style="width: 120px"></span><span style="width: 70px"></span></div>
+<div class="page"><div class="sheet">
+<h3>Q4 plan</h3>
+<p>Goals for the quarter: move the client onboarding to the new flow, and close the open hiring roles before the offsite.</p>
+<div class="ln" style="width: 96%"></div><div class="ln" style="width: 90%"></div><div class="ln" style="width: 93%"></div><div class="ln" style="width: 60%"></div>
+<p style="margin-top: 12px">Next steps: Omar shares the agenda by Thursday. Lina books the meeting room for the client call.<span class="caret"></span></p>
+<div class="ln" style="width: 88%"></div><div class="ln" style="width: 94%"></div><div class="ln" style="width: 72%"></div>
+</div></div>
+</div>
+
+<sc-if value="{{showCall}}" hint-placeholder-val="{{ false }}">
+<div class="mini callwin" role="dialog" aria-label="Mini mode: Weekly sync call">
+<div class="cw-head">
+<span class="mpw"><button type="button" class="mplat" onClick="{{togPsw}}" aria-expanded="{{pswOpen}}" aria-label="Switch platform, current Workplace">Workplace<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path></svg></button><sc-if value="{{popPsw}}" hint-placeholder-val="{{ false }}"><div class="mpsw" role="dialog" aria-label="Switch platform"><a class="mpr" href="https://claude.ai/artifact/CimAyPvm99NKhdu3pw6GAY" target="_blank"><span class="f" style="background: #C3D9F1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21v-1a7 7 0 0 1 14 0v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a7 7 0 0 0-4-6.3"></path></svg></span><span class="t">The Five HR<small>People, leave and payroll</small></span><span class="c">Connected</span></a><a class="mpr" href="Settings.dc.html#billing"><span class="f" style="background: #D3CDF6"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM15 9h-4.5a1.5 1.5 0 0 0 0 3h3a1.5 1.5 0 0 1 0 3H9M12 7v2M12 15v2"></path></svg></span><span class="t">The Five Finance<small>Invoices, expenses and VAT</small></span><span class="c add">Add</span></a><a class="mpr" href="Main.dc.html"><span class="f" style="background: #F6D06A"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2V5ZM9 3v16M15 5v16"></path></svg></span><span class="t">The Five Workplace<small>Open the full office</small></span><span class="c">Here</span></a></div></sc-if></span><span class="live" aria-hidden="true"></span>
+<span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Weekly sync · 14 min</span>
+<a class="mbtn btnlike" href="Main.dc.html" aria-label="Open the office" data-tip="Open office"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></a>
+<button type="button" class="mbtn" onClick="{{closeMini}}" aria-label="Close mini mode" data-tip="Close"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<div class="tiles">
+<div class="tile talking" style="background: var(--sky)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 56px; height: 56px; color: #111"><circle cx="12" cy="8" r="4"></circle><path d="M5 21v-1a7 7 0 0 1 14 0v1"></path></svg><span class="who">Omar · talking</span></div>
+<div class="tile" style="background: var(--lilac)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 56px; height: 56px; color: #111"><circle cx="12" cy="8" r="4"></circle><path d="M5 21v-1a7 7 0 0 1 14 0v1"></path></svg><span class="who">Lina</span><span class="mut" aria-label="Lina is muted"><svg class="ic sm" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v4M3 3l18 18"></path></svg></span></div>
+</div>
+<div class="cw-bar">
+<span class="mface" style="width: 34px; height: 34px; background: var(--butter)" aria-label="You, available"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21v-1a7 7 0 0 1 14 0v1"></path></svg><span class="sd st-available"></span></span>
+<span class="sep"></span>
+<button type="button" class="{{micCls}}" onClick="{{togMic}}" aria-label="{{micLabel}}" aria-pressed="{{micPressed}}" data-tip="{{micLabel}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v4"></path><path d="{{micSlash}}"></path></svg></button>
+<button type="button" class="{{camCls}}" onClick="{{togCam}}" aria-label="{{camLabel}}" aria-pressed="{{camPressed}}" data-tip="{{camLabel}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="3"></rect><path d="m17 10 5-3v10l-5-3"></path><path d="{{camSlash}}"></path></svg></button>
+<button type="button" class="mbtn" onClick="{{share}}" aria-label="Share screen" data-tip="Share screen"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"></rect><path d="M8 21h8M12 17v4M9 10l3-3 3 3M12 7v6"></path></svg></button>
+<button type="button" class="mbtn" onClick="{{react}}" aria-label="React" data-tip="React"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"></path></svg></button>
+<span class="sep"></span>
+<button type="button" class="mbtn leave" onClick="{{leaveCall}}" aria-label="Back to desk" data-tip="Back to desk"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7M16 8l5 4-5 4M9 12h12"></path></svg></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showDesk}}" hint-placeholder-val="{{ true }}">
+<div class="mini radar" role="dialog" aria-label="Mini mode: people near your desk">
+<span class="mpw"><button type="button" class="mplat" onClick="{{togPsw}}" aria-expanded="{{pswOpen}}" aria-label="Switch platform, current Workplace">Workplace<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path></svg></button><sc-if value="{{popPsw}}" hint-placeholder-val="{{ false }}"><div class="mpsw" role="dialog" aria-label="Switch platform"><a class="mpr" href="https://claude.ai/artifact/CimAyPvm99NKhdu3pw6GAY" target="_blank"><span class="f" style="background: #C3D9F1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21v-1a7 7 0 0 1 14 0v1M16 3.1a4 4 0 0 1 0 7.8M22 21v-1a7 7 0 0 0-4-6.3"></path></svg></span><span class="t">The Five HR<small>People, leave and payroll</small></span><span class="c">Connected</span></a><a class="mpr" href="Settings.dc.html#billing"><span class="f" style="background: #D3CDF6"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM15 9h-4.5a1.5 1.5 0 0 0 0 3h3a1.5 1.5 0 0 1 0 3H9M12 7v2M12 15v2"></path></svg></span><span class="t">The Five Finance<small>Invoices, expenses and VAT</small></span><span class="c add">Add</span></a><a class="mpr" href="Main.dc.html"><span class="f" style="background: #F6D06A"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2V5ZM9 3v16M15 5v16"></path></svg></span><span class="t">The Five Workplace<small>Open the full office</small></span><span class="c">Here</span></a></div></sc-if></span>
+<div class="disc">
+<sc-for list="{{rooms}}" as="r" hint-placeholder-count="8"><span class="room" style="left: {{r.l}}px; top: {{r.t}}px; width: {{r.w}}px; height: {{r.h}}px"></span></sc-for>
+<span class="ring" style="width: 120px; height: 120px"></span>
+<span class="ring" style="width: 220px; height: 220px"></span>
+<span class="rip"></span><span class="rip b"></span>
+</div>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="5">
+<button type="button" class="{{d.cls}}" style="left: {{d.x}}px; top: {{d.y}}px; animation-delay: {{d.delay}}s" onClick="{{d.pick}}" aria-label="{{d.label}}" data-tip="{{d.tip}}">
+<span class="pair">
+<sc-for list="{{d.faces}}" as="f" hint-placeholder-count="1"><span class="mface" style="background: {{f.color}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21v-1a7 7 0 0 1 14 0v1"></path></svg><span class="sd {{f.st}}"></span></span></sc-for>
+</span>
+<sc-if value="{{d.far}}" hint-placeholder-val="{{ false }}"><span class="edge">{{d.dist}}</span></sc-if>
+</button>
+</sc-for>
+<div class="me" aria-label="You, at your desk"><span class="mface"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21v-1a7 7 0 0 1 14 0v1"></path></svg><span class="sd st-available"></span></span></div>
+<sc-if value="{{hasPick}}" hint-placeholder-val="{{ false }}">
+<div class="pcard" role="group" aria-label="{{pick.names}}">
+<strong>{{pick.names}}</strong><small>{{pick.where}}</small>
+<div class="two"><button type="button" class="pri" onClick="{{pick.main}}">{{pick.mainLabel}}</button><button type="button" class="sec" onClick="{{pick.second}}">{{pick.secondLabel}}</button></div>
+</div>
+</sc-if>
+<sc-if value="{{hasKnock}}" hint-placeholder-val="{{ false }}">
+<div class="kcard" role="alertdialog" aria-label="Maya Ahmed is knocking">
+<div class="kt"><span class="mface" style="background: var(--peach)"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21v-1a7 7 0 0 1 14 0v1"></path></svg><span class="sd st-available"></span></span><span><strong>Maya is knocking</strong><small>Quick question about the client deck</small></span></div>
+<div class="two"><button type="button" class="pri" onClick="{{letIn}}">Let in</button><button type="button" class="sec" onClick="{{notNow}}">Not now</button></div>
+</div>
+</sc-if>
+<div class="r-acts">
+<a class="mbtn btnlike" href="Main.dc.html" aria-label="Open the office" data-tip="Open office"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></a>
+<button type="button" class="mbtn" onClick="{{closeMini}}" aria-label="Close mini mode" data-tip="Close"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{closed}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="reopen" onClick="{{reopen}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><rect x="12" y="11" width="7" height="5" rx="1"></rect></svg>Show mini mode</button>
+</sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div role="status" class="toast">{{toast}}</div></sc-if>
+</section>
+
+<aside class="side" aria-label="Mini mode settings">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h1 class="h" style="font-size: 30px">Mini mode</h1>
+<a class="btnlike" href="Main.dc.html" aria-label="Back to the office" style="width: 40px; height: 40px; border-radius: 999px; background: var(--surface2); display: grid; place-items: center; color: var(--head)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></a>
+</div>
+<p class="q" style="margin: -8px 0 0; font-size: 14px; line-height: 1.55">Keep a small window of your office on top while you work in other apps. You still hear your call and see who is near your desk.</p>
+<div>
+<p class="lab" style="margin-bottom: 10px">Preview</p>
+<div class="seg" role="group" aria-label="Preview which mini window">
+<span class="th" style="left: {{thLeft}}"></span>
+<button type="button" class="{{segCall}}" onClick="{{pickCall}}" aria-pressed="{{callPressed}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="3"></rect><path d="m17 10 5-3v10l-5-3"></path></svg>In a call</button>
+<button type="button" class="{{segDesk}}" onClick="{{pickDesk}}" aria-pressed="{{deskPressed}}"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>At your desk</button>
+</div>
+</div>
+<div>
+<div class="trow"><span style="flex: 1"><strong>Auto-open while in a call</strong><span class="q">Opens when you switch apps during a meeting or while unmuted</span></span><button type="button" class="{{swCall}}" onClick="{{togAutoCall}}" role="switch" aria-checked="{{autoCallOn}}" aria-label="Auto-open while in a call"></button></div>
+<div class="trow" style="border-bottom: 1px solid var(--line)"><span style="flex: 1"><strong>Auto-open while at your desk</strong><span class="q">Opens when you switch apps while you sit at your desk</span></span><button type="button" class="{{swDesk}}" onClick="{{togAutoDesk}}" role="switch" aria-checked="{{autoDeskOn}}" aria-label="Auto-open while at your desk"></button></div>
+</div>
+<div class="howto">
+<div><b>1</b><span>Click a face on the circle to see who it is, then join or wave.</span></div>
+<div><b>2</b><span>People further away sit on the edge of the circle.</span></div>
+<div><b>3</b><span>Open office takes you back to the full floor.</span></div>
+</div>
+<span style="flex: 1"></span>
+<a class="cta btnlike" href="Main.dc.html"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2V5ZM9 3v16M15 5v16"></path></svg>Back to the office</a>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"boxes":{"editor":"enum","default":"White + line","options":["White + line","Mist","Blue tint","Lilac tint","Old beige"],"section":"Look"},"startView":{"editor":"enum","default":"At your desk","options":["At your desk","In a call"],"section":"Preview"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    try { if (!window.__wpGo) { window.__wpGo = true; document.addEventListener('click', (e) => { const a = e.target && e.target.closest ? e.target.closest('a[href*=".dc.html"]') : null; if (a) { try { localStorage.setItem('wp-go', a.getAttribute('href')); } catch (er) { /* no storage */ } } }, true); } } catch (e) { /* no document */ }
+    this.state = { view: null, closed: false, pick: null, mic: true, cam: false, autoCall: true, autoDesk: true, toast: '', psw: false, knock: false, knocked: false };
+  }
+  go(href) { try { localStorage.setItem('wp-go', href); } catch (e) { /* no storage */ } try { window.location.href = href; } catch (e) { /* no window */ } }
+  say(text) { this.setState({ toast: text }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2400); }
+  renderVals() {
+    if (!this._go) { this._go = true; let g = ''; try { g = (window.location.hash || '').slice(1); } catch (e) { g = ''; } if (!g) { try { const v = localStorage.getItem('wp-go') || ''; if (v.indexOf('Mini.dc.html') === 0) { localStorage.removeItem('wp-go'); g = v.split('#')[1] || ''; } } catch (e) { g = ''; } } const HS = { call: { view: 'call' }, desk: { view: 'desk' } }; if (HS[g]) Object.assign(this.state, HS[g]); }
+    if (!this._kt) { this._kt = setTimeout(() => { const t = this.state; const v = t.view || (this.props.startView === 'In a call' ? 'call' : 'desk'); if (!t.closed && v === 'desk' && !t.knocked) this.setState({ knock: true, pick: null }); }, 5000); }
+    const s = this.state;
+    const view = s.view || (this.props.startView === 'In a call' ? 'call' : 'desk');
+    const ME = [912, 676], K = 0.3, C = 150, R = 118;
+    const ROOMS = [[520, 150, 220, 240], [470, 470, 520, 290], [800, 150, 384, 260], [350, 330, 140, 160], [16, 176, 314, 170], [1010, 440, 174, 344], [16, 16, 314, 150], [16, 356, 150, 428]];
+    const rooms = ROOMS.map((r) => ({ l: C + (r[0] - ME[0]) * K, t: C + (r[1] - ME[1]) * K, w: r[2] * K, h: r[3] * K }));
+    const GROUPS = [
+      { id: 'sync', at: [630, 270], faces: [{ color: 'var(--sky)', st: 'st-call' }, { color: 'var(--lilac)', st: 'st-call' }], names: 'Omar and Lina', where: 'Weekly sync · Meeting room', live: true },
+      { id: 'maya', at: [842, 640], faces: [{ color: 'var(--peach)', st: 'st-available' }], names: 'Maya Ahmed', where: 'Available · hot desk 1' },
+      ((() => { try { return JSON.parse(localStorage.getItem('wp-x') || '{}').xAs === 'yousef'; } catch (e) { return false; } })() ? { id: 'karim', at: [1090, 600], faces: [{ color: 'var(--sky)', st: 'st-available' }], names: 'Karim Fawzy', where: 'Available · Game corner' } : { id: 'yousef', at: [1090, 600], faces: [{ color: 'var(--cloud)', st: 'st-focus' }], names: 'Yousef Adel', where: 'Focusing · Lounge' }),
+      { id: 'dina', at: [420, 410], faces: [{ color: 'var(--butter)', st: 'st-available' }], names: 'Dina', where: 'AI companion · Front desk', bot: true },
+      { id: 'sara', at: [90, 560], faces: [{ color: 'var(--mint)', st: 'st-away' }], names: 'Sara Nabil', where: 'Away · Garden' }
+    ];
+    const dots = GROUPS.map((g, i) => {
+      let dx = (g.at[0] - ME[0]) * K, dy = (g.at[1] - ME[1]) * K;
+      const dist = Math.sqrt(dx * dx + dy * dy), far = dist > R;
+      if (far) { dx = dx / dist * R; dy = dy / dist * R; }
+      const metres = Math.round(Math.sqrt(Math.pow(g.at[0] - ME[0], 2) + Math.pow(g.at[1] - ME[1], 2)) / 20);
+      return { cls: 'dot' + (s.pick === g.id ? ' on' : '') + (s.knock && g.id === 'maya' ? ' knocks' : ''), x: C + dx, y: C + dy, delay: (i * 0.6).toFixed(1), faces: g.faces, far, dist: metres + ' m', label: g.names + ', ' + g.where, tip: g.names, pick: () => this.setState({ pick: s.pick === g.id ? null : g.id }) };
+    });
+    // people on the edge circle stay at least 30 degrees apart, so no face covers another one's distance
+    const edge = dots.filter((d) => d.far).map((d) => ({ d, a: Math.atan2(d.y - C, d.x - C) })).sort((p, q) => p.a - q.a);
+    const GAP = Math.PI / 6;
+    for (let n = 0; n < 4; n++) {
+      for (let i = 1; i < edge.length; i++) {
+        const lack = GAP - (edge[i].a - edge[i - 1].a);
+        if (lack > 0) { edge[i - 1].a -= lack / 2; edge[i].a += lack / 2; }
+      }
+    }
+    edge.forEach((e) => { e.d.x = C + Math.cos(e.a) * R; e.d.y = C + Math.sin(e.a) * R; });
+    const g = GROUPS.find((x) => x.id === s.pick);
+    const pick = g ? (g.live
+      ? { names: g.names, where: g.where, mainLabel: 'Join', main: () => this.setState({ view: 'call', pick: null }), secondLabel: 'Mute', second: () => { this.setState({ pick: null }); this.say('Weekly sync muted for you'); } }
+      : g.bot
+        ? { names: g.names, where: g.where, mainLabel: 'Ask', main: () => { this.setState({ pick: null }); this.say('Dina: Omar and Lina are in Weekly sync until 11:30'); }, secondLabel: 'Close', second: () => this.setState({ pick: null }) }
+        : { names: g.names, where: g.where, mainLabel: 'Wave', main: () => { const f = g.names.split(' ')[0]; this.setState({ pick: null }); this.say('You waved at ' + f); if (g.id === 'maya') setTimeout(() => this.say(f + ' waved back'), 2600); }, secondLabel: 'Message', second: () => { this.setState({ pick: null }); this.go('Chat.dc.html#dm-' + g.id); } }) : {};
+    const slash = 'M3 3l18 18';
+    const BX = { 'White + line': 'line', 'Mist': 'mist', 'Blue tint': 'blue', 'Lilac tint': 'lilac', 'Old beige': 'old' };
+    return {
+      bxCls: 'bx-' + (BX[this.props.boxes] || 'line'),
+      showCall: !s.closed && view === 'call',
+      showDesk: !s.closed && view === 'desk',
+      closed: s.closed,
+      togPsw: () => this.setState({ psw: !s.psw }), popPsw: s.psw, pswOpen: s.psw ? 'true' : 'false',
+      closeMini: () => { this.setState({ closed: true, pick: null }); this.say('Mini mode closed · it opens again when you switch apps'); },
+      reopen: () => this.setState({ closed: false }),
+      rooms, dots,
+      hasPick: !!g, pick,
+      thLeft: view === 'call' ? '4px' : '50%',
+      segCall: view === 'call' ? 'on' : '', segDesk: view === 'desk' ? 'on' : '',
+      callPressed: view === 'call' ? 'true' : 'false', deskPressed: view === 'desk' ? 'true' : 'false',
+      pickCall: () => this.setState({ view: 'call', closed: false, pick: null }),
+      pickDesk: () => this.setState({ view: 'desk', closed: false, pick: null }),
+      micCls: 'mbtn' + (s.mic ? '' : ' off'), micLabel: s.mic ? 'Mute' : 'Unmute', micPressed: s.mic ? 'false' : 'true', micSlash: s.mic ? '' : slash,
+      togMic: () => this.setState({ mic: !s.mic }),
+      camCls: 'mbtn' + (s.cam ? '' : ' off'), camLabel: s.cam ? 'Turn camera off' : 'Turn camera on', camPressed: s.cam ? 'true' : 'false', camSlash: s.cam ? '' : slash,
+      togCam: () => this.setState({ cam: !s.cam }),
+      share: () => this.say('Screen sharing starts in the full product'),
+      react: () => this.say('You reacted with a wave'),
+      leaveCall: () => { this.setState({ view: 'desk' }); this.say('Back at your desk · Open workspace'); },
+      swCall: 'sw' + (s.autoCall ? ' on' : ''), autoCallOn: s.autoCall ? 'true' : 'false', togAutoCall: () => this.setState({ autoCall: !s.autoCall }),
+      swDesk: 'sw' + (s.autoDesk ? ' on' : ''), autoDeskOn: s.autoDesk ? 'true' : 'false', togAutoDesk: () => this.setState({ autoDesk: !s.autoDesk }),
+      hasKnock: s.knock && !s.closed && view === 'desk',
+      letIn: () => { this.setState({ knock: false, knocked: true }); this.say('Opening the office · Maya is waiting'); setTimeout(() => this.go('Main.dc.html#person-maya'), 900); },
+      notNow: () => { this.setState({ knock: false, knocked: true }); this.say('Told Maya you are back in 5 minutes'); },
+      hasToast: !!s.toast, toast: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

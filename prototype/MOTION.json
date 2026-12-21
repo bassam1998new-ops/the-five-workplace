@@ -1,0 +1,130 @@
+[
+ {
+  "id": "home-arrive",
+  "screen": "home-main",
+  "title": "Home: arriving",
+  "what": "Cards rise in one after another and the numbers count up.",
+  "issues": [
+   2026,
+   2269
+  ],
+  "file": "screens/motion/home-arrive.webp"
+ },
+ {
+  "id": "agents-busy-day",
+  "screen": "agents-office",
+  "title": "Agents: switching to a busy day",
+  "what": "The counts roll up, agents walk to their desks and the \"Loaded\" message rises.",
+  "issues": [
+   2266
+  ],
+  "file": "screens/motion/agents-busy-day.webp"
+ },
+ {
+  "id": "agents-today-views",
+  "screen": "agents-office",
+  "title": "Agents: Today views",
+  "what": "The sliding pill moves between Flow, People, Timeline and Focus; the content cross-fades.",
+  "issues": [
+   2266
+  ],
+  "file": "screens/motion/agents-today-views.webp"
+ },
+ {
+  "id": "chat-send",
+  "screen": "chat-main",
+  "title": "Chat: sending a message",
+  "what": "The new message rises into the list and the box clears.",
+  "issues": [
+   1994,
+   2033
+  ],
+  "file": "screens/motion/chat-send.webp"
+ },
+ {
+  "id": "chat-details",
+  "screen": "chat-main",
+  "title": "Chat: opening chat details",
+  "what": "The details window opens with a soft pop.",
+  "issues": [
+   1993
+  ],
+  "file": "screens/motion/chat-details.webp"
+ },
+ {
+  "id": "work-task-done",
+  "screen": "work-tasks",
+  "title": "Work: marking a task done",
+  "what": "The tick fills, the card leaves and an Undo message slides up.",
+  "issues": [
+   2012,
+   2036
+  ],
+  "file": "screens/motion/work-task-done.webp"
+ },
+ {
+  "id": "work-task-open",
+  "screen": "work-tasks",
+  "title": "Work: opening a task",
+  "what": "The task panel glides in from the right.",
+  "issues": [
+   2012
+  ],
+  "file": "screens/motion/work-task-open.webp"
+ },
+ {
+  "id": "home-timer",
+  "screen": "home-main",
+  "title": "Home: starting the timer",
+  "what": "The timer in the bottom rail starts and the play button turns to pause.",
+  "issues": [
+   2010,
+   2269
+  ],
+  "file": "screens/motion/home-timer.webp"
+ },
+ {
+  "id": "shell-search",
+  "screen": "main-search",
+  "title": "Shell: Ctrl K search",
+  "what": "The search window drops in and the results stagger in.",
+  "issues": [
+   2267,
+   1998
+  ],
+  "file": "screens/motion/shell-search.webp"
+ },
+ {
+  "id": "shell-bell",
+  "screen": "main-bell",
+  "title": "Shell: notifications",
+  "what": "The bell panel opens and the items rise in.",
+  "issues": [
+   2267,
+   1997
+  ],
+  "file": "screens/motion/shell-bell.webp"
+ },
+ {
+  "id": "office-walk",
+  "screen": "main-main",
+  "title": "Office: walking over to a meeting",
+  "what": "The lobby asks you to step in, then your avatar walks to the meeting room and the call joins.",
+  "issues": [
+   1985,
+   2004
+  ],
+  "file": "screens/motion/office-walk.webp"
+ },
+ {
+  "id": "night-switch",
+  "screen": "home-main",
+  "title": "Shell: Day to Night",
+  "what": "The whole app fades to the dark theme.",
+  "issues": [
+   2267,
+   2031
+  ],
+  "file": "screens/motion/night-switch.webp"
+ }
+]

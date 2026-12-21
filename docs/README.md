@@ -1,0 +1,72 @@
+# The Five Workplace: the plan
+
+The Five Workplace is being rebuilt from scratch, exactly as the owner's prototype shows it. The old Workplace code and its old plans are deleted (spec section 28); nothing old is kept.
+
+Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workplace` (this repo, public). This plan moved here from `docs/plans/workplace-v2/` in the the-five-hr repo. The shared database and login stay shared with The Five HR (SPEC.md Q32, Q33, ADR-12).
+
+**Hard rule (owner, 15 Dec 2026): build the [prototype](../prototype/README.md) as it is.** No redesign and no different UI. The prototype is the UI; the backend and engine follow SPEC.md, and the office scene looks like SoWork (2.5D moving to 3D, Blender assets, Bevy engine).
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Prototype: the binding design for every screen | [prototype/](../prototype/README.md) (V332, 19 Dec 2026; runs offline) |
+| Every screen in every state, with pictures | [prototype/SCREENS.md](../prototype/SCREENS.md) |
+| Which screens each issue must match | [ISSUE-SCREENS.md](ISSUE-SCREENS.md) |
+| One page per epic: its stories, must-match points, screen pictures, pop-ups and motion | Linked from each row of [ISSUE-SCREENS.md](ISSUE-SCREENS.md) |
+| Architecture and implementation spec (source of truth) | [SPEC.md](SPEC.md) (copy of the owner's spec as of 15 Dec 2026) |
+| Owner decisions Q1 to Q31 and design decision records ADR-01 to ADR-13 | SPEC.md, section 0 and "Decision records" |
+| Backlog (import file) | [backlog.csv](backlog.csv) |
+| Research: native vs cross-platform phone apps | [research/native-vs-cross-platform-phone-apps.md](research/native-vs-cross-platform-phone-apps.md) |
+| Rules for agents working on Workplace (one file, for parallel builder agents) | [AGENTS.md](../AGENTS.md) |
+| Setup stories for this repo (WP-124 to WP-127) | [setup-stories.md](setup-stories.md) |
+| When a story may start, when it is done, who closes it | [DEFINITION-OF-READY-AND-DONE.md](DEFINITION-OF-READY-AND-DONE.md) |
+| Fake seed companies W1 to W4 with named people per role | [testing/test-companies.md](testing/test-companies.md) |
+| Step-by-step checks per role on staging (J-01 to J-23) | [testing/journeys.md](testing/journeys.md) |
+| What Workplace needs from the HR team's shared core | [requests/hr-core-contract.md](requests/hr-core-contract.md) |
+| Accounts, access and secrets the agents need, and who gives each one | [ACCESS-AND-SECRETS.md](ACCESS-AND-SECRETS.md) |
+| AI design: features, harness, credits, observability and learning, evals | [ai/](ai/README.md) |
+| Feature specs (one per epic, added as work starts) | `docs/prd/` (created by the first PRD) |
+| Change proposals before a shared change | `docs/rfc/` (created by the first RFC) |
+
+## Tracking on GitHub
+
+- Every story is an issue labelled `workplace-v2` and `wp:type-story`, with its lane label (`wp:lane-L0` to `wp:lane-L9`, `wp:lane-QA`) and its sprint milestone (`WP Sprint 1` to `WP Sprint 16`).
+- Each epic is a parent issue (`wp:type-epic`) with its stories as sub-issues. Dependencies are set as "blocked by" links.
+- Issues and pull requests live in this repo. Code branches from this repo's `staging` and pull requests target `staging`; the owner promotes `staging` to `main`. Pull requests say `Refs #<issue>`; a checker closes the story after re-running its proof ([DEFINITION-OF-READY-AND-DONE.md](DEFINITION-OF-READY-AND-DONE.md)).
+- Every story issue follows one format (Goal, Scope, Where the code goes, Depends on, Data, API and functions, Events, Screens, Steps, Tests to write, Acceptance criteria, Proof to attach, Spec sections). New stories use the issue template "Workplace story" ([.github/ISSUE_TEMPLATE/story.md](../.github/ISSUE_TEMPLATE/story.md)).
+- Story keys: `WP-`, `OFF-`, `WPC-` (Workplace's side of the shared core) and `QA-`. The `CORE-` keys belong to the HR team's tracker.
+
+## Cross-team requests
+
+Workplace and HR are two teams with their own product lines. The HR team owns the shared core (schema `core`, `lib/core`, `/api/core/v1`). Workplace asks for what it needs and never builds the core itself. The core's code stays in the the-five-hr repo; Workplace never edits that repo.
+
+| Request | Issue | Contract |
+| --- | --- | --- |
+| Shared core that Workplace relies on (people, groups, access, invites, sign-in, app on and off, plans, events, leave view, timesheet import) | [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) | [requests/hr-core-contract.md](requests/hr-core-contract.md) |
+| Own-repo items: core-client package, migration order and core contract version, migration role, deleting the old code in the HR repo, own event consumers (H1 to H5) | Requested 21 Dec 2026, not yet sent | [requests/hr-core-contract.md](requests/hr-core-contract.md#h-own-repo-for-workplace-added-21-dec-2026) |
+
+Workplace's old CORE stories that would have built the core again (CORE-1, 2, 3, 5, 6, 8, 9, 10, 11, 14) are closed and point to [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247). CORE-12, CORE-13 and CORE-15 became WPC-3 ([#2188](https://github.com/bassam1998new-ops/the-five-hr/issues/2188)), WPC-1 ([#2189](https://github.com/bassam1998new-ops/the-five-hr/issues/2189), with WPC-1-b [#2272](https://github.com/bassam1998new-ops/the-five-hr/issues/2272)) and WPC-2 ([#2191](https://github.com/bassam1998new-ops/the-five-hr/issues/2191)).
+
+Issue links below still point to the the-five-hr repo, where the tickets were first written. The tickets are being copied into this repo; a later pass rewrites these links to the new numbers.
+
+Issue links below still point to the the-five-hr repo, where the tickets were first written. The tickets are being copied into this repo; a later pass rewrites these links to the new numbers.
+
+| Epic | Issue |
+|---|---|
+| E0 Platform core (Workplace side: WPC stories) | [#1942](https://github.com/bassam1998new-ops/the-five-hr/issues/1942) · [screens](epics/E0.md) |
+| E1 Platform foundations | [#1943](https://github.com/bassam1998new-ops/the-five-hr/issues/1943) · [screens](epics/E1.md) |
+| E2 HR integration | [#1944](https://github.com/bassam1998new-ops/the-five-hr/issues/1944) · [screens](epics/E2.md) |
+| E3 Office and presence | [#1945](https://github.com/bassam1998new-ops/the-five-hr/issues/1945) · [screens](epics/E3.md) |
+| E11 Office engine | [#1946](https://github.com/bassam1998new-ops/the-five-hr/issues/1946) · [screens](epics/E11.md) |
+| E4 Communication | [#1947](https://github.com/bassam1998new-ops/the-five-hr/issues/1947) · [screens](epics/E4.md) |
+| E5 Calls and media | [#1948](https://github.com/bassam1998new-ops/the-five-hr/issues/1948) · [screens](epics/E5.md) |
+| E6 Work | [#1949](https://github.com/bassam1998new-ops/the-five-hr/issues/1949) · [screens](epics/E6.md) |
+| E7 AI and agents | [#1950](https://github.com/bassam1998new-ops/the-five-hr/issues/1950) · [screens](epics/E7.md) |
+| E8 App shell and desktop | [#1951](https://github.com/bassam1998new-ops/the-five-hr/issues/1951) · [screens](epics/E8.md) |
+| E9 Native phone apps | [#1952](https://github.com/bassam1998new-ops/the-five-hr/issues/1952) · [screens](epics/E9.md) |
+| E10 Launch and removal | [#1953](https://github.com/bassam1998new-ops/the-five-hr/issues/1953) · [screens](epics/E10.md) |
+
+## Changing this plan
+
+SPEC.md changes only through a pull request. Shared changes (API contract, shared schema, security model, infrastructure) need an RFC in `rfc/` first, then an ADR entry in SPEC.md.

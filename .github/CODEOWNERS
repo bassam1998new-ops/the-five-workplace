@@ -1,0 +1,10 @@
+# Every change is reviewed by the owner.
+* @bassam1998new-ops
+
+# The plan, the binding design, database migrations, CI and repo rules: owner only.
+/docs/ @bassam1998new-ops
+/prototype/ @bassam1998new-ops
+/supabase/migrations/ @bassam1998new-ops
+/.github/ @bassam1998new-ops
+/AGENTS.md @bassam1998new-ops
+/CLAUDE.md @bassam1998new-ops

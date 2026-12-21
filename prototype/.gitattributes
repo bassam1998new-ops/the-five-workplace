@@ -1,0 +1,5 @@
+# Windows launcher files keep CRLF line endings on checkout.
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+# Board pictures and videos have no extension.
+_blob/* binary

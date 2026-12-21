@@ -1,0 +1,191 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Chat.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 Chat",
+   "w": 1440,
+   "x": 3040,
+   "y": 1500
+  },
+  "Language.dc.html": {
+   "h": 1880,
+   "title": "Workplace \u00b7 Design language (Day + Night cards)",
+   "w": 1440,
+   "x": 0,
+   "y": 2520
+  },
+  "Main.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 Office floor",
+   "w": 1440,
+   "x": 1520,
+   "y": 1500
+  },
+  "Mini.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 Mini mode",
+   "w": 1440,
+   "x": 1520,
+   "y": 2520
+  },
+  "Work.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 Work",
+   "w": 1440,
+   "x": 4560,
+   "y": 1500
+  },
+  "Onboarding.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 Onboarding",
+   "w": 1440,
+   "x": 3040,
+   "y": 2520
+  },
+  "Employee.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 You",
+   "w": 1440,
+   "x": 4560,
+   "y": 2520
+  },
+  "Settings.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 Settings",
+   "w": 1440,
+   "x": 7600,
+   "y": 1500
+  },
+  "Hub.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 Test hub",
+   "w": 1440,
+   "x": 6080,
+   "y": 2520
+  },
+  "App.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Full Workplace platform \u00b7 press Play and click anything",
+   "w": 1440,
+   "x": 0,
+   "y": 0
+  },
+  "Home.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 Home",
+   "w": 1440,
+   "x": 0,
+   "y": 1500
+  },
+  "Teams.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 Teams",
+   "w": 1440,
+   "x": 6080,
+   "y": 1500
+  },
+  "Auth.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 Sign in",
+   "w": 1440,
+   "x": 7600,
+   "y": 2520
+  },
+  "Dina.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 Dina",
+   "w": 1440,
+   "x": 9120,
+   "y": 1500
+  },
+  "Agents.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 Agents",
+   "w": 1440,
+   "x": 10640,
+   "y": 1500
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-11-19T21:00:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "notes": {
+  "t1": {
+   "kind": "title1",
+   "maxW": 1440,
+   "text": "Workplace platform",
+   "w": 240,
+   "x": 0,
+   "y": -300
+  },
+  "t2": {
+   "kind": "title1",
+   "maxW": 9040,
+   "text": "Every screen, one by one",
+   "w": 240,
+   "x": 0,
+   "y": 1200
+  },
+  "plan": {
+   "fill": "purple",
+   "size": 24,
+   "text": "The big board is the whole Workplace. Press Play, then use the side menu, the top bar, Search (Ctrl K), the bell and your avatar.\n\nEvery board below is one screen. A change there shows here too.",
+   "w": 420,
+   "x": 1520,
+   "y": 0
+  }
+ },
+ "order": [
+  "App.dc.html",
+  "Home.dc.html",
+  "Main.dc.html",
+  "Chat.dc.html",
+  "Language.dc.html",
+  "Mini.dc.html",
+  "Work.dc.html",
+  "Dina.dc.html",
+  "Auth.dc.html",
+  "Onboarding.dc.html",
+  "Employee.dc.html",
+  "Teams.dc.html",
+  "Settings.dc.html",
+  "Hub.dc.html"
+ ],
+ "pages": [],
+ "title": "The Five Workplace"
+}

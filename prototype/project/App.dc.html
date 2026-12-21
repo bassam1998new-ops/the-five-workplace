@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Workplace · Full platform</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F2EE;overflow:hidden}
+#wpapp{position:relative;height:100vh;overflow:hidden;background:#F3F2EE}
+#wpapp > *{animation:appin .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes appin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#wpapp > *{animation:none}}
+
+:root{--a-page:#F3F2EE;--a-s:#FFFFFF;--a-h:#111111;--a-q:#6B6A63;--a-line:#E6E4DD;--a-hov:#F1F1F4;--a-ink:#111111;--a-inkf:#FFFFFF;--a-shadow:0 18px 50px rgb(17 17 17 / 14%);--a-sk:color-mix(in srgb,#111 7%,#fff)}
+#wpapp.night{--a-page:#161616;--a-s:#232323;--a-h:#FFFFFF;--a-q:#A3A39B;--a-line:#363636;--a-hov:#2A2A2A;--a-ink:#F7CB57;--a-inkf:#111111;--a-shadow:0 24px 60px rgb(0 0 0 / 50%);--a-sk:#2C2C2C}
+#wpapp .stbar{position:absolute;right:18px;bottom:104px;z-index:90;font-family:'Poppins',sans-serif}
+#wpapp .stpill{height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--a-ink);color:var(--a-inkf);font:600 13px 'Poppins',sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:var(--a-shadow);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+#wpapp .stpill:hover{transform:translateY(-2px)}
+#wpapp .stpill i{width:8px;height:8px;border-radius:999px;background:#CBE9D3}
+#wpapp .stpill i.off{background:#F5CBB6}
+/* states: a round button under the right rail; the label slides out to the left on hover, so it never sits on the page */
+#wpapp .stbar{right:24px}
+#wpapp .stpill{min-width:40px;padding:0 11px;gap:0;justify-content:center;flex-direction:row-reverse;position:relative}
+#wpapp .stpill .sti{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#wpapp .stpill i{position:absolute;top:1px;right:1px;width:10px;height:10px;box-shadow:0 0 0 2px var(--a-ink)}
+#wpapp .stpill .stl{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .35s cubic-bezier(.22,1,.36,1),opacity .2s,margin .35s cubic-bezier(.22,1,.36,1)}
+#wpapp .stpill:hover .stl,#wpapp .stpill:focus-visible .stl,#wpapp .stpill[aria-expanded="true"] .stl{max-width:260px;opacity:1;margin-right:8px}
+@media (prefers-reduced-motion:reduce){#wpapp .stpill .stl{transition:none}}
+#wpapp .stmenu{position:absolute;right:0;bottom:52px;width:340px;padding:16px;border-radius:26px;background:var(--a-s);color:var(--a-h);box-shadow:var(--a-shadow),0 0 0 1px var(--a-line);animation:stin .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes stin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+#wpapp .stmenu p{font:600 11px 'Poppins',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--a-q);margin:6px 4px 8px}
+#wpapp .stgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+#wpapp .stopt{height:38px;border-radius:999px;border:0;background:var(--a-s);box-shadow:inset 0 0 0 1px var(--a-line);color:var(--a-h);font:600 13px 'Poppins',sans-serif;cursor:pointer;transition:background .2s,color .2s}
+#wpapp .stopt:hover{background:var(--a-hov)}
+#wpapp .streset{width:100%}
+#wpapp .stopt.on{background:var(--a-ink);color:var(--a-inkf);box-shadow:none}
+#wpapp .slayer{position:absolute;z-index:80;background:var(--a-page);border-radius:30px;display:flex;align-items:center;justify-content:center;animation:appin .35s cubic-bezier(.22,1,.36,1) both;overflow:hidden}
+#wpapp .skel{position:absolute;inset:16px;display:grid;grid-template-columns:1.2fr 2fr 1.2fr;grid-template-rows:1fr 1fr;gap:16px}
+#wpapp .skel span{border-radius:28px;background:var(--a-sk);position:relative;overflow:hidden}
+#wpapp .skel span::after{content:'';position:absolute;inset:0;transform:translateX(-100%);background:color-mix(in srgb,var(--a-s) 60%,transparent);animation:shim 1.4s cubic-bezier(.22,1,.36,1) infinite}
+#wpapp .skel span:nth-child(2){grid-row:span 2}
+@keyframes shim{to{transform:translateX(100%)}}
+#wpapp .scard{width:min(440px,90%);padding:32px;border-radius:32px;background:var(--a-s);box-shadow:var(--a-shadow);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:'Poppins',sans-serif;animation:stin .45s cubic-bezier(.22,1,.36,1) both}
+#wpapp .scard .sk{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;color:#111}
+#wpapp .scard .sk svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#wpapp .scard h2{font:700 24px 'Inter Tight',sans-serif;letter-spacing:-.02em;color:var(--a-h);margin:6px 0 0}
+#wpapp .scard p{margin:0;color:var(--a-q);font-size:14px;line-height:1.5}
+#wpapp .sbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:10px}
+#wpapp .sb{height:46px;border-radius:999px;border:0;font:600 14px 'Poppins',sans-serif;cursor:pointer;transition:transform .2s}
+#wpapp .sb:hover{transform:translateY(-1px)}
+#wpapp .sb.pri{background:var(--a-ink);color:var(--a-inkf)}
+#wpapp .sb.sec{background:var(--a-hov);color:var(--a-h)}
+@media (prefers-reduced-motion:reduce){#wpapp .skel span::after{animation:none}}
+
+/* journey: one connected run across every board (10 Dec) */
+#wpapp .jrbar{position:absolute;left:24px;bottom:104px;z-index:91;font-family:'Poppins',sans-serif;color:var(--a-h)}
+#wpapp .jrbar button{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;margin:0;padding:0}
+#wpapp .jrbar :focus-visible{outline:3px solid #F7CB57;outline-offset:2px}
+#wpapp .jrpill{height:46px;padding:0 18px 0 6px;border-radius:999px;background:var(--a-ink)!important;color:var(--a-inkf)!important;display:flex;align-items:center;gap:10px;box-shadow:var(--a-shadow);font:600 13px 'Poppins',sans-serif!important;max-width:340px;transition:transform .3s cubic-bezier(.22,1,.36,1);animation:jrin .45s cubic-bezier(.22,1,.36,1) both}
+#wpapp .jrpill:hover{transform:translateY(-2px)}
+#wpapp .jrpill b{flex:none;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--a-inkf);color:var(--a-ink);display:grid;place-items:center;font:700 12px 'Poppins',sans-serif}
+#wpapp .jrpill.ok b{background:#CBE9D3;color:#111;animation:jrpop .45s cubic-bezier(.3,1.5,.5,1) both}
+#wpapp .jrpill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wpapp .jrpanel{position:absolute;left:0;bottom:58px;width:380px;max-height:calc(100vh - 230px);display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:28px;background:var(--a-s);box-shadow:var(--a-shadow),0 0 0 1px var(--a-line);animation:stin .35s cubic-bezier(.22,1,.36,1) both}
+#wpapp .jrhd{display:flex;align-items:center;gap:10px}
+#wpapp .jrhd div{flex:1;min-width:0}
+#wpapp .jrhd small{display:block;font:600 11px 'Poppins',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--a-q)}
+#wpapp .jrhd strong{display:block;font:700 18px 'Inter Tight','Poppins',sans-serif;letter-spacing:-.01em}
+#wpapp .jrchip{flex:none;height:26px;padding:0 10px;border-radius:999px;background:var(--a-hov);display:grid;place-items:center;font:600 12px 'Poppins',sans-serif}
+#wpapp .jrx{flex:none;width:34px;height:34px;border-radius:999px!important;display:grid;place-items:center;transition:background-color .2s}
+#wpapp .jrx:hover{background:var(--a-hov)!important}
+#wpapp .jrx svg,#wpapp .jrnum svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#wpapp .jrprog{height:6px;border-radius:999px;background:var(--a-hov);overflow:hidden;flex:none}
+#wpapp .jrprog i{display:block;height:100%;border-radius:999px;background:var(--a-ink);transition:width .6s cubic-bezier(.22,1,.36,1)}
+#wpapp .jrnow{padding:16px;border-radius:22px;background:var(--a-hov);display:grid;grid-template-columns:40px 1fr;column-gap:12px;row-gap:12px;align-items:center;animation:jrin .4s cubic-bezier(.22,1,.36,1) both}
+#wpapp .jrnow .jrnum{width:40px;height:40px;font-size:15px}
+#wpapp .jrnow h4{margin:0;font:600 16px 'Poppins',sans-serif}
+#wpapp .jrnow p{margin:2px 0 0;font:400 13px/1.45 'Poppins',sans-serif;color:var(--a-q)}
+#wpapp .jrbtns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#wpapp .jrb{height:42px;border-radius:999px!important;display:grid;place-items:center;font:600 13px 'Poppins',sans-serif!important;background:var(--a-s)!important;box-shadow:0 0 0 1px var(--a-line);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+#wpapp .jrb:hover{transform:translateY(-1px)}
+#wpapp .jrb.pri{background:var(--a-ink)!important;color:var(--a-inkf)!important;box-shadow:none}
+#wpapp .jrb.pri.go{animation:jrgo 1.6s ease-in-out infinite}
+#wpapp .jrnum{flex:none;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:var(--a-s);box-shadow:0 0 0 1px var(--a-line);font:700 12px 'Poppins',sans-serif;color:var(--a-h)}
+#wpapp .jrnow .jrnum{background:var(--a-ink);color:var(--a-inkf);box-shadow:none}
+#wpapp .jrnum.ok,#wpapp .jrnow .jrnum.ok{background:#CBE9D3;color:#111;box-shadow:none;animation:jrpop .45s cubic-bezier(.3,1.5,.5,1) both}
+#wpapp .jrlist{display:flex;flex-direction:column;gap:2px;overflow:auto;min-height:0;margin:0 -6px;padding:0 6px}
+#wpapp .jrrow{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 10px 0 8px;border-radius:16px!important;text-align:start;font:500 13px 'Poppins',sans-serif!important;animation:jrin .35s cubic-bezier(.22,1,.36,1) both;transition:background-color .2s}
+#wpapp .jrrow:hover{background:var(--a-hov)!important}
+#wpapp .jrrow.now{background:var(--a-hov)!important;font-weight:600!important}
+#wpapp .jrrow.done span{color:var(--a-q)}
+#wpapp .jrrow em{margin-left:auto;font:500 11px 'Poppins',sans-serif;font-style:normal;color:var(--a-q)}
+#wpapp .jrend{align-self:center;height:32px;padding:0 14px!important;border-radius:999px!important;font:600 12px 'Poppins',sans-serif!important;color:var(--a-q)!important}
+#wpapp .jrend:hover{background:var(--a-hov)!important;color:var(--a-h)!important}
+#wpapp .jrfin{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0 4px;text-align:center}
+#wpapp .jrfin .jrnum{width:56px;height:56px;font-size:18px}
+#wpapp .jrfin .jrnum svg{width:26px;height:26px}
+#wpapp .jrfin h4{margin:0;font:700 20px 'Inter Tight','Poppins',sans-serif}
+#wpapp .jrfin .jrbtns{width:100%}
+@keyframes jrin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes jrpop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes jrgo{0%,100%{box-shadow:0 0 0 0 rgb(17 17 17 / 28%)}50%{box-shadow:0 0 0 7px rgb(17 17 17 / 0%)}}
+@media (prefers-reduced-motion:reduce){#wpapp .jrpill,#wpapp .jrpanel,#wpapp .jrnow,#wpapp .jrrow,#wpapp .jrnum,#wpapp .jrb.pri.go{animation:none}}
+</style>
+</helmet>
+<div id="wpapp" class="{{appCls}}" data-page="{{page}}">
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}"><dc-import name="Home" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{isOffice}}" hint-placeholder-val="{{ false }}"><dc-import name="Main" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{isChat}}" hint-placeholder-val="{{ false }}"><dc-import name="Chat" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{isWork}}" hint-placeholder-val="{{ false }}"><dc-import name="Work" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{isSettings}}" hint-placeholder-val="{{ false }}"><dc-import name="Settings" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{isEmployee}}" hint-placeholder-val="{{ false }}"><dc-import name="Employee" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{isOnboarding}}" hint-placeholder-val="{{ false }}"><dc-import name="Onboarding" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{isHub}}" hint-placeholder-val="{{ false }}"><dc-import name="Hub" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{isTeams}}" hint-placeholder-val="{{ false }}"><dc-import name="Teams" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{isMini}}" hint-placeholder-val="{{ false }}"><dc-import name="Mini" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{isAuth}}" hint-placeholder-val="{{ false }}"><dc-import name="Auth" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{isDina}}" hint-placeholder-val="{{ false }}"><dc-import name="Dina" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{isAgents}}" hint-placeholder-val="{{ false }}"><dc-import name="Agents" hint-size="100%,900px"></dc-import></sc-if>
+<sc-if value="{{hasLayer}}" hint-placeholder-val="{{ false }}"><section class="slayer" style="left: {{lx}}; top: {{ly}}; width: {{lw}}; height: {{lh}}" role="status" aria-live="polite" aria-label="{{sTitle}}">
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}"><div class="skel" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></sc-if>
+<sc-if value="{{isCard}}" hint-placeholder-val="{{ true }}"><div class="scard"><span class="sk" style="background: {{sColor}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{sPath}}"></path></svg></span><h2>{{sTitle}}</h2><p>{{sText}}</p><div class="sbtns"><button type="button" class="sb sec" onClick="{{sSec}}">{{sSecL}}</button><button type="button" class="sb pri" onClick="{{sPri}}">{{sPriL}}</button></div></div></sc-if>
+</section></sc-if>
+<sc-if value="{{showSt}}" hint-placeholder-val="{{ true }}"><div class="stbar"><button type="button" class="stpill" onClick="{{stTog}}" aria-expanded="{{stOn}}" aria-label="Test states and package"><svg class="sti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"></path><circle cx="15" cy="6" r="2"></circle><circle cx="9" cy="12" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg><i class="{{stDot}}"></i><span class="stl">States · {{stLabel}}</span></button>
+<sc-if value="{{stOpen}}" hint-placeholder-val="{{ false }}"><section class="stmenu" role="dialog" aria-label="Test states">
+<p>Screen</p><div class="stgrid"><sc-for list="{{stStates}}" as="o" hint-placeholder-count="6"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}" aria-pressed="{{o.on}}">{{o.label}}</button></sc-for></div>
+<p>Package</p><div class="stgrid"><sc-for list="{{stPkgs}}" as="o" hint-placeholder-count="4"><button type="button" class="{{o.cls}}" onClick="{{o.pick}}" aria-pressed="{{o.on}}">{{o.label}}</button></sc-for></div>
+<p>Data</p><button type="button" class="stopt streset" onClick="{{stReset}}">Reset all test data</button>
+</section></sc-if></div></sc-if>
+<sc-if value="{{jrOn}}" hint-placeholder-val="{{ false }}"><div class="jrbar">
+<sc-if value="{{jrOpen}}" hint-placeholder-val="{{ false }}"><section class="jrpanel" role="dialog" aria-label="Journey: {{jrName}}">
+<div class="jrhd"><div><small>Journey</small><strong>{{jrName}}</strong></div><span class="jrchip">{{jrCount}}</span><button type="button" class="jrx" onClick="{{jrTog}}" aria-label="Hide the journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div>
+<div class="jrprog" role="progressbar" aria-label="Journey progress" aria-valuenow="{{jrPct}}" aria-valuemin="0" aria-valuemax="100"><i style="width: {{jrPct}}%"></i></div>
+<sc-if value="{{jrLive}}" hint-placeholder-val="{{ true }}"><div class="jrnow" key="{{jrKey}}"><span class="{{jrNumCls}}">{{jrNumTxt}}</span><div><h4>{{jrTitle}}</h4><p>{{jrLine}}</p></div><div class="jrbtns"><button type="button" class="jrb" onClick="{{jrGo}}">{{jrGoL}}</button><button type="button" class="{{jrNextCls}}" onClick="{{jrNext}}">{{jrNextL}}</button></div></div>
+<div class="jrlist"><sc-for list="{{jrRows}}" as="r" hint-placeholder-count="8"><button type="button" class="{{r.cls}}" onClick="{{r.pick}}" style="animation-delay: {{r.delay}}" aria-current="{{r.cur}}"><span class="{{r.numCls}}"><sc-if value="{{r.ok}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg></sc-if><sc-if value="{{r.notOk}}" hint-placeholder-val="{{ true }}">{{r.n}}</sc-if></span><span>{{r.title}}</span><em>{{r.where}}</em></button></sc-for></div></sc-if>
+<sc-if value="{{jrFin}}" hint-placeholder-val="{{ false }}"><div class="jrfin"><span class="jrnum ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"></path></svg></span><h4>Journey done</h4><div class="jrbtns"><button type="button" class="jrb" onClick="{{jrEnd}}">End</button><button type="button" class="jrb pri" onClick="{{jrAgain}}">Start again</button></div></div></sc-if>
+<sc-if value="{{jrLive}}" hint-placeholder-val="{{ true }}"><button type="button" class="jrend" onClick="{{jrEnd}}">End journey</button></sc-if>
+</section></sc-if>
+<button type="button" class="{{jrPillCls}}" onClick="{{jrTog}}" aria-expanded="{{jrOpenA}}" aria-label="Journey: {{jrPillL}}"><b>{{jrPillN}}</b><span>{{jrPillL}}</span></button>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+/* each signed-in person keeps their own notes, day blocks, status, photo and read marks inside the shared store */
+try { if (!window.__wpPk) { window.__wpPk = true; const PK = ['xNotes', 'xBlocks', 'xStatus', 'xPhoto', 'xRead', 'xTime', 'xTmr', 'xMe', 'xPerm', 'xName', 'xGuide']; const SP = Storage.prototype; const g0 = SP.getItem, s0 = SP.setItem; const own = (d) => (d && d.xFresh === true ? (d.xAs === 'yousef' ? 'yousef-fresh' : 'fresh') : (d && d.xAs === 'yousef' ? 'yousef' : '')); const PKF = PK.concat(['xMade', 'xMadeMeta', 'xDone', 'xMine', 'xTasks', 'xBook', 'xDesk', 'xDesks', 'xChatN', 'xProjN', 'agNew', 'agQ', 'xRem', 'xLogged', 'xSyncLeft', 'xWbSeen']); const KF = (o) => (/fresh/.test(o) ? PKF : PK);
+  SP.getItem = function (k) { const v = g0.call(this, k); if (k !== 'wp-x' || !v) return v; try { const d = JSON.parse(v); const o = own(d); if (o) { const p = (d.py && d.py[o]) || {}; KF(o).forEach((x) => { if (p[x] === undefined) delete d[x]; else d[x] = p[x]; }); return JSON.stringify(d); } } catch (e) { /* keep raw */ } return v; };
+  SP.setItem = function (k, v) { if (k === 'wp-x') { try { const d = JSON.parse(v) || {}; const raw = JSON.parse(g0.call(this, 'wp-x') || '{}') || {}; const py = Object.assign({}, raw.py || {}); const o = own(d); if (own(raw) !== o) { PKF.forEach((x) => { if (raw[x] === undefined) delete d[x]; else d[x] = raw[x]; }); } else if (o) { const p = Object.assign({}, py[o] || {}); KF(o).forEach((x) => { if (d[x] === undefined) delete p[x]; else p[x] = d[x]; if (raw[x] === undefined) delete d[x]; else d[x] = raw[x]; }); py[o] = p; } d.py = py; v = JSON.stringify(d); } catch (e) { /* write as is */ } } return s0.call(this, k, v); };
+} } catch (e) { /* no storage */ }
+const JR_AS = (x) => x.xAs === 'you' && !!x.xName && !!x.xCo;
+const JOURNEYS = {
+  new: { name: 'Start from nothing', steps: [
+    { t: 'Create your account', l: 'Sign up with a work email. Nothing exists yet.', href: 'Auth.dc.html#signup', auto: JR_AS },
+    { t: 'Set up your company', l: 'Name, invites, office, how you work, Dina, calendar and chat.', href: 'Onboarding.dc.html#owner', auto: (x) => !!x.xSetSnap },
+    { t: 'Your first Home', l: 'An empty company. The getting-started list shows what is left.', href: 'Home.dc.html' },
+    { t: 'Invite a teammate', l: 'Send one invite, then check the bell.', href: 'Main.dc.html#invite' },
+    { t: 'Start your first project', l: 'Name it and pick a colour.', href: 'Work.dc.html#new-project' },
+    { t: 'Add a task', l: 'Give it to yourself for today.', href: 'Work.dc.html#new-task' },
+    { t: 'Say hello in Chat', l: 'Post in #general.', href: 'Chat.dc.html' },
+    { t: 'Walk the office', l: 'Walk to a room and sit down.', href: 'Main.dc.html' },
+    { t: 'Ask Dina', l: 'Ask what to do first.', href: 'Dina.dc.html' },
+    { t: 'Check Settings', l: 'Every setup choice is here. Change one.', href: 'Settings.dc.html#overview' },
+    { t: 'Your teammate joins', l: 'Open the invite as them and set up their profile.', href: 'Auth.dc.html#invite', snap: true, auto: (x) => x.xAs === 'yousef' },
+    { t: 'Back to you', l: 'See the company as the owner again.', href: 'Home.dc.html', restore: true, auto: (x) => x.xAs === 'you' },
+    { t: 'Add The Five HR', l: 'See what HR brings to Workplace.', href: 'Settings.dc.html#five' }
+  ] },
+  hr: { name: 'Start from HR', steps: [
+    { t: 'Open Workplace from HR', l: 'HR already has your people and teams.', href: 'Onboarding.dc.html#from-hr', auto: (x) => !!x.xSetSnap },
+    { t: 'Your Home with HR', l: 'People and teams came from HR.', href: 'Home.dc.html' },
+    { t: 'Who is out', l: 'Approved leave shows as Out on the floor.', href: 'Main.dc.html#hr-leave' },
+    { t: 'A new hire is coming', l: 'Laila’s getting-ready list.', href: 'Teams.dc.html#hr-hire' },
+    { t: 'Ask for time off', l: 'As an employee: ask and see your balance.', href: 'Employee.dc.html#time-off' },
+    { t: 'Start your day', l: 'Check in from Workplace.', href: 'Employee.dc.html#attendance' },
+    { t: 'Someone leaves', l: 'Sara’s hand-over list.', href: 'Teams.dc.html#hr-leaver' },
+    { t: 'What HR shares', l: 'What shows here and what never does.', href: 'Settings.dc.html#hr-data' }
+  ] }
+};
+class Component extends DCLogic {
+  componentWillUnmount() { try { clearInterval(this._jrT); Object.keys(this._gl || {}).forEach((g) => { if (window[g] === this._gl[g]) { if ((this._gp || {})[g]) window[g] = this._gp[g]; else delete window[g]; } }); } catch (e) { /* no window */ } }
+  constructor(props) {
+    super(props);
+    // every board in one place: a link to another board swaps the page here; its #part is handed over through storage
+    const PAGES = ['Home', 'Main', 'Chat', 'Work', 'Settings', 'Employee', 'Onboarding', 'Hub', 'Teams', 'Mini', 'Auth', 'Dina', 'Agents'];
+    let start = 'Home';
+    try { const v = localStorage.getItem('wp-app') || ''; if (PAGES.indexOf(v) >= 0) start = v; } catch (e) { /* no storage */ }
+    let xs = {}; try { xs = JSON.parse(localStorage.getItem('wp-x') || '{}') || {}; } catch (e) { xs = {}; }
+    this.state = { page: start, st: xs.xState || 'normal', pkg: xs.xPkg || 'hr', stOpen: false, rect: null, sent: false };
+    try { window.addEventListener('resize', () => this.measure()); } catch (e) { /* no window */ }
+    setTimeout(() => this.measure(), 120);
+    try { this._jrT = setInterval(() => this.jrCheck(), 1200); } catch (e) { /* no timers */ }
+    try { this._gp = { __wpJrStart: window.__wpJrStart, __wpJrGo: window.__wpJrGo, __wpRoute: window.__wpRoute }; } catch (e) { this._gp = {}; }
+    try {
+      window.__wpJrStart = (id) => {
+        if (!JOURNEYS[id]) return;
+        let n = false; try { n = !!(JSON.parse(localStorage.getItem('wp-x') || '{}') || {}).xNight; } catch (e) { n = false; }
+        const x = { xPkg: id === 'hr' ? 'hr' : 'wp' }; if (n) x.xNight = true;
+        try { Object.keys(localStorage).filter((k) => k.indexOf('wp-') === 0 && ['wp-hub', 'wp-jr', 'wp-app'].indexOf(k) < 0).forEach((k) => localStorage.removeItem(k)); localStorage.setItem('wp-x', JSON.stringify(x)); } catch (e) { /* no storage */ }
+        this.setState({ pkg: x.xPkg, st: 'normal', stOpen: false });
+        this.jrEnter({ id, i: 0, at: 0, done: {}, open: true }, 0);
+      };
+      window.__wpJrGo = () => { const j = this.jrGet(); if (j) { j.open = true; this.jrEnter(j, Math.min(j.i, JOURNEYS[j.id].steps.length - 1)); } };
+    } catch (e) { /* no window */ }
+    try {
+      window.__wpRoute = (href) => {
+        const f = String(href || '').split('#')[0].replace('.dc.html', '');
+        if (PAGES.indexOf(f) < 0) return false;
+        try { localStorage.setItem('wp-go', href); localStorage.setItem('wp-app', f); } catch (e) { /* no storage */ }
+        // same page with a new part: mount it again so the part applies
+        this.setState({ page: null });
+        setTimeout(() => { this.setState({ page: f, sent: false }); try { const r = document.getElementById('wpapp'); if (r) r.scrollTop = 0; } catch (e) { /* none */ } setTimeout(() => this.measure(), 120); }, 0);
+        return true;
+      };
+      this._gl = { __wpJrStart: window.__wpJrStart, __wpJrGo: window.__wpJrGo, __wpRoute: window.__wpRoute };
+    } catch (e) { /* no window */ }
+    try { if (!window.__wpGo) { window.__wpGo = true; document.addEventListener('click', (e) => { const a = e.target && e.target.closest ? e.target.closest('a[href*=".dc.html"]') : null; if (!a) return; const h = a.getAttribute('href'); try { localStorage.setItem('wp-go', h); } catch (er) { /* no storage */ } const app = a.closest('#wpapp'); if (app && window.__wpRoute) { e.preventDefault(); window.__wpRoute(h); } }, true); } } catch (e) { /* no document */ }
+  }
+  jrGet() { try { const j = JSON.parse(localStorage.getItem('wp-jr') || 'null'); return j && JOURNEYS[j.id] ? j : null; } catch (e) { return null; } }
+  jrPut(j) { try { if (j) localStorage.setItem('wp-jr', JSON.stringify(j)); else localStorage.removeItem('wp-jr'); } catch (e) { /* not saved */ } this.setState({ jrT: Date.now() }); }
+  jrX() { try { return JSON.parse(localStorage.getItem('wp-x') || '{}') || {}; } catch (e) { return {}; } }
+  jrCheck() {
+    const j = this.jrGet(); if (!j) return; const st = JOURNEYS[j.id].steps[j.i]; if (!st) return;
+    const pgOf = (h) => h.split('#')[0].replace('.dc.html', '');
+    if ((j.done || {})[j.i]) { const nx = JOURNEYS[j.id].steps[j.i + 1]; if (nx && !nx.restore && !nx.snap && this.state.page === pgOf(nx.href) && this.state.page !== j.from) { j.i += 1; j.at = j.i; j.from = this.state.page; this.jrPut(j); } return; }
+    const pg = st.href.split('#')[0].replace('.dc.html', '');
+    const ok = st.auto ? st.auto(this.jrX(), j) : this.state.page === pg && (j.at || 0) === j.i;
+    if (ok) { j.done = Object.assign({}, j.done, { [j.i]: 1 }); this.jrPut(j); }
+  }
+  jrEnter(j, i) {
+    const st = JOURNEYS[j.id].steps[i]; if (!st) return;
+    if (st.snap) { try { j.owner = localStorage.getItem('wp-x') || '{}'; } catch (e) { /* none */ } }
+    if (st.restore && j.owner) { try { const n = !!this.jrX().xNight; const o = JSON.parse(j.owner) || {}; o.xNight = n; const cs = this.jrX().xCoSet; if (cs) o.xCoSet = cs; localStorage.setItem('wp-x', JSON.stringify(o)); } catch (e) { /* none */ } }
+    j.i = i; j.at = i; j.from = st.href.split('#')[0].replace('.dc.html', ''); if (j.started) j.open = false; j.started = true; this.jrPut(j); this.go(st.href);
+  }
+  measure() { try { const app = document.getElementById('wpapp'); const m = app && app.querySelector('main'); if (!m) return; const a = app.getBoundingClientRect(), r = m.getBoundingClientRect(); this.setState({ rect: [Math.round(r.left - a.left), Math.round(r.top - a.top), Math.round(r.width), Math.round(r.height)] }); } catch (e) { /* no document */ } }
+  keep(patch) { try { const d = JSON.parse(localStorage.getItem('wp-x') || '{}') || {}; Object.keys(patch).forEach((k) => { d[k] = patch[k]; }); localStorage.setItem('wp-x', JSON.stringify(d)); } catch (e) { /* not saved */ } }
+  go(href) { if (window.__wpRoute) window.__wpRoute(href); }
+  renderVals() {
+    const p = this.state.page;
+    const st = this.state.st, pkg = this.state.pkg;
+    let night = false; try { night = !!(JSON.parse(localStorage.getItem('wp-x') || '{}') || {}).xNight; } catch (e) { night = false; }
+    const NAME = { Home: 'Home', Main: 'the Office', Chat: 'Chat', Work: 'Work', Settings: 'Settings', Employee: 'your profile', Onboarding: 'setup', Hub: 'the Test hub', Teams: 'Teams', Mini: 'the mini view', Auth: 'sign in', Dina: 'Dina', Agents: 'Agents' };
+    const where = NAME[p] || 'this page';
+    const setSt = (k) => { this.keep({ xState: k }); this.setState({ st: k, sent: false }); setTimeout(() => this.measure(), 60); };
+    const STS = [['normal', 'Normal'], ['loading', 'Loading'], ['error', "Couldn't load"], ['noaccess', 'No access'], ['first', 'First time'], ['empty', 'Empty']];
+    const PKS = [['wp', 'Workplace only'], ['hr', 'With HR'], ['fin', 'With Finance'], ['all', 'Complete']];
+    const CARD = {
+      error: ['var(--a-hov, #F1F1F4)', 'M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z', "Couldn't load " + where, 'Check your connection and try again. Nothing you made is lost.', 'Go to Home', () => { setSt('normal'); this.go('Home.dc.html'); }, 'Try again', () => { this.setState({ st: 'loading' }); setTimeout(() => setSt('normal'), 900); }],
+      noaccess: ['#F5CBB6', 'M6 10V8a6 6 0 1 1 12 0v2M5 10h14v11H5zM12 14v3', this.state.sent ? 'Request sent' : "You don't have access", this.state.sent ? 'The owner sees it in Notifications. You can keep working elsewhere.' : 'Ask the owner to open ' + where + ' for you.', 'Go to Home', () => { setSt('normal'); this.go('Home.dc.html'); }, this.state.sent ? 'Done' : 'Ask the owner', () => { if (this.state.sent) setSt('normal'); else this.setState({ sent: true }); }],
+      first: ['#F6D06A', 'm12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z', 'Welcome to ' + where, 'Take a two-minute tour, or start with your first piece of work.', 'Take the tour', () => { setSt('normal'); this.go('Onboarding.dc.html#owner'); }, 'Start', () => setSt('normal')],
+      empty: ['#D3CDF6', 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z', 'Nothing here yet', 'When your team adds work it shows up here.', 'Invite people', () => { setSt('normal'); this.go('Main.dc.html#invite'); }, 'Create a task', () => { setSt('normal'); this.go('Work.dc.html#new-task'); }]
+    };
+    const c = CARD[st];
+    const r = this.state.rect || [100, 90, 900, 600];
+    const layer = st !== 'normal' && !!p;
+    const jr = this.jrGet(); const JD = jr ? JOURNEYS[jr.id] : null; const jn = JD ? JD.steps.length : 0; const ji = jr ? Math.min(jr.i, jn) : 0; const jdone = jr ? jr.done || {} : {}; const jst = JD ? JD.steps[ji] : null;
+    const PGN = { Home: 'Home', Main: 'Office', Chat: 'Chat', Work: 'Work', Settings: 'Settings', Employee: 'Me', Onboarding: 'Setup', Teams: 'Teams', Auth: 'Sign in', Dina: 'Dina', Hub: 'Hub', Mini: 'Mini', Agents: 'Agents' };
+    const pgOf = (h) => PGN[h.split('#')[0].replace('.dc.html', '')] || '';
+    const jdN = Object.keys(jdone).length; const jok = !!(jst && jdone[ji]);
+    const jrVals = {
+      jrOn: !!jr, jrOpen: !!(jr && jr.open), jrOpenA: jr && jr.open ? 'true' : 'false', jrName: JD ? JD.name : '', jrCount: jdN + ' of ' + jn, jrPct: jn ? Math.round(jdN / jn * 100) : 0,
+      jrLive: !!jst, jrFin: !!jr && !jst, jrKey: 'j' + ji, jrTitle: jst ? jst.t : '', jrLine: jst ? jst.l : '', jrNumCls: 'jrnum' + (jok ? ' ok' : ''), jrNumTxt: jok ? '✓' : String(ji + 1),
+      jrGoL: 'Open ' + (jst ? pgOf(jst.href) : ''), jrNextL: ji + 1 >= jn ? 'Finish' : 'Next step', jrNextCls: 'jrb pri' + (jok ? ' go' : ''),
+      jrPillCls: 'jrpill' + (jok || (jr && !jst) ? ' ok' : ''), jrPillN: jst ? (ji + 1) + '/' + jn : '✓', jrPillL: jst ? jst.t : 'Journey done',
+      jrTog: () => { const j = this.jrGet(); if (j) { j.open = !j.open; this.jrPut(j); } },
+      jrGo: () => { const j = this.jrGet(); if (j) this.jrEnter(j, j.i); },
+      jrNext: () => { const j = this.jrGet(); if (!j) return; j.done = Object.assign({}, j.done, { [j.i]: 1 }); if (j.i + 1 >= jn) { j.i = jn; this.jrPut(j); return; } this.jrEnter(j, j.i + 1); },
+      jrEnd: () => this.jrPut(null),
+      jrAgain: () => { const j = this.jrGet(); if (j && window.__wpJrStart) window.__wpJrStart(j.id); },
+      jrRows: JD ? JD.steps.map((x, k) => ({ title: x.t, where: pgOf(x.href), n: String(k + 1), ok: !!jdone[k], notOk: !jdone[k], numCls: 'jrnum' + (jdone[k] ? ' ok' : ''), cls: 'jrrow' + (k === ji ? ' now' : '') + (jdone[k] ? ' done' : ''), cur: k === ji ? 'step' : 'false', delay: (k * 30) + 'ms', pick: () => { const j = this.jrGet(); if (j) this.jrEnter(j, k); } })) : []
+    };
+    return Object.assign(jrVals, {
+      appCls: night ? 'night' : '', showSt: p !== 'Auth',
+      hasLayer: layer, isLoading: st === 'loading', isCard: !!c, lx: r[0] + 'px', ly: r[1] + 'px', lw: r[2] + 'px', lh: r[3] + 'px',
+      sColor: c ? c[0] : '', sPath: c ? c[1] : '', sTitle: c ? c[2] : 'Loading', sText: c ? c[3] : '', sSecL: c ? c[4] : '', sSec: c ? c[5] : () => {}, sPriL: c ? c[6] : '', sPri: c ? c[7] : () => {},
+      stOpen: this.state.stOpen, stOn: this.state.stOpen ? 'true' : 'false', stTog: () => { this.setState({ stOpen: !this.state.stOpen }); this.measure(); },
+      stLabel: (STS.find((x) => x[0] === st) || STS[0])[1] + ' · ' + (PKS.find((x) => x[0] === pkg) || PKS[1])[1], stDot: st === 'normal' ? '' : 'off',
+      stReset: () => { let n = false; try { n = !!(JSON.parse(localStorage.getItem('wp-x') || '{}') || {}).xNight; ['wp-x', 'wp-hub', 'wp-go'].forEach((k) => localStorage.removeItem(k)); if (n) localStorage.setItem('wp-x', JSON.stringify({ xNight: true })); } catch (e) { /* no storage */ } this.setState({ st: 'normal', pkg: 'hr', stOpen: false, sent: false }); this.go('Home.dc.html'); },
+      stStates: STS.map((x) => ({ label: x[1], cls: 'stopt' + (st === x[0] ? ' on' : ''), on: st === x[0] ? 'true' : 'false', pick: () => setSt(x[0]) })),
+      stPkgs: PKS.map((x) => ({ label: x[1], cls: 'stopt' + (pkg === x[0] ? ' on' : ''), on: pkg === x[0] ? 'true' : 'false', pick: () => { this.keep({ xPkg: x[0] }); this.setState({ pkg: x[0] }); const cur = this.state.page; if (cur && window.__wpRoute) window.__wpRoute(cur + '.dc.html'); } })),
+ page: p || '', isHome: p === 'Home', isOffice: p === 'Main', isChat: p === 'Chat', isWork: p === 'Work', isSettings: p === 'Settings', isEmployee: p === 'Employee', isOnboarding: p === 'Onboarding', isHub: p === 'Hub', isTeams: p === 'Teams', isAgents: p === 'Agents', isMini: p === 'Mini', isAuth: p === 'Auth', isDina: p === 'Dina' });
+  }
+}
+</script>
+</body>
+</html>

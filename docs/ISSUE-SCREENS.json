@@ -1,0 +1,2238 @@
+[
+ {
+  "number": 1942,
+  "title": "[Workplace] Epic E0 Platform core",
+  "type": "epic",
+  "epic": null,
+  "screens": [
+   "settings-five",
+   "onboarding-from-hr-empty",
+   "onboarding-owner",
+   "settings-overview",
+   "home-new-company",
+   "settings-people",
+   "settings-teams",
+   "settings-as-admin",
+   "settings-as-lead",
+   "settings-as-member",
+   "employee-access",
+   "employee-time-off",
+   "employee-attendance",
+   "employee-pay",
+   "teams-hr-leaver",
+   "settings-billing",
+   "settings-plans"
+  ],
+  "must_match": [
+   "Epic closes when its 4 stories match their screens",
+   "Main screens: settings-five, onboarding-from-hr-empty, onboarding-owner, settings-overview",
+   "Stories without a screen are backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1943,
+  "title": "[Workplace] Epic E1 Platform foundations",
+  "type": "epic",
+  "epic": null,
+  "screens": [
+   "auth-signin",
+   "auth-signup",
+   "auth-code",
+   "auth-google",
+   "auth-sso",
+   "auth-forgot",
+   "auth-sent",
+   "auth-reset",
+   "auth-invite",
+   "auth-invite-expired",
+   "settings-people",
+   "settings-plans",
+   "settings-billing",
+   "settings-usage",
+   "settings-payments",
+   "settings-security",
+   "employee-data"
+  ],
+  "must_match": [
+   "Epic closes when its 12 stories match their screens",
+   "Main screens: auth-signin, auth-signup, auth-code, auth-google",
+   "Stories without a screen are backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1944,
+  "title": "[Workplace] Epic E2 HR integration",
+  "type": "epic",
+  "epic": null,
+  "screens": [
+   "teams-hr-move",
+   "onboarding-from-hr-existing",
+   "onboarding-from-hr",
+   "settings-hr-data",
+   "teams-hr-leaver",
+   "main-hr-leave",
+   "work-as-maya",
+   "work-maya-back",
+   "teams-main",
+   "teams-hr-hire"
+  ],
+  "must_match": [
+   "Epic closes when its 4 stories match their screens",
+   "Main screens: teams-hr-move, onboarding-from-hr-existing, onboarding-from-hr, settings-hr-data",
+   "Stories without a screen are backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1945,
+  "title": "[Workplace] Epic E3 Office and presence",
+  "type": "epic",
+  "epic": null,
+  "screens": [
+   "main-main",
+   "chat-account",
+   "home-after-hours",
+   "settings-me-prefs",
+   "settings-office",
+   "work-new-event",
+   "main-meeting"
+  ],
+  "must_match": [
+   "Epic closes when its 3 stories match their screens",
+   "Main screens: main-main, chat-account, home-after-hours, settings-me-prefs",
+   "Stories without a screen are backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 1946,
+  "title": "[Workplace] Epic E11 Office engine",
+  "type": "epic",
+  "epic": null,
+  "screens": [
+   "main-main",
+   "main-options",
+   "main-decorate",
+   "settings-office",
+   "settings-me",
+   "settings-me-prefs",
+   "main-help",
+   "main-search",
+   "home-offline",
+   "mini-call",
+   "main-profile",
+   "settings-me-camera"
+  ],
+  "must_match": [
+   "Epic closes when its 20 stories match their screens",
+   "Main screens: main-main, main-options, main-decorate, settings-office",
+   "Stories without a screen are backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "shell-search",
+   "office-walk"
+  ]
+ },
+ {
+  "number": 1947,
+  "title": "[Workplace] Epic E4 Communication",
+  "type": "epic",
+  "epic": null,
+  "screens": [
+   "chat-main",
+   "chat-find",
+   "settings-me-notif",
+   "chat-prefs",
+   "settings-chat",
+   "home-offline",
+   "chat-design-crit",
+   "chat-bell",
+   "main-bell",
+   "main-search",
+   "dina-search",
+   "home-main",
+   "chat-writing"
+  ],
+  "must_match": [
+   "Epic closes when its 11 stories match their screens",
+   "Main screens: chat-main, chat-find, settings-me-notif, chat-prefs",
+   "Stories without a screen are backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "home-arrive",
+   "chat-send",
+   "chat-details",
+   "home-timer",
+   "shell-search",
+   "shell-bell",
+   "night-switch"
+  ]
+ },
+ {
+  "number": 1948,
+  "title": "[Workplace] Epic E5 Calls and media",
+  "type": "epic",
+  "epic": null,
+  "screens": [
+   "main-main",
+   "mini-call",
+   "settings-meetings",
+   "chat-main",
+   "main-meeting",
+   "mini-desk"
+  ],
+  "must_match": [
+   "Epic closes when its 8 stories match their screens",
+   "Main screens: main-main, mini-call, settings-meetings, chat-main",
+   "Stories without a screen are backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "chat-send",
+   "chat-details",
+   "office-walk"
+  ]
+ },
+ {
+  "number": 1949,
+  "title": "[Workplace] Epic E6 Work",
+  "type": "epic",
+  "epic": null,
+  "screens": [
+   "work-projects",
+   "work-tasks",
+   "settings-me-privacy",
+   "work-time",
+   "home-main",
+   "work-new-task",
+   "main-tasks",
+   "work-as-karim",
+   "work-as-yousef",
+   "work-calendar",
+   "work-new-event",
+   "main-calendar",
+   "settings-me-cal",
+   "work-reports",
+   "employee-who-sees",
+   "employee-permissions",
+   "work-new-project"
+  ],
+  "must_match": [
+   "Epic closes when its 8 stories match their screens",
+   "Main screens: work-tasks, work-projects, settings-me-privacy, work-new-task",
+   "Stories without a screen are backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "home-arrive",
+   "work-task-done",
+   "work-task-open",
+   "home-timer",
+   "night-switch"
+  ]
+ },
+ {
+  "number": 1950,
+  "title": "[Workplace] Epic E7 AI and agents",
+  "type": "epic",
+  "epic": null,
+  "screens": [
+   "agents-toolbox",
+   "agents-start",
+   "chat-agent-nova",
+   "dina-search",
+   "settings-me-dina",
+   "main-main",
+   "dina-main",
+   "dina-overview",
+   "main-dina",
+   "settings-usage",
+   "settings-plans",
+   "settings-connections",
+   "main-search",
+   "chat-main",
+   "home-main",
+   "settings-dina-rules",
+   "work-workflows",
+   "agents-tasks",
+   "agents-office",
+   "agents-team",
+   "agents-files",
+   "agents-office-focus",
+   "agents-room",
+   "agents-welcome",
+   "main-agent"
+  ],
+  "must_match": [
+   "Epic closes when its 9 stories match their screens",
+   "Main screens: dina-search, settings-me-dina, main-main, agents-toolbox",
+   "Stories without a screen are backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "home-arrive",
+   "agents-busy-day",
+   "agents-today-views",
+   "chat-send",
+   "chat-details",
+   "home-timer",
+   "shell-search",
+   "office-walk",
+   "night-switch"
+  ]
+ },
+ {
+  "number": 1951,
+  "title": "[Workplace] Epic E8 App shell and desktop",
+  "type": "epic",
+  "epic": null,
+  "screens": [
+   "home-main",
+   "language-main",
+   "home-desk",
+   "home-folder",
+   "auth-signin",
+   "auth-signup",
+   "auth-code",
+   "auth-google",
+   "auth-sso",
+   "auth-forgot",
+   "auth-sent",
+   "auth-reset",
+   "auth-invite",
+   "auth-invite-expired",
+   "home-pinboard",
+   "home-notes",
+   "settings-me-desk",
+   "home-tour",
+   "home-offline",
+   "app-main",
+   "mini-call",
+   "mini-desk",
+   "settings-me-prefs",
+   "main-search",
+   "main-bell"
+  ],
+  "must_match": [
+   "Epic closes when its 11 stories match their screens",
+   "Main screens: home-main, language-main, home-desk, auth-signin",
+   "Stories without a screen are backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "home-arrive",
+   "home-timer",
+   "shell-search",
+   "shell-bell",
+   "night-switch"
+  ]
+ },
+ {
+  "number": 1952,
+  "title": "[Workplace] Epic E9 Native phone apps",
+  "type": "epic",
+  "epic": null,
+  "screens": [
+   "main-main",
+   "chat-main",
+   "mini-call",
+   "auth-signin",
+   "auth-forgot",
+   "chat-bell",
+   "main-bell",
+   "settings-me-notif",
+   "work-projects",
+   "work-tasks",
+   "work-calendar",
+   "dina-main",
+   "chat-design-crit"
+  ],
+  "must_match": [
+   "Epic closes when its 9 stories match their screens",
+   "Main screens: main-main, chat-main, mini-call, auth-signin",
+   "Stories without a screen are backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "chat-send",
+   "chat-details",
+   "work-task-done",
+   "work-task-open",
+   "shell-bell",
+   "office-walk"
+  ]
+ },
+ {
+  "number": 1953,
+  "title": "[Workplace] Epic E10 Launch and removal",
+  "type": "epic",
+  "epic": null,
+  "screens": [],
+  "must_match": [
+   "Epic closes when its 5 stories match their screens",
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1962,
+  "title": "[WP-1] Create workplace schema, member settings and RLS kit",
+  "type": "story",
+  "epic": 1943,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1963,
+  "title": "[WP-2] OpenAPI 3.1 skeleton and generated clients pipeline",
+  "type": "story",
+  "epic": 1943,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1964,
+  "title": "[WP-3] CI gates for Workplace",
+  "type": "story",
+  "epic": 1943,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1965,
+  "title": "[WP-4] Auth, workspace creation and SSO with HR cookie",
+  "type": "story",
+  "epic": 1943,
+  "screens": [
+   "auth-signin",
+   "auth-signup",
+   "auth-code",
+   "auth-google",
+   "auth-sso",
+   "auth-forgot",
+   "auth-sent",
+   "auth-reset"
+  ],
+  "must_match": [
+   "Sign in offers Google, SSO or password",
+   "Sign up has Company or freelancer choice",
+   "Verify email uses the 6-digit code screen",
+   "Forgot, Check your inbox and New password screens use the board's exact words",
+   "Company SSO shows the board message until SAML exists"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1966,
+  "title": "[WP-5] Invites and join terms acceptance",
+  "type": "story",
+  "epic": 1943,
+  "screens": [
+   "auth-invite",
+   "auth-invite-expired",
+   "settings-people"
+  ],
+  "must_match": [
+   "Invite page joins a company from the link",
+   "Expired invite says to ask for a new link",
+   "Settings People shows Invitations with a waiting count, Resend and Cancel",
+   "Invite sent from Settings People appears in the bell"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1967,
+  "title": "[WP-6] Plans, entitlements and billing link",
+  "type": "story",
+  "epic": 1943,
+  "screens": [
+   "settings-plans",
+   "settings-billing",
+   "settings-usage",
+   "settings-payments"
+  ],
+  "must_match": [
+   "Plans and Suite shows Monthly and Yearly with change plan",
+   "Free plan limit reads Up to 10 people and 1 floor",
+   "Billing overview shows plan and next bill",
+   "Usage shows Rooms and Storage meters",
+   "AI meeting notes come with Pro"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1968,
+  "title": "[WP-7] Workplace events on core.events",
+  "type": "story",
+  "epic": 1943,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1969,
+  "title": "[WP-8] Admin console, audit log and workspace export",
+  "type": "story",
+  "epic": 1943,
+  "screens": [
+   "settings-security",
+   "employee-data"
+  ],
+  "must_match": [
+   "Security shows the 2-step sign-in switch",
+   "Owner and Admin can change it",
+   "Audit log has no board: placeholder",
+   "My data has Download, delete, leave"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 1970,
+  "title": "[WP-9] Rate limits, API freeze v1 and security fixes",
+  "type": "story",
+  "epic": 1943,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1971,
+  "title": "[WP-10] Invite existing company people to Workplace",
+  "type": "story",
+  "epic": 1944,
+  "screens": [
+   "onboarding-from-hr-existing",
+   "onboarding-from-hr",
+   "settings-hr-data"
+  ],
+  "must_match": [
+   "Import from HR sub reads People already in HR",
+   "Match people from HR when people already exist",
+   "Plain Add people panel only, no board"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 1972,
+  "title": "[WP-11] React to core.person.left",
+  "type": "story",
+  "epic": 1944,
+  "screens": [
+   "teams-hr-leaver",
+   "teams-hr-move"
+  ],
+  "must_match": [
+   "Powers the leaver flow: Sara's last day and hand over",
+   "Person who left loses access and sees the no-access page",
+   "Team move: Omar now leads Operations"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 1973,
+  "title": "[WP-12] Leave status from HR",
+  "type": "story",
+  "epic": 1944,
+  "screens": [
+   "main-hr-leave",
+   "work-as-maya",
+   "work-maya-back",
+   "teams-main",
+   "teams-hr-hire",
+   "teams-hr-move"
+  ],
+  "must_match": [
+   "Teams rows read Engineer \u00b7 out today",
+   "Calendar shows name \u00b7 on leave all-day items",
+   "New hire: Laila's getting ready list"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 1974,
+  "title": "[WP-13] Approved timesheets to HR payroll",
+  "type": "story",
+  "epic": 1944,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1975,
+  "title": "[WP-23] Presence and status",
+  "type": "story",
+  "epic": 1945,
+  "screens": [
+   "chat-account",
+   "main-main",
+   "home-after-hours",
+   "settings-me-prefs"
+  ],
+  "must_match": [
+   "Status menu offers Available, Focus, Away",
+   "Status shows over the avatar in the office",
+   "Chat status page matches the board",
+   "After hours: everyone shows offline at Friday 7:30 pm"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 1976,
+  "title": "[WP-25] Rooms, private rooms and bookings",
+  "type": "story",
+  "epic": 1945,
+  "screens": [
+   "main-main",
+   "settings-office",
+   "work-new-event",
+   "main-meeting"
+  ],
+  "must_match": [
+   "Room card has a lock button",
+   "Locked and full rooms show a blocked card",
+   "Person card has Knock on door",
+   "Settings Office Rooms card has Lock and Unlock",
+   "Booking checks clashes in New event"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 1977,
+  "title": "[WP-26] Office list view for accessibility",
+  "type": "story",
+  "epic": 1945,
+  "screens": [
+   "main-main"
+  ],
+  "must_match": [
+   "Side panel reads People \u00b7 n and Rooms \u00b7 8",
+   "Room groups show counts",
+   "Person row and room row have the same actions as the map",
+   "Person card and room card actions work by keyboard"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 1978,
+  "title": "[OFF-1] Rust workspace, pinned Bevy version and CI",
+  "type": "story",
+  "epic": 1946,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1979,
+  "title": "[OFF-2] Shared protocol crate",
+  "type": "story",
+  "epic": 1946,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1980,
+  "title": "[OFF-3] Rust office server: tickets, rooms, authoritative movement",
+  "type": "story",
+  "epic": 1946,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1981,
+  "title": "[OFF-4] Bevy client: ECS world, camera, render layout",
+  "type": "story",
+  "epic": 1946,
+  "screens": [
+   "main-main",
+   "main-options"
+  ],
+  "must_match": [
+   "View menu has 3D, Simple and Map",
+   "Auto simple switch reads Zoom all the way out to see it",
+   "Walk hint says click to walk, drag to look"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 1982,
+  "title": "[OFF-5] WASM build embedded in the web app with JS bridge",
+  "type": "story",
+  "epic": 1946,
+  "screens": [
+   "main-main",
+   "main-options",
+   "main-help",
+   "main-search"
+  ],
+  "must_match": [
+   "Office page chrome is the Main board's",
+   "Loading, unsupported and error states over the canvas"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "shell-search",
+   "office-walk"
+  ]
+ },
+ {
+  "number": 1983,
+  "title": "[OFF-6] Networking client: interpolation and local prediction",
+  "type": "story",
+  "epic": 1946,
+  "screens": [
+   "main-main",
+   "home-offline"
+  ],
+  "must_match": [
+   "Overlay for connection loss over the office",
+   "Offline wording matches Home offline with Try again"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 1984,
+  "title": "[OFF-7] Avatar system",
+  "type": "story",
+  "epic": 1946,
+  "screens": [
+   "main-main",
+   "settings-me"
+  ],
+  "must_match": [
+   "Avatar shirt colours match Edit profile",
+   "Wave and sit shown on the avatar"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 1985,
+  "title": "[OFF-8] Zones, proximity and LiveKit room tokens",
+  "type": "story",
+  "epic": 1946,
+  "screens": [
+   "main-main",
+   "mini-call"
+  ],
+  "must_match": [
+   "Nearby card top start corner while sharing audio",
+   "Zone and room join audio automatically"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 1986,
+  "title": "[OFF-9] Blender modular kit v1 (about 30 items)",
+  "type": "story",
+  "epic": 1946,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1987,
+  "title": "[OFF-10] Asset pipeline in CI",
+  "type": "story",
+  "epic": 1946,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1988,
+  "title": "[OFF-11] Office editor (Sims-style placement) and publish",
+  "type": "story",
+  "epic": 1946,
+  "screens": [
+   "main-decorate",
+   "settings-office"
+  ],
+  "must_match": [
+   "Decorator panel has search, category tabs and item grid",
+   "Selection bar has undo, redo and Save",
+   "Entry from Settings Office tab Floors & rooms",
+   "Item count shown"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1989,
+  "title": "[OFF-12] Performance pass and quality tiers",
+  "type": "story",
+  "epic": 1946,
+  "screens": [
+   "settings-me-prefs",
+   "main-options"
+  ],
+  "must_match": [
+   "Look and feel row Performance picks Quality, Balanced or Efficient",
+   "Office options switch Performance mode says Fewer animations and lighter video",
+   "Toasts Performance mode on and off"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1990,
+  "title": "[OFF-13] Office server load test",
+  "type": "story",
+  "epic": 1946,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1991,
+  "title": "[OFF-14] Native engine embedding spike for iPhone and Android",
+  "type": "story",
+  "epic": 1946,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1992,
+  "title": "[OFF-15] Bevy upgrade sprint routine",
+  "type": "story",
+  "epic": 1946,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 1993,
+  "title": "[WP-30] Channel model and RPCs",
+  "type": "story",
+  "epic": 1947,
+  "screens": [
+   "chat-main",
+   "settings-chat",
+   "chat-find"
+  ],
+  "must_match": [
+   "Channels, spaces and direct chats list in the left pane",
+   "New message picker and Make a space wizard",
+   "Company chat rules in Settings Chat",
+   "Starred section and notify choice All, Mentions, Muted"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "chat-send",
+   "chat-details"
+  ]
+ },
+ {
+  "number": 1994,
+  "title": "[WP-31] Send, edit, delete with realtime",
+  "type": "story",
+  "epic": 1947,
+  "screens": [
+   "chat-main",
+   "home-offline"
+  ],
+  "must_match": [
+   "Delete dialog says Delete this message? with Keep it and Delete",
+   "Toast Message deleted with Undo for 5 s",
+   "Offline bar says You are offline with Try again",
+   "Left person's chat stays readable with no composer"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "chat-send",
+   "chat-details"
+  ]
+ },
+ {
+  "number": 1995,
+  "title": "[WP-32] Threads, reactions, read markers, unread counts",
+  "type": "story",
+  "epic": 1947,
+  "screens": [
+   "chat-main",
+   "chat-design-crit"
+  ],
+  "must_match": [
+   "Thread panel opens on the inline-end side",
+   "Reactions and Save for later",
+   "Unread and mention counts"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "chat-send",
+   "chat-details"
+  ]
+ },
+ {
+  "number": 1996,
+  "title": "[WP-33] Files and uploads",
+  "type": "story",
+  "epic": 1947,
+  "screens": [
+   "chat-main"
+  ],
+  "must_match": [
+   "Attach menu and file card",
+   "PDF card reads PDF \u00b7 2 pages \u00b7 380 KB"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "chat-send",
+   "chat-details"
+  ]
+ },
+ {
+  "number": 1997,
+  "title": "[WP-34] Notifications pipeline (in-app, web push, email)",
+  "type": "story",
+  "epic": 1947,
+  "screens": [
+   "chat-bell",
+   "main-bell",
+   "settings-me-notif",
+   "chat-prefs"
+  ],
+  "must_match": [
+   "Bell panel titled Notifications with Mark all read",
+   "Filters All, Needs action, All read",
+   "Empty reads Nothing needs you right now",
+   "Chat preferences: Enter sends, sounds, Dina bar"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "shell-bell"
+  ]
+ },
+ {
+  "number": 1998,
+  "title": "[WP-35] Search with Arabic normalisation",
+  "type": "story",
+  "epic": 1947,
+  "screens": [
+   "main-search",
+   "chat-find",
+   "dina-search"
+  ],
+  "must_match": [
+   "Ctrl K palette shows People, Files groups",
+   "Empty reads No matches. Press Enter to ask Dina."
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "shell-search"
+  ]
+ },
+ {
+  "number": 1999,
+  "title": "[WP-36] Polls, decisions, pins, scheduled messages, reminders",
+  "type": "story",
+  "epic": 1947,
+  "screens": [
+   "chat-main"
+  ],
+  "must_match": [
+   "Poll has 2 to 4 options, one vote each",
+   "Decision saved from a message",
+   "One pinned message per chat"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "chat-send",
+   "chat-details"
+  ]
+ },
+ {
+  "number": 2000,
+  "title": "[WP-37] Chat load test",
+  "type": "story",
+  "epic": 1947,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2001,
+  "title": "[WP-95] Realtime usage alerts and pipe swap runbook",
+  "type": "story",
+  "epic": 1947,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2002,
+  "title": "[WP-38] Workplace LiveKit container on AWS VPS",
+  "type": "story",
+  "epic": 1948,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2003,
+  "title": "[WP-39] Direct calls with ringing and webhook state",
+  "type": "story",
+  "epic": 1948,
+  "screens": [
+   "main-main",
+   "mini-call"
+  ],
+  "must_match": [
+   "Toasts No answer. and Call declined"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2004,
+  "title": "[WP-41] Huddles and zone rooms",
+  "type": "story",
+  "epic": 1948,
+  "screens": [
+   "chat-main",
+   "main-main",
+   "main-meeting"
+  ],
+  "must_match": [
+   "Chat header button Huddle becomes In huddle",
+   "Huddle hidden in room chats and Dina chat",
+   "Room chips and meeting view in Main"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "chat-send",
+   "chat-details",
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2005,
+  "title": "[WP-42] Screen share",
+  "type": "story",
+  "epic": 1948,
+  "screens": [
+   "main-main",
+   "settings-meetings",
+   "mini-call"
+  ],
+  "must_match": [
+   "Share starts the meeting view with Presenting badge",
+   "Settings Meetings Calls card has HD screen share"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2006,
+  "title": "[WP-43] Mini mode in browser",
+  "type": "story",
+  "epic": 1948,
+  "screens": [
+   "mini-call",
+   "mini-desk",
+   "main-main"
+  ],
+  "must_match": [
+   "Desk window centre reads You, at your desk",
+   "Call window shows tiles, mute and switcher",
+   "Mini mode link in Main"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2007,
+  "title": "[WP-44] Meeting notes from calls",
+  "type": "story",
+  "epic": 1948,
+  "screens": [
+   "settings-meetings",
+   "main-main"
+  ],
+  "must_match": [
+   "Keep for picker offers 30 or 90 days",
+   "Notes indicator and transcript have no board: placeholder"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2008,
+  "title": "[WP-45] Recordings",
+  "type": "story",
+  "epic": 1948,
+  "screens": [
+   "main-main",
+   "settings-meetings"
+  ],
+  "must_match": [
+   "Dock button Record and Stop recording",
+   "Pill reads REC 00:00",
+   "Toasts Recording started and Recording saved to the meeting chat"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2009,
+  "title": "[WP-46] Calls load test",
+  "type": "story",
+  "epic": 1948,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2010,
+  "title": "[WP-40] Time tracker and timesheets",
+  "type": "story",
+  "epic": 1949,
+  "screens": [
+   "work-time",
+   "home-main"
+  ],
+  "must_match": [
+   "Time lives in Work, no board screen for timesheets",
+   "Placeholder timesheet screens behind a flag",
+   "Time tab lists entries per day with the running timer at the top",
+   "The timer also lives in the bottom rail on every page (one feature, one place): start, pause, project name"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "home-arrive",
+   "home-timer",
+   "night-switch"
+  ]
+ },
+ {
+  "number": 2011,
+  "title": "[WP-47] Project and task schema with state machine",
+  "type": "story",
+  "epic": 1949,
+  "screens": [
+   "work-projects",
+   "work-tasks"
+  ],
+  "must_match": [
+   "Powers project status labels Planning, In progress, In review, Done",
+   "Powers task Waiting on in task detail"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "work-task-done",
+   "work-task-open"
+  ]
+ },
+ {
+  "number": 2012,
+  "title": "[WP-48] Tasks CRUD and board",
+  "type": "story",
+  "epic": 1949,
+  "screens": [
+   "work-tasks",
+   "work-new-task",
+   "main-tasks",
+   "work-as-karim",
+   "work-as-yousef"
+  ],
+  "must_match": [
+   "View switch Tiles, List, Board, Focus",
+   "Filters Mine and Everyone, All, Today, This week",
+   "Board columns To do, Doing, Done with drag",
+   "Mark done check",
+   "New task, then undo",
+   "Main Today tasks tick and Open tasks",
+   "Karim owner sees every project; Yousef sees office-manager view",
+   "Reset test data returns projects and tasks to start"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "work-task-done",
+   "work-task-open"
+  ]
+ },
+ {
+  "number": 2013,
+  "title": "[WP-49] Calendar and events",
+  "type": "story",
+  "epic": 1949,
+  "screens": [
+   "work-calendar",
+   "work-new-event",
+   "main-calendar",
+   "settings-me-cal"
+  ],
+  "must_match": [
+   "Month and agenda views",
+   "New event has Repeat Once or Every week and Reminder 10 min or 1 hour",
+   "HR promo Try free \u00b7 30 days only when HR is off",
+   "Clash check on room booking",
+   "Main Today panel has Join, Book, Open calendar",
+   "Settings Calendar has Sync and busy"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2014,
+  "title": "[WP-51] Reports",
+  "type": "story",
+  "epic": 1949,
+  "screens": [
+   "work-reports"
+  ],
+  "must_match": [
+   "Reports tab has 6 ready reports and a 3-step builder",
+   "Periods This week, This month, Last 3 months",
+   "Reports tab is not a catalog screen",
+   "Reports tab: ready reports plus Ask Dina, as on the board",
+   "First visit shows \"Reports fill in after your first week\" with its picture"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2015,
+  "title": "[WP-52] Monitoring settings with owner confirmation",
+  "type": "story",
+  "epic": 1949,
+  "screens": [
+   "settings-me-privacy",
+   "employee-who-sees",
+   "employee-permissions"
+  ],
+  "must_match": [
+   "Monitoring has no board: placeholder screens behind wp_monitoring flag",
+   "Who sees what: peek as Sara, Dina, HR",
+   "Permissions page covers camera, mic, location"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 2016,
+  "title": "[WP-53] Monitoring viewer and retention",
+  "type": "story",
+  "epic": 1949,
+  "screens": [
+   "settings-me-privacy"
+  ],
+  "must_match": [
+   "Captures viewer has no board: placeholder behind wp_monitoring",
+   "Others only see In or Out, never your times"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 2017,
+  "title": "[WP-50] Model gateway with provider adapters",
+  "type": "story",
+  "epic": 1950,
+  "screens": [],
+  "must_match": [
+   "No screen: platform console placeholders, no prototype board"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2018,
+  "title": "[WP-54] Tool registry and agent loop with SSE",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "agents-start",
+   "chat-agent-nova"
+  ],
+  "must_match": [
+   "No screen: backend only",
+   "Agents relay their steps in their own chat channel"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2019,
+  "title": "[WP-55] Dina chat and confirmation cards",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "dina-main",
+   "dina-overview",
+   "dina-search",
+   "main-dina"
+  ],
+  "must_match": [
+   "Tabs Chat and Overview",
+   "Greeting, composer and quick actions",
+   "Recent list and answer cards",
+   "Overview shows Working on and Done today",
+   "Confirmation card before Dina changes anything"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2020,
+  "title": "[WP-56] Memory and pgvector recall",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "settings-me-dina"
+  ],
+  "must_match": [
+   "My Dina shows what Dina keeps",
+   "Memory list has no board: placeholder"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 2021,
+  "title": "[WP-57] Evals in CI and cost ledger",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "settings-usage",
+   "settings-plans"
+  ],
+  "must_match": [
+   "Company credits: Used this month, Left, Top up",
+   "My credits card",
+   "Top up dialog 300 / 190, 1,000 / 490, 3,000 / 1,290",
+   "Where Dina's credits went has five rows"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2022,
+  "title": "[WP-58] MCP server with OAuth scopes",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "main-main",
+   "settings-connections",
+   "agents-toolbox"
+  ],
+  "must_match": [
+   "Connect wizard steps Kind, Name, Allow, Connect",
+   "Kinds Claude, ChatGPT, OpenCode, Hermes",
+   "Rail shortcut Connect an agent"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2023,
+  "title": "[WP-59] Local agent runner in desktop app",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "main-main",
+   "agents-toolbox"
+  ],
+  "must_match": [
+   "Rail shows Waiting for device"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2024,
+  "title": "[WP-60] Design tokens and components v1",
+  "type": "story",
+  "epic": 1951,
+  "screens": [
+   "language-main"
+  ],
+  "must_match": [
+   "Day and Night cards from the design language board",
+   "Tokens copied exactly from the board",
+   "English and Arabic"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2025,
+  "title": "[WP-61] Sign-in and onboarding screens",
+  "type": "story",
+  "epic": 1951,
+  "screens": [
+   "auth-signin",
+   "auth-signup",
+   "auth-code",
+   "auth-google",
+   "auth-sso",
+   "auth-forgot",
+   "auth-sent",
+   "auth-reset",
+   "auth-invite",
+   "auth-invite-expired"
+  ],
+  "must_match": [
+   "All 10 Auth views built with the board's words",
+   "Error texts exactly as the board",
+   "Day and Night"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2026,
+  "title": "[WP-62] Home screen",
+  "type": "story",
+  "epic": 1951,
+  "screens": [
+   "home-main",
+   "home-desk",
+   "home-pinboard",
+   "home-notes",
+   "settings-me-desk",
+   "home-tour",
+   "home-folder"
+  ],
+  "must_match": [
+   "Greeting and desk with one focus task",
+   "Pile of other open tasks",
+   "Pinboard with Make task and Unpin",
+   "Sticky notes on any page",
+   "Settings Desk page for your desk and items"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "home-arrive",
+   "home-timer",
+   "night-switch"
+  ]
+ },
+ {
+  "number": 2027,
+  "title": "[WP-63] Installable web app and web push",
+  "type": "story",
+  "epic": 1951,
+  "screens": [
+   "home-offline"
+  ],
+  "must_match": [
+   "Offline page uses the Home offline words",
+   "Install and push prompts are placeholders, no board"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 2028,
+  "title": "[WP-70] Tauri desktop shell with tray and auto-update",
+  "type": "story",
+  "epic": 1951,
+  "screens": [
+   "app-main"
+  ],
+  "must_match": [
+   "Powers the desktop frame; tray and update dialog have no board"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 2029,
+  "title": "[WP-64] Desktop mini mode and auto-open in calls",
+  "type": "story",
+  "epic": 1951,
+  "screens": [
+   "mini-call",
+   "mini-desk"
+  ],
+  "must_match": [
+   "Powers Mini in a call and at your desk",
+   "Screen sharing starts in the full product",
+   "Desk circle bottom-right, call window top centre"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2030,
+  "title": "[WP-71] Desktop monitoring capture",
+  "type": "story",
+  "epic": 1951,
+  "screens": [],
+  "must_match": [
+   "No screen: desktop capture, no prototype board"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2031,
+  "title": "[WP-65] Arabic and accessibility pass",
+  "type": "story",
+  "epic": 1951,
+  "screens": [
+   "language-main",
+   "settings-me-prefs"
+  ],
+  "must_match": [
+   "Every screen works right to left",
+   "Keyboard focus and screen reader names",
+   "Arabic copy reviewed by the owner"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "night-switch"
+  ]
+ },
+ {
+  "number": 2032,
+  "title": "[WP-80] iPhone and Android app architecture and generated clients",
+  "type": "story",
+  "epic": 1952,
+  "screens": [
+   "auth-signin",
+   "auth-forgot"
+  ],
+  "must_match": [
+   "Phone sign in uses Auth board words"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 2033,
+  "title": "[WP-81] Native chat",
+  "type": "story",
+  "epic": 1952,
+  "screens": [
+   "chat-main"
+  ],
+  "must_match": [
+   "No phone board: Chat parts stacked for phone",
+   "List screen then conversation"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "chat-send",
+   "chat-details"
+  ]
+ },
+ {
+  "number": 2034,
+  "title": "[WP-82] Native notifications and push",
+  "type": "story",
+  "epic": 1952,
+  "screens": [
+   "chat-bell",
+   "main-bell",
+   "settings-me-notif"
+  ],
+  "must_match": [
+   "Notifications title with Mark all read",
+   "Empty, loading, error and filled states"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "shell-bell"
+  ]
+ },
+ {
+  "number": 2035,
+  "title": "[WP-83] Native calls with CallKit and Telecom",
+  "type": "story",
+  "epic": 1952,
+  "screens": [
+   "main-main",
+   "mini-call"
+  ],
+  "must_match": [
+   "Call tiles with mute and camera buttons",
+   "Ring card words from Main"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2036,
+  "title": "[WP-84] Native tasks and time tracker",
+  "type": "story",
+  "epic": 1952,
+  "screens": [
+   "work-projects",
+   "work-tasks",
+   "work-calendar"
+  ],
+  "must_match": [
+   "Projects list with colour, name, lead, progress",
+   "Stage picker on phone",
+   "Timesheet screens are placeholders"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "work-task-done",
+   "work-task-open"
+  ]
+ },
+ {
+  "number": 2037,
+  "title": "[WP-85] Native office view and Dina",
+  "type": "story",
+  "epic": 1952,
+  "screens": [
+   "main-main",
+   "dina-main"
+  ],
+  "must_match": [
+   "Office list with Knock on Board room",
+   "Dina input Ask anything\u2026",
+   "Dina empty suggestions from the board"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2038,
+  "title": "[WP-86] Store submission and release",
+  "type": "story",
+  "epic": 1952,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only (account deletion screen is a placeholder)"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2039,
+  "title": "[WP-90] Pen test and launch checklist",
+  "type": "story",
+  "epic": 1953,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only (legal pages are placeholders; no prototype screen)"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2040,
+  "title": "[WP-91] Pilot with 3 to 5 test workspaces",
+  "type": "story",
+  "epic": 1953,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only (pilot runbook and console placeholder)"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2041,
+  "title": "[WP-92] Delete old Workplace and Teams code and ops",
+  "type": "story",
+  "epic": 1953,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2042,
+  "title": "[WP-93] Drop old Workplace and Teams database objects and buckets",
+  "type": "story",
+  "epic": 1953,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2043,
+  "title": "[WP-94] Fix database dump backups (shared with HR)",
+  "type": "story",
+  "epic": 1953,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2188,
+  "title": "[WPC-3] Workplace side of turning the app on and off (90-day window)",
+  "type": "story",
+  "epic": 1942,
+  "screens": [
+   "onboarding-owner",
+   "settings-overview",
+   "settings-five",
+   "onboarding-from-hr-empty",
+   "home-new-company"
+  ],
+  "must_match": [
+   "Workplace is off page is a placeholder",
+   "New company shows empty projects, chat and teams",
+   "Empty HR still works",
+   "Reset HR changes returns to before HR events"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 2189,
+  "title": "[WPC-1] Workplace Settings: People & access and Teams & areas",
+  "type": "story",
+  "epic": 1942,
+  "screens": [
+   "settings-people",
+   "settings-teams",
+   "settings-as-admin",
+   "settings-as-lead",
+   "settings-as-member",
+   "employee-access"
+  ],
+  "must_match": [
+   "People & access has Members, Invitations, Roles",
+   "Role pill with 5 roles",
+   "Teams & areas with Leads and areas",
+   "View as switch",
+   "View as Team lead sees own team only",
+   "View as Member sees Me settings only",
+   "My access has Request access"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2191,
+  "title": "[WPC-2] Workplace on core: access events, five roles, works without HR",
+  "type": "story",
+  "epic": 1942,
+  "screens": [
+   "employee-time-off",
+   "employee-attendance",
+   "employee-pay",
+   "teams-hr-leaver",
+   "onboarding-from-hr-empty"
+  ],
+  "must_match": [
+   "Powers hiding HR-only parts when HR is off",
+   "Time off, Check in and Payslips vanish",
+   "Teams Out today vanishes",
+   "Works with no HR data"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2247,
+  "title": "[Request WP\u2192HR] Shared core contract that Workplace relies on",
+  "type": "story",
+  "epic": null,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2257,
+  "title": "[OFF-3-b] Office tables, ticket, lease and layout API",
+  "type": "story",
+  "epic": 1946,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2258,
+  "title": "[OFF-7-b] Saved avatar look and the \"Edit profile\" window",
+  "type": "story",
+  "epic": 1946,
+  "screens": [
+   "main-main",
+   "settings-me",
+   "main-profile"
+  ],
+  "must_match": [
+   "Edit profile window: picture, Picture colour, Remove photo",
+   "Avatar shirt colour",
+   "Full name, Time zone, Cancel, Save"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2259,
+  "title": "[OFF-8-b] \"Join Office\" lobby, conversation range and nearby chat",
+  "type": "story",
+  "epic": 1946,
+  "screens": [
+   "main-main",
+   "settings-office",
+   "settings-me-prefs",
+   "settings-me-camera"
+  ],
+  "must_match": [
+   "Join Office window with mic and camera toggles",
+   "Don't show this again",
+   "Conversation range Close, Normal, Far",
+   "Chat nearby dock button and Send nearby panel",
+   "Camera and mic settings with devices and blur"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2260,
+  "title": "[OFF-9-b] Blender modular kit v1: furniture, plants and screens (21 items)",
+  "type": "story",
+  "epic": 1946,
+  "screens": [
+   "main-decorate"
+  ],
+  "must_match": [
+   "21 items match the Decorator names and tabs",
+   "Tabs Desk tech, Plants, Seating, Tables and storage, Fun",
+   "Items like Whiteboard"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2261,
+  "title": "[OFF-11-b] Office editor: rooms, zones, publish and live reload",
+  "type": "story",
+  "epic": 1946,
+  "screens": [
+   "settings-office",
+   "main-decorate"
+  ],
+  "must_match": [
+   "Settings Office Floors & rooms tab",
+   "Draw rooms and zones then Save",
+   "Colours lime, sky, butter, lilac, peach, cloud, mint, paper",
+   "Desks and Conversations tabs keep prototype content"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2262,
+  "title": "[WP-34-b] Notification delivery: web push, email after 15 minutes, digest, quiet hours",
+  "type": "story",
+  "epic": 1947,
+  "screens": [
+   "settings-me-notif",
+   "chat-prefs"
+  ],
+  "must_match": [
+   "Push and email have no board: plain templates",
+   "Quiet hours and digest in notification settings"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 2263,
+  "title": "[WP-36-b] Send later, Remind me, and the slash command menu",
+  "type": "story",
+  "epic": 1947,
+  "screens": [
+   "chat-main",
+   "home-main",
+   "chat-writing"
+  ],
+  "must_match": [
+   "Composer Send later and Remind me",
+   "Slash menu has /remind, /saved, /search",
+   "Remind me on Home tasks"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "home-arrive",
+   "chat-send",
+   "chat-details",
+   "home-timer",
+   "night-switch"
+  ]
+ },
+ {
+  "number": 2264,
+  "title": "[WP-48-b] Projects tab: list, create, detail, stages and milestones",
+  "type": "story",
+  "epic": 1949,
+  "screens": [
+   "work-projects",
+   "work-new-project"
+  ],
+  "must_match": [
+   "Tiles, list and table views",
+   "New project with templates and colour",
+   "Project detail with stages board and milestones",
+   "Finish and Archived \u00b7 read only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2265,
+  "title": "[WP-55-b] Dina entry points and Dina settings",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "dina-search",
+   "main-search",
+   "chat-main",
+   "home-main",
+   "settings-dina-rules",
+   "settings-me-dina",
+   "work-workflows"
+  ],
+  "must_match": [
+   "Ctrl K row Ask Dina",
+   "Chat Dina bar with chips",
+   "Create menu Describe a task for Dina",
+   "Home AI mode switch",
+   "Dina rules page for what Dina may do",
+   "Workflows page: turn on and preview"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "home-arrive",
+   "chat-send",
+   "chat-details",
+   "home-timer",
+   "shell-search",
+   "night-switch"
+  ]
+ },
+ {
+  "number": 2266,
+  "title": "[WP-58-b] Agent tasks, deliveries and the Agents page",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "agents-office",
+   "agents-office-people",
+   "agents-office-timeline",
+   "agents-office-focus",
+   "agents-tasks",
+   "agents-files",
+   "agents-team",
+   "agents-toolbox",
+   "agents-rules",
+   "agents-room",
+   "agents-start",
+   "agents-welcome",
+   "main-agent",
+   "chat-agent-nova"
+  ],
+  "must_match": [
+   "Agents page with Add agent",
+   "Task hand-off input and deliveries",
+   "Busy day: many agent tasks load",
+   "Rules page says what agents may do",
+   "Today under the office map has four views: Flow (default), People, Timeline, Focus",
+   "Needs-you cards by kind: Check, Answer, Fix, Unblock, Budget; a decision leaves a one-line record",
+   "Busy day state must show the same parts filled (18 need you, 11 working)"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "agents-busy-day",
+   "agents-today-views"
+  ]
+ },
+ {
+  "number": 2267,
+  "title": "[WP-60-b] App shell: side menu, top bar, Ctrl K, bell, account menu and day bar frame",
+  "type": "story",
+  "epic": 1951,
+  "screens": [
+   "home-main",
+   "main-search",
+   "main-bell",
+   "main-help",
+   "main-switcher",
+   "main-invite",
+   "chat-switcher",
+   "main-tasks"
+  ],
+  "must_match": [
+   "Side menu and top bar same on every board",
+   "Switcher rows HR, Finance SOON, Sales, Workplace \u00b7 Here",
+   "Bell, account menu and day line",
+   "Chat switcher matches HR, Finance, Workplace"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "home-arrive",
+   "home-timer",
+   "shell-search",
+   "shell-bell",
+   "night-switch"
+  ]
+ },
+ {
+  "number": 2268,
+  "title": "[WP-61-b] Onboarding screens: owner setup, \"Who should get Workplace?\" and employee first run",
+  "type": "story",
+  "epic": 1951,
+  "screens": [
+   "onboarding-owner",
+   "onboarding-employee",
+   "onboarding-employee-nocam"
+  ],
+  "must_match": [
+   "Arrival says Welcome to Workplace, first name",
+   "Step 1 company, step 2 who gets Workplace, step 3 office",
+   "Optional steps then done",
+   "Employee join path with Camera blocked screen"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 2269,
+  "title": "[WP-62-b] Home widgets and layout: folders, office, presence, your week, needs you, getting started",
+  "type": "story",
+  "epic": 1951,
+  "screens": [
+   "home-main",
+   "home-week",
+   "home-desk",
+   "home-folder"
+  ],
+  "must_match": [
+   "Blocks folders, office, presence, week, needs, getting started",
+   "Tabs in this block",
+   "Rearrange, add, move or hide blocks"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": [
+   "home-arrive",
+   "home-timer",
+   "night-switch"
+  ]
+ },
+ {
+  "number": 2270,
+  "title": "[WP-81-b] Native chat part B: threads, reactions, mentions, files and message actions",
+  "type": "story",
+  "epic": 1952,
+  "screens": [
+   "chat-main",
+   "chat-design-crit"
+  ],
+  "must_match": [
+   "Phone threads, reactions, mentions",
+   "Polls, decisions, pins, send later"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "chat-send",
+   "chat-details"
+  ]
+ },
+ {
+  "number": 2271,
+  "title": "[WP-83-b] Native calls part B: ring locked phones (PushKit VoIP and FCM), picture in picture and screen share",
+  "type": "story",
+  "epic": 1952,
+  "screens": [
+   "main-main",
+   "mini-call"
+  ],
+  "must_match": [
+   "Ring card for locked phones",
+   "Share screen from Main"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "office-walk"
+  ]
+ },
+ {
+  "number": 2272,
+  "title": "[WPC-1-b] Workplace Settings: The Five tab and Plan & billing",
+  "type": "story",
+  "epic": 1942,
+  "screens": [
+   "settings-five",
+   "settings-billing",
+   "settings-plans"
+  ],
+  "must_match": [
+   "The Five tab lists apps on or off",
+   "Owner turns apps on or off and pays",
+   "HR card sync controls replaced by access rule list"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2273,
+  "title": "[QA-1] Seed test companies W1 to W4 and the email test hook",
+  "type": "story",
+  "epic": 1943,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2274,
+  "title": "[QA-2] Journeys as Playwright tests on staging, nightly and on demand",
+  "type": "story",
+  "epic": 1943,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 2275,
+  "title": "[QA-3] Close gate: reopen a story closed without proof and a checker",
+  "type": "story",
+  "epic": 1943,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ }
+]

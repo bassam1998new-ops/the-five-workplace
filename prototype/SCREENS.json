@@ -1,0 +1,4793 @@
+[
+ {
+  "id": "home-main",
+  "board": "Home",
+  "title": "Home",
+  "url": "project/Home.dc.html",
+  "pictures": {
+   "normal": [
+    "screens/home/home-main--normal.jpg",
+    "screens/home/home-main--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/home/home-main--first-visit.jpg",
+    "screens/home/home-main--first-visit--2.jpg"
+   ],
+   "after-hours": [
+    "screens/home/home-main--after-hours.jpg",
+    "screens/home/home-main--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/home/home-main--night.jpg",
+    "screens/home/home-main--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/home/home-main--night-first-visit.jpg",
+    "screens/home/home-main--night-first-visit--2.jpg"
+   ],
+   "night-after-hours": [
+    "screens/home/home-main--night-after-hours.jpg",
+    "screens/home/home-main--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Accept",
+    "kind": "status",
+    "title": "Accepted \u00b7 Design review 2:00 Undo",
+    "picture": "screens/home/pop/accepted-design-review-2-00-undo.jpg"
+   },
+   {
+    "click": "Unstar Product Website",
+    "kind": "status",
+    "title": "Unstarred \u00b7 Product Website",
+    "picture": "screens/home/pop/unstarred-product-website.jpg"
+   },
+   {
+    "click": "Accept",
+    "kind": "status",
+    "title": "Accepted \u00b7 client deck is yours Undo",
+    "picture": "screens/home/pop/accepted-client-deck-is-yours-undo.jpg"
+   },
+   {
+    "click": "Decline",
+    "kind": "status",
+    "title": "Declined \u00b7 Design review Undo",
+    "picture": "screens/home/pop/declined-design-review-undo.jpg"
+   },
+   {
+    "click": "Mark done: Send Omar the client deck",
+    "kind": "status",
+    "title": "Done \u00b7 Send Omar the client deck Undo",
+    "picture": "screens/home/pop/done-send-omar-the-client-deck-undo.jpg"
+   },
+   {
+    "click": "Put on your desk: Review onboarding checklist",
+    "kind": "status",
+    "title": "On your desk \u00b7 Review onboarding checklist Undo",
+    "picture": "screens/home/pop/on-your-desk-review-onboarding-checklist-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "home-desk",
+  "board": "Home",
+  "title": "Your desk",
+  "url": "project/Home.dc.html#desk",
+  "pictures": {
+   "normal": [
+    "screens/home/home-desk--normal.jpg",
+    "screens/home/home-desk--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/home/home-desk--first-visit.jpg",
+    "screens/home/home-desk--first-visit--2.jpg"
+   ],
+   "after-hours": [
+    "screens/home/home-desk--after-hours.jpg",
+    "screens/home/home-desk--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/home/home-desk--night.jpg",
+    "screens/home/home-desk--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/home/home-desk--night-first-visit.jpg",
+    "screens/home/home-desk--night-first-visit--2.jpg"
+   ],
+   "night-after-hours": [
+    "screens/home/home-desk--night-after-hours.jpg",
+    "screens/home/home-desk--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Done",
+    "kind": "status",
+    "title": "Done \u00b7 Book the meeting room for the client call Undo",
+    "picture": "screens/home/pop/done-book-the-meeting-room-for-the-client-call-u.jpg"
+   },
+   {
+    "click": "Put on your desk: Send Omar the client deck",
+    "kind": "status",
+    "title": "On your desk \u00b7 Send Omar the client deck Undo",
+    "picture": "screens/home/pop/on-your-desk-send-omar-the-client-deck-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "home-pinboard",
+  "board": "Home",
+  "title": "Pinboard",
+  "url": "project/Home.dc.html#pinboard",
+  "pictures": {
+   "normal": [
+    "screens/home/home-pinboard--normal.jpg",
+    "screens/home/home-pinboard--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/home/home-pinboard--first-visit.jpg",
+    "screens/home/home-pinboard--first-visit--2.jpg"
+   ],
+   "after-hours": [
+    "screens/home/home-pinboard--after-hours.jpg",
+    "screens/home/home-pinboard--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/home/home-pinboard--night.jpg",
+    "screens/home/home-pinboard--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/home/home-pinboard--night-first-visit.jpg",
+    "screens/home/home-pinboard--night-first-visit--2.jpg"
+   ],
+   "night-after-hours": [
+    "screens/home/home-pinboard--night-after-hours.jpg",
+    "screens/home/home-pinboard--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Start timer",
+    "kind": "status",
+    "title": "Timer on \u00b7 Product Website Undo",
+    "picture": "screens/home/pop/timer-on-product-website-undo.jpg"
+   },
+   {
+    "click": "Not an issue",
+    "kind": "status",
+    "title": "Marked not an issue Undo",
+    "picture": "screens/home/pop/marked-not-an-issue-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "home-week",
+  "board": "Home",
+  "title": "Your week",
+  "url": "project/Home.dc.html#week",
+  "pictures": {
+   "normal": [
+    "screens/home/home-week--normal.jpg",
+    "screens/home/home-week--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/home/home-week--first-visit.jpg",
+    "screens/home/home-week--first-visit--2.jpg"
+   ],
+   "after-hours": [
+    "screens/home/home-week--after-hours.jpg",
+    "screens/home/home-week--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/home/home-week--night.jpg",
+    "screens/home/home-week--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/home/home-week--night-first-visit.jpg",
+    "screens/home/home-week--night-first-visit--2.jpg"
+   ],
+   "night-after-hours": [
+    "screens/home/home-week--night-after-hours.jpg",
+    "screens/home/home-week--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "home-notes",
+  "board": "Home",
+  "title": "Sticky notes",
+  "url": "project/Home.dc.html#notes",
+  "pictures": {
+   "normal": [
+    "screens/home/home-notes--normal.jpg",
+    "screens/home/home-notes--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/home/home-notes--first-visit.jpg",
+    "screens/home/home-notes--first-visit--2.jpg"
+   ],
+   "after-hours": [
+    "screens/home/home-notes--after-hours.jpg",
+    "screens/home/home-notes--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/home/home-notes--night.jpg",
+    "screens/home/home-notes--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/home/home-notes--night-first-visit.jpg",
+    "screens/home/home-notes--night-first-visit--2.jpg"
+   ],
+   "night-after-hours": [
+    "screens/home/home-notes--night-after-hours.jpg",
+    "screens/home/home-notes--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "main-main",
+  "board": "Main",
+  "title": "Walk the floor",
+  "url": "project/Main.dc.html",
+  "pictures": {
+   "normal": [
+    "screens/main/main-main--normal.jpg",
+    "screens/main/main-main--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-main--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-main--after-hours.jpg"
+   ],
+   "night": [
+    "screens/main/main-main--night.jpg",
+    "screens/main/main-main--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-main--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-main--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Pin room",
+    "kind": "status",
+    "title": "Meeting room pinned to your side panel",
+    "picture": "screens/main/pop/meeting-room-pinned-to-your-side-panel.jpg"
+   },
+   {
+    "click": "Chat nearby",
+    "kind": "dialog",
+    "title": "Send nearby",
+    "picture": "screens/main/pop/send-nearby.jpg"
+   },
+   {
+    "click": "End day",
+    "kind": "alertdialog",
+    "title": "End your day",
+    "picture": "screens/main/pop/end-your-day.jpg"
+   },
+   {
+    "click": "Join meeting",
+    "kind": "status",
+    "title": "You joined Weekly sync",
+    "picture": "screens/main/pop/you-joined-weekly-sync.jpg"
+   },
+   {
+    "click": "Copy link",
+    "kind": "status",
+    "title": "Meeting room link copied \u00b7 teammates land right there",
+    "picture": "screens/main/pop/meeting-room-link-copied-teammates-land-right-th.jpg"
+   }
+  ]
+ },
+ {
+  "id": "main-search",
+  "board": "Main",
+  "title": "Search",
+  "url": "project/Main.dc.html#search",
+  "pictures": {
+   "normal": [
+    "screens/main/main-search--normal.jpg",
+    "screens/main/main-search--normal--2.jpg",
+    "screens/main/main-search--normal--3.jpg",
+    "screens/main/main-search--normal--4.jpg",
+    "screens/main/main-search--normal--5.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-search--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-search--after-hours.jpg",
+    "screens/main/main-search--after-hours--2.jpg",
+    "screens/main/main-search--after-hours--3.jpg",
+    "screens/main/main-search--after-hours--4.jpg",
+    "screens/main/main-search--after-hours--5.jpg"
+   ],
+   "night": [
+    "screens/main/main-search--night.jpg",
+    "screens/main/main-search--night--2.jpg",
+    "screens/main/main-search--night--3.jpg",
+    "screens/main/main-search--night--4.jpg",
+    "screens/main/main-search--night--5.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-search--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-search--night-after-hours.jpg",
+    "screens/main/main-search--night-after-hours--2.jpg",
+    "screens/main/main-search--night-after-hours--3.jpg",
+    "screens/main/main-search--night-after-hours--4.jpg",
+    "screens/main/main-search--night-after-hours--5.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "React",
+    "kind": "status",
+    "title": "You waved at Dina",
+    "picture": "screens/main/pop/you-waved-at-dina.jpg"
+   },
+   {
+    "click": "Interactive objects",
+    "kind": "dialog",
+    "title": "Interactive objects",
+    "picture": "screens/main/pop/interactive-objects.jpg"
+   },
+   {
+    "click": "Back to desk",
+    "kind": "status",
+    "title": "Back at your desk \u00b7 Team desks",
+    "picture": "screens/main/pop/back-at-your-desk-team-desks.jpg"
+   }
+  ]
+ },
+ {
+  "id": "main-bell",
+  "board": "Main",
+  "title": "Notifications",
+  "url": "project/Main.dc.html#bell",
+  "pictures": {
+   "normal": [
+    "screens/main/main-bell--normal.jpg",
+    "screens/main/main-bell--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-bell--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-bell--after-hours.jpg"
+   ],
+   "night": [
+    "screens/main/main-bell--night.jpg",
+    "screens/main/main-bell--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-bell--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-bell--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "main-invite",
+  "board": "Main",
+  "title": "Invite people",
+  "url": "project/Main.dc.html#invite",
+  "pictures": {
+   "normal": [
+    "screens/main/main-invite--normal.jpg",
+    "screens/main/main-invite--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-invite--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-invite--after-hours.jpg"
+   ],
+   "night": [
+    "screens/main/main-invite--night.jpg",
+    "screens/main/main-invite--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-invite--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-invite--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Invite",
+    "kind": "status",
+    "title": "Invite sent to Tarek Ali",
+    "picture": "screens/main/pop/invite-sent-to-tarek-ali.jpg"
+   }
+  ]
+ },
+ {
+  "id": "main-calendar",
+  "board": "Main",
+  "title": "Today",
+  "url": "project/Main.dc.html#calendar",
+  "pictures": {
+   "normal": [
+    "screens/main/main-calendar--normal.jpg",
+    "screens/main/main-calendar--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-calendar--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-calendar--after-hours.jpg"
+   ],
+   "night": [
+    "screens/main/main-calendar--night.jpg",
+    "screens/main/main-calendar--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-calendar--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-calendar--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "main-tasks",
+  "board": "Main",
+  "title": "Tasks",
+  "url": "project/Main.dc.html#tasks",
+  "pictures": {
+   "normal": [
+    "screens/main/main-tasks--normal.jpg",
+    "screens/main/main-tasks--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-tasks--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-tasks--after-hours.jpg"
+   ],
+   "night": [
+    "screens/main/main-tasks--night.jpg",
+    "screens/main/main-tasks--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-tasks--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-tasks--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "main-dina",
+  "board": "Main",
+  "title": "Ask Dina",
+  "url": "project/Main.dc.html#dina",
+  "pictures": {
+   "normal": [
+    "screens/main/main-dina--normal.jpg",
+    "screens/main/main-dina--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-dina--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-dina--after-hours.jpg"
+   ],
+   "night": [
+    "screens/main/main-dina--night.jpg",
+    "screens/main/main-dina--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-dina--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-dina--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "main-decorate",
+  "board": "Main",
+  "title": "Decorate",
+  "url": "project/Main.dc.html#decorate",
+  "pictures": {
+   "normal": [
+    "screens/main/main-decorate--normal.jpg",
+    "screens/main/main-decorate--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-decorate--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-decorate--after-hours.jpg"
+   ],
+   "night": [
+    "screens/main/main-decorate--night.jpg",
+    "screens/main/main-decorate--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-decorate--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-decorate--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Place Desk at your desk",
+    "kind": "status",
+    "title": "Desk placed at your desk",
+    "picture": "screens/main/pop/desk-placed-at-your-desk.jpg"
+   },
+   {
+    "click": "Place Whiteboard at your desk",
+    "kind": "status",
+    "title": "Whiteboard placed at your desk",
+    "picture": "screens/main/pop/whiteboard-placed-at-your-desk.jpg"
+   },
+   {
+    "click": "Place Flip chart at your desk",
+    "kind": "status",
+    "title": "Flip chart placed at your desk",
+    "picture": "screens/main/pop/flip-chart-placed-at-your-desk.jpg"
+   }
+  ]
+ },
+ {
+  "id": "main-options",
+  "board": "Main",
+  "title": "Office options",
+  "url": "project/Main.dc.html#options",
+  "pictures": {
+   "normal": [
+    "screens/main/main-options--normal.jpg",
+    "screens/main/main-options--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-options--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-options--after-hours.jpg"
+   ],
+   "night": [
+    "screens/main/main-options--night.jpg",
+    "screens/main/main-options--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-options--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-options--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Normal",
+    "kind": "status",
+    "title": "Conversation range \u00b7 normal",
+    "picture": "screens/main/pop/conversation-range-normal.jpg"
+   },
+   {
+    "click": "Office sounds Knocks, waves and doors",
+    "kind": "status",
+    "title": "Office sounds off",
+    "picture": "screens/main/pop/office-sounds-off.jpg"
+   },
+   {
+    "click": "Silence",
+    "kind": "status",
+    "title": "Ambience \u00b7 silence",
+    "picture": "screens/main/pop/ambience-silence.jpg"
+   },
+   {
+    "click": "Performance mode Fewer animations and lighter vide",
+    "kind": "status",
+    "title": "Performance mode on",
+    "picture": "screens/main/pop/performance-mode-on.jpg"
+   },
+   {
+    "click": "Lock my desk while I focus Others knock before the",
+    "kind": "status",
+    "title": "Desk stays open while you focus",
+    "picture": "screens/main/pop/desk-stays-open-while-you-focus.jpg"
+   }
+  ]
+ },
+ {
+  "id": "main-switcher",
+  "board": "Main",
+  "title": "Switch platform",
+  "url": "project/Main.dc.html#switcher",
+  "pictures": {
+   "normal": [
+    "screens/main/main-switcher--normal.jpg",
+    "screens/main/main-switcher--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-switcher--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-switcher--after-hours.jpg"
+   ],
+   "night": [
+    "screens/main/main-switcher--night.jpg",
+    "screens/main/main-switcher--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-switcher--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-switcher--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "main-help",
+  "board": "Main",
+  "title": "Help",
+  "url": "project/Main.dc.html#help",
+  "pictures": {
+   "normal": [
+    "screens/main/main-help--normal.jpg",
+    "screens/main/main-help--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-help--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-help--after-hours.jpg"
+   ],
+   "night": [
+    "screens/main/main-help--night.jpg",
+    "screens/main/main-help--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-help--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-help--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "chat-main",
+  "board": "Chat",
+  "title": "Channels and messages",
+  "url": "project/Chat.dc.html",
+  "pictures": {
+   "normal": [
+    "screens/chat/chat-main--normal.jpg",
+    "screens/chat/chat-main--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/chat/chat-main--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/chat/chat-main--after-hours.jpg",
+    "screens/chat/chat-main--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/chat/chat-main--night.jpg",
+    "screens/chat/chat-main--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/chat/chat-main--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/chat/chat-main--night-after-hours.jpg",
+    "screens/chat/chat-main--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Huddle",
+    "kind": "status",
+    "title": "Huddle started \u00b7 others see it in their list",
+    "picture": "screens/chat/pop/huddle-started-others-see-it-in-their-list.jpg"
+   },
+   {
+    "click": "Star this chat",
+    "kind": "status",
+    "title": "Starred \u00b7 it now sits at the top of your list",
+    "picture": "screens/chat/pop/starred-it-now-sits-at-the-top-of-your-list.jpg"
+   },
+   {
+    "click": "Unpin",
+    "kind": "status",
+    "title": "Unpinned Undo",
+    "picture": "screens/chat/pop/unpinned-undo.jpg"
+   },
+   {
+    "click": "Save for later",
+    "kind": "status",
+    "title": "Saved for later",
+    "picture": "screens/chat/pop/saved-for-later.jpg"
+   },
+   {
+    "click": "Save as decision",
+    "kind": "status",
+    "title": "Saved to Decisions in #general Undo",
+    "picture": "screens/chat/pop/saved-to-decisions-in-general-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "chat-find",
+  "board": "Chat",
+  "title": "Search",
+  "url": "project/Chat.dc.html#find",
+  "pictures": {
+   "normal": [
+    "screens/chat/chat-find--normal.jpg",
+    "screens/chat/chat-find--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/chat/chat-find--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/chat/chat-find--after-hours.jpg",
+    "screens/chat/chat-find--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/chat/chat-find--night.jpg",
+    "screens/chat/chat-find--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/chat/chat-find--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/chat/chat-find--night-after-hours.jpg",
+    "screens/chat/chat-find--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "3 replies \u00b7 last 10:02",
+    "kind": "panel",
+    "title": "Thread",
+    "picture": "screens/chat/pop/thread.jpg"
+   },
+   {
+    "click": "Remind me Thursday",
+    "kind": "status",
+    "title": "Reminder set for Thursday 9:00",
+    "picture": "screens/chat/pop/reminder-set-for-thursday-9-00.jpg"
+   }
+  ]
+ },
+ {
+  "id": "chat-bell",
+  "board": "Chat",
+  "title": "Notifications",
+  "url": "project/Chat.dc.html#bell",
+  "pictures": {
+   "normal": [
+    "screens/chat/chat-bell--normal.jpg",
+    "screens/chat/chat-bell--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/chat/chat-bell--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/chat/chat-bell--after-hours.jpg",
+    "screens/chat/chat-bell--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/chat/chat-bell--night.jpg",
+    "screens/chat/chat-bell--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/chat/chat-bell--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/chat/chat-bell--night-after-hours.jpg",
+    "screens/chat/chat-bell--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Mark done",
+    "kind": "status",
+    "title": "Marked done Undo",
+    "picture": "screens/chat/pop/marked-done-undo.jpg"
+   },
+   {
+    "click": "Reply in thread",
+    "kind": "panel",
+    "title": "Dina",
+    "picture": "screens/chat/pop/dina.jpg"
+   },
+   {
+    "click": "Got it",
+    "kind": "status",
+    "title": "Confirmed Undo",
+    "picture": "screens/chat/pop/confirmed-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "chat-account",
+  "board": "Chat",
+  "title": "Status",
+  "url": "project/Chat.dc.html#account",
+  "pictures": {
+   "normal": [
+    "screens/chat/chat-account--normal.jpg",
+    "screens/chat/chat-account--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/chat/chat-account--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/chat/chat-account--after-hours.jpg",
+    "screens/chat/chat-account--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/chat/chat-account--night.jpg",
+    "screens/chat/chat-account--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/chat/chat-account--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/chat/chat-account--night-after-hours.jpg",
+    "screens/chat/chat-account--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "chat-prefs",
+  "board": "Chat",
+  "title": "Chat preferences",
+  "url": "project/Chat.dc.html#prefs",
+  "pictures": {
+   "normal": [
+    "screens/chat/chat-prefs--normal.jpg",
+    "screens/chat/chat-prefs--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/chat/chat-prefs--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/chat/chat-prefs--after-hours.jpg",
+    "screens/chat/chat-prefs--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/chat/chat-prefs--night.jpg",
+    "screens/chat/chat-prefs--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/chat/chat-prefs--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/chat/chat-prefs--night-after-hours.jpg",
+    "screens/chat/chat-prefs--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "chat-switcher",
+  "board": "Chat",
+  "title": "Switch platform",
+  "url": "project/Chat.dc.html#switcher",
+  "pictures": {
+   "normal": [
+    "screens/chat/chat-switcher--normal.jpg",
+    "screens/chat/chat-switcher--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/chat/chat-switcher--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/chat/chat-switcher--after-hours.jpg",
+    "screens/chat/chat-switcher--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/chat/chat-switcher--night.jpg",
+    "screens/chat/chat-switcher--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/chat/chat-switcher--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/chat/chat-switcher--night-after-hours.jpg",
+    "screens/chat/chat-switcher--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "work-projects",
+  "board": "Work",
+  "title": "Projects",
+  "url": "project/Work.dc.html#projects",
+  "pictures": {
+   "normal": [
+    "screens/work/work-projects--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/work/work-projects--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/work/work-projects--after-hours.jpg"
+   ],
+   "night": [
+    "screens/work/work-projects--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/work/work-projects--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/work/work-projects--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Time",
+    "kind": "panel",
+    "title": "Now",
+    "picture": "screens/work/pop/now.jpg"
+   },
+   {
+    "click": "Workflows",
+    "kind": "panel",
+    "title": "Project pulse",
+    "picture": "screens/work/pop/project-pulse.jpg"
+   },
+   {
+    "click": "Late 1 Maya Ahmed",
+    "kind": "panel",
+    "title": "Tasks",
+    "picture": "screens/work/pop/tasks.jpg"
+   },
+   {
+    "click": "Due this week 12 2 due today",
+    "kind": "panel",
+    "title": "Tasks",
+    "picture": "screens/work/pop/tasks.jpg"
+   },
+   {
+    "click": "Projects behind 3 Product Website and 2 more",
+    "kind": "panel",
+    "title": "Brief 0",
+    "picture": "screens/work/pop/brief-0.jpg"
+   },
+   {
+    "click": "Unstar Product Website",
+    "kind": "status",
+    "title": "Unstarred \u00b7 Product Website Undo",
+    "picture": "screens/work/pop/unstarred-product-website-undo.jpg"
+   },
+   {
+    "click": "Star Employee Portal",
+    "kind": "status",
+    "title": "Starred \u00b7 Employee Portal Undo",
+    "picture": "screens/work/pop/starred-employee-portal-undo.jpg"
+   },
+   {
+    "click": "Employee Portal",
+    "kind": "panel",
+    "title": "Plan 0",
+    "picture": "screens/work/pop/plan-0.jpg"
+   },
+   {
+    "click": "HR Onboarding",
+    "kind": "panel",
+    "title": "Draft 1",
+    "picture": "screens/work/pop/draft-1.jpg"
+   },
+   {
+    "click": "Dubai office opening",
+    "kind": "panel",
+    "title": "Plan 4 Now",
+    "picture": "screens/work/pop/plan-4-now.jpg"
+   },
+   {
+    "click": "Salary review 2027",
+    "kind": "panel",
+    "title": "Collect 1 Now",
+    "picture": "screens/work/pop/collect-1-now.jpg"
+   },
+   {
+    "click": "Mobile App",
+    "kind": "panel",
+    "title": "Scope 1 Now",
+    "picture": "screens/work/pop/scope-1-now.jpg"
+   },
+   {
+    "click": "Board",
+    "kind": "panel",
+    "title": "Planning 3",
+    "picture": "screens/work/pop/planning-3.jpg"
+   },
+   {
+    "click": "Star HR Onboarding",
+    "kind": "status",
+    "title": "Starred \u00b7 HR Onboarding Undo",
+    "picture": "screens/work/pop/starred-hr-onboarding-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "work-tasks",
+  "board": "Work",
+  "title": "Tasks",
+  "url": "project/Work.dc.html#tasks",
+  "pictures": {
+   "normal": [
+    "screens/work/work-tasks--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/work/work-tasks--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/work/work-tasks--after-hours.jpg"
+   ],
+   "night": [
+    "screens/work/work-tasks--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/work/work-tasks--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/work/work-tasks--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Board",
+    "kind": "panel",
+    "title": "To do 12",
+    "picture": "screens/work/pop/to-do-12.jpg"
+   },
+   {
+    "click": "Focus",
+    "kind": "panel",
+    "title": "Book the meeting room for the client call",
+    "picture": "screens/work/pop/book-the-meeting-room-for-the-client-call.jpg"
+   },
+   {
+    "click": "Due today 1 Book the meeting room for the client c",
+    "kind": "panel",
+    "title": "Book the meeting room for the client call",
+    "picture": "screens/work/pop/book-the-meeting-room-for-the-client-call.jpg"
+   },
+   {
+    "click": "Done",
+    "kind": "status",
+    "title": "Done \u00b7 Book the meeting room for the client call Undo",
+    "picture": "screens/work/pop/done-book-the-meeting-room-for-the-client-call-u.jpg"
+   },
+   {
+    "click": "Chat list on phone",
+    "kind": "panel",
+    "title": "Chat list on phone",
+    "picture": "screens/work/pop/chat-list-on-phone.jpg"
+   },
+   {
+    "click": "Due this week 5 Nothing next week",
+    "kind": "panel",
+    "title": "Send Omar the client deck",
+    "picture": "screens/work/pop/send-omar-the-client-deck.jpg"
+   },
+   {
+    "click": "Done",
+    "kind": "status",
+    "title": "Done \u00b7 Chat list on phone Undo",
+    "picture": "screens/work/pop/done-chat-list-on-phone-undo.jpg"
+   },
+   {
+    "click": "Sign the lease",
+    "kind": "panel",
+    "title": "Sign the lease",
+    "picture": "screens/work/pop/sign-the-lease.jpg"
+   }
+  ]
+ },
+ {
+  "id": "work-calendar",
+  "board": "Work",
+  "title": "Calendar",
+  "url": "project/Work.dc.html#calendar",
+  "pictures": {
+   "normal": [
+    "screens/work/work-calendar--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/work/work-calendar--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/work/work-calendar--after-hours.jpg"
+   ],
+   "night": [
+    "screens/work/work-calendar--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/work/work-calendar--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/work/work-calendar--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "November 1",
+    "kind": "panel",
+    "title": "Sun 1 Nov",
+    "picture": "screens/work/pop/sun-1-nov.jpg"
+   },
+   {
+    "click": "Put on today",
+    "kind": "status",
+    "title": "Planned for Today \u00b7 Send Omar the client deck Undo",
+    "picture": "screens/work/pop/planned-for-today-send-omar-the-client-deck-undo.jpg"
+   },
+   {
+    "click": "November 2",
+    "kind": "panel",
+    "title": "Mon 2 Nov",
+    "picture": "screens/work/pop/mon-2-nov.jpg"
+   },
+   {
+    "click": "Put on today",
+    "kind": "status",
+    "title": "Planned for Today \u00b7 Book the meeting room for the client cal",
+    "picture": "screens/work/pop/planned-for-today-book-the-meeting-room-for-the-.jpg"
+   }
+  ]
+ },
+ {
+  "id": "work-workflows",
+  "board": "Work",
+  "title": "Workflows",
+  "url": "project/Work.dc.html#workflows",
+  "pictures": {
+   "normal": [
+    "screens/work/work-workflows--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/work/work-workflows--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/work/work-workflows--after-hours.jpg"
+   ],
+   "night": [
+    "screens/work/work-workflows--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/work/work-workflows--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/work/work-workflows--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Pause",
+    "kind": "status",
+    "title": "Project pulse paused Undo",
+    "picture": "screens/work/pop/project-pulse-paused-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "work-new-task",
+  "board": "Work",
+  "title": "New task",
+  "url": "project/Work.dc.html#new-task",
+  "pictures": {
+   "normal": [
+    "screens/work/work-new-task--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/work/work-new-task--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/work/work-new-task--after-hours.jpg"
+   ],
+   "night": [
+    "screens/work/work-new-task--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/work/work-new-task--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/work/work-new-task--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "work-new-project",
+  "board": "Work",
+  "title": "New project",
+  "url": "project/Work.dc.html#new-project",
+  "pictures": {
+   "normal": [
+    "screens/work/work-new-project--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/work/work-new-project--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/work/work-new-project--after-hours.jpg"
+   ],
+   "night": [
+    "screens/work/work-new-project--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/work/work-new-project--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/work/work-new-project--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Create & open",
+    "kind": "alert",
+    "title": "Add a project name",
+    "picture": "screens/work/pop/add-a-project-name.jpg"
+   }
+  ]
+ },
+ {
+  "id": "work-new-event",
+  "board": "Work",
+  "title": "New event",
+  "url": "project/Work.dc.html#new-event",
+  "pictures": {
+   "normal": [
+    "screens/work/work-new-event--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/work/work-new-event--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/work/work-new-event--after-hours.jpg"
+   ],
+   "night": [
+    "screens/work/work-new-event--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/work/work-new-event--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/work/work-new-event--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "settings-overview",
+  "board": "Settings",
+  "title": "Overview",
+  "url": "project/Settings.dc.html#overview",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-overview--normal.jpg",
+    "screens/settings/settings-overview--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-overview--first-visit.jpg",
+    "screens/settings/settings-overview--first-visit--2.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-overview--after-hours.jpg",
+    "screens/settings/settings-overview--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-overview--night.jpg",
+    "screens/settings/settings-overview--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-overview--night-first-visit.jpg",
+    "screens/settings/settings-overview--night-first-visit--2.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-overview--night-after-hours.jpg",
+    "screens/settings/settings-overview--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Me",
+    "kind": "panel",
+    "title": "My profile",
+    "picture": "screens/settings/pop/my-profile.jpg"
+   },
+   {
+    "click": "Office",
+    "kind": "panel",
+    "title": "Office",
+    "picture": "screens/settings/pop/office.jpg"
+   },
+   {
+    "click": "Meetings",
+    "kind": "panel",
+    "title": "Meetings",
+    "picture": "screens/settings/pop/meetings.jpg"
+   },
+   {
+    "click": "Chat",
+    "kind": "panel",
+    "title": "Chat",
+    "picture": "screens/settings/pop/chat.jpg"
+   },
+   {
+    "click": "Dina & AI",
+    "kind": "panel",
+    "title": "Dina & AI",
+    "picture": "screens/settings/pop/dina-ai.jpg"
+   },
+   {
+    "click": "People",
+    "kind": "panel",
+    "title": "People & access",
+    "picture": "screens/settings/pop/people-access.jpg"
+   },
+   {
+    "click": "Teams",
+    "kind": "panel",
+    "title": "Teams & areas",
+    "picture": "screens/settings/pop/teams-areas.jpg"
+   },
+   {
+    "click": "Security",
+    "kind": "panel",
+    "title": "Security & data",
+    "picture": "screens/settings/pop/security-data.jpg"
+   },
+   {
+    "click": "Connections",
+    "kind": "panel",
+    "title": "Connections",
+    "picture": "screens/settings/pop/connections.jpg"
+   },
+   {
+    "click": "The Five",
+    "kind": "panel",
+    "title": "The Five",
+    "picture": "screens/settings/pop/the-five.jpg"
+   },
+   {
+    "click": "Billing",
+    "kind": "panel",
+    "title": "Plan & billing",
+    "picture": "screens/settings/pop/plan-billing.jpg"
+   },
+   {
+    "click": "Member",
+    "kind": "panel",
+    "title": "My preferences",
+    "picture": "screens/settings/pop/my-preferences.jpg"
+   },
+   {
+    "click": "Invite people",
+    "kind": "panel",
+    "title": "People & access",
+    "picture": "screens/settings/pop/people-access.jpg"
+   },
+   {
+    "click": "Set rules",
+    "kind": "panel",
+    "title": "Dina & AI",
+    "picture": "screens/settings/pop/dina-ai.jpg"
+   },
+   {
+    "click": "Egypt",
+    "kind": "panel",
+    "title": "Change a setting by asking Dina",
+    "picture": "screens/settings/pop/change-a-setting-by-asking-dina.jpg"
+   },
+   {
+    "click": "UAE",
+    "kind": "status",
+    "title": "Country: UAE Undo",
+    "picture": "screens/settings/pop/country-uae-undo.jpg"
+   },
+   {
+    "click": "Saudi",
+    "kind": "status",
+    "title": "Country: Saudi Undo",
+    "picture": "screens/settings/pop/country-saudi-undo.jpg"
+   },
+   {
+    "click": "Mon\u2013Fri",
+    "kind": "status",
+    "title": "Work week: Mon\u2013Fri Undo",
+    "picture": "screens/settings/pop/work-week-mon-fri-undo.jpg"
+   },
+   {
+    "click": "9 \u2013 6",
+    "kind": "status",
+    "title": "Hours: 9 \u2013 6 Undo",
+    "picture": "screens/settings/pop/hours-9-6-undo.jpg"
+   },
+   {
+    "click": "Flexible",
+    "kind": "status",
+    "title": "Hours: Flexible Undo",
+    "picture": "screens/settings/pop/hours-flexible-undo.jpg"
+   },
+   {
+    "click": "Change roles",
+    "kind": "panel",
+    "title": "People & access",
+    "picture": "screens/settings/pop/people-access.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-office",
+  "board": "Settings",
+  "title": "Office",
+  "url": "project/Settings.dc.html#office",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-office--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-office--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-office--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-office--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-office--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-office--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Desks",
+    "kind": "panel",
+    "title": "Desk policy",
+    "picture": "screens/settings/pop/desk-policy.jpg"
+   },
+   {
+    "click": "Conversations",
+    "kind": "panel",
+    "title": "Nearby talk",
+    "picture": "screens/settings/pop/nearby-talk.jpg"
+   },
+   {
+    "click": "Open plan",
+    "kind": "status",
+    "title": "Template: Open plan Undo",
+    "picture": "screens/settings/pop/template-open-plan-undo.jpg"
+   },
+   {
+    "click": "Campus",
+    "kind": "status",
+    "title": "Template: Campus Undo",
+    "picture": "screens/settings/pop/template-campus-undo.jpg"
+   },
+   {
+    "click": "Quiet",
+    "kind": "status",
+    "title": "Main hall is quiet",
+    "picture": "screens/settings/pop/main-hall-is-quiet.jpg"
+   },
+   {
+    "click": "Not quiet",
+    "kind": "status",
+    "title": "Focus room is not quiet",
+    "picture": "screens/settings/pop/focus-room-is-not-quiet.jpg"
+   },
+   {
+    "click": "Quiet",
+    "kind": "status",
+    "title": "Board room is quiet",
+    "picture": "screens/settings/pop/board-room-is-quiet.jpg"
+   },
+   {
+    "click": "Quiet",
+    "kind": "status",
+    "title": "Lounge is quiet",
+    "picture": "screens/settings/pop/lounge-is-quiet.jpg"
+   },
+   {
+    "click": "Lock",
+    "kind": "status",
+    "title": "Lounge locked Undo",
+    "picture": "screens/settings/pop/lounge-locked-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-meetings",
+  "board": "Settings",
+  "title": "Meetings",
+  "url": "project/Settings.dc.html#meetings",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-meetings--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-meetings--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-meetings--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-meetings--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-meetings--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-meetings--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Notes",
+    "kind": "panel",
+    "title": "Notes",
+    "picture": "screens/settings/pop/notes.jpg"
+   },
+   {
+    "click": "Meeting view on its own",
+    "kind": "status",
+    "title": "Meeting view on its own off Undo",
+    "picture": "screens/settings/pop/meeting-view-on-its-own-off-undo.jpg"
+   },
+   {
+    "click": "HD screen share",
+    "kind": "status",
+    "title": "HD screen share off Undo",
+    "picture": "screens/settings/pop/hd-screen-share-off-undo.jpg"
+   },
+   {
+    "click": "Huddles in chats",
+    "kind": "status",
+    "title": "Huddles in chats off Undo",
+    "picture": "screens/settings/pop/huddles-in-chats-off-undo.jpg"
+   },
+   {
+    "click": "9",
+    "kind": "status",
+    "title": "In one view: 9 Undo",
+    "picture": "screens/settings/pop/in-one-view-9-undo.jpg"
+   },
+   {
+    "click": "Team leads and up",
+    "kind": "status",
+    "title": "Who can book: Team leads and up Undo",
+    "picture": "screens/settings/pop/who-can-book-team-leads-and-up-undo.jpg"
+   },
+   {
+    "click": "1 hour",
+    "kind": "status",
+    "title": "Longest booking: 1 hour Undo",
+    "picture": "screens/settings/pop/longest-booking-1-hour-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-chat",
+  "board": "Settings",
+  "title": "Chat",
+  "url": "project/Settings.dc.html#chat",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-chat--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-chat--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-chat--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-chat--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-chat--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-chat--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Channels",
+    "kind": "panel",
+    "title": "Spaces",
+    "picture": "screens/settings/pop/spaces.jpg"
+   },
+   {
+    "click": "Channels",
+    "kind": "status",
+    "title": "Channels off Undo",
+    "picture": "screens/settings/pop/channels-off-undo.jpg"
+   },
+   {
+    "click": "Chat in meetings",
+    "kind": "status",
+    "title": "Chat in meetings off Undo",
+    "picture": "screens/settings/pop/chat-in-meetings-off-undo.jpg"
+   },
+   {
+    "click": "Nearby messages",
+    "kind": "status",
+    "title": "Nearby messages off Undo",
+    "picture": "screens/settings/pop/nearby-messages-off-undo.jpg"
+   },
+   {
+    "click": "Direct messages",
+    "kind": "status",
+    "title": "Direct messages off Undo",
+    "picture": "screens/settings/pop/direct-messages-off-undo.jpg"
+   },
+   {
+    "click": "Slash commands",
+    "kind": "status",
+    "title": "Slash commands off Undo",
+    "picture": "screens/settings/pop/slash-commands-off-undo.jpg"
+   },
+   {
+    "click": "Edit and delete own messages",
+    "kind": "status",
+    "title": "Edit and delete own messages off Undo",
+    "picture": "screens/settings/pop/edit-and-delete-own-messages-off-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-dina-rules",
+  "board": "Settings",
+  "title": "Dina rules",
+  "url": "project/Settings.dc.html#dina-rules",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-dina-rules--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-dina-rules--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-dina-rules--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-dina-rules--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-dina-rules--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-dina-rules--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Skills",
+    "kind": "panel",
+    "title": "Skills",
+    "picture": "screens/settings/pop/skills.jpg"
+   },
+   {
+    "click": "Never",
+    "kind": "status",
+    "title": "Book rooms: Never Undo",
+    "picture": "screens/settings/pop/book-rooms-never-undo.jpg"
+   },
+   {
+    "click": "Never",
+    "kind": "status",
+    "title": "Post in channels: Never Undo",
+    "picture": "screens/settings/pop/post-in-channels-never-undo.jpg"
+   },
+   {
+    "click": "Off",
+    "kind": "status",
+    "title": "Summarise meetings: Off Undo",
+    "picture": "screens/settings/pop/summarise-meetings-off-undo.jpg"
+   },
+   {
+    "click": "Nobody",
+    "kind": "status",
+    "title": "See HR data: Nobody Undo",
+    "picture": "screens/settings/pop/see-hr-data-nobody-undo.jpg"
+   },
+   {
+    "click": "Looks good",
+    "kind": "status",
+    "title": "Dina rules set",
+    "picture": "screens/settings/pop/dina-rules-set.jpg"
+   },
+   {
+    "click": "Dina answers when @mentioned",
+    "kind": "status",
+    "title": "Dina answers when @mentioned off Undo",
+    "picture": "screens/settings/pop/dina-answers-when-mentioned-off-undo.jpg"
+   },
+   {
+    "click": "Workflows in chats",
+    "kind": "status",
+    "title": "Workflows in chats off Undo",
+    "picture": "screens/settings/pop/workflows-in-chats-off-undo.jpg"
+   },
+   {
+    "click": "Workflow Lab",
+    "kind": "status",
+    "title": "Workflow Lab off Undo",
+    "picture": "screens/settings/pop/workflow-lab-off-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-people",
+  "board": "Settings",
+  "title": "People",
+  "url": "project/Settings.dc.html#people",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-people--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-people--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-people--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-people--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-people--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-people--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Join with company email @thefive.space",
+    "kind": "status",
+    "title": "Join with company email off Undo",
+    "picture": "screens/settings/pop/join-with-company-email-off-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-teams",
+  "board": "Settings",
+  "title": "Teams",
+  "url": "project/Settings.dc.html#teams",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-teams--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-teams--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-teams--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-teams--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-teams--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-teams--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "settings-security",
+  "board": "Settings",
+  "title": "Security",
+  "url": "project/Settings.dc.html#security",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-security--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-security--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-security--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-security--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-security--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-security--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Export company data",
+    "kind": "status",
+    "title": "Export started \u00b7 we email the link",
+    "picture": "screens/settings/pop/export-started-we-email-the-link.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-connections",
+  "board": "Settings",
+  "title": "Connections",
+  "url": "project/Settings.dc.html#connections",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-connections--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-connections--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-connections--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-connections--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-connections--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-connections--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Board objects",
+    "kind": "panel",
+    "title": "Board objects",
+    "picture": "screens/settings/pop/board-objects.jpg"
+   },
+   {
+    "click": "Connect",
+    "kind": "status",
+    "title": "Google Calendar connected",
+    "picture": "screens/settings/pop/google-calendar-connected.jpg"
+   },
+   {
+    "click": "Disconnect",
+    "kind": "status",
+    "title": "GitHub disconnected Undo",
+    "picture": "screens/settings/pop/github-disconnected-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-billing",
+  "board": "Settings",
+  "title": "Billing overview",
+  "url": "project/Settings.dc.html#billing",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-billing--normal.jpg",
+    "screens/settings/settings-billing--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-billing--first-visit.jpg",
+    "screens/settings/settings-billing--first-visit--2.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-billing--after-hours.jpg",
+    "screens/settings/settings-billing--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-billing--night.jpg",
+    "screens/settings/settings-billing--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-billing--night-first-visit.jpg",
+    "screens/settings/settings-billing--night-first-visit--2.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-billing--night-after-hours.jpg",
+    "screens/settings/settings-billing--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Plans",
+    "kind": "panel",
+    "title": "Free",
+    "picture": "screens/settings/pop/free.jpg"
+   },
+   {
+    "click": "Usage",
+    "kind": "panel",
+    "title": "Usage",
+    "picture": "screens/settings/pop/usage.jpg"
+   },
+   {
+    "click": "Payments",
+    "kind": "panel",
+    "title": "Payments",
+    "picture": "screens/settings/pop/payments.jpg"
+   },
+   {
+    "click": "Workplace Office, chat and work Here",
+    "kind": "panel",
+    "title": "Overview",
+    "picture": "screens/settings/pop/overview.jpg"
+   },
+   {
+    "click": "Open",
+    "kind": "status",
+    "title": "We will tell you when Sales is ready",
+    "picture": "screens/settings/pop/we-will-tell-you-when-sales-is-ready.jpg"
+   },
+   {
+    "click": "Stop renewal",
+    "kind": "panel",
+    "title": "Billing access",
+    "picture": "screens/settings/pop/billing-access.jpg"
+   },
+   {
+    "click": "Receipt",
+    "kind": "panel",
+    "title": "Billing access",
+    "picture": "screens/settings/pop/billing-access.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-plans",
+  "board": "Settings",
+  "title": "Plans and Suite",
+  "url": "project/Settings.dc.html#plans",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-plans--normal.jpg",
+    "screens/settings/settings-plans--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-plans--first-visit.jpg",
+    "screens/settings/settings-plans--first-visit--2.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-plans--after-hours.jpg",
+    "screens/settings/settings-plans--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-plans--night.jpg",
+    "screens/settings/settings-plans--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-plans--night-first-visit.jpg",
+    "screens/settings/settings-plans--night-first-visit--2.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-plans--night-after-hours.jpg",
+    "screens/settings/settings-plans--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "HR",
+    "kind": "panel",
+    "title": "Compare plans",
+    "picture": "screens/settings/pop/compare-plans.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-usage",
+  "board": "Settings",
+  "title": "Usage",
+  "url": "project/Settings.dc.html#usage",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-usage--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-usage--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-usage--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-usage--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-usage--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-usage--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "settings-payments",
+  "board": "Settings",
+  "title": "Payments",
+  "url": "project/Settings.dc.html#payments",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-payments--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-payments--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-payments--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-payments--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-payments--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-payments--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "settings-me",
+  "board": "Settings",
+  "title": "Profile",
+  "url": "project/Settings.dc.html#me",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-me--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-me--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-me--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-me--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-me--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-me--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Camera & sound",
+    "kind": "panel",
+    "title": "Camera & sound",
+    "picture": "screens/settings/pop/camera-sound.jpg"
+   },
+   {
+    "click": "Notifications",
+    "kind": "panel",
+    "title": "My notifications",
+    "picture": "screens/settings/pop/my-notifications.jpg"
+   },
+   {
+    "click": "Calendar",
+    "kind": "panel",
+    "title": "Calendar & status",
+    "picture": "screens/settings/pop/calendar-status.jpg"
+   },
+   {
+    "click": "Desk",
+    "kind": "panel",
+    "title": "My desk",
+    "picture": "screens/settings/pop/my-desk.jpg"
+   },
+   {
+    "click": "Privacy",
+    "kind": "panel",
+    "title": "My privacy",
+    "picture": "screens/settings/pop/my-privacy.jpg"
+   },
+   {
+    "click": "Focus",
+    "kind": "status",
+    "title": "Status: Focus Undo",
+    "picture": "screens/settings/pop/status-focus-undo.jpg"
+   },
+   {
+    "click": "Save name",
+    "kind": "status",
+    "title": "Status: Away Undo",
+    "picture": "screens/settings/pop/status-away-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-me-camera",
+  "board": "Settings",
+  "title": "Camera and mic",
+  "url": "project/Settings.dc.html#me-camera",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-me-camera--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-me-camera--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-me-camera--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-me-camera--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-me-camera--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-me-camera--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Dina",
+    "kind": "panel",
+    "title": "Dina & me",
+    "picture": "screens/settings/pop/dina-me.jpg"
+   },
+   {
+    "click": "Logitech C920",
+    "kind": "status",
+    "title": "Camera: Logitech C920 Undo",
+    "picture": "screens/settings/pop/camera-logitech-c920-undo.jpg"
+   },
+   {
+    "click": "AirPods",
+    "kind": "status",
+    "title": "Microphone: AirPods Undo",
+    "picture": "screens/settings/pop/microphone-airpods-undo.jpg"
+   },
+   {
+    "click": "AirPods",
+    "kind": "status",
+    "title": "Speaker: AirPods Undo",
+    "picture": "screens/settings/pop/speaker-airpods-undo.jpg"
+   },
+   {
+    "click": "Test sound",
+    "kind": "status",
+    "title": "Playing a test sound",
+    "picture": "screens/settings/pop/playing-a-test-sound.jpg"
+   },
+   {
+    "click": "Mirror my video",
+    "kind": "status",
+    "title": "Mirror my video off Undo",
+    "picture": "screens/settings/pop/mirror-my-video-off-undo.jpg"
+   },
+   {
+    "click": "Hide self view",
+    "kind": "status",
+    "title": "Hide self view on Undo",
+    "picture": "screens/settings/pop/hide-self-view-on-undo.jpg"
+   },
+   {
+    "click": "Noise reduction",
+    "kind": "status",
+    "title": "Noise reduction off Undo",
+    "picture": "screens/settings/pop/noise-reduction-off-undo.jpg"
+   },
+   {
+    "click": "Echo removal",
+    "kind": "status",
+    "title": "Echo removal off Undo",
+    "picture": "screens/settings/pop/echo-removal-off-undo.jpg"
+   },
+   {
+    "click": "Auto volume",
+    "kind": "status",
+    "title": "Auto volume off Undo",
+    "picture": "screens/settings/pop/auto-volume-off-undo.jpg"
+   },
+   {
+    "click": "Join muted",
+    "kind": "status",
+    "title": "Join muted off Undo",
+    "picture": "screens/settings/pop/join-muted-off-undo.jpg"
+   },
+   {
+    "click": "Mute when I switch apps",
+    "kind": "status",
+    "title": "Mute when I switch apps off Undo",
+    "picture": "screens/settings/pop/mute-when-i-switch-apps-off-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-me-prefs",
+  "board": "Settings",
+  "title": "Preferences",
+  "url": "project/Settings.dc.html#me-prefs",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-me-prefs--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-me-prefs--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-me-prefs--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-me-prefs--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-me-prefs--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-me-prefs--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Night",
+    "kind": "status",
+    "title": "Theme: Night Undo",
+    "picture": "screens/settings/pop/theme-night-undo.jpg"
+   },
+   {
+    "click": "System",
+    "kind": "status",
+    "title": "Theme: System Undo",
+    "picture": "screens/settings/pop/theme-system-undo.jpg"
+   },
+   {
+    "click": "Reduce motion",
+    "kind": "status",
+    "title": "Reduce motion on Undo",
+    "picture": "screens/settings/pop/reduce-motion-on-undo.jpg"
+   },
+   {
+    "click": "Quality",
+    "kind": "status",
+    "title": "Performance: Quality Undo",
+    "picture": "screens/settings/pop/performance-quality-undo.jpg"
+   },
+   {
+    "click": "Efficient",
+    "kind": "status",
+    "title": "Performance: Efficient Undo",
+    "picture": "screens/settings/pop/performance-efficient-undo.jpg"
+   },
+   {
+    "click": "Skip the welcome screen",
+    "kind": "status",
+    "title": "Skip the welcome screen on Undo",
+    "picture": "screens/settings/pop/skip-the-welcome-screen-on-undo.jpg"
+   },
+   {
+    "click": "Slow",
+    "kind": "status",
+    "title": "Walking speed: Slow Undo",
+    "picture": "screens/settings/pop/walking-speed-slow-undo.jpg"
+   },
+   {
+    "click": "Close",
+    "kind": "status",
+    "title": "Conversation range: Close Undo",
+    "picture": "screens/settings/pop/conversation-range-close-undo.jpg"
+   },
+   {
+    "click": "Mini mode opens by itself",
+    "kind": "status",
+    "title": "Mini mode opens by itself off Undo",
+    "picture": "screens/settings/pop/mini-mode-opens-by-itself-off-undo.jpg"
+   },
+   {
+    "click": "Tips on new pages",
+    "kind": "status",
+    "title": "Tips off Undo",
+    "picture": "screens/settings/pop/tips-off-undo.jpg"
+   },
+   {
+    "click": "Seen in direct chats",
+    "kind": "status",
+    "title": "Seen in direct chats off Undo",
+    "picture": "screens/settings/pop/seen-in-direct-chats-off-undo.jpg"
+   },
+   {
+    "click": "Remember starred chats and folded sections",
+    "kind": "status",
+    "title": "Remember starred chats and folded sections off Undo",
+    "picture": "screens/settings/pop/remember-starred-chats-and-folded-sections-off-u.jpg"
+   },
+   {
+    "click": "Board",
+    "kind": "status",
+    "title": "Task view: Board Undo",
+    "picture": "screens/settings/pop/task-view-board-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-me-notif",
+  "board": "Settings",
+  "title": "Notifications",
+  "url": "project/Settings.dc.html#me-notif",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-me-notif--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-me-notif--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-me-notif--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-me-notif--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-me-notif--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-me-notif--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "None",
+    "kind": "status",
+    "title": "Nearby talk: None Undo",
+    "picture": "screens/settings/pop/nearby-talk-none-undo.jpg"
+   },
+   {
+    "click": "All",
+    "kind": "status",
+    "title": "Chat: All Undo",
+    "picture": "screens/settings/pop/chat-all-undo.jpg"
+   },
+   {
+    "click": "Nothing",
+    "kind": "status",
+    "title": "Chat: Nothing Undo",
+    "picture": "screens/settings/pop/chat-nothing-undo.jpg"
+   },
+   {
+    "click": "Mentions",
+    "kind": "status",
+    "title": "New chats start on: Mentions Undo",
+    "picture": "screens/settings/pop/new-chats-start-on-mentions-undo.jpg"
+   },
+   {
+    "click": "Quiet hours 8 pm to 8 am",
+    "kind": "status",
+    "title": "Quiet hours off Undo",
+    "picture": "screens/settings/pop/quiet-hours-off-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-me-cal",
+  "board": "Settings",
+  "title": "Calendar",
+  "url": "project/Settings.dc.html#me-cal",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-me-cal--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-me-cal--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-me-cal--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-me-cal--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-me-cal--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-me-cal--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Match my status to my calendar",
+    "kind": "status",
+    "title": "Match my status to my calendar off Undo",
+    "picture": "screens/settings/pop/match-my-status-to-my-calendar-off-undo.jpg"
+   },
+   {
+    "click": "Busy in outside calls Zoom, Meet and Teams",
+    "kind": "status",
+    "title": "Busy in outside calls off Undo",
+    "picture": "screens/settings/pop/busy-in-outside-calls-off-undo.jpg"
+   },
+   {
+    "click": "Stay at my desk",
+    "kind": "status",
+    "title": "When a meeting starts: Stay at my desk Undo",
+    "picture": "screens/settings/pop/when-a-meeting-starts-stay-at-my-desk-undo.jpg"
+   },
+   {
+    "click": "Lunch Sets Away",
+    "kind": "status",
+    "title": "Lunch off Undo",
+    "picture": "screens/settings/pop/lunch-off-undo.jpg"
+   },
+   {
+    "click": "Focus Sets Do not disturb",
+    "kind": "status",
+    "title": "Focus off Undo",
+    "picture": "screens/settings/pop/focus-off-undo.jpg"
+   },
+   {
+    "click": "Break Sets Away",
+    "kind": "status",
+    "title": "Break on Undo",
+    "picture": "screens/settings/pop/break-on-undo.jpg"
+   },
+   {
+    "click": "Vacation Sets Out",
+    "kind": "status",
+    "title": "Vacation off Undo",
+    "picture": "screens/settings/pop/vacation-off-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-me-desk",
+  "board": "Settings",
+  "title": "Desk",
+  "url": "project/Settings.dc.html#me-desk",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-me-desk--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-me-desk--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-me-desk--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-me-desk--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-me-desk--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-me-desk--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "settings-me-privacy",
+  "board": "Settings",
+  "title": "Privacy",
+  "url": "project/Settings.dc.html#me-privacy",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-me-privacy--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-me-privacy--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-me-privacy--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-me-privacy--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-me-privacy--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-me-privacy--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "settings-me-dina",
+  "board": "Settings",
+  "title": "My Dina",
+  "url": "project/Settings.dc.html#me-dina",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-me-dina--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-me-dina--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-me-dina--after-hours.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-me-dina--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-me-dina--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-me-dina--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "settings-as-admin",
+  "board": "Settings",
+  "title": "As Admin",
+  "url": "project/Settings.dc.html#as-admin",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-as-admin--normal.jpg",
+    "screens/settings/settings-as-admin--normal--2.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-as-admin--night.jpg",
+    "screens/settings/settings-as-admin--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "settings-as-lead",
+  "board": "Settings",
+  "title": "As Team lead",
+  "url": "project/Settings.dc.html#as-lead",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-as-lead--normal.jpg",
+    "screens/settings/settings-as-lead--normal--2.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-as-lead--night.jpg",
+    "screens/settings/settings-as-lead--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "settings-as-member",
+  "board": "Settings",
+  "title": "As Member",
+  "url": "project/Settings.dc.html#as-member",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-as-member--normal.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-as-member--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "employee-permissions",
+  "board": "Employee",
+  "title": "Permissions",
+  "url": "project/Employee.dc.html#permissions",
+  "pictures": {
+   "normal": [
+    "screens/employee/employee-permissions--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/employee/employee-permissions--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/employee/employee-permissions--after-hours.jpg"
+   ],
+   "night": [
+    "screens/employee/employee-permissions--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/employee/employee-permissions--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/employee/employee-permissions--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Time off",
+    "kind": "panel",
+    "title": "Time off",
+    "picture": "screens/employee/pop/time-off.jpg"
+   },
+   {
+    "click": "Pay",
+    "kind": "panel",
+    "title": "Payslips",
+    "picture": "screens/employee/pop/payslips.jpg"
+   },
+   {
+    "click": "My data",
+    "kind": "panel",
+    "title": "Download my data",
+    "picture": "screens/employee/pop/download-my-data.jpg"
+   },
+   {
+    "click": "Not now",
+    "kind": "status",
+    "title": "Camera set to Not now Undo",
+    "picture": "screens/employee/pop/camera-set-to-not-now-undo.jpg"
+   },
+   {
+    "click": "Not now",
+    "kind": "status",
+    "title": "Notifications set to Not now Undo",
+    "picture": "screens/employee/pop/notifications-set-to-not-now-undo.jpg"
+   },
+   {
+    "click": "Allow",
+    "kind": "status",
+    "title": "Show my app allowed",
+    "picture": "screens/employee/pop/show-my-app-allowed.jpg"
+   }
+  ]
+ },
+ {
+  "id": "employee-who-sees",
+  "board": "Employee",
+  "title": "Who sees what",
+  "url": "project/Employee.dc.html#who-sees",
+  "pictures": {
+   "normal": [
+    "screens/employee/employee-who-sees--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/employee/employee-who-sees--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/employee/employee-who-sees--after-hours.jpg"
+   ],
+   "night": [
+    "screens/employee/employee-who-sees--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/employee/employee-who-sees--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/employee/employee-who-sees--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Attendance",
+    "kind": "panel",
+    "title": "This week",
+    "picture": "screens/employee/pop/this-week.jpg"
+   },
+   {
+    "click": "Requests",
+    "kind": "panel",
+    "title": "Requests",
+    "picture": "screens/employee/pop/requests.jpg"
+   },
+   {
+    "click": "Not now",
+    "kind": "status",
+    "title": "Microphone set to Not now Undo",
+    "picture": "screens/employee/pop/microphone-set-to-not-now-undo.jpg"
+   },
+   {
+    "click": "Allow",
+    "kind": "status",
+    "title": "Calendar allowed",
+    "picture": "screens/employee/pop/calendar-allowed.jpg"
+   },
+   {
+    "click": "Everyone",
+    "kind": "status",
+    "title": "Where I am: Everyone Undo",
+    "picture": "screens/employee/pop/where-i-am-everyone-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "employee-access",
+  "board": "Employee",
+  "title": "My access",
+  "url": "project/Employee.dc.html#access",
+  "pictures": {
+   "normal": [
+    "screens/employee/employee-access--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/employee/employee-access--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/employee/employee-access--after-hours.jpg"
+   ],
+   "night": [
+    "screens/employee/employee-access--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/employee/employee-access--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/employee/employee-access--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Permissions",
+    "kind": "panel",
+    "title": "Camera",
+    "picture": "screens/employee/pop/camera.jpg"
+   }
+  ]
+ },
+ {
+  "id": "employee-data",
+  "board": "Employee",
+  "title": "My data",
+  "url": "project/Employee.dc.html#data",
+  "pictures": {
+   "normal": [
+    "screens/employee/employee-data--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/employee/employee-data--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/employee/employee-data--after-hours.jpg"
+   ],
+   "night": [
+    "screens/employee/employee-data--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/employee/employee-data--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/employee/employee-data--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Delete Sprint planning",
+    "kind": "status",
+    "title": "Note deleted Undo",
+    "picture": "screens/employee/pop/note-deleted-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "auth-signin",
+  "board": "Auth",
+  "title": "Sign in",
+  "url": "project/Auth.dc.html#signin",
+  "pictures": {
+   "normal": [
+    "screens/auth/auth-signin--normal.jpg"
+   ],
+   "night": [
+    "screens/auth/auth-signin--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "auth-signup",
+  "board": "Auth",
+  "title": "Sign up",
+  "url": "project/Auth.dc.html#signup",
+  "pictures": {
+   "normal": [
+    "screens/auth/auth-signup--normal.jpg"
+   ],
+   "night": [
+    "screens/auth/auth-signup--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "auth-code",
+  "board": "Auth",
+  "title": "Verify email",
+  "url": "project/Auth.dc.html#code",
+  "pictures": {
+   "normal": [
+    "screens/auth/auth-code--normal.jpg"
+   ],
+   "night": [
+    "screens/auth/auth-code--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "auth-google",
+  "board": "Auth",
+  "title": "Google",
+  "url": "project/Auth.dc.html#google",
+  "pictures": {
+   "normal": [
+    "screens/auth/auth-google--normal.jpg"
+   ],
+   "night": [
+    "screens/auth/auth-google--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "auth-sso",
+  "board": "Auth",
+  "title": "Company SSO",
+  "url": "project/Auth.dc.html#sso",
+  "pictures": {
+   "normal": [
+    "screens/auth/auth-sso--normal.jpg"
+   ],
+   "night": [
+    "screens/auth/auth-sso--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "auth-forgot",
+  "board": "Auth",
+  "title": "Forgot password",
+  "url": "project/Auth.dc.html#forgot",
+  "pictures": {
+   "normal": [
+    "screens/auth/auth-forgot--normal.jpg"
+   ],
+   "night": [
+    "screens/auth/auth-forgot--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "auth-sent",
+  "board": "Auth",
+  "title": "Check your inbox",
+  "url": "project/Auth.dc.html#sent",
+  "pictures": {
+   "normal": [
+    "screens/auth/auth-sent--normal.jpg"
+   ],
+   "night": [
+    "screens/auth/auth-sent--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "auth-reset",
+  "board": "Auth",
+  "title": "New password",
+  "url": "project/Auth.dc.html#reset",
+  "pictures": {
+   "normal": [
+    "screens/auth/auth-reset--normal.jpg"
+   ],
+   "night": [
+    "screens/auth/auth-reset--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "auth-invite",
+  "board": "Auth",
+  "title": "Invite",
+  "url": "project/Auth.dc.html#invite",
+  "pictures": {
+   "normal": [
+    "screens/auth/auth-invite--normal.jpg"
+   ],
+   "night": [
+    "screens/auth/auth-invite--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "auth-invite-expired",
+  "board": "Auth",
+  "title": "Invite expired",
+  "url": "project/Auth.dc.html#invite-expired",
+  "pictures": {
+   "normal": [
+    "screens/auth/auth-invite-expired--normal.jpg"
+   ],
+   "night": [
+    "screens/auth/auth-invite-expired--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "onboarding-employee-nocam",
+  "board": "Onboarding",
+  "title": "Camera blocked",
+  "url": "project/Onboarding.dc.html#employee-nocam",
+  "pictures": {
+   "normal": [
+    "screens/onboarding/onboarding-employee-nocam--normal.jpg"
+   ],
+   "night": [
+    "screens/onboarding/onboarding-employee-nocam--night.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "\u2713 You Done",
+    "kind": "panel",
+    "title": "Your name and look",
+    "picture": "screens/onboarding/pop/your-name-and-look.jpg"
+   },
+   {
+    "click": "Continue",
+    "kind": "panel",
+    "title": "Claim a desk",
+    "picture": "screens/onboarding/pop/claim-a-desk.jpg"
+   }
+  ]
+ },
+ {
+  "id": "home-offline",
+  "board": "Home",
+  "title": "Offline",
+  "url": "project/Home.dc.html#offline",
+  "pictures": {
+   "normal": [
+    "screens/home/home-offline--normal.jpg",
+    "screens/home/home-offline--normal--2.jpg"
+   ],
+   "night": [
+    "screens/home/home-offline--night.jpg",
+    "screens/home/home-offline--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "work-as-karim",
+  "board": "Work",
+  "title": "Karim \u00b7 owner",
+  "url": "project/Work.dc.html#as-karim",
+  "pictures": {
+   "normal": [
+    "screens/work/work-as-karim--normal.jpg"
+   ],
+   "night": [
+    "screens/work/work-as-karim--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "work-as-yousef",
+  "board": "Work",
+  "title": "Yousef \u00b7 office manager",
+  "url": "project/Work.dc.html#as-yousef",
+  "pictures": {
+   "normal": [
+    "screens/work/work-as-yousef--normal.jpg"
+   ],
+   "night": [
+    "screens/work/work-as-yousef--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "work-as-maya",
+  "board": "Work",
+  "title": "Maya \u00b7 admin",
+  "url": "project/Work.dc.html#as-maya",
+  "pictures": {
+   "normal": [
+    "screens/work/work-as-maya--normal.jpg"
+   ],
+   "night": [
+    "screens/work/work-as-maya--night.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Late 1 You",
+    "kind": "panel",
+    "title": "Tasks",
+    "picture": "screens/work/pop/tasks.jpg"
+   }
+  ]
+ },
+ {
+  "id": "work-maya-back",
+  "board": "Work",
+  "title": "Maya \u00b7 back from leave",
+  "url": "project/Work.dc.html#maya-back",
+  "pictures": {
+   "normal": [
+    "screens/work/work-maya-back--normal.jpg"
+   ],
+   "night": [
+    "screens/work/work-maya-back--night.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Take back",
+    "kind": "status",
+    "title": "Taken back \u00b7 Collect market pay data Undo",
+    "picture": "screens/work/pop/taken-back-collect-market-pay-data-undo.jpg"
+   },
+   {
+    "click": "Open",
+    "kind": "panel",
+    "title": "Brief the new office admin",
+    "picture": "screens/work/pop/brief-the-new-office-admin.jpg"
+   },
+   {
+    "click": "Read",
+    "kind": "panel",
+    "title": "Plan 4 Now",
+    "picture": "screens/work/pop/plan-4-now.jpg"
+   }
+  ]
+ },
+ {
+  "id": "home-new-company",
+  "board": "Home",
+  "title": "New company",
+  "url": "project/Home.dc.html#new-company",
+  "pictures": {
+   "normal": [
+    "screens/home/home-new-company--normal.jpg",
+    "screens/home/home-new-company--normal--2.jpg"
+   ],
+   "night": [
+    "screens/home/home-new-company--night.jpg",
+    "screens/home/home-new-company--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "home-after-hours",
+  "board": "Home",
+  "title": "After hours",
+  "url": "project/Home.dc.html#after-hours",
+  "pictures": {
+   "normal": [
+    "screens/home/home-after-hours--normal.jpg",
+    "screens/home/home-after-hours--normal--2.jpg"
+   ],
+   "night": [
+    "screens/home/home-after-hours--night.jpg",
+    "screens/home/home-after-hours--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "work-reset-data",
+  "board": "Work",
+  "title": "Reset test data",
+  "url": "project/Work.dc.html#reset-data",
+  "pictures": {
+   "normal": [
+    "screens/work/work-reset-data--normal.jpg"
+   ],
+   "night": [
+    "screens/work/work-reset-data--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "onboarding-from-hr",
+  "board": "Onboarding",
+  "title": "Open Workplace from HR",
+  "url": "project/Onboarding.dc.html#from-hr",
+  "pictures": {
+   "normal": [
+    "screens/onboarding/onboarding-from-hr--normal.jpg"
+   ],
+   "night": [
+    "screens/onboarding/onboarding-from-hr--night.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Start setup",
+    "kind": "status",
+    "title": "Reading 26 people from HR 5 teams and their leads Work week ",
+    "picture": "screens/onboarding/pop/reading-26-people-from-hr-5-teams-and-their-lead.jpg"
+   }
+  ]
+ },
+ {
+  "id": "onboarding-from-hr-empty",
+  "board": "Onboarding",
+  "title": "Open Workplace, empty HR",
+  "url": "project/Onboarding.dc.html#from-hr-empty",
+  "pictures": {
+   "normal": [
+    "screens/onboarding/onboarding-from-hr-empty--normal.jpg"
+   ],
+   "night": [
+    "screens/onboarding/onboarding-from-hr-empty--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "onboarding-from-hr-existing",
+  "board": "Onboarding",
+  "title": "Open Workplace, people already in it",
+  "url": "project/Onboarding.dc.html#from-hr-existing",
+  "pictures": {
+   "normal": [
+    "screens/onboarding/onboarding-from-hr-existing--normal.jpg"
+   ],
+   "night": [
+    "screens/onboarding/onboarding-from-hr-existing--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "teams-hr-hire",
+  "board": "Teams",
+  "title": "New hire",
+  "url": "project/Teams.dc.html#hr-hire",
+  "pictures": {
+   "normal": [
+    "screens/teams/teams-hr-hire--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/teams/teams-hr-hire--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/teams/teams-hr-hire--after-hours.jpg"
+   ],
+   "night": [
+    "screens/teams/teams-hr-hire--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/teams/teams-hr-hire--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/teams/teams-hr-hire--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "New team",
+    "kind": "panel",
+    "title": "New team",
+    "picture": "screens/teams/pop/new-team.jpg"
+   },
+   {
+    "click": "Engineering, 9 people, led by Nour Sami",
+    "kind": "panel",
+    "title": "Engineering",
+    "picture": "screens/teams/pop/engineering.jpg"
+   },
+   {
+    "click": "Add to Design",
+    "kind": "status",
+    "title": "Farida joined Design Undo",
+    "picture": "screens/teams/pop/farida-joined-design-undo.jpg"
+   },
+   {
+    "click": "Make Laila Mourad the lead",
+    "kind": "status",
+    "title": "Laila leads Design Undo",
+    "picture": "screens/teams/pop/laila-leads-design-undo.jpg"
+   },
+   {
+    "click": "Take Laila Mourad off Design",
+    "kind": "status",
+    "title": "Laila left Design Undo",
+    "picture": "screens/teams/pop/laila-left-design-undo.jpg"
+   },
+   {
+    "click": "Add people",
+    "kind": "panel",
+    "title": "Add to Design",
+    "picture": "screens/teams/pop/add-to-design.jpg"
+   }
+  ]
+ },
+ {
+  "id": "employee-time-off",
+  "board": "Employee",
+  "title": "My time off",
+  "url": "project/Employee.dc.html#time-off",
+  "pictures": {
+   "normal": [
+    "screens/employee/employee-time-off--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/employee/employee-time-off--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/employee/employee-time-off--after-hours.jpg"
+   ],
+   "night": [
+    "screens/employee/employee-time-off--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/employee/employee-time-off--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/employee/employee-time-off--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Approve",
+    "kind": "status",
+    "title": "Approved \u00b7 HR gets it next Undo",
+    "picture": "screens/employee/pop/approved-hr-gets-it-next-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "employee-attendance",
+  "board": "Employee",
+  "title": "My attendance",
+  "url": "project/Employee.dc.html#attendance",
+  "pictures": {
+   "normal": [
+    "screens/employee/employee-attendance--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/employee/employee-attendance--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/employee/employee-attendance--after-hours.jpg"
+   ],
+   "night": [
+    "screens/employee/employee-attendance--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/employee/employee-attendance--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/employee/employee-attendance--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "End my day \u00b7 in 9:02",
+    "kind": "status",
+    "title": "Asked HR to fix Thu 19 Undo",
+    "picture": "screens/employee/pop/asked-hr-to-fix-thu-19-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "employee-pay",
+  "board": "Employee",
+  "title": "My pay",
+  "url": "project/Employee.dc.html#pay",
+  "pictures": {
+   "normal": [
+    "screens/employee/employee-pay--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/employee/employee-pay--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/employee/employee-pay--after-hours.jpg"
+   ],
+   "night": [
+    "screens/employee/employee-pay--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/employee/employee-pay--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/employee/employee-pay--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "main-hr-leave",
+  "board": "Main",
+  "title": "Out from HR",
+  "url": "project/Main.dc.html#hr-leave",
+  "pictures": {
+   "normal": [
+    "screens/main/main-hr-leave--normal.jpg",
+    "screens/main/main-hr-leave--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-hr-leave--first-visit.jpg",
+    "screens/main/main-hr-leave--first-visit--2.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-hr-leave--after-hours.jpg",
+    "screens/main/main-hr-leave--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/main/main-hr-leave--night.jpg",
+    "screens/main/main-hr-leave--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-hr-leave--night-first-visit.jpg",
+    "screens/main/main-hr-leave--night-first-visit--2.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-hr-leave--night-after-hours.jpg",
+    "screens/main/main-hr-leave--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "teams-hr-move",
+  "board": "Teams",
+  "title": "Team move",
+  "url": "project/Teams.dc.html#hr-move",
+  "pictures": {
+   "normal": [
+    "screens/teams/teams-hr-move--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/teams/teams-hr-move--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/teams/teams-hr-move--after-hours.jpg"
+   ],
+   "night": [
+    "screens/teams/teams-hr-move--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/teams/teams-hr-move--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/teams/teams-hr-move--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Make Lina Youssef the lead",
+    "kind": "status",
+    "title": "Lina leads Design Undo",
+    "picture": "screens/teams/pop/lina-leads-design-undo.jpg"
+   },
+   {
+    "click": "Take Dalia Kamel off Design",
+    "kind": "status",
+    "title": "Dalia left Design Undo",
+    "picture": "screens/teams/pop/dalia-left-design-undo.jpg"
+   },
+   {
+    "click": "Make Hesham Nour the lead",
+    "kind": "status",
+    "title": "Hesham leads Design Undo",
+    "picture": "screens/teams/pop/hesham-leads-design-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "teams-hr-leaver",
+  "board": "Teams",
+  "title": "Someone leaves",
+  "url": "project/Teams.dc.html#hr-leaver",
+  "pictures": {
+   "normal": [
+    "screens/teams/teams-hr-leaver--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/teams/teams-hr-leaver--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/teams/teams-hr-leaver--after-hours.jpg"
+   ],
+   "night": [
+    "screens/teams/teams-hr-leaver--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/teams/teams-hr-leaver--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/teams/teams-hr-leaver--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "settings-hr-data",
+  "board": "Settings",
+  "title": "What HR shares",
+  "url": "project/Settings.dc.html#hr-data",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-hr-data--normal.jpg",
+    "screens/settings/settings-hr-data--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-hr-data--first-visit.jpg",
+    "screens/settings/settings-hr-data--first-visit--2.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-hr-data--after-hours.jpg",
+    "screens/settings/settings-hr-data--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-hr-data--night.jpg",
+    "screens/settings/settings-hr-data--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-hr-data--night-first-visit.jpg",
+    "screens/settings/settings-hr-data--night-first-visit--2.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-hr-data--night-after-hours.jpg",
+    "screens/settings/settings-hr-data--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Teams",
+    "kind": "panel",
+    "title": "The Five HR",
+    "picture": "screens/settings/pop/the-five-hr.jpg"
+   },
+   {
+    "click": "Teams",
+    "kind": "panel",
+    "title": "The Five HR",
+    "picture": "screens/settings/pop/the-five-hr.jpg"
+   },
+   {
+    "click": "Try Complete free",
+    "kind": "panel",
+    "title": "The Five HR",
+    "picture": "screens/settings/pop/the-five-hr.jpg"
+   },
+   {
+    "click": "New joiners join their channels",
+    "kind": "panel",
+    "title": "The Five HR",
+    "picture": "screens/settings/pop/the-five-hr.jpg"
+   }
+  ]
+ },
+ {
+  "id": "home-hr-reset",
+  "board": "Home",
+  "title": "Reset HR changes",
+  "url": "project/Home.dc.html#hr-reset",
+  "pictures": {
+   "normal": [
+    "screens/home/home-hr-reset--normal.jpg",
+    "screens/home/home-hr-reset--normal--2.jpg"
+   ],
+   "night": [
+    "screens/home/home-hr-reset--night.jpg",
+    "screens/home/home-hr-reset--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "dina-main",
+  "board": "Dina",
+  "title": "Ask Dina",
+  "url": "project/Dina.dc.html",
+  "pictures": {
+   "normal": [
+    "screens/dina/dina-main--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/dina/dina-main--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/dina/dina-main--after-hours.jpg"
+   ],
+   "night": [
+    "screens/dina/dina-main--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/dina/dina-main--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/dina/dina-main--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Hide",
+    "kind": "status",
+    "title": "Hidden \u00b7 find it in Settings Undo",
+    "picture": "screens/dina/pop/hidden-find-it-in-settings-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "dina-search",
+  "board": "Dina",
+  "title": "Ask from search",
+  "url": "project/Dina.dc.html#search",
+  "pictures": {
+   "normal": [
+    "screens/dina/dina-search--normal.jpg",
+    "screens/dina/dina-search--normal--2.jpg",
+    "screens/dina/dina-search--normal--3.jpg",
+    "screens/dina/dina-search--normal--4.jpg",
+    "screens/dina/dina-search--normal--5.jpg"
+   ],
+   "first-visit": [
+    "screens/dina/dina-search--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/dina/dina-search--after-hours.jpg",
+    "screens/dina/dina-search--after-hours--2.jpg",
+    "screens/dina/dina-search--after-hours--3.jpg",
+    "screens/dina/dina-search--after-hours--4.jpg",
+    "screens/dina/dina-search--after-hours--5.jpg"
+   ],
+   "night": [
+    "screens/dina/dina-search--night.jpg",
+    "screens/dina/dina-search--night--2.jpg",
+    "screens/dina/dina-search--night--3.jpg",
+    "screens/dina/dina-search--night--4.jpg",
+    "screens/dina/dina-search--night--5.jpg"
+   ],
+   "night-first-visit": [
+    "screens/dina/dina-search--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/dina/dina-search--night-after-hours.jpg",
+    "screens/dina/dina-search--night-after-hours--2.jpg",
+    "screens/dina/dina-search--night-after-hours--3.jpg",
+    "screens/dina/dina-search--night-after-hours--4.jpg",
+    "screens/dina/dina-search--night-after-hours--5.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Overview",
+    "kind": "panel",
+    "title": "Working on",
+    "picture": "screens/dina/pop/working-on.jpg"
+   },
+   {
+    "click": "Attach",
+    "kind": "dialog",
+    "title": "Attach",
+    "picture": "screens/dina/pop/attach.jpg"
+   }
+  ]
+ },
+ {
+  "id": "dina-overview",
+  "board": "Dina",
+  "title": "Overview",
+  "url": "project/Dina.dc.html#overview",
+  "pictures": {
+   "normal": [
+    "screens/dina/dina-overview--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/dina/dina-overview--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/dina/dina-overview--after-hours.jpg"
+   ],
+   "night": [
+    "screens/dina/dina-overview--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/dina/dina-overview--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/dina/dina-overview--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Pause",
+    "kind": "status",
+    "title": "Paused \u00b7 Writing the weekly sync notes",
+    "picture": "screens/dina/pop/paused-writing-the-weekly-sync-notes.jpg"
+   }
+  ]
+ },
+ {
+  "id": "settings-five",
+  "board": "Settings",
+  "title": "The Five",
+  "url": "project/Settings.dc.html#five",
+  "pictures": {
+   "normal": [
+    "screens/settings/settings-five--normal.jpg",
+    "screens/settings/settings-five--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/settings/settings-five--first-visit.jpg",
+    "screens/settings/settings-five--first-visit--2.jpg"
+   ],
+   "after-hours": [
+    "screens/settings/settings-five--after-hours.jpg",
+    "screens/settings/settings-five--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/settings/settings-five--night.jpg",
+    "screens/settings/settings-five--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/settings/settings-five--night-first-visit.jpg",
+    "screens/settings/settings-five--night-first-visit--2.jpg"
+   ],
+   "night-after-hours": [
+    "screens/settings/settings-five--night-after-hours.jpg",
+    "screens/settings/settings-five--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "People and teams sync",
+    "kind": "status",
+    "title": "People and teams sync off Undo",
+    "picture": "screens/settings/pop/people-and-teams-sync-off-undo.jpg"
+   },
+   {
+    "click": "Leave shows as Out",
+    "kind": "status",
+    "title": "Leave shows as Out off Undo",
+    "picture": "screens/settings/pop/leave-shows-as-out-off-undo.jpg"
+   },
+   {
+    "click": "Sync now",
+    "kind": "status",
+    "title": "Synced \u00b7 nothing new from HR",
+    "picture": "screens/settings/pop/synced-nothing-new-from-hr.jpg"
+   }
+  ]
+ },
+ {
+  "id": "onboarding-owner",
+  "board": "Onboarding",
+  "title": "Onboarding \u00b7 owner",
+  "url": "project/Onboarding.dc.html#owner",
+  "pictures": {
+   "normal": [
+    "screens/onboarding/onboarding-owner--normal.jpg"
+   ],
+   "night": [
+    "screens/onboarding/onboarding-owner--night.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Continue",
+    "kind": "panel",
+    "title": "Invite your team",
+    "picture": "screens/onboarding/pop/invite-your-team.jpg"
+   }
+  ]
+ },
+ {
+  "id": "onboarding-employee",
+  "board": "Onboarding",
+  "title": "Onboarding \u00b7 employee",
+  "url": "project/Onboarding.dc.html#employee",
+  "pictures": {
+   "normal": [
+    "screens/onboarding/onboarding-employee--normal.jpg"
+   ],
+   "night": [
+    "screens/onboarding/onboarding-employee--night.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "mini-call",
+  "board": "Mini",
+  "title": "Mini \u00b7 in a call",
+  "url": "project/Mini.dc.html#call",
+  "pictures": {
+   "normal": [
+    "screens/mini/mini-call--normal.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "mini-desk",
+  "board": "Mini",
+  "title": "Mini \u00b7 at your desk",
+  "url": "project/Mini.dc.html#desk",
+  "pictures": {
+   "normal": [
+    "screens/mini/mini-desk--normal.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "language-main",
+  "board": "Language",
+  "title": "Design language",
+  "url": "project/Language.dc.html",
+  "pictures": {
+   "normal": [
+    "screens/language/language-main--normal.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "agents-office",
+  "board": "Agents",
+  "title": "Agents \u00b7 Office",
+  "url": "project/Agents.dc.html#office",
+  "pictures": {
+   "normal": [
+    "screens/agents/agents-office--normal.jpg",
+    "screens/agents/agents-office--normal--2.jpg",
+    "screens/agents/agents-office--normal--3.jpg"
+   ],
+   "first-visit": [
+    "screens/agents/agents-office--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/agents/agents-office--after-hours.jpg",
+    "screens/agents/agents-office--after-hours--2.jpg",
+    "screens/agents/agents-office--after-hours--3.jpg"
+   ],
+   "busy-day": [
+    "screens/agents/agents-office--busy-day.jpg",
+    "screens/agents/agents-office--busy-day--2.jpg",
+    "screens/agents/agents-office--busy-day--3.jpg",
+    "screens/agents/agents-office--busy-day--4.jpg",
+    "screens/agents/agents-office--busy-day--5.jpg"
+   ],
+   "night": [
+    "screens/agents/agents-office--night.jpg",
+    "screens/agents/agents-office--night--2.jpg",
+    "screens/agents/agents-office--night--3.jpg"
+   ],
+   "night-first-visit": [
+    "screens/agents/agents-office--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/agents/agents-office--night-after-hours.jpg",
+    "screens/agents/agents-office--night-after-hours--2.jpg",
+    "screens/agents/agents-office--night-after-hours--3.jpg"
+   ],
+   "night-busy-day": [
+    "screens/agents/agents-office--night-busy-day.jpg",
+    "screens/agents/agents-office--night-busy-day--2.jpg",
+    "screens/agents/agents-office--night-busy-day--3.jpg",
+    "screens/agents/agents-office--night-busy-day--4.jpg",
+    "screens/agents/agents-office--night-busy-day--5.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Files",
+    "kind": "panel",
+    "title": "Files 5 files",
+    "picture": "screens/agents/pop/files-5-files.jpg"
+   },
+   {
+    "click": "Team",
+    "kind": "panel",
+    "title": "Skills 6",
+    "picture": "screens/agents/pop/skills-6.jpg"
+   },
+   {
+    "click": "Agent room",
+    "kind": "panel",
+    "title": "In the room",
+    "picture": "screens/agents/pop/in-the-room.jpg"
+   },
+   {
+    "click": "I hand out",
+    "kind": "status",
+    "title": "You hand out the work now",
+    "picture": "screens/agents/pop/you-hand-out-the-work-now.jpg"
+   },
+   {
+    "click": "Add a desk",
+    "kind": "status",
+    "title": "Desk 7 added Undo",
+    "picture": "screens/agents/pop/desk-7-added-undo.jpg"
+   },
+   {
+    "click": "Flow",
+    "kind": "panel",
+    "title": "Needs you",
+    "picture": "screens/agents/pop/needs-you.jpg"
+   },
+   {
+    "click": "Approve",
+    "kind": "panel",
+    "title": "Compare 3 rival pricing pages",
+    "picture": "screens/agents/pop/compare-3-rival-pricing-pages.jpg"
+   },
+   {
+    "click": "0 1 2 3 4 5 6 7 8 9 Up next",
+    "kind": "panel",
+    "title": "Needs you",
+    "picture": "screens/agents/pop/needs-you.jpg"
+   },
+   {
+    "click": "0 1 2 3 4 5 6 7 8 9 Done today",
+    "kind": "panel",
+    "title": "Working now",
+    "picture": "screens/agents/pop/working-now.jpg"
+   },
+   {
+    "click": "Check",
+    "kind": "panel",
+    "title": "Needs you",
+    "picture": "screens/agents/pop/needs-you.jpg"
+   },
+   {
+    "click": "Fix",
+    "kind": "panel",
+    "title": "Needs you",
+    "picture": "screens/agents/pop/needs-you.jpg"
+   },
+   {
+    "click": "Approve",
+    "kind": "status",
+    "title": "Approved \u00b7 +30 XP for Nova Undo",
+    "picture": "screens/agents/pop/approved-30-xp-for-nova-undo.jpg"
+   },
+   {
+    "click": "Ask for changes",
+    "kind": "panel",
+    "title": "Needs you",
+    "picture": "screens/agents/pop/needs-you.jpg"
+   },
+   {
+    "click": "Let it draft",
+    "kind": "panel",
+    "title": "Needs you",
+    "picture": "screens/agents/pop/needs-you.jpg"
+   },
+   {
+    "click": "Take it back",
+    "kind": "panel",
+    "title": "Needs you",
+    "picture": "screens/agents/pop/needs-you.jpg"
+   },
+   {
+    "click": "Run it in the cloud",
+    "kind": "panel",
+    "title": "Needs you",
+    "picture": "screens/agents/pop/needs-you.jpg"
+   },
+   {
+    "click": "Take it back",
+    "kind": "panel",
+    "title": "Working now",
+    "picture": "screens/agents/pop/working-now.jpg"
+   },
+   {
+    "click": "Hand to Dina",
+    "kind": "status",
+    "title": "Paused \u00b7 Onboarding checklist wording Undo",
+    "picture": "screens/agents/pop/paused-onboarding-checklist-wording-undo.jpg"
+   },
+   {
+    "click": "Run again",
+    "kind": "panel",
+    "title": "Working now",
+    "picture": "screens/agents/pop/working-now.jpg"
+   },
+   {
+    "click": "Tasks",
+    "kind": "panel",
+    "title": "Queued",
+    "picture": "screens/agents/pop/queued.jpg"
+   }
+  ]
+ },
+ {
+  "id": "agents-office-people",
+  "board": "Agents",
+  "title": "Agents \u00b7 Today \u00b7 People view",
+  "url": "project/Agents.dc.html#office",
+  "view": "People",
+  "pictures": {
+   "normal": [
+    "screens/agents/agents-office-people--normal.jpg",
+    "screens/agents/agents-office-people--normal--2.jpg"
+   ],
+   "after-hours": [
+    "screens/agents/agents-office-people--after-hours.jpg",
+    "screens/agents/agents-office-people--after-hours--2.jpg"
+   ],
+   "busy-day": [
+    "screens/agents/agents-office-people--busy-day.jpg",
+    "screens/agents/agents-office-people--busy-day--2.jpg",
+    "screens/agents/agents-office-people--busy-day--3.jpg"
+   ],
+   "night": [
+    "screens/agents/agents-office-people--night.jpg",
+    "screens/agents/agents-office-people--night--2.jpg"
+   ],
+   "night-after-hours": [
+    "screens/agents/agents-office-people--night-after-hours.jpg",
+    "screens/agents/agents-office-people--night-after-hours--2.jpg"
+   ],
+   "night-busy-day": [
+    "screens/agents/agents-office-people--night-busy-day.jpg",
+    "screens/agents/agents-office-people--night-busy-day--2.jpg",
+    "screens/agents/agents-office-people--night-busy-day--3.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "agents-office-timeline",
+  "board": "Agents",
+  "title": "Agents \u00b7 Today \u00b7 Timeline view",
+  "url": "project/Agents.dc.html#office",
+  "view": "Timeline",
+  "pictures": {
+   "normal": [
+    "screens/agents/agents-office-timeline--normal.jpg",
+    "screens/agents/agents-office-timeline--normal--2.jpg",
+    "screens/agents/agents-office-timeline--normal--3.jpg"
+   ],
+   "after-hours": [
+    "screens/agents/agents-office-timeline--after-hours.jpg",
+    "screens/agents/agents-office-timeline--after-hours--2.jpg",
+    "screens/agents/agents-office-timeline--after-hours--3.jpg"
+   ],
+   "busy-day": [
+    "screens/agents/agents-office-timeline--busy-day.jpg",
+    "screens/agents/agents-office-timeline--busy-day--2.jpg",
+    "screens/agents/agents-office-timeline--busy-day--3.jpg",
+    "screens/agents/agents-office-timeline--busy-day--4.jpg",
+    "screens/agents/agents-office-timeline--busy-day--5.jpg",
+    "screens/agents/agents-office-timeline--busy-day--6.jpg"
+   ],
+   "night": [
+    "screens/agents/agents-office-timeline--night.jpg",
+    "screens/agents/agents-office-timeline--night--2.jpg",
+    "screens/agents/agents-office-timeline--night--3.jpg"
+   ],
+   "night-after-hours": [
+    "screens/agents/agents-office-timeline--night-after-hours.jpg",
+    "screens/agents/agents-office-timeline--night-after-hours--2.jpg",
+    "screens/agents/agents-office-timeline--night-after-hours--3.jpg"
+   ],
+   "night-busy-day": [
+    "screens/agents/agents-office-timeline--night-busy-day.jpg",
+    "screens/agents/agents-office-timeline--night-busy-day--2.jpg",
+    "screens/agents/agents-office-timeline--night-busy-day--3.jpg",
+    "screens/agents/agents-office-timeline--night-busy-day--4.jpg",
+    "screens/agents/agents-office-timeline--night-busy-day--5.jpg",
+    "screens/agents/agents-office-timeline--night-busy-day--6.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "agents-office-focus",
+  "board": "Agents",
+  "title": "Agents \u00b7 Today \u00b7 Focus view",
+  "url": "project/Agents.dc.html#office",
+  "view": "Focus",
+  "pictures": {
+   "normal": [
+    "screens/agents/agents-office-focus--normal.jpg",
+    "screens/agents/agents-office-focus--normal--2.jpg",
+    "screens/agents/agents-office-focus--normal--3.jpg"
+   ],
+   "after-hours": [
+    "screens/agents/agents-office-focus--after-hours.jpg",
+    "screens/agents/agents-office-focus--after-hours--2.jpg",
+    "screens/agents/agents-office-focus--after-hours--3.jpg"
+   ],
+   "busy-day": [
+    "screens/agents/agents-office-focus--busy-day.jpg",
+    "screens/agents/agents-office-focus--busy-day--2.jpg",
+    "screens/agents/agents-office-focus--busy-day--3.jpg"
+   ],
+   "night": [
+    "screens/agents/agents-office-focus--night.jpg",
+    "screens/agents/agents-office-focus--night--2.jpg",
+    "screens/agents/agents-office-focus--night--3.jpg"
+   ],
+   "night-after-hours": [
+    "screens/agents/agents-office-focus--night-after-hours.jpg",
+    "screens/agents/agents-office-focus--night-after-hours--2.jpg",
+    "screens/agents/agents-office-focus--night-after-hours--3.jpg"
+   ],
+   "night-busy-day": [
+    "screens/agents/agents-office-focus--night-busy-day.jpg",
+    "screens/agents/agents-office-focus--night-busy-day--2.jpg",
+    "screens/agents/agents-office-focus--night-busy-day--3.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "agents-tasks",
+  "board": "Agents",
+  "title": "Agents \u00b7 Tasks",
+  "url": "project/Agents.dc.html#tasks",
+  "pictures": {
+   "normal": [
+    "screens/agents/agents-tasks--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/agents/agents-tasks--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/agents/agents-tasks--after-hours.jpg"
+   ],
+   "night": [
+    "screens/agents/agents-tasks--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/agents/agents-tasks--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/agents/agents-tasks--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Busy day",
+    "kind": "status",
+    "title": "Loaded a busy day \u00b7 13 agents",
+    "picture": "screens/agents/pop/loaded-a-busy-day-13-agents.jpg"
+   },
+   {
+    "click": "Rules",
+    "kind": "panel",
+    "title": "When this happens, do that",
+    "picture": "screens/agents/pop/when-this-happens-do-that.jpg"
+   },
+   {
+    "click": "HR Onboarding Plan the onboarding refresh Yours \u00b7 ",
+    "kind": "panel",
+    "title": "Agent wing",
+    "picture": "screens/agents/pop/agent-wing.jpg"
+   }
+  ]
+ },
+ {
+  "id": "agents-files",
+  "board": "Agents",
+  "title": "Agents \u00b7 Files",
+  "url": "project/Agents.dc.html#files",
+  "pictures": {
+   "normal": [
+    "screens/agents/agents-files--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/agents/agents-files--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/agents/agents-files--after-hours.jpg"
+   ],
+   "night": [
+    "screens/agents/agents-files--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/agents/agents-files--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/agents/agents-files--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "agents-team",
+  "board": "Agents",
+  "title": "Agents \u00b7 Team",
+  "url": "project/Agents.dc.html#team",
+  "pictures": {
+   "normal": [
+    "screens/agents/agents-team--normal.jpg",
+    "screens/agents/agents-team--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/agents/agents-team--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/agents/agents-team--after-hours.jpg",
+    "screens/agents/agents-team--after-hours--2.jpg"
+   ],
+   "night": [
+    "screens/agents/agents-team--night.jpg",
+    "screens/agents/agents-team--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/agents/agents-team--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/agents/agents-team--night-after-hours.jpg",
+    "screens/agents/agents-team--night-after-hours--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Backup: Five Fast and light",
+    "kind": "status",
+    "title": "Switched to the backup brain",
+    "picture": "screens/agents/pop/switched-to-the-backup-brain.jpg"
+   },
+   {
+    "click": "coral",
+    "kind": "panel",
+    "title": "Memories 2",
+    "picture": "screens/agents/pop/memories-2.jpg"
+   },
+   {
+    "click": "More",
+    "kind": "panel",
+    "title": "Memories 2",
+    "picture": "screens/agents/pop/memories-2.jpg"
+   },
+   {
+    "click": "Take off Ask before sending",
+    "kind": "status",
+    "title": "This one keeps you in charge. It stays on.",
+    "picture": "screens/agents/pop/this-one-keeps-you-in-charge-it-stays-on.jpg"
+   },
+   {
+    "click": "Take off Google Workspace",
+    "kind": "panel",
+    "title": "Plugins 2",
+    "picture": "screens/agents/pop/plugins-2.jpg"
+   },
+   {
+    "click": "Take off The Five Space is a 12-person team in Dub",
+    "kind": "panel",
+    "title": "Memories 1",
+    "picture": "screens/agents/pop/memories-1.jpg"
+   },
+   {
+    "click": "Care",
+    "kind": "status",
+    "title": "Keep at least 3 stats",
+    "picture": "screens/agents/pop/keep-at-least-3-stats.jpg"
+   },
+   {
+    "click": "Compare with Team average",
+    "kind": "panel",
+    "title": "Memories 2",
+    "picture": "screens/agents/pop/memories-2.jpg"
+   }
+  ]
+ },
+ {
+  "id": "agents-toolbox",
+  "board": "Agents",
+  "title": "Agents \u00b7 Toolbox",
+  "url": "project/Agents.dc.html#toolbox",
+  "pictures": {
+   "normal": [
+    "screens/agents/agents-toolbox--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/agents/agents-toolbox--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/agents/agents-toolbox--after-hours.jpg"
+   ],
+   "night": [
+    "screens/agents/agents-toolbox--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/agents/agents-toolbox--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/agents/agents-toolbox--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Give to all",
+    "kind": "status",
+    "title": "Say where facts come from taken off everyone",
+    "picture": "screens/agents/pop/say-where-facts-come-from-taken-off-everyone.jpg"
+   },
+   {
+    "click": "Give to all",
+    "kind": "status",
+    "title": "Split big work given to everyone with a free slot",
+    "picture": "screens/agents/pop/split-big-work-given-to-everyone-with-a-free-slo.jpg"
+   },
+   {
+    "click": "Give to all",
+    "kind": "status",
+    "title": "Pick the right agent given to everyone with a free slot",
+    "picture": "screens/agents/pop/pick-the-right-agent-given-to-everyone-with-a-fr.jpg"
+   },
+   {
+    "click": "Give to all",
+    "kind": "status",
+    "title": "Check the work given to everyone with a free slot",
+    "picture": "screens/agents/pop/check-the-work-given-to-everyone-with-a-free-slo.jpg"
+   },
+   {
+    "click": "Give to all",
+    "kind": "status",
+    "title": "Compare rivals given to everyone with a free slot",
+    "picture": "screens/agents/pop/compare-rivals-given-to-everyone-with-a-free-slo.jpg"
+   },
+   {
+    "click": "Give to all",
+    "kind": "status",
+    "title": "Draft in your voice given to everyone with a free slot",
+    "picture": "screens/agents/pop/draft-in-your-voice-given-to-everyone-with-a-fre.jpg"
+   },
+   {
+    "click": "Give to all",
+    "kind": "status",
+    "title": "Fix broken links given to everyone with a free slot",
+    "picture": "screens/agents/pop/fix-broken-links-given-to-everyone-with-a-free-s.jpg"
+   },
+   {
+    "click": "Delete Launch checklist",
+    "kind": "status",
+    "title": "Launch checklist deleted Undo",
+    "picture": "screens/agents/pop/launch-checklist-deleted-undo.jpg"
+   },
+   {
+    "click": "Teach",
+    "kind": "status",
+    "title": "Name the skill first",
+    "picture": "screens/agents/pop/name-the-skill-first.jpg"
+   }
+  ]
+ },
+ {
+  "id": "agents-rules",
+  "board": "Agents",
+  "title": "Agents \u00b7 Rules",
+  "url": "project/Agents.dc.html#rules",
+  "pictures": {
+   "normal": [
+    "screens/agents/agents-rules--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/agents/agents-rules--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/agents/agents-rules--after-hours.jpg"
+   ],
+   "night": [
+    "screens/agents/agents-rules--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/agents/agents-rules--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/agents/agents-rules--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "New rule",
+    "kind": "status",
+    "title": "New rule added",
+    "picture": "screens/agents/pop/new-rule-added.jpg"
+   },
+   {
+    "click": "ask me first",
+    "kind": "status",
+    "title": "This rule keeps you in charge",
+    "picture": "screens/agents/pop/this-rule-keeps-you-in-charge.jpg"
+   },
+   {
+    "click": "Delete rule",
+    "kind": "status",
+    "title": "Rule deleted Undo",
+    "picture": "screens/agents/pop/rule-deleted-undo.jpg"
+   },
+   {
+    "click": "Try it",
+    "kind": "panel",
+    "title": "Before anything is sent, stop and tell me \u00b7 for Nova",
+    "picture": "screens/agents/pop/before-anything-is-sent-stop-and-tell-me-for-nov.jpg"
+   },
+   {
+    "click": "Asks",
+    "kind": "status",
+    "title": "Every agent asks first now Undo",
+    "picture": "screens/agents/pop/every-agent-asks-first-now-undo.jpg"
+   },
+   {
+    "click": "Big things",
+    "kind": "status",
+    "title": "Nova unlocks this at Lv 4",
+    "picture": "screens/agents/pop/nova-unlocks-this-at-lv-4.jpg"
+   },
+   {
+    "click": "Big things",
+    "kind": "status",
+    "title": "Sage unlocks this at Lv 4",
+    "picture": "screens/agents/pop/sage-unlocks-this-at-lv-4.jpg"
+   },
+   {
+    "click": "Big things",
+    "kind": "status",
+    "title": "Atlas unlocks this at Lv 4",
+    "picture": "screens/agents/pop/atlas-unlocks-this-at-lv-4.jpg"
+   },
+   {
+    "click": "Big things",
+    "kind": "status",
+    "title": "Forge unlocks this at Lv 4",
+    "picture": "screens/agents/pop/forge-unlocks-this-at-lv-4.jpg"
+   }
+  ]
+ },
+ {
+  "id": "teams-main",
+  "board": "Teams",
+  "title": "Teams",
+  "url": "project/Teams.dc.html",
+  "pictures": {
+   "normal": [
+    "screens/teams/teams-main--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/teams/teams-main--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/teams/teams-main--after-hours.jpg"
+   ],
+   "night": [
+    "screens/teams/teams-main--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/teams/teams-main--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/teams/teams-main--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "app-main",
+  "board": "App",
+  "title": "App window",
+  "url": "project/App.dc.html",
+  "pictures": {
+   "normal": [
+    "screens/app/app-main--normal.jpg",
+    "screens/app/app-main--normal--2.jpg"
+   ],
+   "night": [
+    "screens/app/app-main--night.jpg",
+    "screens/app/app-main--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "main-meeting",
+  "board": "Main",
+  "title": "Meeting room",
+  "url": "project/Main.dc.html#meeting",
+  "pictures": {
+   "normal": [
+    "screens/main/main-meeting--normal.jpg",
+    "screens/main/main-meeting--normal--2.jpg"
+   ],
+   "first-visit": [
+    "screens/main/main-meeting--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/main/main-meeting--after-hours.jpg"
+   ],
+   "night": [
+    "screens/main/main-meeting--night.jpg",
+    "screens/main/main-meeting--night--2.jpg"
+   ],
+   "night-first-visit": [
+    "screens/main/main-meeting--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/main/main-meeting--night-after-hours.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "main-profile",
+  "board": "Main",
+  "title": "Profile card",
+  "url": "project/Main.dc.html#profile",
+  "pictures": {
+   "normal": [
+    "screens/main/main-profile--normal.jpg",
+    "screens/main/main-profile--normal--2.jpg"
+   ],
+   "night": [
+    "screens/main/main-profile--night.jpg",
+    "screens/main/main-profile--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "main-agent",
+  "board": "Main",
+  "title": "Hire an agent",
+  "url": "project/Main.dc.html#agent",
+  "pictures": {
+   "normal": [
+    "screens/main/main-agent--normal.jpg",
+    "screens/main/main-agent--normal--2.jpg"
+   ],
+   "night": [
+    "screens/main/main-agent--night.jpg",
+    "screens/main/main-agent--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "home-tour",
+  "board": "Home",
+  "title": "Tour",
+  "url": "project/Home.dc.html#tour",
+  "pictures": {
+   "normal": [
+    "screens/home/home-tour--normal.jpg",
+    "screens/home/home-tour--normal--2.jpg"
+   ],
+   "night": [
+    "screens/home/home-tour--night.jpg",
+    "screens/home/home-tour--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "home-folder",
+  "board": "Home",
+  "title": "Open a folder",
+  "url": "project/Home.dc.html#folder",
+  "pictures": {
+   "normal": [
+    "screens/home/home-folder--normal.jpg",
+    "screens/home/home-folder--normal--2.jpg"
+   ],
+   "night": [
+    "screens/home/home-folder--night.jpg",
+    "screens/home/home-folder--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "chat-agent-nova",
+  "board": "Chat",
+  "title": "Agent channel",
+  "url": "project/Chat.dc.html#agent-nova",
+  "pictures": {
+   "normal": [
+    "screens/chat/chat-agent-nova--normal.jpg",
+    "screens/chat/chat-agent-nova--normal--2.jpg"
+   ],
+   "night": [
+    "screens/chat/chat-agent-nova--night.jpg",
+    "screens/chat/chat-agent-nova--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "chat-design-crit",
+  "board": "Chat",
+  "title": "Channel with a thread",
+  "url": "project/Chat.dc.html#design-crit",
+  "pictures": {
+   "normal": [
+    "screens/chat/chat-design-crit--normal.jpg",
+    "screens/chat/chat-design-crit--normal--2.jpg"
+   ],
+   "night": [
+    "screens/chat/chat-design-crit--night.jpg",
+    "screens/chat/chat-design-crit--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "chat-writing",
+  "board": "Chat",
+  "title": "Writing help",
+  "url": "project/Chat.dc.html#writing",
+  "pictures": {
+   "normal": [
+    "screens/chat/chat-writing--normal.jpg",
+    "screens/chat/chat-writing--normal--2.jpg"
+   ],
+   "night": [
+    "screens/chat/chat-writing--night.jpg",
+    "screens/chat/chat-writing--night--2.jpg"
+   ]
+  },
+  "popups": []
+ },
+ {
+  "id": "agents-room",
+  "board": "Agents",
+  "title": "Agents \u00b7 Agent room",
+  "url": "project/Agents.dc.html#room",
+  "pictures": {
+   "normal": [
+    "screens/agents/agents-room--normal.jpg",
+    "screens/agents/agents-room--normal--2.jpg"
+   ],
+   "night": [
+    "screens/agents/agents-room--night.jpg",
+    "screens/agents/agents-room--night--2.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Review",
+    "kind": "panel",
+    "title": "Careers page copy, English and Arabic",
+    "picture": "screens/agents/pop/careers-page-copy-english-and-arabic.jpg"
+   }
+  ]
+ },
+ {
+  "id": "agents-start",
+  "board": "Agents",
+  "title": "Agents \u00b7 Start a task",
+  "url": "project/Agents.dc.html#start",
+  "pictures": {
+   "normal": [
+    "screens/agents/agents-start--normal.jpg",
+    "screens/agents/agents-start--normal--2.jpg",
+    "screens/agents/agents-start--normal--3.jpg"
+   ],
+   "night": [
+    "screens/agents/agents-start--night.jpg",
+    "screens/agents/agents-start--night--2.jpg",
+    "screens/agents/agents-start--night--3.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "People Welcome email for new hires Yousef Adel \u00b7 N",
+    "kind": "panel",
+    "title": "HR Onboarding",
+    "picture": "screens/agents/pop/hr-onboarding.jpg"
+   },
+   {
+    "click": "Operations Invite list for the opening Omar Hassan",
+    "kind": "panel",
+    "title": "Dubai office opening",
+    "picture": "screens/agents/pop/dubai-office-opening.jpg"
+   },
+   {
+    "click": "Engineering Answer the new app store reviews Nour ",
+    "kind": "panel",
+    "title": "Mobile App",
+    "picture": "screens/agents/pop/mobile-app.jpg"
+   }
+  ]
+ },
+ {
+  "id": "agents-welcome",
+  "board": "Agents",
+  "title": "Agents \u00b7 Welcome",
+  "url": "project/Agents.dc.html#welcome",
+  "pictures": {
+   "normal": [
+    "screens/agents/agents-welcome--normal.jpg"
+   ],
+   "night": [
+    "screens/agents/agents-welcome--night.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Build my team",
+    "kind": "panel",
+    "title": "Who do you need?",
+    "picture": "screens/agents/pop/who-do-you-need.jpg"
+   }
+  ]
+ },
+ {
+  "id": "work-time",
+  "board": "Work",
+  "title": "Time",
+  "url": "project/Work.dc.html#time",
+  "pictures": {
+   "normal": [
+    "screens/work/work-time--normal.jpg"
+   ],
+   "first-visit": [
+    "screens/work/work-time--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/work/work-time--after-hours.jpg"
+   ],
+   "night": [
+    "screens/work/work-time--night.jpg"
+   ],
+   "night-first-visit": [
+    "screens/work/work-time--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/work/work-time--night-after-hours.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Hide",
+    "kind": "status",
+    "title": "Hidden \u00b7 find it in Settings Undo",
+    "picture": "screens/work/pop/hidden-find-it-in-settings-undo.jpg"
+   },
+   {
+    "click": "Remove Homepage review",
+    "kind": "status",
+    "title": "Removed \u00b7 1h 30m Undo",
+    "picture": "screens/work/pop/removed-1h-30m-undo.jpg"
+   },
+   {
+    "click": "Start",
+    "kind": "status",
+    "title": "Timer on \u00b7 Book the meeting room for the client call Undo",
+    "picture": "screens/work/pop/timer-on-book-the-meeting-room-for-the-client-ca.jpg"
+   }
+  ]
+ },
+ {
+  "id": "work-reports",
+  "board": "Work",
+  "title": "Reports",
+  "url": "project/Work.dc.html#reports",
+  "pictures": {
+   "normal": [
+    "screens/work/work-reports--normal.jpg",
+    "screens/work/work-reports--normal--2.jpg",
+    "screens/work/work-reports--normal--3.jpg"
+   ],
+   "first-visit": [
+    "screens/work/work-reports--first-visit.jpg"
+   ],
+   "after-hours": [
+    "screens/work/work-reports--after-hours.jpg",
+    "screens/work/work-reports--after-hours--2.jpg",
+    "screens/work/work-reports--after-hours--3.jpg"
+   ],
+   "night": [
+    "screens/work/work-reports--night.jpg",
+    "screens/work/work-reports--night--2.jpg",
+    "screens/work/work-reports--night--3.jpg"
+   ],
+   "night-first-visit": [
+    "screens/work/work-reports--night-first-visit.jpg"
+   ],
+   "night-after-hours": [
+    "screens/work/work-reports--night-after-hours.jpg",
+    "screens/work/work-reports--night-after-hours--2.jpg",
+    "screens/work/work-reports--night-after-hours--3.jpg"
+   ]
+  },
+  "popups": [
+   {
+    "click": "Make report",
+    "kind": "status",
+    "title": "Type a question first",
+    "picture": "screens/work/pop/type-a-question-first.jpg"
+   },
+   {
+    "click": "How is Dubai office opening going?",
+    "kind": "panel",
+    "title": "Dubai office opening",
+    "picture": "screens/work/pop/dubai-office-opening.jpg"
+   },
+   {
+    "click": "Nudge",
+    "kind": "status",
+    "title": "Nudged Maya about Hire an office admin Undo",
+    "picture": "screens/work/pop/nudged-maya-about-hire-an-office-admin-undo.jpg"
+   },
+   {
+    "click": "Tasks done",
+    "kind": "panel",
+    "title": "Make your own",
+    "picture": "screens/work/pop/make-your-own.jpg"
+   },
+   {
+    "click": "Save report",
+    "kind": "status",
+    "title": "Saved \u00b7 Tasks done by week Undo",
+    "picture": "screens/work/pop/saved-tasks-done-by-week-undo.jpg"
+   }
+  ]
+ },
+ {
+  "id": "shell",
+  "board": "All",
+  "title": "App shell (top bar, side menu, rail)",
+  "url": "project/Home.dc.html",
+  "pictures": {},
+  "popups": [
+   {
+    "click": "Switch platform, current Workplace",
+    "kind": "dialog",
+    "title": "Switch platform",
+    "picture": "screens/home/pop/shell-switch-platform.jpg"
+   },
+   {
+    "click": "Projects",
+    "kind": "dialog",
+    "title": "Projects",
+    "picture": "screens/home/pop/shell-projects.jpg"
+   },
+   {
+    "click": "Calendar",
+    "kind": "dialog",
+    "title": "Calendar",
+    "picture": "screens/home/pop/shell-calendar.jpg"
+   },
+   {
+    "click": "Chat",
+    "kind": "dialog",
+    "title": "Chat",
+    "picture": "screens/home/pop/shell-chat.jpg"
+   },
+   {
+    "click": "Create",
+    "kind": "dialog",
+    "title": "Create",
+    "picture": "screens/home/pop/shell-create.jpg"
+   },
+   {
+    "click": "Help",
+    "kind": "dialog",
+    "title": "Help",
+    "picture": "screens/home/pop/shell-help.jpg"
+   }
+  ]
+ }
+]
