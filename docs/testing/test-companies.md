@@ -1,6 +1,6 @@
 # Workplace seed companies (fake test data)
 
-Four fake companies, W1 to W4, with named people for every Workplace role. They are loaded on `staging`, in every pull request preview, and in the local test database. Every Workplace story names which of them prove it, and every journey in [journeys.md](journeys.md) runs as one of these people.
+Four fake companies, W1 to W4, with named people for every Workplace role. They are loaded in the shared staging database (which the Workplace beta at workplace.thefive.space uses) and in the local test database. Every Workplace story names which of them prove it, and every journey in [journeys.md](journeys.md) runs as one of these people.
 
 All names, emails and data are made up. No real person's data is ever used.
 
@@ -11,9 +11,9 @@ All names, emails and data are made up. No real person's data is ever used.
 | Script | `scripts/wp/seed-test-companies.ts` (built by issue QA-1 [#114](https://github.com/bassam1998new-ops/the-five-workplace/issues/114)), run with `pnpm wp:seed` |
 | How it writes | only through the shared core functions (`core.create_company`, `core.add_person`, `core.create_group`, `core.set_group_members`, `core.add_access_rule`, `core.grant_access`, `core.turn_on_product`) and Workplace's own application services. It never inserts `core.*` rows with plain SQL |
 | Repeatable | running it twice gives the same result: it deletes the four seed companies by their fixed slugs first, then creates them again |
-| Where it may run | local, preview, `staging`. It refuses to run when `NEXT_PUBLIC_ENV=production` |
+| Where it may run | local and the shared staging database (the beta). It refuses to run when `NEXT_PUBLIC_ENV=production` |
 | Logins | one Supabase user per seed person, email as below, password from the secret `WP_SEED_PASSWORD` (never written in the repo or in an issue). Google sign-in is not used for seed people |
-| Emails | every seed email ends in `@seed.thefive.test` (the `.test` domain never delivers mail). Journeys that need an emailed link or code read it from the test hook `GET /api/workplace/v1/test/last-email?to=<email>`, which exists only when `WP_TEST_HOOKS=1` (local, preview, staging) |
+| Emails | every seed email ends in `@seed.thefive.test` (the `.test` domain never delivers mail). Journeys that need an emailed link or code read it from the test hook `GET /api/workplace/v1/test/last-email?to=<email>`, which exists only when `WP_TEST_HOOKS=1` (local and the beta) |
 | Reset | `pnpm wp:seed --reset` before a full journey run; a checker runs it before checking a story |
 
 ## W1 Northwind Studio: Workplace only, English, Pro plan

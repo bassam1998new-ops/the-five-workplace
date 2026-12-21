@@ -243,7 +243,7 @@ Seed rows (the owner can change every value in the console; a change writes `ai_
 4. Add the workflow in `lib/wp/ai/application/jobs/<kind>.ts` (with `defineJob`, exporting `STEPS`) or the interactive handler (what to do with the output: post, store, card). A workflow that posts or sends calls the model in a `run.ai(...)` step and posts in a `run.effect(...)` step, so a retry never pays or posts twice (section 11.2).
 5. Add the eval suite `tests/wp/ai/evals/<suite>/` with the hard code checks and 20 to 50 launch cases (`05-AI-EVALS.md`, section 3).
 6. Add the price row in `ai_action_prices`.
-7. Run `pnpm tsx scripts/wp/ai-sync.ts` (syncs prompts and tools to the registry), run the suite, attach the report to the PR.
+7. Run `pnpm tsx scripts/wp/ai-sync.ts` (syncs prompts and tools to the registry), run the suite, post the report on the issue.
 8. The owner turns the action on in the console after the eval report is green.
 
 ## 5. Model layer
@@ -506,7 +506,7 @@ create table workplace.ai_config_history (     -- every console change to action
 );
 ```
 
-`scripts/wp/ai-sync.ts` (run in CI on merge to `staging` and `main`, and by the deploy): reads every prompt file, upserts `ai_prompt_versions` rows as `draft` when new, fails if an approved version's file hash changed. Approval: the console's "Approve" button is enabled only when the latest green eval run for that version exists (`ai_eval_runs.status = 'passed'`, same sha256). Activation: setting `ai_actions.prompt_version` to an approved version; or through an experiment (`04`, section 7).
+`scripts/wp/ai-sync.ts` (run in CI on every push to `main`, and by the deploy): reads every prompt file, upserts `ai_prompt_versions` rows as `draft` when new, fails if an approved version's file hash changed. Approval: the console's "Approve" button is enabled only when the latest green eval run for that version exists (`ai_eval_runs.status = 'passed'`, same sha256). Activation: setting `ai_actions.prompt_version` to an approved version; or through an experiment (`04`, section 7).
 
 ### 6.3 Tools
 
@@ -1193,7 +1193,7 @@ Prompt injection is not solved. Wrapping untrusted text and telling the model "t
 
 ## 15. What is config, what is code
 
-| Config (rows, console) | Code (PR and review) |
+| Config (rows, console) | Code (commits on `main`) |
 | --- | --- |
 | Which actions are on, for which plans | Action handlers (what happens with an output) |
 | Model per class, routes, fallback order, timeouts, temperature, breaker limits | Provider registry setup (AI SDK packages behind `ports.ts`) |

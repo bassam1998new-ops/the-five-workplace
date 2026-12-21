@@ -15,7 +15,7 @@ Method (current practice, [Husain and Shankar](https://hamel.dev/blog/posts/eval
 5. Every suite has Arabic cases (Modern Standard and Egyptian) and English cases, plus mixed Arabic and English in one message. **Arabic is reported and gated as its own slice**: a suite passes only if its Arabic slice and its English slice each meet the bar. Across 19 models, Egyptian Arabic trails English by about 14 points, and telling the model "this is Egyptian" made it slightly worse ([arXiv 2510.27543](https://arxiv.org/html/2510.27543v1)), so no "this is Egyptian" hint goes into a prompt unless an eval shows it helps.
 6. Eval data is synthetic: seed companies W1 to W4 (`../testing/test-companies.md`). Real customer text never enters the repo (04, section 8).
 7. Evals have cost and speed budgets, not only quality bars.
-8. **Code checks block merges; judge checks are advisory** until a check has been shown stable (same verdict on the same output in at least 19 of 20 repeat runs) and calibrated (04, section 6). Then the quality owner may mark it `blocking` in `ai_failure_modes`.
+8. **Code checks fail the CI run (fixed in the next commit); judge checks are advisory** until a check has been shown stable (same verdict on the same output in at least 19 of 20 repeat runs) and calibrated (04, section 6). Then the quality owner may mark it `blocking` in `ai_failure_modes`.
 9. Each suite has two sets: a **regression set** (cases that used to fail and were fixed, plus core behaviour; kept near 100%, blocks) and a **capability set** (hard cases we want to get better at; tracked, never blocks).
 
 ## 2. Files
@@ -217,12 +217,12 @@ Each suite's Arabic share includes: Modern Standard Arabic, Egyptian Arabic (Ø¹Ø
 Rules:
 
 - **Blocking:** every code check meets its bar on the regression set, per language slice; budgets met; safety 100%; judge checks marked `blocking` in `ai_failure_modes` (only stable and calibrated ones) meet their bar. No drop against the last green baseline on the regression set beyond one case per slice.
-- **Advisory:** judge checks not yet blocking, and the capability set. Their results are in the PR comment and the console, and never fail the build. One team reported a judge scoring the same output 0.83 and then 0.78, which blocked 14 PRs ([dev.to](https://dev.to/ethanwritesai/we-gated-ci-on-six-open-source-llm-eval-frameworks-only-two-survived-the-merge-queue-5elf)); that is one team's report, but it is why judge checks block only after a stability run of 20 repeats on the same outputs.
+- **Advisory:** judge checks not yet blocking, and the capability set. Their results are in the CI run summary and the console, and never fail the build. One team reported a judge scoring the same output 0.83 and then 0.78, which blocked 14 PRs ([dev.to](https://dev.to/ethanwritesai/we-gated-ci-on-six-open-source-llm-eval-frameworks-only-two-survived-the-merge-queue-5elf)); that is one team's report, but it is why judge checks block only after a stability run of 20 repeats on the same outputs.
 - Judged suites with many judge checks run fully in the nightly job; CI runs only the code checks plus the blocking judge checks.
 - Cost cap per CI run: $3 (runner stops and fails above it); keys come from CI secrets `WP_EVALS_KEY_<PROVIDER>` (WP-57).
 - Trials: temperature from the route (temperature 0 does not make outputs repeatable); each case once in CI, three times nightly. Agent suites report **pass^3** (all 3 trials pass) for customer-facing cases; other suites use 2 of 3.
 - **Re-baseline owner:** the quality owner (04, section 8) is the only person who may accept a new baseline after an intended change; the runner records who and why in `ai_eval_runs`.
-- The PR gets a comment from the runner with a table: suite, regression pass-all per language, capability pass rate, judge checks (blocking and advisory), cost, latency, delta vs baseline, failed case ids.
+- The runner writes a table to the CI run summary of the push: suite, regression pass-all per language, capability pass rate, judge checks (blocking and advisory), cost, latency, delta vs baseline, failed case ids.
 - Results are uploaded to `ai_eval_runs` and `ai_eval_results` on staging (service key in CI secrets), which is what the console reads to allow "Approve" on a prompt version.
 
 ```sql

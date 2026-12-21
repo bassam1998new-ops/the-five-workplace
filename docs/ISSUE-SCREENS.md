@@ -5,7 +5,7 @@ The map from every open `workplace-v2` issue to the prototype screens and states
 1. Find your issue below. Its row lists the screen ids and states.
 2. Open your epic page. Your story's section has the must-match points, a picture of every screen in every state (Night too), its pop-ups and its motion clips.
 3. Run the prototype offline ([prototype/README.md](../prototype/README.md#run-it-offline)) and click through the same screens.
-4. In your pull request, put your screen beside the matching picture for every state listed.
+4. Before you push, put your screen beside the matching picture for every state listed, and post the comparison on your issue.
 
 The full screen list is in [prototype/SCREENS.md](../prototype/SCREENS.md). For scripts and agents the same data is in [ISSUE-SCREENS.json](ISSUE-SCREENS.json) and [prototype/SCREENS.json](../prototype/SCREENS.json). Prototype version V332, 19 Dec 2026.
 

@@ -22,7 +22,7 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 | Setup stories for this repo (WP-124 to WP-127) | [setup-stories.md](setup-stories.md) |
 | When a story may start, when it is done, who closes it | [DEFINITION-OF-READY-AND-DONE.md](DEFINITION-OF-READY-AND-DONE.md) |
 | Fake seed companies W1 to W4 with named people per role | [testing/test-companies.md](testing/test-companies.md) |
-| Step-by-step checks per role on staging (J-01 to J-23) | [testing/journeys.md](testing/journeys.md) |
+| Step-by-step checks per role on the beta (J-01 to J-23) | [testing/journeys.md](testing/journeys.md) |
 | What Workplace needs from the HR team's shared core | [requests/hr-core-contract.md](requests/hr-core-contract.md) |
 | Accounts, access and secrets the agents need, and who gives each one | [ACCESS-AND-SECRETS.md](ACCESS-AND-SECRETS.md) |
 | AI design: features, harness, credits, observability and learning, evals | [ai/](ai/README.md) |
@@ -33,7 +33,7 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 
 - Every story is an issue labelled `workplace-v2` and `wp:type-story`, with its lane label (`wp:lane-L0` to `wp:lane-L9`, `wp:lane-QA`) and its sprint milestone (`WP Sprint 1` to `WP Sprint 16`).
 - Each epic is a parent issue (`wp:type-epic`) with its stories as sub-issues. Dependencies are set as "blocked by" links.
-- Issues and pull requests live in this repo. Code branches from this repo's `staging` and pull requests target `staging`; the owner promotes `staging` to `main`. Pull requests say `Refs #<issue>`; a checker closes the story after re-running its proof ([DEFINITION-OF-READY-AND-DONE.md](DEFINITION-OF-READY-AND-DONE.md)).
+- Issues live in this repo. There is one branch, `main`: agents commit and push straight to it, with no pull requests, no review gate and no branch rules (owner, 21 Dec 2026). Commit messages name the backlog key and the issue (`WP-12: ... (#13)`). The builder posts the "Proof of done" comment and closes the story; the owner or a checker may re-run the proof and reopen it ([DEFINITION-OF-READY-AND-DONE.md](DEFINITION-OF-READY-AND-DONE.md)).
 - Every story issue follows one format (Goal, Scope, Where the code goes, Depends on, Data, API and functions, Events, Screens, Steps, Tests to write, Acceptance criteria, Proof to attach, Spec sections). New stories use the issue template "Workplace story" ([.github/ISSUE_TEMPLATE/story.md](../.github/ISSUE_TEMPLATE/story.md)).
 - Story keys: `WP-`, `OFF-`, `WPC-` (Workplace's side of the shared core) and `QA-`. The `CORE-` keys belong to the HR team's tracker.
 
@@ -69,4 +69,4 @@ Issue links below still point to the the-five-hr repo, where the tickets were fi
 
 ## Changing this plan
 
-SPEC.md changes only through a pull request. Shared changes (API contract, shared schema, security model, infrastructure) need an RFC in `rfc/` first, then an ADR entry in SPEC.md.
+SPEC.md changes through commits on `main` that name the issue or owner decision behind them. Shared changes (API contract, shared schema, security model, infrastructure) need an RFC in `rfc/` first, then an ADR entry in SPEC.md.

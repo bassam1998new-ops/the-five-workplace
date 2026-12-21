@@ -10,7 +10,7 @@ This repo is public: never paste a secret, key, token, .env value, real customer
 -->
 
 **Lane:** <!-- wp:lane-... label; also add it as a label -->
-**Found on:** <!-- staging, PR preview, local; commit sha; browser or app and version -->
+**Found on:** <!-- beta (workplace.thefive.space) or local; main commit sha; browser or app and version -->
 **Seed company and person:** <!-- for example W2, as the Team lead -->
 **Language and theme:** <!-- English or Arabic; Day or Night -->
 
@@ -29,6 +29,7 @@ This repo is public: never paste a secret, key, token, .env value, real customer
 <!-- The story issue whose work this breaks (Refs #...). -->
 
 ## Fix done when
-- [ ] A test that failed before the fix and passes after it is in the pull request.
+- [ ] A test that failed before the fix and passes after it is pushed to `main` with the fix (commit message names the bug issue).
 - [ ] The screen matches the prototype picture again, in English and Arabic, Day and Night.
-- [ ] The named journey passes on staging.
+- [ ] The named journey passes on the beta.
+- [ ] A "Proof of done" comment is posted and the issue is closed (docs/DEFINITION-OF-READY-AND-DONE.md).

@@ -1,11 +1,11 @@
-# Workplace journeys: step-by-step checks per role on staging
+# Workplace journeys: step-by-step checks per role on the beta
 
-Each journey is a short script a person or an agent follows on `staging` with the seed companies in [test-companies.md](test-companies.md). Each one also becomes a Playwright test in `tests/wp/e2e/journeys/J-<nn>.spec.ts` (issue QA-2 [#115](https://github.com/bassam1998new-ops/the-five-workplace/issues/115)), run in English and in Arabic.
+Each journey is a short script a person or an agent follows on the Workplace beta (workplace.thefive.space, built from `main`, using the shared staging database) with the seed companies in [test-companies.md](test-companies.md). Each one also becomes a Playwright test in `tests/wp/e2e/journeys/J-<nn>.spec.ts` (issue QA-2 [#115](https://github.com/bassam1998new-ops/the-five-workplace/issues/115)), run in English and in Arabic.
 
 Rules for every journey:
 
 - Run `pnpm wp:seed --reset` first.
-- Use the seed person named. Sign in at `https://<staging Workplace host>/signin` with their seed email and `WP_SEED_PASSWORD`.
+- Use the seed person named. Sign in at `https://workplace.thefive.space/signin` with their seed email and `WP_SEED_PASSWORD`.
 - Every screen must also show its empty, loading and error states correctly (SPEC.md section 30, shared rules); those are covered by the screen's own tests, not repeated here.
 - "Within N seconds" is measured from the action to the moment the second browser shows the change.
 - A journey passes only when every "Expect" line is true. Write the failing step number in the issue if one is not.
@@ -54,7 +54,7 @@ Journeys marked "after" need a later story; they are listed so the issue that de
 Who: Daniel Okafor in W2 (has HR employee and Workplace member access).
 
 1. Open the HR staging host and sign in as Daniel.
-2. Open the Workplace staging host in the same browser.
+2. Open the Workplace beta (workplace.thefive.space) in the same browser.
    Expect: Workplace opens without a sign-in page; the header shows Daniel's name and the product switcher shows HR and Workplace.
 3. In Workplace, open the product switcher and pick HR.
    Expect: HR opens, still signed in.
@@ -329,7 +329,7 @@ Who: Lina (Team lead, W1).
 
 1. In her team channel, press "Plan it with Dina" and type "every Thursday ask everyone what they did and what blocks them, post one summary Friday".
    Expect: the "Collect weekly updates" template, filled; nothing runs until Lina presses "Turn on".
-2. Let the run happen on staging (or trigger it from the console).
+2. Let the run happen on the beta (or trigger it from the console).
    Expect: each member is asked privately; late people get one reminder; one summary posts in the channel, built only from the answers; Lina's meter pays for it.
 
 ## J-27 AI meter at 100% and Ask for more (after WP-104-b)
@@ -379,7 +379,7 @@ Who: Priya (Member, project lead, W1).
 
 ## J-32 Swap a model route in the owner console (after WP-108)
 
-Who: a platform admin (staging).
+Who: a platform admin (beta).
 
 1. Add a candidate model and a disabled route for class `small`, then press "Swap check".
    Expect: a report per eval suite (quality, Arabic, cost per credit, speed); "Approve" stays off until every suite passes.

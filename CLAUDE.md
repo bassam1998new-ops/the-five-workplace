@@ -13,3 +13,5 @@ Reading order:
 7. [docs/ACCESS-AND-SECRETS.md](docs/ACCESS-AND-SECRETS.md) if the story deploys, signs, sends or calls an outside service.
 
 This repo is public: never commit a secret, key, token, `.env` value, real customer data or personal email.
+
+One branch, `main`: commit and push straight to it, `git pull --rebase` before every push, never force-push (AGENTS.md, "Parallel builder agents").

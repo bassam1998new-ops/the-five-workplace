@@ -21,7 +21,7 @@ After creating the issue, add its lane label (wp:lane-L0 to wp:lane-L9, wp:lane-
 **Out:** <!-- what this story does not build, and which story does -->
 
 ## Where the code goes
-<!-- Branch wp/<issue>-<slug> from staging, pull request to staging. Exact folders and files, inside this lane's folders (docs/SPEC.md sections 1b and 2). -->
+<!-- Work goes straight to main (no branches, no pull requests); commit messages name WP-<nn> and #<issue>. Exact folders and files, inside this lane's folders (docs/SPEC.md sections 1b and 2). -->
 
 ## Depends on
 <!-- Blocking issues (also set as GitHub "blocked by" links) and shared-core items from docs/requests/hr-core-contract.md (for example A3, C1, H1) with their state. -->
@@ -48,7 +48,7 @@ After creating the issue, add its lane label (wp:lane-L0 to wp:lane-L9, wp:lane-
 - [ ]
 
 ## Proof to attach
-<!-- Test summary lines, screenshots beside the prototype pictures (English and Arabic, Day and Night), journeys run on staging, new-company check for first-day screens. -->
+<!-- Test summary lines, screenshots beside the prototype pictures (English and Arabic, Day and Night), journeys run on the beta (workplace.thefive.space), new-company check for first-day screens. Posted as the "Proof of done" comment below. -->
 
 ## Spec sections
 <!-- docs/SPEC.md sections and ADRs this story follows. -->
@@ -57,7 +57,27 @@ After creating the issue, add its lane label (wp:lane-L0 to wp:lane-L9, wp:lane-
 - [ ] Every section above is filled; none says "TBD" or "see spec" alone.
 - [ ] Every table, column, function, endpoint and event is written out with its exact name and shape.
 - [ ] Every screen names its board, screen id, states and pop-ups, or says the screens arrive last.
-- [ ] Every "blocked by" issue is closed by a checker.
+- [ ] Every "blocked by" issue is closed.
 - [ ] Every shared-core item needed is "Delivered", or the story says how it works without it.
 - [ ] The seed companies and journeys that prove it are named.
 - [ ] 8 points or less.
+
+## Proof of done
+<!-- After your last push for this issue, post this as a comment, filled in, then close the issue (docs/DEFINITION-OF-READY-AND-DONE.md):
+### Proof of done
+- Commits on main: <sha>, <sha> (each message names WP-<nn> and #<issue>)
+- CI on the last push: <run link> → green (secret-scan included)
+- Beta deploy: <deploy id or time> (Coolify, workplace.thefive.space)
+- Tests run: `<exact command>` → <summary line>
+- RLS tests: `<exact command>` → <summary line>
+- Journeys run on the beta: J-<nn> as <seed person> → pass
+- Screenshots beside the prototype board (English and Arabic, Day and Night): <links>, board <file name>
+- Side-by-side check before the push: <issue comment link>, states <empty/loading/error/filled> → match
+- First-day screens on a brand new test company: <company, screens> (or "none in this story")
+- Built from the prototype's own parts; nothing extra; nothing from the old Workplace, old Teams chat or HR reused
+- New migrations touch only schemas workplace / workplace_api and start with -- requires-core-contract: <N> (or no migration)
+- axe-core: no serious or critical issue on changed pages
+- Acceptance criteria: each ticked with where the proof is
+- Not done or changed from the issue: <none, or each item and why>
+- Owner note: <schema, RLS, auth, monitoring, payments, deletions or AI tool set changes, or "none">
+-->

@@ -388,7 +388,7 @@ flowchart LR
   E -- model --> H["Route experiment"]
   D --> I["Check for the mode: code check if code can decide, else a binary judge (calibrated, section 6)"]
   C --> J["Make eval case: scrubbed and rewritten with fake names, checked by a person"]
-  J --> K["PR adding the case to tests/wp/ai/evals/<suite>/ (regression set)"]
+  J --> K["Commit on main adding the case to tests/wp/ai/evals/<suite>/ (regression set)"]
   F --> L["Eval suite green"] --> M["Experiment at 5%"] --> N["Promote or roll back"]
 ```
 

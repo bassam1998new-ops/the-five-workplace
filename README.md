@@ -25,14 +25,15 @@ The Five Workplace is a virtual office for companies: people see each other in a
 | --- | --- |
 | `docs/` | The plan: spec, backlog, epics, AI design, tests, requests to the HR team, access and secrets (names only) |
 | `prototype/` | The owner's prototype (V332, 19 Dec 2026), the binding design, with a picture of every screen and state |
-| `.github/` | Issue and pull request templates, code owners, CI workflows |
+| `.github/` | Issue templates, code owners, CI workflows |
 
 When building starts, code goes in the folders listed in [docs/SPEC.md](docs/SPEC.md) section 2: `app/wp`, `components/wp`, `lib/wp`, `tests/wp`, `scripts/wp`, `supabase/migrations` (Workplace schemas only), `engine/` (Rust office engine and server), `assets/office/` and `ops/`.
 
 ## How work flows
 
-- Every story is a GitHub issue in this repo. Builder agents pick issues by lane, one issue per branch and pull request ([AGENTS.md](AGENTS.md)).
-- Branches start from `staging`; pull requests go to `staging`. The owner promotes `staging` to `main`. `staging` deploys to workplace-staging.thefive.space and `main` to workplace.thefive.space.
+- Every story is a GitHub issue in this repo. Builder agents pick issues by lane and work one issue at a time ([AGENTS.md](AGENTS.md)).
+- One branch: `main`. Agents commit and push straight to `main`: no other branches, no pull requests, no review gate and no branch rules (owner, 21 Dec 2026: beta, no users, no release yet). Before every push they run the fast checks and `git pull --rebase`; they never force-push.
+- Every push to `main` runs CI and deploys the one Workplace beta at workplace.thefive.space, which uses the shared staging database. A production release comes later, when there are users.
 - The shared core (company, people, access, sign-in) is owned by the HR team in the the-five-hr repo. Workplace asks for changes there through cross-team requests and never edits that repo.
 
 ## This repo is public
