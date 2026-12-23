@@ -41,6 +41,7 @@ So the Workplace team does **not** build the core. It uses it. This page says ex
 | C1 | Invites for any app, not only HR | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) (HR only) | Open, HR-only today | WP Sprint 2 |
 | D1 | Turn an app off and the 90-day purge | none | Not planned: columns exist, no function and no job | WP Sprint 3 |
 | D2 | Workplace plan versions with a people limit | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) item 3 (HR only) | Open, HR-only today | WP Sprint 3 |
+| D5 | Too many people for the plan: who keeps a place, who waits, and the way back | none | Not planned (added 23 Dec) | WP Sprint 4 |
 | E1 | Event payloads and JSON Schemas for `core.*` events | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) (events written) | Events written, no schemas | WP Sprint 3 |
 | E2 | Event delivery worker over `core.event_deliveries` | none | Not planned (old Workplace CORE-5 replaced by [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221), which only writes events) | WP Sprint 4 |
 | F1 | `hr_api.leave_today` view and `hr.leave.*` events | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) | Open | WP Sprint 6 |
@@ -217,13 +218,50 @@ The columns `off_at` and `purge_after` exist on staging. The function and the jo
 
 ### D2. Workplace plans and the people limit
 
+> The plan names and numbers in this item are old and will be replaced. On 23 Dec 2026 the owner decided that The Five changes plans and limits itself from its admin dashboard, so they are never fixed in code. See [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18).
+
 `core.apply_access` reads the limit from `public.saas_plan_versions.entitlements->>'max_employees'` and falls back to 10 for `free`. Workplace needs:
 
 - `public.saas_plan_versions` rows for product `workplace`: Free (10 people), Starter (30), Pro (100), Business (250) (owner decision Q6), each with `entitlements.max_employees` set. Guests never count (already true on staging).
 - The billing engine writes `core.org_products` for `workplace` in the same transaction as a Workplace subscription change, the same way [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) item 3 does for `hr`.
-- A Workplace plan change that lowers the limit below the people who hold Workplace leaves current access as it is and stops new grants until there is room (no one is removed).
+- When a plan change lowers the limit below the number of people who hold Workplace, the rules of D5 apply: some keep a place, the others wait, and no one is removed.
 
 **Delivered when:** a test company on Workplace Free with 10 people refuses an eleventh grant with `CORE_SEAT_LIMIT:workplace:free:10:11`, and moving it to Starter lets the grant through.
+
+### D5. Too many people for the plan: who keeps a place (added 23 Dec 2026)
+
+The number is the one used on the request to the HR team, where D3 and D4 are about bundles and payments.
+
+Owner decision, 22 Dec 2026: when a company has more people than its plan has room for, the Owner picks who keeps a place. If the Owner picks nobody, the Owner, the admins and the most active people stay. Everyone else waits. Nobody is removed and nothing is deleted.
+
+A "place" is an active `core.product_access` row that is not waiting and is not a guest. How many places a plan has comes from the plan's settings, never from code. The rules are the same for every product, so they belong in the core, next to `core.apply_access`. They hold for every way down: a failed payment after the grace days, a cancelled plan, a smaller plan, and a plan whose limit The Five lowers.
+
+| Part | Contract |
+| --- | --- |
+| `core.product_access.waiting_since timestamptz`, `waiting_reason text check (waiting_reason in ('plan_smaller','no_room'))` | Set while a person waits. `core.has_access` returns false while `waiting_since` is set. The row keeps its role and its sources, and `revoked_at` stays null. A new grant without room is written as waiting with `no_room`, so both kinds of waiting are one list |
+| `core.seat_status(p_org uuid, p_product text) returns table (limit_now int, next_limit int, people int, too_many int, moves_at timestamptz, move_id uuid, plan_version_id uuid, reason text)` | For the Owner, billing people and the app's admins. A null limit means unlimited. The columns from `next_limit` on are null when no move is planned, except `people`. `reason` is `payment_failed`, `cancelled`, `smaller_plan` or `plan_changed`, and is null when an admin asks. Anyone else gets no row |
+| `core.set_seat_choice(p_org uuid, p_product text, p_person_ids uuid[]) returns timestamptz` | Owner only (`authority_denied`). The Owner always keeps a place and does not have to be in the list. `CORE_SEAT_TOO_MANY:<product>:<places>:<chosen>` 409; `CORE_SEAT_NOT_MEMBER` 422. Can be saved again until the move, and after it while the company is over the limit |
+| `core.set_default_seats(p_org uuid, p_product text, p_person_ids uuid[]) returns int` | Service role. The product's list of people, most active first, because the core knows nothing about activity. It never replaces the Owner's choice |
+| `core.seat_preview(p_org uuid, p_product text) returns table (person_id uuid, keeps boolean, why text)` | Owner and the app's admins. Uses the same function as the real move, so the page never promises something else. `why` is `owner`, `chosen`, `admin`, `active` or `oldest` |
+| The move itself | Runs in the same transaction as the plan change. Order: the Owner, the chosen people, the admins, the product's list, the oldest access. Everyone after the last place gets `waiting_since` |
+| `core.give_seat(p_org uuid, p_product text, p_person uuid, p_from_person uuid default null) returns void` | The Owner; an app admin only while a place is free and `p_from_person` is null. With `p_from_person` the two people change places in one transaction. `CORE_SEAT_FULL` 409, `CORE_SEAT_OWNER` 409 (the Owner's place can't be taken), `CORE_SEAT_NOT_WAITING` 409 |
+| `core.my_access(p_org uuid, p_product text) returns table (state text, reason text, since timestamptz, owner_name text, ever_had_access boolean)` | The signed-in person only. `state` is `active`, `waiting`, `removed` or `none`. `reason` is the `waiting_reason`, never a payment problem |
+| Coming back | When everyone who waits fits, all of them come back at once with the same role. When only some fit after a bigger plan, they come back in the order above. A single place that gets free because someone left stays free until the Owner or an admin gives it |
+
+Events (E1 rules, in the same transaction). No payload says why the plan changes.
+
+| Event | Payload | When |
+| --- | --- | --- |
+| `core.access.choice_needed` v1 | `{ product, moveId, movesAt, nextPlanVersionId, nextLimit, tooMany }` | a move to less room is known; also when its date or limit changes |
+| `core.access.choice_not_needed` v1 | `{ product, moveId }` | the bill is paid, or the move is cancelled |
+| `core.access.waiting` v1 | `{ product, personIds, reason, moveId }` | people start to wait. Takes the place of `core.access.waiting_for_room` |
+| `core.access.granted` | as today, plus `wasWaiting: true` | a waiting person has a place again |
+
+`core.access.revoked` is not written for a person who waits: consumers treat it as "removed", and this person is not.
+
+**Used by:** [#151](https://github.com/bassam1998new-ops/the-five-workplace/issues/151), [#152](https://github.com/bassam1998new-ops/the-five-workplace/issues/152), [#153](https://github.com/bassam1998new-ops/the-five-workplace/issues/153), [#154](https://github.com/bassam1998new-ops/the-five-workplace/issues/154).
+
+**Delivered when:** a test company on a plan made by the test, with room for 3 people, has 6 people. The Owner saves a choice of 2 and the move runs: exactly the Owner and the 2 chosen people have access, 3 people read `waiting` with the Owner's name and keep their role, and no `core.access.revoked` is written. The Owner swaps one. The plan's limit is raised in the plan settings, and all 6 have access again. A second company saves no choice, and the Owner, the admins and the first people of the product's list stay. HR rows are untouched.
 
 ## E. Events
 

@@ -2042,35 +2042,16 @@
   "type": "story",
   "epic": 1950,
   "screens": [
-   "agents-office",
-   "agents-office-people",
-   "agents-office-timeline",
-   "agents-office-focus",
-   "agents-tasks",
-   "agents-files",
-   "agents-team",
-   "agents-toolbox",
-   "agents-rules",
-   "agents-room",
-   "agents-start",
-   "agents-welcome",
    "main-agent",
-   "chat-agent-nova"
+   "chat-agent-nova",
+   "agents-team"
   ],
   "must_match": [
-   "Agents page with Add agent",
    "Task hand-off input and deliveries",
-   "Busy day: many agent tasks load",
-   "Rules page says what agents may do",
-   "Today under the office map has four views: Flow (default), People, Timeline, Focus",
-   "Needs-you cards by kind: Check, Answer, Fix, Unblock, Budget; a decision leaves a one-line record",
-   "Busy day state must show the same parts filled (18 need you, 11 working)"
+   "Connected agents on the Team page with the label Connected"
   ],
   "partly_missing_from_prototype": false,
-  "motion": [
-   "agents-busy-day",
-   "agents-today-views"
-  ]
+  "motion": []
  },
  {
   "number": 2267,
@@ -2233,6 +2214,224 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 151,
+  "title": "[WP-128] Places: who keeps a place, who waits, and the way back (rules, data, API)",
+  "type": "story",
+  "epic": 1943,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 152,
+  "title": "[WP-129] Places, the Owner's side: warning, choosing who stays, reminders, after the move, giving places",
+  "type": "story",
+  "epic": 1943,
+  "screens": [
+   "settings-people"
+  ],
+  "must_match": [
+   "The words and states in docs/design-requests/01-places.md"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 153,
+  "title": "[WP-130] \"You're waiting for a place\": the page, the warning before, links and invites, asking, and saving a copy",
+  "type": "story",
+  "epic": 1943,
+  "screens": [],
+  "must_match": [
+   "The words and states in docs/design-requests/01-places.md"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 154,
+  "title": "[WP-131] Teammates of a waiting person, the things they were running, and the welcome back",
+  "type": "story",
+  "epic": 1943,
+  "screens": [],
+  "must_match": [
+   "The words and states in docs/design-requests/01-places.md"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 155,
+  "title": "[WP-132] The Five's own agents: roster, catalog, and \"Meet your AI team\" setup",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "agents-welcome",
+   "agents-office"
+  ],
+  "must_match": [
+   "Setup in six steps, \"Look around first\" and the party"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 156,
+  "title": "[WP-133] The Five's own agents: the engine that does a task (queue, blocks of work, budget, stuck, pause, credits)",
+  "type": "story",
+  "epic": 1950,
+  "screens": [],
+  "must_match": [
+   "No screen: backend only"
+  ],
+  "partly_missing_from_prototype": false,
+  "motion": []
+ },
+ {
+  "number": 157,
+  "title": "[WP-134] The Five's own agents: start a task, brief chat, recipes, reviews and results",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "agents-start"
+  ],
+  "must_match": [
+   "Start a task window, brief chat, recipes"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 158,
+  "title": "[WP-135] The Five's own agents: Team page (recruit, loadout, brain, behaviour, instructions, test drive)",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "agents-team"
+  ],
+  "must_match": [
+   "Team page, loadout, brain, behaviour, test drive",
+   "Agents page with Add agent"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 159,
+  "title": "[WP-136] The Five's own agents: levels, stars, kudos, badges, stats and goals",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "agents-team"
+  ],
+  "must_match": [
+   "Levels, stars, kudos, badges, stats"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 160,
+  "title": "[WP-137] The Five's own agents: Toolbox (skills, memories, base instructions, brains and keys)",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "agents-toolbox"
+  ],
+  "must_match": [
+   "Skills, memories, base instructions, brains and keys"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 161,
+  "title": "[WP-138] The Five's own agents: plugins (connect Google, Slack, Notion and other tools, access levels, MCP links, delivery outside)",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "agents-toolbox",
+   "agents-welcome"
+  ],
+  "must_match": [
+   "Plugins shelf and the link form"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 162,
+  "title": "[WP-139] The Five's own agents: Rules page (\"When this happens, do that\") and who can act alone",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "agents-rules"
+  ],
+  "must_match": [
+   "Rules as one sentence each, who can act alone",
+   "Rules page says what agents may do"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 163,
+  "title": "[WP-140] The Five's own agents: Office page (agent wing, control desk, Today views, Needs you, agent room)",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "agents-office",
+   "agents-office-people",
+   "agents-office-timeline",
+   "agents-office-focus",
+   "agents-room"
+  ],
+  "must_match": [
+   "Office map with the control desk",
+   "Today under the office map has four views: Flow (default), People, Timeline, Focus",
+   "Needs-you cards by kind: Check, Answer, Fix, Unblock, Budget; a decision leaves a one-line record",
+   "Busy day state must show the same parts filled (18 need you, 11 working)"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": [
+   "agents-busy-day",
+   "agents-today-views"
+  ]
+ },
+ {
+  "number": 164,
+  "title": "[WP-141] The Five's own agents: Tasks page and Files page",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "agents-tasks",
+   "agents-files"
+  ],
+  "must_match": [
+   "Tasks table and Files"
+  ],
+  "partly_missing_from_prototype": true,
+  "motion": []
+ },
+ {
+  "number": 165,
+  "title": "[WP-142] The Five's own agents: Dina manages the team (splits work, picks agents, checks, agents help each other)",
+  "type": "story",
+  "epic": 1950,
+  "screens": [
+   "agents-office",
+   "agents-start"
+  ],
+  "must_match": [
+   "Dina splits, picks and checks"
+  ],
+  "partly_missing_from_prototype": true,
   "motion": []
  }
 ]

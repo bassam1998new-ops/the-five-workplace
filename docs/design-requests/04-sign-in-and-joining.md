@@ -4,6 +4,8 @@
 
 From the sign-in page to the first minute inside. 16 items.
 
+**Numbers in this file are examples.** People limits, plan names, credits, hours, days and prices come from the plan settings, which The Five changes at any time. See [rule 7](README.md#rules).
+
 ## Signing in and choosing a company
 
 <a id="d4-1"></a>

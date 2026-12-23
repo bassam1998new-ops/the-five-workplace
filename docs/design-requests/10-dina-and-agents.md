@@ -1,8 +1,10 @@
-# 10. Dina, AI credits and outside agents
+# 10. Dina, AI credits and agents
 
 [All design requests](README.md)
 
-What Dina shows when things go right, wrong or run out. 28 items.
+What Dina shows when things go right, wrong or run out. 32 items.
+
+**Numbers in this file are examples.** People limits, plan names, credits, hours, days and prices come from the plan settings, which The Five changes at any time. See [rule 7](README.md#rules).
 
 ## AI credits
 
@@ -570,7 +572,7 @@ Kind: flagged by ticket (waiting for an admin, wrong person, old link, and the n
 
 **Match.** Settings board, People & access > Members and Invitations ([`settings-people`](../../prototype/screens/settings/settings-people--normal.jpg)).
 
-**Waiting for it.** Sprint 6. [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73)
+**Waiting for it.** Sprint 6. [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73), [#158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -670,7 +672,7 @@ Kind: gap found in the review
 
 **Match.** The hidden agent settings page in the Work board source has these parts and words ("Disconnect {name}?", "Delivered work stays in History."); it can not be opened any more. For the living style use Agents board, Team ([`agents-team`](../../prototype/screens/agents/agents-team--normal.jpg)).
 
-**Waiting for it.** Sprint 6. [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73), [#107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107)
+**Waiting for it.** Sprint 6. [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73), [#107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107), [#158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -721,5 +723,115 @@ Kind: gap found in the review
 Docs/SPEC.md line 1716 ("labelled as agent posts with the owning person shown"); #73 line 265; #107 lines 194 and 200 ("Reject … planning choice"). Chat source: the chip says only "Agent". Agents review window has "Ask for changes" and an approve button, no "no".
 
 Kind: gap found in the review (the owner's name is flagged by #73)
+
+</details>
+
+<a id="d10-29"></a>
+
+### 10.29 Agents pages for people who can't change them, and the states the board leaves out
+
+**Who and when.** Daniel is a member and opens Agents. Daniel can give tasks and read everything, but only Karim and Omar can change the team. Lina leads a team and can change only the agent that Lina recruited.
+
+**What it shows and does.** The same six areas (Office, Tasks, Team, Toolbox, Rules, Files), nothing hidden. Parts that Daniel can't change look calm and flat: no plus, no switch, no "Recruit". One small line on top of Team, Toolbox and Rules: "Karim and Omar take care of the agents." with "Ask Omar". Pressing a flat part shows the same line once, not an error.
+
+**States to draw.**
+
+- Before anybody built a team: Daniel sees the seven characters and "Omar can build the team." with "Ask Omar". After asking: "Omar knows."
+- Lina on Nova (recruited by Omar): flat. Lina on Echo (recruited by Lina): everything works.
+- Somebody else changed the same agent: "Omar changed this agent. Look again." with "Show me".
+- Saving, "Not saved. Try again." (the change stays on screen), offline.
+- No free slot: "Sage and Rio have no free slot." with "Choose what to take off".
+- A step locked by level: "Nova unlocks this at level 4." with what earns XP.
+- A new agent with no work: stats say "Still learning", record says "No tasks yet".
+- Team with one agent, and with ten agents and more on the bench.
+- Files: no file yet, nothing found, a file that can't be shown ("Download"), a very long document.
+- All pages at phone width and in Arabic. In Arabic a rule must still read as one normal sentence.
+
+**Match.** Agents board, all screens ([`agents-team`](../../prototype/screens/agents/agents-team--normal.jpg), [`agents-toolbox`](../../prototype/screens/agents/agents-toolbox--normal.jpg), [`agents-rules`](../../prototype/screens/agents/agents-rules--normal.jpg), [`agents-files`](../../prototype/screens/agents/agents-files--normal.jpg)).
+
+**Waiting for it.** Sprint 7. [#155](https://github.com/bassam1998new-ops/the-five-workplace/issues/155) [#157](https://github.com/bassam1998new-ops/the-five-workplace/issues/157) [#158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158) [#159](https://github.com/bassam1998new-ops/the-five-workplace/issues/159) [#160](https://github.com/bassam1998new-ops/the-five-workplace/issues/160) [#162](https://github.com/bassam1998new-ops/the-five-workplace/issues/162) [#163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163) [#164](https://github.com/bassam1998new-ops/the-five-workplace/issues/164)
+
+<details><summary>Where this comes from (for agents)</summary>
+
+The Agents board shows one person who may change everything. The tickets split the rights in four (use, recruit, edit, company), see the table in the setup ticket.
+
+Kind: gap found while writing the tickets (23 Dec)
+
+</details>
+
+<a id="d10-30"></a>
+
+### 10.30 A yes before something leaves the company, Dina's plan, and credits
+
+**Who and when.** Nova finished a post and wants to put it in Slack. Or Maya gave Dina one big piece of work, and Dina made a plan with four parts.
+
+**What it shows and does.** Three things the board does not have:
+
+- **Yes card** in "Needs you", next to Check, Answer, Fix, Unblock and Budget. Kind word: "Send". Line: "Nova wants to post this in #launch." The exact text or file, who will see it ("38 people, 2 from outside"), the account it uses ("As Maya in Slack"). Buttons "Post it", "Ask for changes", "Don't post". The main button always names the act: "Post it", "Save in Drive", "Make the page". Email says "Save as a draft": agents never send email.
+- **Plan card** before a bigger piece of work starts: "Dina's plan, 4 parts". Each part: name, agent face, why this agent in five words, what comes first, credits. Foot: "About 120 credits. 310 left today." Buttons "Start", "Change", "Not now". In "Change" a person can swap an agent, take a part out, change the order.
+- **Credits in place of dollars** everywhere on the board: "17 of 200 credits today" where the board says "$1.70 of $20"; "Own key" for an agent that uses the company's own key.
+
+**States to draw.**
+
+- Yes card: text changed since it was shown ("The text changed. Read it again."), somebody else answered ("Omar said yes at 14:10"), posted ("In #launch" with a link), failed to post, long text ("Show all"), several waiting at once.
+- Plan card: thinking, ready, changed, not enough credits today ("Start tomorrow" or "Raise today's limit"), running with parts ticked, one part stuck, putting it together, done.
+- Whole company paused: "Omar paused everyone at 14:10." with "Carry on" for people who may.
+- Today's limit reached: "The agents used today's credits. They go on tomorrow at 00:00." with "Raise today's limit".
+- Credits used up for the month: the words of [10.2](#d10-2) and [10.5](#d10-5).
+- Day and Night, phone width, Arabic.
+
+**Match.** "Needs you" cards and "Review the work" ([`agents-office`](../../prototype/screens/agents/agents-office--normal.jpg)); path of faces in "Start a task" ([`agents-start`](../../prototype/screens/agents/agents-start--normal.jpg)); "Spend today" window.
+
+**Waiting for it.** Sprint 7. [#156](https://github.com/bassam1998new-ops/the-five-workplace/issues/156) [#157](https://github.com/bassam1998new-ops/the-five-workplace/issues/157) [#163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163) [#165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165)
+
+<details><summary>Where this comes from (for agents)</summary>
+
+Board: the locked rule says "Before anything is sent, ask me first", but no card shows that question. "Dina splits each task" has no picture of the plan. The board shows dollars in the control desk and credits on the sheet; Workplace has credits only.
+
+Kind: gap found while writing the tickets (23 Dec); also decision changed a board (dollars become credits)
+
+</details>
+
+<a id="d10-31"></a>
+
+### 10.31 My own account for an agent's tool
+
+**Who and when.** Omar connected Google for the company. Lina gives Nova a task that needs Google. Nova may only use Lina's own Google account, and Lina has not signed in yet.
+
+**What it shows and does.** A "Fix" card for Lina: "Nova needs your Google account for this task." Line: "Nova sees only what you can see, and you can end this at any time." Button "Connect my Google". Then Google's own sign-in page, then back: "Connected. Nova goes on." On the Plugins shelf each tool gets a second line: "Your account: lina@example.com" or "Not connected yet", with "Connect" or "Sign out".
+
+**States to draw.** Allowed by the company, my account missing; my account ended ("Google signed you out. Connect again."); tool allowed only to read, but the task needs to write ("Omar allows reading only." with "Ask Omar"); tool not turned on ("Ask Omar to turn on Notion"); signing in was cancelled; the provider is down; tool turned off by an admin while a task runs; a list of all my connected accounts in Settings, Me; first setup step 4 with the same words; phone, Arabic.
+
+**Match.** Plugins shelf ([`agents-toolbox`](../../prototype/screens/agents/agents-toolbox--normal.jpg)); "Fix" card on the Office page; Settings, Connections ([`settings-connections`](../../prototype/screens/settings/settings-connections--normal.jpg)).
+
+**Waiting for it.** Sprint 8. [#161](https://github.com/bassam1998new-ops/the-five-workplace/issues/161)
+
+<details><summary>Where this comes from (for agents)</summary>
+
+The board connects a tool with one press and one account for everybody. The plugins ticket gives each person their own account.
+
+Kind: gap found while writing the tickets (23 Dec)
+
+</details>
+
+<a id="d10-32"></a>
+
+### 10.32 Adding a tool by its link: what can go wrong
+
+**Who and when.** Omar pastes the link of the company's own tool into "Paste an MCP server link".
+
+**What it shows and does.** The board has the good way: check, name, tools, access, "Add tool". Missing are the answers when it does not work, and what each found tool may do. Every tool in the list gets a small word: "Reads", "Drafts", "Changes", "Sends". Under it: "Anything that sends always asks a person first."
+
+**States to draw.** Not a full link; nothing answers there; it answers but is not a tool server; this address is not allowed ("Use a public https address."); it needs a sign-in ("Sign in to {name}"); no tools found; more than 40 tools (search, "Show all"); a tool that deletes or pays ("Agents never get this one."); later: "This tool changed since you added it. Look before agents use it again." with "Look" and "Turn off"; the server stopped answering; remove, with who uses it; phone, Arabic.
+
+**Match.** Plugins shelf, the three steps of the link form ([`agents-toolbox`](../../prototype/screens/agents/agents-toolbox--normal.jpg)).
+
+**Waiting for it.** Sprint 8. [#161](https://github.com/bassam1998new-ops/the-five-workplace/issues/161)
+
+<details><summary>Where this comes from (for agents)</summary>
+
+Board: only the steps "link", "checking" and "found". The plugins ticket needs a class for each tool and an answer for each problem.
+
+Kind: gap found while writing the tickets (23 Dec)
 
 </details>

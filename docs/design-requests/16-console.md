@@ -4,6 +4,8 @@
 
 Pages only The Five's own team sees. 15 items.
 
+**Numbers in this file are examples.** People limits, plan names, credits, hours, days and prices come from the plan settings, which The Five changes at any time. See [rule 7](README.md#rules).
+
 Only The Five's own team sees these pages. They sit inside the platform console that The Five already has. English only, day look only, wide screen first (1440). Every change asks for a "Reason" and is written in a history list. Every page needs: loading, empty, could not load with "Try again", and "You don't have access" for anyone else. No page shows customer chat text unless said here.
 
 <a id="d16-1"></a>
