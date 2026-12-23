@@ -4,13 +4,15 @@
 
 Karim, the people who stay, the people who wait, and everyone around them. 19 items.
 
+**Numbers in this file are examples.** People limits, plan names, credits, hours, days and prices come from the plan settings, which The Five changes at any time. See [rule 7](README.md#rules).
+
 The rule (the product owner, 22 Dec 2026): when a company moves to a plan that is too small, the owner picks who keeps a place. If the owner picks nobody, we keep the owner, the admins and the most active people. Everyone else waits. Nothing is deleted, and nobody just hits a closed door.
 
 Three ways lead here, and all three use the same screens:
 
-| What happened | When people are moved | Room |
+| What happened | When people are moved | Room (starting value) |
 | --- | --- | --- |
-| A payment failed and was not fixed | 14 days after the failed payment | Free: 20 people |
+| A payment failed and was not fixed | After the grace days, today 14 | Free: 20 people |
 | The owner cancelled the plan | The last day that is already paid | Free: 20 people |
 | The owner chose a smaller plan | The day of the next bill | The smaller plan: 20 or 50 people |
 
@@ -48,7 +50,7 @@ The story in every item: Karim owns Northwind. 45 people work there on Team. A p
 
 **Match.** The offline bar that every board has ([`home-offline`](../../prototype/screens/home/home-offline--normal.jpg)) for the bar; Settings, Billing, "Your bill" and "Last bills" ([`settings-billing`](../../prototype/screens/settings/settings-billing--normal.jpg)); the "Payment failed" step of the pay window for the words and the red cross.
 
-**Waiting for it.** Sprint 2. [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) [#108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108)
+**Waiting for it.** Sprint 2. [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) [#108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108) [#152](https://github.com/bassam1998new-ops/the-five-workplace/issues/152)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -90,7 +92,7 @@ Kind: flagged by ticket (the banner), decision of 22 Dec (the rest)
 
 **Match.** Settings, People & access, "Members" ([`settings-people`](../../prototype/screens/settings/settings-people--normal.jpg)) for rows; the "This month" bars in Settings, Billing ([`settings-billing`](../../prototype/screens/settings/settings-billing--normal.jpg)) for the counter; "Add people" on the Teams board ([`teams-main`](../../prototype/screens/teams/teams-main--normal.jpg)) for the ticks.
 
-**Waiting for it.** Sprint 2. [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113)
+**Waiting for it.** Sprint 2. [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) [#151](https://github.com/bassam1998new-ops/the-five-workplace/issues/151) [#152](https://github.com/bassam1998new-ops/the-five-workplace/issues/152)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -118,7 +120,7 @@ Kind: decision changed a board (Settings, Billing, window "Change to Free": the 
 
 **Match.** Settings, Billing, the windows "Stop renewal?" and "Change to Free" ([`settings-billing`](../../prototype/screens/settings/settings-billing--normal.jpg), [`settings-plans`](../../prototype/screens/settings/settings-plans--normal.jpg)).
 
-**Waiting for it.** Sprint 2. [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18)
+**Waiting for it.** Sprint 2. [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#152](https://github.com/bassam1998new-ops/the-five-workplace/issues/152)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -145,7 +147,7 @@ Kind: decision changed a board (Settings, "Stop renewal?": "The office moves to 
 
 **Match.** "Needs you" on Home ([`home-main`](../../prototype/screens/home/home-main--normal.jpg)); bell rows with two buttons ([`chat-bell`](../../prototype/screens/chat/chat-bell--normal.jpg)).
 
-**Waiting for it.** Sprint 2. [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#48](https://github.com/bassam1998new-ops/the-five-workplace/issues/48) [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103)
+**Waiting for it.** Sprint 2. [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#48](https://github.com/bassam1998new-ops/the-five-workplace/issues/48) [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103) [#152](https://github.com/bassam1998new-ops/the-five-workplace/issues/152)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -174,7 +176,7 @@ Kind: decision of 22 Dec
 
 **Match.** Card style of "Needs you" on Home ([`home-main`](../../prototype/screens/home/home-main--normal.jpg)); hand-over list on the Teams board ([`teams-hr-leaver`](../../prototype/screens/teams/teams-hr-leaver--normal.jpg)).
 
-**Waiting for it.** Sprint 2. [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#48](https://github.com/bassam1998new-ops/the-five-workplace/issues/48) [#77](https://github.com/bassam1998new-ops/the-five-workplace/issues/77) [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103)
+**Waiting for it.** Sprint 2. [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#48](https://github.com/bassam1998new-ops/the-five-workplace/issues/48) [#77](https://github.com/bassam1998new-ops/the-five-workplace/issues/77) [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103) [#153](https://github.com/bassam1998new-ops/the-five-workplace/issues/153)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -201,7 +203,7 @@ Kind: decision of 22 Dec
 
 **Match.** Settings, "Health" card ([`settings-overview`](../../prototype/screens/settings/settings-overview--normal.jpg)) for the row; result step of the pay window ([`settings-plans`](../../prototype/screens/settings/settings-plans--normal.jpg)) for the window.
 
-**Waiting for it.** Sprint 2. [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18)
+**Waiting for it.** Sprint 2. [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#152](https://github.com/bassam1998new-ops/the-five-workplace/issues/152)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -213,7 +215,7 @@ Kind: decision of 22 Dec
 
 <a id="d1-7"></a>
 
-### 1.7 What the 20 people who stay see
+### 1.7 What the people who stay see
 
 **Who and when.** Lina keeps a place and opens Workplace that morning.
 
@@ -223,7 +225,7 @@ Kind: decision of 22 Dec
 
 **Match.** The short message at the bottom of every board ([`home-main`](../../prototype/screens/home/home-main--normal.jpg) pop-ups).
 
-**Waiting for it.** Sprint 2. [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96)
+**Waiting for it.** Sprint 2. [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#154](https://github.com/bassam1998new-ops/the-five-workplace/issues/154)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -263,7 +265,7 @@ Kind: decision of 22 Dec
 
 **Match.** Auth board, "This invite has expired" ([`auth-invite-expired`](../../prototype/screens/auth/auth-invite-expired--normal.jpg)): same layout, small picture, title, line, two buttons. Use a friendlier picture than the lock: an empty chair at the desk on the same island.
 
-**Waiting for it.** Sprint 2. [#16](https://github.com/bassam1998new-ops/the-five-workplace/issues/16) [#76](https://github.com/bassam1998new-ops/the-five-workplace/issues/76) [#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97) [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18)
+**Waiting for it.** Sprint 2. [#16](https://github.com/bassam1998new-ops/the-five-workplace/issues/16) [#76](https://github.com/bassam1998new-ops/the-five-workplace/issues/76) [#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97) [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#151](https://github.com/bassam1998new-ops/the-five-workplace/issues/151) [#153](https://github.com/bassam1998new-ops/the-five-workplace/issues/153)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -291,7 +293,7 @@ Kind: decision of 22 Dec
 
 **Match.** As the [1.8 "You're waiting for a place" page](01-places.md#d1-8); the red-to-neutral banner on the sign-in page ([`auth-signin`](../../prototype/screens/auth/auth-signin--normal.jpg)) for the line on top.
 
-**Waiting for it.** Sprint 2. [#16](https://github.com/bassam1998new-ops/the-five-workplace/issues/16) [#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97) [#64](https://github.com/bassam1998new-ops/the-five-workplace/issues/64) [#55](https://github.com/bassam1998new-ops/the-five-workplace/issues/55)
+**Waiting for it.** Sprint 2. [#16](https://github.com/bassam1998new-ops/the-five-workplace/issues/16) [#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97) [#64](https://github.com/bassam1998new-ops/the-five-workplace/issues/64) [#55](https://github.com/bassam1998new-ops/the-five-workplace/issues/55) [#153](https://github.com/bassam1998new-ops/the-five-workplace/issues/153)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -320,7 +322,7 @@ Kind: decision of 22 Dec
 
 **Match.** The offline bar ([`home-offline`](../../prototype/screens/home/home-offline--normal.jpg)) for the thin line; [`auth-invite-expired`](../../prototype/screens/auth/auth-invite-expired--normal.jpg) for the page.
 
-**Waiting for it.** Sprint 2. [#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97) [#54](https://github.com/bassam1998new-ops/the-five-workplace/issues/54) [#55](https://github.com/bassam1998new-ops/the-five-workplace/issues/55) [#61](https://github.com/bassam1998new-ops/the-five-workplace/issues/61) [#33](https://github.com/bassam1998new-ops/the-five-workplace/issues/33)
+**Waiting for it.** Sprint 2. [#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97) [#54](https://github.com/bassam1998new-ops/the-five-workplace/issues/54) [#55](https://github.com/bassam1998new-ops/the-five-workplace/issues/55) [#61](https://github.com/bassam1998new-ops/the-five-workplace/issues/61) [#33](https://github.com/bassam1998new-ops/the-five-workplace/issues/33) [#153](https://github.com/bassam1998new-ops/the-five-workplace/issues/153)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -347,7 +349,7 @@ Kind: decision of 22 Dec
 
 **Match.** The "Ask for a new link" result on [`auth-invite-expired`](../../prototype/screens/auth/auth-invite-expired--normal.jpg) ("Request sent"); window style of the Auth board.
 
-**Waiting for it.** Sprint 2. [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#16](https://github.com/bassam1998new-ops/the-five-workplace/issues/16) [#48](https://github.com/bassam1998new-ops/the-five-workplace/issues/48) [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103)
+**Waiting for it.** Sprint 2. [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#16](https://github.com/bassam1998new-ops/the-five-workplace/issues/16) [#48](https://github.com/bassam1998new-ops/the-five-workplace/issues/48) [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103) [#151](https://github.com/bassam1998new-ops/the-five-workplace/issues/151) [#153](https://github.com/bassam1998new-ops/the-five-workplace/issues/153)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -401,7 +403,7 @@ Kind: decision of 22 Dec
 
 **Match.** Settings, People & access, "Members" and "Invitations" ([`settings-people`](../../prototype/screens/settings/settings-people--normal.jpg)); two-button request rows in the time off approval ([`employee-time-off`](../../prototype/screens/employee/employee-time-off--normal.jpg)).
 
-**Waiting for it.** Sprint 3. [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#22](https://github.com/bassam1998new-ops/the-five-workplace/issues/22) [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113)
+**Waiting for it.** Sprint 3. [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#22](https://github.com/bassam1998new-ops/the-five-workplace/issues/22) [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) [#151](https://github.com/bassam1998new-ops/the-five-workplace/issues/151) [#152](https://github.com/bassam1998new-ops/the-five-workplace/issues/152)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -423,7 +425,7 @@ Kind: decision of 22 Dec, and flagged by ticket #96
 
 **Match.** Bell rows with two buttons ([`chat-bell`](../../prototype/screens/chat/chat-bell--normal.jpg)); "Needs you" ([`home-main`](../../prototype/screens/home/home-main--normal.jpg)).
 
-**Waiting for it.** Sprint 3. [#48](https://github.com/bassam1998new-ops/the-five-workplace/issues/48) [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103) [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96)
+**Waiting for it.** Sprint 3. [#48](https://github.com/bassam1998new-ops/the-five-workplace/issues/48) [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103) [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#151](https://github.com/bassam1998new-ops/the-five-workplace/issues/151) [#152](https://github.com/bassam1998new-ops/the-five-workplace/issues/152)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -450,7 +452,7 @@ Kind: decision of 22 Dec
 
 **Match.** Settings, People & access ([`settings-people`](../../prototype/screens/settings/settings-people--normal.jpg)); two-button windows in Settings.
 
-**Waiting for it.** Sprint 3. [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#22](https://github.com/bassam1998new-ops/the-five-workplace/issues/22) [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) [#109](https://github.com/bassam1998new-ops/the-five-workplace/issues/109)
+**Waiting for it.** Sprint 3. [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#22](https://github.com/bassam1998new-ops/the-five-workplace/issues/22) [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) [#109](https://github.com/bassam1998new-ops/the-five-workplace/issues/109) [#152](https://github.com/bassam1998new-ops/the-five-workplace/issues/152)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -472,7 +474,7 @@ Kind: flagged by ticket (the page for the waiting person is a gap found in the r
 
 **Match.** Dina's welcome on Home ([`home-main`](../../prototype/screens/home/home-main--normal.jpg), [`home-new-company`](../../prototype/screens/home/home-new-company--normal.jpg)); "Catch me up" ([`chat-main`](../../prototype/screens/chat/chat-main--normal.jpg)).
 
-**Waiting for it.** Sprint 2. [#77](https://github.com/bassam1998new-ops/the-five-workplace/issues/77) [#129](https://github.com/bassam1998new-ops/the-five-workplace/issues/129) [#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97) [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103)
+**Waiting for it.** Sprint 2. [#77](https://github.com/bassam1998new-ops/the-five-workplace/issues/77) [#129](https://github.com/bassam1998new-ops/the-five-workplace/issues/129) [#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97) [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103) [#154](https://github.com/bassam1998new-ops/the-five-workplace/issues/154)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -506,7 +508,7 @@ Kind: decision of 22 Dec
 
 **Match.** "Omar has left the company" line and paler photo in Chat ([`chat-main`](../../prototype/screens/chat/chat-main--normal.jpg)), chips on people rows ([`teams-main`](../../prototype/screens/teams/teams-main--normal.jpg)), profile card ([`main-profile`](../../prototype/screens/main/main-profile--normal.jpg)), task detail ([`work-tasks`](../../prototype/screens/work/work-tasks--normal.jpg)).
 
-**Waiting for it.** Sprint 1. [#44](https://github.com/bassam1998new-ops/the-five-workplace/issues/44) [#45](https://github.com/bassam1998new-ops/the-five-workplace/issues/45) [#63](https://github.com/bassam1998new-ops/the-five-workplace/issues/63) [#64](https://github.com/bassam1998new-ops/the-five-workplace/issues/64) [#26](https://github.com/bassam1998new-ops/the-five-workplace/issues/26) [#28](https://github.com/bassam1998new-ops/the-five-workplace/issues/28) [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96)
+**Waiting for it.** Sprint 1. [#44](https://github.com/bassam1998new-ops/the-five-workplace/issues/44) [#45](https://github.com/bassam1998new-ops/the-five-workplace/issues/45) [#63](https://github.com/bassam1998new-ops/the-five-workplace/issues/63) [#64](https://github.com/bassam1998new-ops/the-five-workplace/issues/64) [#26](https://github.com/bassam1998new-ops/the-five-workplace/issues/26) [#28](https://github.com/bassam1998new-ops/the-five-workplace/issues/28) [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#154](https://github.com/bassam1998new-ops/the-five-workplace/issues/154)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -534,7 +536,7 @@ Kind: decision of 22 Dec
 
 **Match.** Hand-over panel on the Teams board ([`teams-hr-leaver`](../../prototype/screens/teams/teams-hr-leaver--normal.jpg)).
 
-**Waiting for it.** Sprint 2. [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#105](https://github.com/bassam1998new-ops/the-five-workplace/issues/105) [#131](https://github.com/bassam1998new-ops/the-five-workplace/issues/131) [#107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) [#27](https://github.com/bassam1998new-ops/the-five-workplace/issues/27)
+**Waiting for it.** Sprint 2. [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#105](https://github.com/bassam1998new-ops/the-five-workplace/issues/105) [#131](https://github.com/bassam1998new-ops/the-five-workplace/issues/131) [#107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) [#27](https://github.com/bassam1998new-ops/the-five-workplace/issues/27) [#154](https://github.com/bassam1998new-ops/the-five-workplace/issues/154)
 
 <details><summary>Where this comes from (for agents)</summary>
 
@@ -566,7 +568,7 @@ Kind: gap found in the review
 
 **Match.** Draw with the shared email look, see [12.15 Emails about accounts, people and data](12-apps-security-account.md#d12-15).
 
-**Waiting for it.** Sprint 2. [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103) [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96)
+**Waiting for it.** Sprint 2. [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103) [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) [#96](https://github.com/bassam1998new-ops/the-five-workplace/issues/96) [#152](https://github.com/bassam1998new-ops/the-five-workplace/issues/152) [#153](https://github.com/bassam1998new-ops/the-five-workplace/issues/153)
 
 <details><summary>Where this comes from (for agents)</summary>
 

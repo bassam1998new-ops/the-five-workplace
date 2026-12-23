@@ -4,7 +4,9 @@
 
 The new plans, cards, bills, credit packs and people who pay. 17 items.
 
-The plans changed after the boards were drawn. The boards show Free, Starter, Pro and Business with old prices, old people limits and old credits. New plans:
+**Numbers in this file are examples.** People limits, plan names, credits, hours, days and prices come from the plan settings, which The Five changes at any time. See [rule 7](README.md#rules).
+
+The plans changed after the boards were drawn. The boards show Free, Starter, Pro and Business with old prices, old people limits and old credits. The new plans start with these values. The Five can change every one of them, and add or rename a plan, from its plans dashboard:
 
 | Plan | People | What it is |
 | --- | --- | --- |
@@ -216,7 +218,7 @@ Kind: flagged by ticket
 
 <a id="d2-9"></a>
 
-### 2.9 Call for up to 4 people on Free: the fifth person
+### 2.9 A call with more people than the plan allows
 
 **Who and when.** Northwind is on Free. Karim, Omar, Lina and Daniel are in Weekly sync. Sara presses "Join". Or Karim starts a call in a channel with 12 people.
 

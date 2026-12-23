@@ -1,6 +1,6 @@
 # Design requests: every screen the plan still needs
 
-The prototype ([V332](../../prototype/README.md)) is the binding design. This folder lists only what it does not have, or what a newer decision changed: 232 screens, states and flows, checked against every ticket on 23 Dec 2026. The checklist is in [#147](https://github.com/bassam1998new-ops/the-five-workplace/issues/147). The full description of each item is here.
+The prototype ([V332](../../prototype/README.md)) is the binding design. This folder lists only what it does not have, or what a newer decision changed: 236 screens, states and flows, checked against every ticket on 23 Dec 2026. The checklist is in [#147](https://github.com/bassam1998new-ops/the-five-workplace/issues/147). The full description of each item is here.
 
 ## Rules
 
@@ -10,7 +10,8 @@ The prototype ([V332](../../prototype/README.md)) is the binding design. This fo
 4. **Draw each one in** Day and Night, English and Arabic (right to left), and at phone width (390) where the item is a page or a window. The internal console is English, Day and wide only.
 5. **Copy the words** in quote marks. They are the words of the product. If a word feels wrong, change it in your drawing and say so in a comment on the issue.
 6. **No prices in drawings.** Write "$000" and "EGP 0,000". Real prices always come from the plan table.
-7. **The 3D office scene is not drawn here.** Only the panels, windows and messages around it.
+7. **No plan number is fixed.** People limits, plan names, credits, hours, days and prices are settings that The Five changes from its plans dashboard. A number or plan name in these pages ("20 people", "Free", "14 days") is only today's starting value. Draw the place where it stands so that it works with 1 digit and with 5, with a longer plan name, with "no limit", and with one plan more or less. Never put it in a picture or an icon.
+8. **The 3D office scene is not drawn here.** Only the panels, windows and messages around it.
 
 ## How to hand over
 
@@ -35,7 +36,7 @@ Northwind is the company. **Karim** owns it. **Omar** is an admin. **Lina** lead
 | [7. The office and rooms](07-office.md) | 13 | Sprint 2 |
 | [8. Calls, huddles, notes and recordings](08-calls.md) | 10 | Sprint 2 |
 | [9. Work, calendar and time](09-work-and-time.md) | 11 | Sprint 1 |
-| [10. Dina, AI credits and outside agents](10-dina-and-agents.md) | 28 | Sprint 2 |
+| [10. Dina, AI credits and agents](10-dina-and-agents.md) | 32 | Sprint 2 |
 | [11. Phone browser and desktop app](11-phone-browser-and-desktop.md) | 10 | Sprint 2 |
 | [12. The Five apps, security and my account](12-apps-security-account.md) | 15 | Sprint 2 |
 | [13. Monitoring](13-monitoring.md) | 7 | Sprint 7 |
@@ -55,8 +56,8 @@ Start with groups 1 and 2, whatever their sprint. Then go down this table.
 | 4 | [2.12](02-billing.md#d2-12), [2.13](02-billing.md#d2-13), [2.15](02-billing.md#d2-15), [6.1](06-chat-search-alerts.md#d6-1), [6.10](06-chat-search-alerts.md#d6-10), [7.12](07-office.md#d7-12), [8.4](08-calls.md#d8-4), [8.5](08-calls.md#d8-5), [8.6](08-calls.md#d8-6), [8.10](08-calls.md#d8-10), [9.4](09-work-and-time.md#d9-4), [9.5](09-work-and-time.md#d9-5), [9.6](09-work-and-time.md#d9-6), [10.2](10-dina-and-agents.md#d10-2), [10.3](10-dina-and-agents.md#d10-3), [10.4](10-dina-and-agents.md#d10-4), [10.5](10-dina-and-agents.md#d10-5), [10.14](10-dina-and-agents.md#d10-14), [11.3](11-phone-browser-and-desktop.md#d11-3), [11.4](11-phone-browser-and-desktop.md#d11-4), [11.5](11-phone-browser-and-desktop.md#d11-5) |
 | 5 | [1.12](01-places.md#d1-12), [6.11](06-chat-search-alerts.md#d6-11), [6.12](06-chat-search-alerts.md#d6-12), [7.5](07-office.md#d7-5), [7.7](07-office.md#d7-7), [7.8](07-office.md#d7-8), [7.9](07-office.md#d7-9), [7.10](07-office.md#d7-10), [8.7](08-calls.md#d8-7), [9.8](09-work-and-time.md#d9-8), [9.9](09-work-and-time.md#d9-9), [9.10](09-work-and-time.md#d9-10), [9.11](09-work-and-time.md#d9-11), [10.11](10-dina-and-agents.md#d10-11), [11.6](11-phone-browser-and-desktop.md#d11-6), [11.7](11-phone-browser-and-desktop.md#d11-7), [11.8](11-phone-browser-and-desktop.md#d11-8), [11.9](11-phone-browser-and-desktop.md#d11-9), [11.10](11-phone-browser-and-desktop.md#d11-10), [16.11](16-console.md#d16-11), [16.14](16-console.md#d16-14) |
 | 6 | [4.6](04-sign-in-and-joining.md#d4-6), [6.6](06-chat-search-alerts.md#d6-6), [6.7](06-chat-search-alerts.md#d6-7), [7.4](07-office.md#d7-4), [7.6](07-office.md#d7-6), [8.8](08-calls.md#d8-8), [8.9](08-calls.md#d8-9), [10.7](10-dina-and-agents.md#d10-7), [10.16](10-dina-and-agents.md#d10-16), [10.19](10-dina-and-agents.md#d10-19), [10.21](10-dina-and-agents.md#d10-21), [10.22](10-dina-and-agents.md#d10-22), [10.23](10-dina-and-agents.md#d10-23), [10.24](10-dina-and-agents.md#d10-24), [10.25](10-dina-and-agents.md#d10-25), [10.26](10-dina-and-agents.md#d10-26), [10.27](10-dina-and-agents.md#d10-27), [10.28](10-dina-and-agents.md#d10-28), [12.4](12-apps-security-account.md#d12-4), [12.5](12-apps-security-account.md#d12-5), [12.6](12-apps-security-account.md#d12-6), [12.7](12-apps-security-account.md#d12-7), [12.8](12-apps-security-account.md#d12-8), [12.13](12-apps-security-account.md#d12-13), [16.12](16-console.md#d16-12) |
-| 7 | [6.5](06-chat-search-alerts.md#d6-5), [10.17](10-dina-and-agents.md#d10-17), [13.1](13-monitoring.md#d13-1), [13.2](13-monitoring.md#d13-2), [13.3](13-monitoring.md#d13-3), [13.4](13-monitoring.md#d13-4), [13.7](13-monitoring.md#d13-7) |
-| 8 | [10.20](10-dina-and-agents.md#d10-20), [13.5](13-monitoring.md#d13-5), [13.6](13-monitoring.md#d13-6), [14.1](14-phone-apps.md#d14-1), [14.2](14-phone-apps.md#d14-2), [14.3](14-phone-apps.md#d14-3), [14.4](14-phone-apps.md#d14-4), [14.5](14-phone-apps.md#d14-5), [14.6](14-phone-apps.md#d14-6), [14.24](14-phone-apps.md#d14-24), [14.35](14-phone-apps.md#d14-35), [15.2](15-legal-and-launch.md#d15-2), [15.3](15-legal-and-launch.md#d15-3) |
+| 7 | [6.5](06-chat-search-alerts.md#d6-5), [10.17](10-dina-and-agents.md#d10-17), [10.29](10-dina-and-agents.md#d10-29), [10.30](10-dina-and-agents.md#d10-30), [13.1](13-monitoring.md#d13-1), [13.2](13-monitoring.md#d13-2), [13.3](13-monitoring.md#d13-3), [13.4](13-monitoring.md#d13-4), [13.7](13-monitoring.md#d13-7) |
+| 8 | [10.20](10-dina-and-agents.md#d10-20), [10.31](10-dina-and-agents.md#d10-31), [10.32](10-dina-and-agents.md#d10-32), [13.5](13-monitoring.md#d13-5), [13.6](13-monitoring.md#d13-6), [14.1](14-phone-apps.md#d14-1), [14.2](14-phone-apps.md#d14-2), [14.3](14-phone-apps.md#d14-3), [14.4](14-phone-apps.md#d14-4), [14.5](14-phone-apps.md#d14-5), [14.6](14-phone-apps.md#d14-6), [14.24](14-phone-apps.md#d14-24), [14.35](14-phone-apps.md#d14-35), [15.2](15-legal-and-launch.md#d15-2), [15.3](15-legal-and-launch.md#d15-3) |
 | 9 | [14.7](14-phone-apps.md#d14-7), [14.8](14-phone-apps.md#d14-8), [14.9](14-phone-apps.md#d14-9), [14.10](14-phone-apps.md#d14-10), [14.11](14-phone-apps.md#d14-11), [14.12](14-phone-apps.md#d14-12), [14.13](14-phone-apps.md#d14-13), [14.14](14-phone-apps.md#d14-14), [14.15](14-phone-apps.md#d14-15) |
 | 10 | [14.16](14-phone-apps.md#d14-16), [14.17](14-phone-apps.md#d14-17), [14.18](14-phone-apps.md#d14-18), [14.19](14-phone-apps.md#d14-19), [15.4](15-legal-and-launch.md#d15-4), [16.15](16-console.md#d16-15) |
 | 11 | [14.20](14-phone-apps.md#d14-20), [14.21](14-phone-apps.md#d14-21), [14.22](14-phone-apps.md#d14-22), [14.23](14-phone-apps.md#d14-23) |
@@ -70,7 +71,7 @@ The plan and the boards don't agree on these points, or nobody has decided yet. 
 
 | Point | Draw it like this | Items |
 | --- | --- | --- |
-| Agents that The Five runs (the Agents board) | The board stays as it is. Agents people bring themselves (Claude, ChatGPT, OpenCode, Hermes) join the same Team page with a small "Connected" label. | [10.22](10-dina-and-agents.md#d10-22), [10.26](10-dina-and-agents.md#d10-26) |
+| Agents that The Five runs (the Agents board) | The board stays as it is, and tickets [#155](https://github.com/bassam1998new-ops/the-five-workplace/issues/155) to [#165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165) build it. Dollars become credits ([10.30](10-dina-and-agents.md#d10-30)). Agents people bring themselves (Claude, ChatGPT, OpenCode, Hermes) join the same Team page with a small "Connected" label. | [10.22](10-dina-and-agents.md#d10-22), [10.26](10-dina-and-agents.md#d10-26), [10.29](10-dina-and-agents.md#d10-29) |
 | Local agent runner | Runner settings and a tray line for local agents are not drawn. Only "Connect an agent that runs on my computer". | [10.24](10-dina-and-agents.md#d10-24) |
 | Meeting notes after the free hours | The company's credits pay, not the host's. The line says "50 of the company's credits". | [10.7](10-dina-and-agents.md#d10-7) |
 | Help improve Dina, thumbs up and down | Not drawn. |  |
