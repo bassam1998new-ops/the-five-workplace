@@ -115,6 +115,55 @@ const layerPolicies = [
   },
 ];
 
+const SWALLOWED_ERROR_BANS = [
+  {
+    selector: "CatchClause[body.body.length=0]",
+    message: "An empty catch swallows the error. Handle it, or let it throw.",
+  },
+  {
+    selector: "CatchClause[param=null]",
+    message: "A catch without the error variable swallows the error. Handle it, or let it throw.",
+  },
+  {
+    selector: "CallExpression[callee.property.name='catch'] > :function[params.length=0]",
+    message: "A .catch() handler that ignores its error swallows it. Handle it, or let it throw.",
+  },
+];
+
+// Business numbers (people limits, prices, credits, grace days, discounts) and plan names come
+// from the settings The Five edits on its admin dashboard, never from code (owner, 23 Dec 2026).
+// They apply to product code only: tests set their own values, and the check tooling is not product code.
+const PRODUCT_FILES = [
+  "app/**/*.{ts,tsx}",
+  "components/**/*.{ts,tsx}",
+  "lib/**/*.{ts,tsx}",
+  "tooling/quality-fixtures/**/*.ts",
+];
+const BUSINESS_WORDS =
+  "/(price|cost|fee|seat|people|member|user|credit|limit|quota|allowance|grace|trial|discount|vat|tax|plan|hours|minutes|days)/i";
+const BUSINESS_VALUE_BANS = [
+  {
+    selector: `VariableDeclarator[id.name=${BUSINESS_WORDS}] > Literal[raw=/^[0-9]/]`,
+    message:
+      "A business number is typed in code. Read it from the admin-controlled settings instead (AGENTS.md, business values).",
+  },
+  {
+    selector: `Property[key.name=${BUSINESS_WORDS}] > Literal[raw=/^[0-9]/]`,
+    message:
+      "A business number is typed in code. Read it from the admin-controlled settings instead (AGENTS.md, business values).",
+  },
+  {
+    selector: `PropertyDefinition[key.name=${BUSINESS_WORDS}] > Literal[raw=/^[0-9]/]`,
+    message:
+      "A business number is typed in code. Read it from the admin-controlled settings instead (AGENTS.md, business values).",
+  },
+  {
+    selector: "Literal[value=/^(Free|Team|Pro|Business|Starter|Enterprise)$/]",
+    message:
+      "A plan name is typed in code. Plans are rows in the admin-controlled settings; use the plan's id from there (AGENTS.md, business values).",
+  },
+];
+
 export default defineConfig(
   globalIgnores([
     "node_modules/",
@@ -169,21 +218,7 @@ export default defineConfig(
     rules: {
       "no-empty": ["error", { allowEmptyCatch: false }],
       "no-console": "error",
-      "no-restricted-syntax": [
-        "error",
-        {
-          selector: "CatchClause[body.body.length=0]",
-          message: "An empty catch swallows the error. Handle it, or let it throw.",
-        },
-        {
-          selector: "CatchClause[param=null]",
-          message: "A catch without the error variable swallows the error. Handle it, or let it throw.",
-        },
-        {
-          selector: "CallExpression[callee.property.name='catch'] > :function[params.length=0]",
-          message: "A .catch() handler that ignores its error swallows it. Handle it, or let it throw.",
-        },
-      ],
+      "no-restricted-syntax": ["error", ...SWALLOWED_ERROR_BANS],
       "no-restricted-imports": [
         "error",
         {
@@ -264,6 +299,11 @@ export default defineConfig(
       "vitest/no-commented-out-tests": "error",
       "vitest/no-standalone-expect": "error",
     },
+  },
+  {
+    files: PRODUCT_FILES,
+    ignores: TEST_FILES,
+    rules: { "no-restricted-syntax": ["error", ...SWALLOWED_ERROR_BANS, ...BUSINESS_VALUE_BANS] },
   },
   {
     files: ["scripts/quality/lib/output.ts"],
