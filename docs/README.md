@@ -13,6 +13,7 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 | Prototype: the binding design for every screen | [prototype/](../prototype/README.md) (V332, 19 Dec 2026; runs offline) |
 | Every screen in every state, with pictures | [prototype/SCREENS.md](../prototype/SCREENS.md) |
 | Which screens each issue must match | [ISSUE-SCREENS.md](ISSUE-SCREENS.md) |
+| Screens the prototype does not have yet, described for the Designer team | [design-requests/](design-requests/README.md) |
 | One page per epic: its stories, must-match points, screen pictures, pop-ups and motion | Linked from each row of [ISSUE-SCREENS.md](ISSUE-SCREENS.md) |
 | Architecture and implementation spec (source of truth) | [SPEC.md](SPEC.md) (copy of the owner's spec as of 15 Dec 2026) |
 | Owner decisions Q1 to Q31 and design decision records ADR-01 to ADR-13 | SPEC.md, section 0 and "Decision records" |
