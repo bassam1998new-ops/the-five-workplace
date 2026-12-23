@@ -104,13 +104,27 @@ Checks run on every pull request before it is merged, so `main` should only go r
 - Whoever merged the commit that turned `main` red fixes it or reverts it in their next pull request, before anything else.
 - While `main` is red, others merge only that fix (or the revert) on top of it, and rebase after it lands.
 
+## Hard rule: business values come from admin settings
+
+People limits, prices, credits, credit packs, plan names, free meeting hours, grace days, trial lengths, discounts and tax rates are business decisions that The Five changes from its own admin dashboard, at any time and without a release (owner, 23 Dec 2026: "making 10 or 20 or 30 people and changing pricing stracture should be flixable from our sside"). So they are never typed in code.
+
+- Read every such value from the admin-controlled settings in the database, through the settings reader the admin-settings design defines (SPEC.md). Never as a constant, an enum of plan names, an environment variable or a config file in the repo.
+- Plans are rows, not names in code. Code refers to a plan by its id from the settings and checks what it allows (limits, features) from the same row, never `if (plan === "Pro")`.
+- Starting values (for example Free 20 people) live only as seed rows of the settings migration, where the admin dashboard can change them later.
+- Tests set their own values: a test creates the settings rows it needs, so a test never depends on today's prices.
+- When a story needs a value the settings do not have yet, add it to the settings (table, admin screen, audit), not to the code. If the settings design does not cover it yet, stop and comment on the issue.
+
+Bad: `const freePlanPeopleLimit = 20;` or `if (company.plan === "Team")`. Good: `const limit = plans.byId(company.planId).peopleLimit;` with the value coming from the settings table.
+
+The `lint` check catches the common cases in product code (`app/`, `components/`, `lib/`): a number assigned to a name about prices, people, seats, credits, limits, quotas, allowances, grace, trials, discounts, tax, plans, hours, minutes or days, and a plan name typed as text. It cannot catch every disguise, so this rule still applies where the check is silent.
+
 ## Automatic checks
 
 The checks run in CI (`.github/workflows/ci.yml`) on every pull request to `main`, on every push to `main` and by hand; the same tools run on your machine through the git hooks. A failed check shows red on the pull request. It locks nobody out; you do not merge until it is green.
 
 | Check | What fails it |
 | --- | --- |
-| `lint` | ESLint `strictTypeChecked` and `stylisticTypeChecked`; `any` and unsafe use of `any`; `@ts-ignore`, and `@ts-expect-error` or `eslint-disable` without a reason; empty or swallowing `catch`; `console` outside the one output module; floating or misused promises; a `switch` that misses a case; files over 400 lines, functions over 60 lines, complexity over 12, nesting over 4, more than 4 parameters; focused, skipped or assertion-free tests; an import that breaks the layers of SPEC.md section 1b; any import of old Workplace, Teams chat or HR code |
+| `lint` | ESLint `strictTypeChecked` and `stylisticTypeChecked`; `any` and unsafe use of `any`; `@ts-ignore`, and `@ts-expect-error` or `eslint-disable` without a reason; empty or swallowing `catch`; a business number or plan name typed in product code (see "business values come from admin settings"); `console` outside the one output module; floating or misused promises; a `switch` that misses a case; files over 400 lines, functions over 60 lines, complexity over 12, nesting over 4, more than 4 parameters; focused, skipped or assertion-free tests; an import that breaks the layers of SPEC.md section 1b; any import of old Workplace, Teams chat or HR code |
 | `format` | A file Prettier would change |
 | `typecheck` | `tsc` errors under strict settings (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, no unused locals or parameters) |
 | `test` | A failing Vitest test, no test at all, or coverage under the bars (80% of lines in `lib/wp/*/domain` and `lib/wp/*/application`, 60% overall) |

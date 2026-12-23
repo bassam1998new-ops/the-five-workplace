@@ -52,6 +52,8 @@ export const CASES: readonly SelfTestCase[] = [
   bad("console.ts", "lint", "[no-console]"),
   bad("floating-promise.ts", "lint", "@typescript-eslint/no-floating-promises"),
   bad("old-workplace-import.ts", "lint", "[no-restricted-imports]"),
+  bad("business-number.ts", "lint", "A business number is typed in code"),
+  bad("plan-name.ts", "lint", "A plan name is typed in code"),
   bad("boundaries/lib/wp/chat/domain/message.ts", "lint", "Layer rule (SPEC.md section 1b): wp-domain"),
   bad("todo-stub.ts", "stubs", "[marker-comment]"),
   bad("todo-stub.ts", "stubs", "[unfinished-stub]"),
