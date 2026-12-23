@@ -47,3 +47,6 @@ desktop.ini
 !.vscode/extensions.json
 *.swp
 *~
+
+# Check reports written by scripts/quality (pnpm check)
+.quality/

@@ -29,7 +29,7 @@ This repo is public: never paste a secret, key, token, .env value, real customer
 <!-- The story issue whose work this breaks (Refs #...). -->
 
 ## Fix done when
-- [ ] A test that failed before the fix and passes after it is pushed to `main` with the fix (commit message names the bug issue).
+- [ ] A test that failed before the fix and passes after it is merged to `main` with the fix, in a pull request whose title names the bug issue and whose checks are all green.
 - [ ] The screen matches the prototype picture again, in English and Arabic, Day and Night.
 - [ ] The named journey passes on the beta.
 - [ ] A "Proof of done" comment is posted and the issue is closed (docs/DEFINITION-OF-READY-AND-DONE.md).

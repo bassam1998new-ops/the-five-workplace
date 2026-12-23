@@ -1,0 +1,18 @@
+{
+  "minTokens": 50,
+  "minLines": 5,
+  "mode": "mild",
+  "threshold": 0,
+  "format": ["typescript", "tsx", "javascript", "jsx", "rust", "sql", "css"],
+  "ignore": [
+    "**/node_modules/**",
+    "**/.quality/**",
+    "**/coverage/**",
+    "**/target/**",
+    "docs/**",
+    "prototype/**",
+    "tooling/quality-fixtures/**"
+  ],
+  "reporters": ["json"],
+  "output": ".quality/jscpd"
+}

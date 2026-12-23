@@ -14,4 +14,4 @@ Reading order:
 
 This repo is public: never commit a secret, key, token, `.env` value, real customer data or personal email.
 
-One branch, `main`: commit and push straight to it, `git pull --rebase` before every push, never force-push (AGENTS.md, "Parallel builder agents").
+Quality first, no shortcuts (AGENTS.md, "Hard rule: quality first, no shortcuts"). Work in pull requests that you merge to `main` yourself when every automatic check is green; `main` is the only long-lived branch; never force-push `main` (AGENTS.md, "Parallel builder agents"). Fix a failing test or red check on the spot in its own pull request, never by weakening it (AGENTS.md, "Failing tests and red checks"). No AI-slop comments (AGENTS.md, "No AI-slop comments").

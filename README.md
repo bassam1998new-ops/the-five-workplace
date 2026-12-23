@@ -4,7 +4,7 @@ The Five Workplace is a virtual office for companies: people see each other in a
 
 ## Status
 
-**Planning. There is no application code yet.** This repo holds the full build plan and the owner's prototype. Building starts with the setup stories in [docs/setup-stories.md](docs/setup-stories.md).
+**Planning. There is no application code yet.** This repo holds the full build plan, the owner's prototype and the automatic checks every change must pass ([AGENTS.md](AGENTS.md), "Automatic checks"). Building starts with the setup stories in [docs/setup-stories.md](docs/setup-stories.md).
 
 ## Where to start
 
@@ -25,15 +25,19 @@ The Five Workplace is a virtual office for companies: people see each other in a
 | --- | --- |
 | `docs/` | The plan: spec, backlog, epics, AI design, tests, requests to the HR team, access and secrets (names only) |
 | `prototype/` | The owner's prototype (V332, 19 Dec 2026), the binding design, with a picture of every screen and state |
-| `.github/` | Issue templates, code owners, CI workflows |
+| `.github/` | Issue templates, code owners, CI workflows (`ci.yml` with the automatic checks, `secret-scan.yml`) |
+| `scripts/quality/` | The automatic checks (`pnpm check`), their self-test and the proof comment |
+| `tooling/quality-fixtures/` | Bad and good samples that prove each check fails and passes as it should |
+| `engine/` | The Rust workspace settings (pinned toolchain, lints, rustfmt, cargo-deny) for the office engine and server; the crates come with OFF-1 |
 
 When building starts, code goes in the folders listed in [docs/SPEC.md](docs/SPEC.md) section 2: `app/wp`, `components/wp`, `lib/wp`, `tests/wp`, `scripts/wp`, `supabase/migrations` (Workplace schemas only), `engine/` (Rust office engine and server), `assets/office/` and `ops/`.
 
 ## How work flows
 
 - Every story is a GitHub issue in this repo. Builder agents pick issues by lane and work one issue at a time ([AGENTS.md](AGENTS.md)).
-- One branch: `main`. Agents commit and push straight to `main`: no other branches, no pull requests, no review gate and no branch rules (owner, 21 Dec 2026: beta, no users, no release yet). Before every push they run the fast checks and `git pull --rebase`; they never force-push.
-- Every push to `main` runs CI and deploys the one Workplace beta at workplace.thefive.space, which uses the shared staging database. A production release comes later, when there are users.
+- Quality first, no shortcuts: every change is built the way the finished product needs it (owner, 22 Dec 2026; [AGENTS.md](AGENTS.md)).
+- Pull requests, merged to `main` by the agent that wrote them (owner, 22 Dec 2026): one short-lived branch per issue, the automatic checks run on the pull request, and the agent merges it when every check is green. There is no review gate and there are no branch rules; `main` is the only long-lived branch (no `staging`, no release branches).
+- Every push to `main` runs the checks again and deploys the one Workplace beta at workplace.thefive.space, which uses the shared staging database. A production release comes later, when there are users.
 - The shared core (company, people, access, sign-in) is owned by the HR team in the the-five-hr repo. Workplace asks for changes there through cross-team requests and never edits that repo.
 
 ## This repo is public

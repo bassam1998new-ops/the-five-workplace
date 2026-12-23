@@ -21,7 +21,7 @@ After creating the issue, add its lane label (wp:lane-L0 to wp:lane-L9, wp:lane-
 **Out:** <!-- what this story does not build, and which story does -->
 
 ## Where the code goes
-<!-- Work goes straight to main (no branches, no pull requests); commit messages name WP-<nn> and #<issue>. Exact folders and files, inside this lane's folders (docs/SPEC.md sections 1b and 2). -->
+<!-- One short-lived branch and pull request to main per issue, merged by the builder when every check is green; the pull request title names WP-<nn> and (#<issue>). Exact folders and files, inside this lane's folders (docs/SPEC.md sections 1b and 2). -->
 
 ## Depends on
 <!-- Blocking issues (also set as GitHub "blocked by" links) and shared-core items from docs/requests/hr-core-contract.md (for example A3, C1, H1) with their state. -->

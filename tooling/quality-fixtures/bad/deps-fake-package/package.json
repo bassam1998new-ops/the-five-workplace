@@ -1,0 +1,7 @@
+{
+  "name": "deps-fake-package-sample",
+  "private": true,
+  "dependencies": {
+    "the-five-workplace-sample-no-such-package-zz9": "1.0.0"
+  }
+}

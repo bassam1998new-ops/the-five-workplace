@@ -1,0 +1,12 @@
+# The plan and the binding design are written by hand and kept as they are.
+docs/
+prototype/
+# Deliberately bad samples for the checks' self-test (some are badly formatted on purpose).
+tooling/quality-fixtures/
+# Generated or owned by tools.
+pnpm-lock.yaml
+.quality/
+coverage/
+node_modules/
+target/
+*.md
