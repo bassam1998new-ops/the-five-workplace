@@ -1,0 +1,44 @@
+# Git hooks for every agent; `pnpm install` installs them (package.json "prepare").
+# pre-commit checks the staged files; pre-push runs the checks the pushed change touches.
+# CI runs the full set on every pull request. Never skip a hook with --no-verify (AGENTS.md).
+glob_matcher: doublestar
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: format
+      glob: "**/*.{ts,tsx,mts,cts,js,mjs,cjs,json,yml,yaml,css}"
+      run: node_modules/.bin/prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    - name: stubs
+      run: node scripts/quality/run.ts stubs --files {staged_files}
+    - name: comments
+      glob: "**/*.{ts,tsx,mts,cts,js,mjs,cjs,rs,sql}"
+      run: node scripts/quality/run.ts comments --files {staged_files}
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: typecheck
+      glob: "**/*.{ts,tsx,mts,cts}"
+      run: node scripts/quality/run.ts typecheck
+    - name: lint
+      glob: "**/*.{ts,tsx,mts,cts,js,mjs,cjs}"
+      run: node scripts/quality/run.ts lint --files {push_files}
+    - name: tests
+      glob: "**/*.{ts,tsx,mts,cts}"
+      run: node scripts/quality/run.ts test --files {push_files}
+    - name: knip
+      glob: "**/*.{ts,tsx,mts,cts,js,mjs,cjs,json}"
+      run: node scripts/quality/run.ts knip
+    - name: stubs
+      run: node scripts/quality/run.ts stubs --files {push_files}
+    - name: comments
+      glob: "**/*.{ts,tsx,mts,cts,js,mjs,cjs,rs,sql}"
+      run: node scripts/quality/run.ts comments --files {push_files}
+    - name: dependencies
+      glob: "**/{package.json,Cargo.toml}"
+      run: node scripts/quality/run.ts deps --files {push_files}
+    - name: rust
+      glob: "engine/**"
+      run: node scripts/quality/run.ts rust

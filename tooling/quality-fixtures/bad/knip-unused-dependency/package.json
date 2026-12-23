@@ -1,0 +1,8 @@
+{
+  "name": "knip-unused-dependency-sample",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "smol-toml": "1.9.1"
+  }
+}

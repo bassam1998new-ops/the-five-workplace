@@ -1,0 +1,31 @@
+# The office engine and office server workspace (SPEC.md section 7a). OFF-1 adds the crates
+# under crates/; the automatic Rust checks start with the first crate. Every crate opts in to
+# these lints with `[lints] workspace = true`, and the Rust check fails a crate that does not.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+unused_must_use = "deny"
+unreachable_pub = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+# Crate-prefixed names (office_protocol::ProtocolVersion) read better than the shortened ones this lint asks for.
+module_name_repetitions = "allow"

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["scripts/quality/{run,self-test,proof,main-status}.ts"],
+  "project": [
+    "**/*.{ts,tsx,mts,cts,js,mjs,cjs}",
+    "!tooling/quality-fixtures/**",
+    "!prototype/**",
+    "!docs/**"
+  ],
+  "ignore": ["tooling/quality-fixtures/**"],
+  "ignoreExportsUsedInFile": false,
+  "includeEntryExports": true,
+  "rules": {
+    "files": "error",
+    "dependencies": "error",
+    "devDependencies": "error",
+    "optionalPeerDependencies": "error",
+    "unlisted": "error",
+    "binaries": "error",
+    "unresolved": "error",
+    "exports": "error",
+    "nsExports": "error",
+    "types": "error",
+    "nsTypes": "error",
+    "enumMembers": "error",
+    "duplicates": "error"
+  }
+}

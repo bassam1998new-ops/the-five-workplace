@@ -1,0 +1,80 @@
+import {
+  closeIssue,
+  commentOnIssue,
+  createIssue,
+  ensureLabel,
+  openIssuesWithLabel,
+  type GitHubContext,
+} from "./lib/github.ts";
+import { say, shout } from "./lib/output.ts";
+import { readResults, resultsDir } from "./lib/results.ts";
+import { TOOLING_ROOT } from "./steps/context.ts";
+
+/**
+ * After every push to main: when a check failed, open (or add to) the one issue labelled
+ * main-is-red; when every check passed, close it. AGENTS.md says who fixes a red main.
+ */
+
+const LABEL = "main-is-red";
+
+function required(name: string): string {
+  const value = process.env[name];
+  if (value === undefined || value === "") throw new Error(`${name} is not set`);
+  return value;
+}
+
+function report(failing: readonly string[]): string {
+  const sha = required("GITHUB_SHA");
+  const actor = required("GITHUB_ACTOR");
+  const run = `${required("GITHUB_SERVER_URL")}/${required("GITHUB_REPOSITORY")}/actions/runs/${required("GITHUB_RUN_ID")}`;
+  return [
+    `main is red at ${sha}, pushed by @${actor}.`,
+    "",
+    `Failing checks: ${failing.length === 0 ? "a job failed before it wrote a result" : failing.join(", ")}.`,
+    `Run: ${run}`,
+    "",
+    'Whoever pushed this commit fixes it or reverts it in the next pull request. Others merge only that fix on top of a red main (AGENTS.md, "Main must stay green").',
+  ].join("\n");
+}
+
+async function main(): Promise<void> {
+  const context: GitHubContext = {
+    token: required("GITHUB_TOKEN"),
+    repository: required("GITHUB_REPOSITORY"),
+    apiUrl: process.env["GITHUB_API_URL"] ?? "https://api.github.com",
+  };
+  const gateFailed = required("WP_GATE_RESULT") !== "success";
+  const results = await readResults(resultsDir(TOOLING_ROOT));
+  const failing = results.filter((result) => result.status === "failed").map((result) => result.id);
+  const open = await openIssuesWithLabel(context, LABEL);
+  if (gateFailed || failing.length > 0) {
+    await ensureLabel(context, LABEL, "A check failed on main; fix it or revert it first");
+    const body = report(failing);
+    const [existing] = open;
+    if (existing === undefined) {
+      await createIssue(context, {
+        title: `main is red at ${required("GITHUB_SHA").slice(0, 7)}`,
+        body,
+        labels: [LABEL],
+      });
+    } else {
+      await commentOnIssue(context, existing, body);
+    }
+    say("main is red: the main-is-red issue is open.");
+    return;
+  }
+  for (const issue of open) {
+    await commentOnIssue(context, issue, `main is green again at ${required("GITHUB_SHA")}.`);
+    await closeIssue(context, issue);
+  }
+  say(
+    open.length === 0
+      ? "main is green."
+      : `main is green again: closed ${open.map((n) => `#${String(n)}`).join(", ")}.`,
+  );
+}
+
+main().catch((error: unknown) => {
+  shout(error instanceof Error ? (error.stack ?? error.message) : String(error));
+  process.exitCode = 1;
+});

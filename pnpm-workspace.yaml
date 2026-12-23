@@ -1,0 +1,16 @@
+# One package at the repo root. The Rust office engine is a Cargo workspace under engine/
+# (SPEC.md section 7a), not a pnpm package.
+packages:
+  - "."
+
+# Only these dependencies may run install scripts (pnpm blocks all others).
+allowBuilds:
+  lefthook: true
+
+# Exact versions only (SPEC.md section 1): `pnpm add` writes "1.2.3", not "^1.2.3".
+saveExact: true
+engineStrict: true
+
+# Refuse any package version published less than 7 days ago (10080 minutes).
+# The deps check (scripts/quality/steps/deps.ts) applies the same rule to npm and crates.io.
+minimumReleaseAge: 10080

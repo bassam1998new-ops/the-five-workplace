@@ -1,0 +1,25 @@
+# Dependencies and why each one is here
+
+Every direct dependency in `package.json` and in any `Cargo.toml` has one row here with a one-line reason. The `deps` check (`pnpm deps:verify`) fails when a dependency has no row, when a row names a dependency that no manifest uses, when a version is not pinned exactly, when the package is not in the official registry (registry.npmjs.org, crates.io), and when the pinned version is less than 7 days old. `pnpm-workspace.yaml` (`minimumReleaseAge`) refuses the same young versions at install time.
+
+A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"` in `package.json`, `"=1.2.3"` in `Cargo.toml`), with its row added in the same pull request. An exception to the age or look-alike rule goes in `tooling/deps-allowlist.json` with a reason; there are none today.
+
+| Registry | Name | Why it is here |
+| --- | --- | --- |
+| npm | `@eslint-community/eslint-plugin-eslint-comments` | Forces a reason on every eslint-disable comment and fails unused disables |
+| npm | `@eslint/js` | ESLint's own recommended JavaScript rules, the base of the lint config |
+| npm | `@types/node` | Node.js types for the check scripts and server code (Node 24) |
+| npm | `@vitest/coverage-v8` | Line coverage for Vitest, measured against the bars in the Definition of Done |
+| npm | `@vitest/eslint-plugin` | Lint rules for tests: no focused or skipped tests, every test asserts something |
+| npm | `eslint` | The linter that runs the code rules in eslint.config.ts |
+| npm | `eslint-config-prettier` | Turns off lint rules that fight Prettier, so formatting has one owner |
+| npm | `eslint-import-resolver-typescript` | Resolves TypeScript imports and path aliases so the layer rules see every import |
+| npm | `eslint-plugin-boundaries` | Enforces the layer rules of SPEC.md section 1b on every import |
+| npm | `jscpd` | Finds copied blocks of code across TypeScript, Rust and SQL |
+| npm | `knip` | Finds unused files, exports and dependencies, and dependencies used but not listed |
+| npm | `lefthook` | Runs the checks as git hooks on the agent's machine before commit and push |
+| npm | `prettier` | The one code formatter for TypeScript, JSON, YAML and CSS |
+| npm | `smol-toml` | Reads Cargo.toml and rust-toolchain.toml in the dependency and Rust checks |
+| npm | `typescript` | The TypeScript compiler: type checks and the parser the comment check uses |
+| npm | `typescript-eslint` | Type-aware lint rules (strictTypeChecked and stylisticTypeChecked) |
+| npm | `vitest` | The unit and integration test runner (SPEC.md section 1) |

@@ -1,0 +1,49 @@
+{
+  "name": "the-five-workplace",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24.24.0 <25",
+    "pnpm": "12.29.0"
+  },
+  "scripts": {
+    "prepare": "lefthook install",
+    "check": "node scripts/quality/run.ts all",
+    "lint": "node scripts/quality/run.ts lint",
+    "format": "prettier --write .",
+    "format:check": "node scripts/quality/run.ts format",
+    "typecheck": "node scripts/quality/run.ts typecheck",
+    "test": "vitest run",
+    "test:coverage": "node scripts/quality/run.ts test",
+    "knip": "node scripts/quality/run.ts knip",
+    "dupes": "node scripts/quality/run.ts dupes",
+    "stubs": "node scripts/quality/run.ts stubs",
+    "comments": "node scripts/quality/run.ts comments",
+    "deps:verify": "node scripts/quality/run.ts deps",
+    "rust": "node scripts/quality/run.ts rust",
+    "guard": "node scripts/quality/run.ts guard",
+    "checks:self-test": "node scripts/quality/self-test.ts",
+    "proof": "node scripts/quality/proof.ts"
+  },
+  "devDependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "@vitest/coverage-v8": "4.1.12",
+    "@vitest/eslint-plugin": "1.6.27",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-import-resolver-typescript": "4.4.6",
+    "eslint-plugin-boundaries": "7.4.5",
+    "jscpd": "5.4.3",
+    "knip": "6.56.0",
+    "lefthook": "2.3.3",
+    "prettier": "3.10.3",
+    "smol-toml": "1.9.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "4.1.12"
+  }
+}
