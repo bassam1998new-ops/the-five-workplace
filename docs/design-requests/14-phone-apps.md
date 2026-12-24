@@ -4,6 +4,8 @@
 
 No board is a phone screen today, so every page is new. 36 items.
 
+Since 24 Dec 2026 each app has its own prototype from the owner. Where its layout differs from "Drawn this way for now" below, the prototype wins; the words and states listed here still apply ([phone-apps.md](../phone-apps.md)).
+
 No board is a phone screen. Draw each one once at 390 x 844 (iPhone) and mark what differs on Android (412 x 915).
 
 True for every phone screen below, so it is not repeated:
