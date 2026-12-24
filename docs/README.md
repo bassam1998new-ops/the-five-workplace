@@ -19,6 +19,7 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 | Owner decisions Q1 to Q31 and design decision records ADR-01 to ADR-13 | SPEC.md, section 0 and "Decision records" |
 | Backlog (import file) | [backlog.csv](backlog.csv) |
 | Research: native vs cross-platform phone apps | [research/native-vs-cross-platform-phone-apps.md](research/native-vs-cross-platform-phone-apps.md) |
+| Phone apps: the two apps, their design, the order and who builds what | [phone-apps.md](phone-apps.md) |
 | Rules for agents working on Workplace (one file, for parallel builder agents) | [AGENTS.md](../AGENTS.md) |
 | Setup stories for this repo (WP-124 to WP-127) | [setup-stories.md](setup-stories.md) |
 | When a story may start, when it is done, who closes it | [DEFINITION-OF-READY-AND-DONE.md](DEFINITION-OF-READY-AND-DONE.md) |

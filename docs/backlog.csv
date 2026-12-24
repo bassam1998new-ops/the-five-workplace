@@ -160,3 +160,11 @@ WP-139,Story,E7 AI and agents,"The Five's own agents: Rules page (""When this ha
 WP-140,Story,E7 AI and agents,"The Five's own agents: Office page (agent wing, control desk, Today views, Needs you, agent room)",L6,9,8,"WP-132, WP-133, WP-134, #108, #45",Full detail in issue #163,Full detail in issue #163
 WP-141,Story,E7 AI and agents,The Five's own agents: Tasks page and Files page,L6,9,8,"WP-133, WP-134, #63, #105, #47, #49",Full detail in issue #164,Full detail in issue #164
 WP-142,Story,E7 AI and agents,"The Five's own agents: Dina manages the team (splits work, picks agents, checks, agents help each other)",L6,9,5,"WP-133, WP-134, WP-136, #70, #118",Full detail in issue #165,Full detail in issue #165
+WP-143,Story,E9 Native phone apps,"iPhone app: project and automatic checks",L8,1,3,"",Full detail in issue #167,Full detail in issue #167
+WP-144,Story,E9 Native phone apps,"iPhone app: colours, text and parts",L8,1,5,"WP-143",Full detail in issue #168,Full detail in issue #168
+WP-145,Story,E9 Native phone apps,"iPhone app: tabs, moving between pages, sheets and offline",L8,1,5,"WP-143, WP-144",Full detail in issue #169,Full detail in issue #169
+WP-146,Story,E9 Native phone apps,"iPhone app: the pages, ready for their data",L8,1,8,"WP-144, WP-145",Full detail in issue #170,Full detail in issue #170
+WP-147,Story,E9 Native phone apps,"Android app: project and automatic checks",L8,1,3,"",Full detail in issue #171,Full detail in issue #171
+WP-148,Story,E9 Native phone apps,"Android app: colours, text and parts",L8,1,5,"WP-147",Full detail in issue #172,Full detail in issue #172
+WP-149,Story,E9 Native phone apps,"Android app: tabs, moving between pages, sheets and offline",L8,1,5,"WP-147, WP-148",Full detail in issue #173,Full detail in issue #173
+WP-150,Story,E9 Native phone apps,"Android app: the pages, ready for their data",L8,1,8,"WP-148, WP-149",Full detail in issue #174,Full detail in issue #174
