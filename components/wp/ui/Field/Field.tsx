@@ -3,7 +3,7 @@ import { useId, type ReactElement, type ReactNode } from "react";
 import { cx } from "../cx";
 
 /** What the field's control has to carry, so the label and the error belong to it. */
-export interface FieldControl {
+interface FieldControl {
   readonly id: string;
   readonly "aria-invalid": boolean;
   readonly "aria-describedby"?: string;
