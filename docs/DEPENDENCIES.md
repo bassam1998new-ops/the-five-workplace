@@ -63,3 +63,9 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | crates | `tracing` | Structured log events from the office server (SPEC.md, observability) |
 | crates | `tracing-subscriber` | Writes those events as JSON lines and filters them by RUST_LOG |
 | GitHub release | `oasdiff/oasdiff` 1.46.0 | Finds breaking changes of the API; downloaded only by CI and checked by SHA-256 (wp-api.yml) |
+| GitHub release | `OpenAPITools/openapi-generator` 7.28.0 | Generates the Kotlin client from the OpenAPI file; downloaded only by CI and checked by SHA-256 (wp-api.yml) |
+| Gradle distribution | `gradle` 8.14.9 | Compiles the Kotlin client; downloaded only by CI and checked by SHA-256 (wp-api.yml) |
+| Maven | `org.jetbrains.kotlin` 2.4.0 | Kotlin compiler and standard library of the generated client (version set by the generator) |
+| Maven | `io.ktor:ktor-client-core` 3.5.1 | Sends the generated Kotlin client's requests (version set by the generator) |
+| Maven | `org.jetbrains.kotlinx:kotlinx-serialization-json` 1.11.0 | Reads and writes JSON in the generated Kotlin client (version set by the generator) |
+| Maven | `com.diffplug.spotless` 7.2.1 | A build plugin the generated Gradle file applies; it is not run |

@@ -1,0 +1,9 @@
+generatorName: kotlin
+library: jvm-ktor
+additionalProperties:
+  serializationLibrary: kotlinx_serialization
+  packageName: space.thefive.workplace.api
+  groupId: space.thefive.workplace
+  artifactId: workplace-api
+  # The job runs its own Gradle, checked by SHA-256, so no wrapper jar is made or trusted.
+  omitGradleWrapper: true

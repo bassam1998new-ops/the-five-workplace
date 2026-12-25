@@ -76,3 +76,35 @@ jobs:
           # A pull request and a push name their base; by hand it is main, or the commit before on main.
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || (github.ref == 'refs/heads/main' && 'HEAD^' || 'origin/main') }}
         run: pnpm wp:openapi:breaking "$BASE"
+
+  wp-client-kotlin:
+    name: wp-client-kotlin
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download the generator and Gradle (pinned versions and SHA-256)
+        env:
+          GENERATOR_VERSION: "7.28.0"
+          GENERATOR_SHA256: f7c002c8f0c5a6d445e796bf483faf84db32520ab6bec48fac87b93f8e56b3ca
+          GRADLE_VERSION: "8.14.9"
+          GRADLE_SHA256: a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff
+        run: |
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/generator.jar" \
+            "https://github.com/OpenAPITools/openapi-generator/releases/download/v$GENERATOR_VERSION/openapi-generator-cli-$GENERATOR_VERSION.jar"
+          echo "$GENERATOR_SHA256  $RUNNER_TEMP/generator.jar" | sha256sum --check --strict
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/gradle.zip" \
+            "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"
+          echo "$GRADLE_SHA256  $RUNNER_TEMP/gradle.zip" | sha256sum --check --strict
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-$GRADLE_VERSION/bin" >> "$GITHUB_PATH"
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+      - name: Generate the Kotlin client
+        run: |
+          "$JAVA_HOME/bin/java" -jar "$RUNNER_TEMP/generator.jar" generate \
+            --config clients/kotlin/workplace-api/openapi-generator-config.yaml \
+            --input-spec openapi/workplace.v1.yaml \
+            --output clients/kotlin/workplace-api
+      - name: Compile it
+        working-directory: clients/kotlin/workplace-api
+        run: gradle build --no-daemon
