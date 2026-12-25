@@ -17,7 +17,8 @@ const inThemeRoot: Decorator = (Story, { globals }) => {
 
 const preview: Preview = {
   decorators: [inThemeRoot],
-  parameters: { layout: "fullscreen" },
+  // The picture tests put the pointer here; a story with more than one button names its own.
+  parameters: { layout: "fullscreen", pictureTarget: "button" },
   initialGlobals: { theme: "day", locale: "en" },
   globalTypes: {
     theme: {

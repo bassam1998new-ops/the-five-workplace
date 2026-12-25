@@ -4,12 +4,12 @@ A picture and an accessibility test of every Storybook story, in Day and Night, 
 
 ## Hover and pressed pictures
 
-A story asks for them with tags, and names the one element the pointer goes to:
+A story asks for them with tags, written out in the story itself because Storybook indexes them from the source. The pointer goes to the story's `button`; a story with more than one, or with none, names its target:
 
 ```ts
 export const Main: Story = {
   tags: ["picture-hover", "picture-pressed"],
-  parameters: { pictureTarget: "button" },
+  parameters: { pictureTarget: "[data-part=close]" },
 };
 ```
 
