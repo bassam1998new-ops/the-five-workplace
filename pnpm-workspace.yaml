@@ -19,3 +19,13 @@ engineStrict: true
 # Refuse any package version published less than 7 days ago (10080 minutes).
 # The deps check (scripts/quality/steps/deps.ts) applies the same rule to npm and crates.io.
 minimumReleaseAge: 10080
+
+# Fixed releases, in the same major version, for packages that the newest @hey-api/openapi-ts
+# still pins to a release with a known security problem. Remove each when a newer generator brings its own.
+overrides:
+  # 7.0.6 takes a crafted argument as a shell command.
+  "@hey-api/shared>cross-spawn": 7.1.2
+  # 4.2.0 can be made to hang or to use up memory by a crafted YAML file.
+  "@hey-api/json-schema-ref-parser>js-yaml": 4.3.3
+  # 7.8.4 can be made to hang by a crafted version range.
+  "@hey-api/shared>semver": 7.8.6
