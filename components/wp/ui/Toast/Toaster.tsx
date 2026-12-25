@@ -30,12 +30,12 @@ function Toast({ shown, undoLabel }: { shown: ShownToast; undoLabel: string }): 
       }}
       className="wp-rise wp-leave relative flex items-center gap-4 overflow-hidden rounded-tile bg-toast-bg px-5 py-3 text-body text-toast-fg shadow-lift"
     >
-      <Primitive.Title className="min-w-0 flex-1 wrap-break-word">{shown.text}</Primitive.Title>
+      <Primitive.Title className="min-w-0 flex-1 wrap-anywhere">{shown.text}</Primitive.Title>
       {shown.undo && (
         <Primitive.Action
           altText={undoLabel}
           onClick={shown.undo}
-          className="wp-tap cursor-pointer rounded-pill px-2 py-1 text-body font-semibold underline outline-current focus-visible:outline-2"
+          className="wp-tap shrink-0 cursor-pointer rounded-pill px-2 py-1 text-body font-semibold underline outline-current focus-visible:outline-2"
         >
           {undoLabel}
         </Primitive.Action>
@@ -60,7 +60,7 @@ export function Toaster({ label, undoLabel }: ToasterProps): ReactElement {
       ))}
       <Primitive.Viewport
         label={label}
-        className="pointer-events-auto fixed inset-x-0 bottom-0 z-60 mx-auto flex w-[min(28rem,100%)] flex-col gap-2 p-4 outline-head empty:hidden focus-visible:outline-2"
+        className="pointer-events-auto fixed inset-x-0 bottom-0 z-60 mx-auto flex w-[min(28rem,100%)] flex-col gap-2 p-4 outline-head empty:hidden focus-visible:outline-2 focus-visible:-outline-offset-2"
       />
     </Primitive.Provider>
   );

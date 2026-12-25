@@ -110,3 +110,20 @@ it("is still shown to a screen reader while a dialog is open", () => {
   expect(screen.getByRole("status").textContent).toContain("Room removed");
   expect(screen.getByRole("button", { name: "Undo" })).toBeTruthy();
 });
+
+// jsdom lays nothing out, so this holds the classes; the picture tests show what they do.
+it("wraps long words beside a whole Undo, and rings the list inside the screen", () => {
+  render(
+    <ThemeRoot theme="day" dir="ltr">
+      <Toaster label="Notifications" undoLabel="Undo" />
+    </ThemeRoot>,
+  );
+  act(() => {
+    toast({ text: "Room removed", undo: () => undefined });
+  });
+  const list = document.querySelector("ol");
+
+  expect([...(list?.classList ?? [])]).toContain("focus-visible:-outline-offset-2");
+  expect([...screen.getByRole("button", { name: "Undo" }).classList]).toContain("shrink-0");
+  expect(list?.querySelector(".wrap-anywhere")?.textContent).toBe("Room removed");
+});

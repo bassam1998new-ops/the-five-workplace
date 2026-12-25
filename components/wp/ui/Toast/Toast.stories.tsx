@@ -36,6 +36,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Plain: Story = {};
 export const WithUndo: Story = { args: { text: "Room removed", undo: () => undefined } };
+// Longer than one line, with a word no line holds, beside an Undo that stays whole.
 export const LongText: Story = {
-  args: { text: "The meeting notes were moved to the archive of the design team" },
+  args: {
+    text: "The meeting notes were moved to designteam-archive-of-the-second-floor-quiet-corner-2026",
+    undo: () => undefined,
+  },
 };
