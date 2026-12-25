@@ -40,6 +40,10 @@ export async function point(page: Page, state: State): Promise<void> {
     return preview?.currentRender?.story?.parameters?.pictureTarget;
   });
   expect(typeof selector, `a story tagged picture-${state} needs a pictureTarget parameter`).toBe("string");
-  await page.locator(selector as string).hover();
+  // Storybook keeps hidden buttons of its own in the page.
+  await page
+    .locator(selector as string)
+    .filter({ visible: true })
+    .hover();
   if (state === "pressed") await page.mouse.down();
 }
