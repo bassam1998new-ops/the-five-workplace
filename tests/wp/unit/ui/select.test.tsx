@@ -29,6 +29,33 @@ it("opens its list inside the themed root and reports the choice", async () => {
   expect(pick).toHaveBeenCalledWith("lounge");
 });
 
+// jsdom lays nothing out, so this holds the classes; the picture tests show what they do.
+it.each(["ltr", "rtl"] as const)(
+  "lets the %s list grow past its field up to the screen, with each ring inside its row",
+  async (dir) => {
+    render(
+      <ThemeRoot theme="day" dir={dir}>
+        <Select label="Room" placeholder="Room" options={OPTIONS} />
+      </ThemeRoot>,
+    );
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
+    const list = await screen.findByRole("listbox");
+
+    expect(list.getAttribute("dir")).toBe(dir);
+    expect([...list.classList]).toEqual(
+      expect.arrayContaining([
+        "min-w-(--radix-select-trigger-width)",
+        "max-w-(--radix-select-content-available-width)",
+      ]),
+    );
+    expect([...list.classList].filter((name) => name.startsWith("w-"))).toStrictEqual([]);
+    for (const row of screen.getAllByRole("option"))
+      expect([...row.classList]).toEqual(
+        expect.arrayContaining(["focus-visible:-outline-offset-2", "wrap-anywhere"]),
+      );
+  },
+);
+
 it("looks quiet until something is chosen", () => {
   const { rerender } = render(<Select label="Room" placeholder="Room" options={OPTIONS} />);
   const field = screen.getByRole("combobox");

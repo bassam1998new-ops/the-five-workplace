@@ -61,14 +61,14 @@ export function Select({
           aria-labelledby={label === undefined ? labelIdFor(id) : undefined}
           position="popper"
           sideOffset={8}
-          className="wp-rise z-50 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-menu bg-surface p-2 text-head shadow-lift"
+          className="wp-rise z-50 max-h-(--radix-select-content-available-height) max-w-(--radix-select-content-available-width) min-w-(--radix-select-trigger-width) overflow-hidden rounded-menu bg-surface p-2 text-head shadow-lift"
         >
           <Primitive.Viewport>
             {options.map((option) => (
               <Primitive.Item
                 key={option.value}
                 value={option.value}
-                className="flex min-h-row-h cursor-pointer items-center justify-between gap-2 rounded-row px-3 text-body outline-head focus-visible:outline-2 data-highlighted:bg-tint pointer-coarse:min-h-row-h-touch"
+                className="flex min-h-row-h cursor-pointer items-center justify-between gap-2 rounded-row px-3 text-body wrap-anywhere outline-head focus-visible:outline-2 focus-visible:-outline-offset-2 data-highlighted:bg-tint pointer-coarse:min-h-row-h-touch"
               >
                 <Primitive.ItemText>{option.label}</Primitive.ItemText>
                 <Primitive.ItemIndicator>
