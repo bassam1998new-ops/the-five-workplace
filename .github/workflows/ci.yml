@@ -303,9 +303,37 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  engine-changes:
+    name: engine-changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      changed: ${{ steps.decide.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Did an engine file change
+        id: decide
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/quality/engine-changes.ts
+
+  engine:
+    name: engine
+    needs: engine-changes
+    if: needs.engine-changes.outputs.changed == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/wp-engine.yml
+
   wp-gate:
     name: wp-gate
-    needs: [checks, build, image, rust, checks-self-test, semgrep, osv, trivy]
+    needs: [checks, build, image, rust, checks-self-test, semgrep, osv, trivy, engine-changes, engine]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -340,10 +368,13 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          WP_GATE_RESULT: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || steps.guard.outcome == 'failure') && 'failure' || 'success' }}
+          WP_GATE_RESULT: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || steps.guard.outcome == 'failure' || (needs.engine-changes.outputs.changed != 'false' && needs.engine.result != 'success')) && 'failure' || 'success' }}
         run: node scripts/quality/main-status.ts
       - name: Gate
-        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || steps.guard.outcome == 'failure'
+        # A skipped engine build passes only when engine-changes answered that nothing needs building.
+        if: >-
+          contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || steps.guard.outcome == 'failure' ||
+          (needs.engine-changes.outputs.changed != 'false' && needs.engine.result != 'success')
         run: |
           echo "A check failed: see the job summary and the red job above."
           exit 1

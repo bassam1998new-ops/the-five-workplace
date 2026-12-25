@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["scripts/quality/{run,self-test,proof,main-status}.ts"],
+  "entry": ["scripts/quality/{run,self-test,proof,main-status,engine-changes}.ts"],
   "storybook": { "config": [".storybook-wp/main.ts"] },
   "project": [
     "**/*.{ts,tsx,mts,cts,js,mjs,cjs,css}",

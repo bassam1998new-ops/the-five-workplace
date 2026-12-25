@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdir, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -9,3 +10,9 @@ export function sample(path: string): string {
 }
 
 export const REPO_ROOT = ROOT;
+
+/** Writes a file of a throwaway project, with its folders. */
+export async function writeIn(root: string, path: string, text: string): Promise<void> {
+  await mkdir(dirname(join(root, path)), { recursive: true });
+  await writeFile(join(root, path), text);
+}

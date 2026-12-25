@@ -46,7 +46,7 @@ To run it in a browser, build with one graphics API and let `wasm-server-runner`
 cargo run -p office-client --bin office-client-dev --target wasm32-unknown-unknown --no-default-features --features webgl2
 ```
 
-`webgpu` and `webgl2` cannot be built together. The `wp-engine` workflow builds both release bundles and reports their sizes.
+`webgpu` and `webgl2` cannot be built together. When engine files change, CI runs the `wp-engine` workflow, which builds both release bundles and reports their sizes.
 
 ## Dependencies
 

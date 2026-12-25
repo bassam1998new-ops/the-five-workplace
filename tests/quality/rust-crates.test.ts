@@ -1,8 +1,9 @@
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { rust, rustCrates } from "../../scripts/quality/steps/rust.ts";
+import { writeIn } from "./fixtures.ts";
 
 const WORKSPACE = '[workspace]\nmembers = ["crates/*", "web/office-web"]\n';
 const crate = (name: string, lints = "[lints]\nworkspace = true\n"): string =>
@@ -10,10 +11,7 @@ const crate = (name: string, lints = "[lints]\nworkspace = true\n"): string =>
 
 let root: string;
 
-async function write(path: string, text: string): Promise<void> {
-  await mkdir(dirname(join(root, path)), { recursive: true });
-  await writeFile(join(root, path), text);
-}
+const write = (path: string, text: string): Promise<void> => writeIn(root, path, text);
 
 async function addCrate(folder: string, manifest: string): Promise<void> {
   await write(`engine/${folder}/Cargo.toml`, manifest);

@@ -2,22 +2,14 @@ name: wp-engine
 
 # What the `rust` job in ci.yml does not cover: the engine as WebAssembly, once per graphics API,
 # and the release build of the office server. Format, native clippy, tests and cargo deny run there.
+# ci.yml calls this when engine files change, so wp-gate sees the result.
 
 on:
-  pull_request:
-    branches: [main]
-    paths: ["engine/**", "assets/office/**", ".github/workflows/wp-engine.yml"]
-  push:
-    branches: [main]
-    paths: ["engine/**", "assets/office/**", ".github/workflows/wp-engine.yml"]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: wp-engine-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: true
 
 defaults:
   run:
