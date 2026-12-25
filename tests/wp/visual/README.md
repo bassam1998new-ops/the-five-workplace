@@ -6,6 +6,10 @@ A picture and an accessibility test of every Storybook story, in Day and Night, 
 
 The preview puts every story on a white panel with room around it, so focus rings and shadows are whole. A story that is a whole page of its own sets `parameters: { frame: "page" }`. A part that is a white surface itself sets `parameters: { frame: "paper" }` and stands on the paper, so its edge shows.
 
+## Open popups
+
+An open list or menu hides the page behind it from screen readers, which axe accepts for dialogs only. Where focus is inside an open popup, `popup.ts` drops that one finding on the page behind and instead presses Tab and Shift+Tab: focus on anything hidden fails the test. `popup.spec.ts` proves that it can fail.
+
 ## Hover and pressed pictures
 
 A story asks for them with tags, written out in the story itself because Storybook indexes them from the source. The pointer goes to the story's `button`; a story with more than one, or with none, names its target:
