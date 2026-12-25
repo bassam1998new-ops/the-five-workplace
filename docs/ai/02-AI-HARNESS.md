@@ -607,7 +607,7 @@ create table workplace.dina_thread_summaries (
 alter table workplace.dina_thread_summaries enable row level security;
 create policy dina_thread_summaries_own on workplace.dina_thread_summaries
   for select to authenticated using (
-    org_id = public.current_org()
+    org_id = (select core.current_org())
     and person_id in (select p.id from core.people p where p.user_id = (select auth.uid())));
 ```
 
@@ -635,7 +635,7 @@ language sql stable security invoker set search_path = '' as $$
   with full_text as (
     select e.id, row_number() over (order by ts_rank_cd(e.chunk_tsv, websearch_to_tsquery('simple', workplace.normalize_ar(p_query))) desc) as rank_ix
     from workplace.embeddings e
-    where e.org_id = public.current_org()
+    where e.org_id = (select core.current_org())
       and e.chunk_tsv @@ websearch_to_tsquery('simple', workplace.normalize_ar(p_query))
       and (p_ref_types is null or e.ref_type = any(p_ref_types))
     order by rank_ix
@@ -644,7 +644,7 @@ language sql stable security invoker set search_path = '' as $$
   semantic as (
     select e.id, row_number() over (order by e.embedding operator(extensions.<=>) p_query_embedding) as rank_ix
     from workplace.embeddings e
-    where e.org_id = public.current_org()
+    where e.org_id = (select core.current_org())
       and (p_ref_types is null or e.ref_type = any(p_ref_types))
     order by rank_ix
     limit least(p_match_count, 30) * 2

@@ -36,7 +36,7 @@ So the Workplace team does **not** build the core. It uses it. This page says ex
 | A4 | `lib/core` exports Workplace imports | [#2218](https://github.com/bassam1998new-ops/the-five-hr/issues/2218) | Part delivered: 8 exports missing | WP Sprint 2 |
 | A5 | Read rules (RLS) safe for Workplace guests and members | none | Not planned: today every active member, guests too, reads every core table | WP Sprint 3 |
 | B1 | One sign-in cookie on `.thefive.space` | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) | Open | WP Sprint 2 |
-| B2 | Company choice (`tf_org` cookie, `public.current_org()`) on every host | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) | Open | WP Sprint 2 |
+| B2 | Company choice (`tf_org` cookie, `core.current_org()`) on every host | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219), [#2304](https://github.com/bassam1998new-ops/the-five-hr/pull/2304) | Merged 16 Dec; proof below still open | WP Sprint 2 |
 | B3 | Sign-up with `p_product => 'workplace'` | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) | Delivered (function); see B3 notes | WP Sprint 2 |
 | C1 | Invites for any app, not only HR | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) (HR only) | Open, HR-only today | WP Sprint 2 |
 | D1 | Turn an app off and the 90-day purge | none | Not planned: columns exist, no function and no job | WP Sprint 3 |
@@ -161,17 +161,17 @@ Requested read rules:
 
 ### B2. Which company the person is in
 
-[#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) item 1 replaces `profiles.org_id` with the `tf_org` cookie. Workplace needs that contract written down and shared, because a person can be in two companies and Workplace RLS starts every policy with `org_id = (select public.current_org())`.
+[#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) item 1 adds the `tf_org` cookie. Workplace needs that contract written down and shared, because a person can be in two companies and Workplace RLS starts every policy with `org_id = (select core.current_org())`. HR keeps `public.current_org()` for its one company per account; Workplace never calls it ([#2304](https://github.com/bassam1998new-ops/the-five-hr/pull/2304), migration `20261216160300_hr_v5_core_current_org.sql`).
 
 | Part | Contract Workplace relies on |
 | --- | --- |
 | Cookie | name `tf_org`, value = company uuid, domain `AUTH_COOKIE_DOMAIN`, path `/`, `Secure`, `HttpOnly`, `SameSite=Lax` |
 | Who sets it | a shared helper `setCurrentOrg(orgId)`, published in `@thefive/core-client` (H1), that checks `core.my_person(orgId)` first; Workplace calls it from its own company picker |
-| How SQL reads it | `public.current_org()` returns the verified company id for the request on every host, HR and Workplace alike |
-| One company | chosen automatically |
+| How SQL reads it | `core.current_org()` returns the verified company id for the request, only in core and Workplace policies and functions |
+| One company | chosen automatically when the request names none; a named company that is not the person's gives null, never another company |
 | Two or more | the app shows its own "Choose company" screen (Workplace draws it in its own design, from the prototype) |
-| Removed or left | `public.current_org()` returns null and the app sends the person to "Choose company" or to sign-in |
-| Agents and API clients (no cookie) | a request with a Bearer token may name the company in the header `X-Workplace-Id: <company uuid>`; the same check (`core.my_person(org)` for the token's user) applies before `public.current_org()` returns it (needed by Workplace's MCP server and local agent runner, WP-58 and WP-59) |
+| Removed or left | `core.current_org()` returns null and the app sends the person to "Choose company" or to sign-in |
+| Agents and API clients (no cookie) | a request with a Bearer token may name the company in the header `X-Workplace-Id: <company uuid>`; the same check (`core.my_person(org)` for the token's user) applies before `core.current_org()` returns it (needed by Workplace's MCP server and local agent runner, WP-58 and WP-59) |
 
 **Delivered when:** a pgTAP or integration test on staging shows one account that is a person in two companies getting each company's rows only, on both hosts.
 
