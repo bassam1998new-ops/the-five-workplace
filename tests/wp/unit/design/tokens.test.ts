@@ -113,6 +113,8 @@ const EXPECTED: Tree = {
   ...group("radius", { card: "32px", tile: "20px", inner: "12px", pill: "999px" }),
   ...group("size", { "pill-h": "44px", "icon-btn-min": "40px", "icon-btn-max": "56px" }),
   ...group("size", { "chip-h": "24px", dot: "12px" }),
+  ...group("radius", { menu: "24px", row: "16px" }),
+  ...group("size", { "row-h": "46px", "row-h-touch": "48px" }),
   "space.base": "4px",
   ...Object.fromEntries(
     [4, 8, 12, 16, 20, 24, 32, 40, 48, 64].map((step) => [`space.${String(step / 4)}`, `${String(step)}px`]),

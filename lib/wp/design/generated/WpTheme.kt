@@ -136,6 +136,8 @@ object WpTheme {
         val card = 32.dp
         val tile = 20.dp
         val inner = 12.dp
+        val menu = 24.dp
+        val row = 16.dp
         val pill = 999.dp
     }
 
@@ -145,6 +147,8 @@ object WpTheme {
         val iconBtnMax = 56.dp
         val chipH = 24.dp
         val dot = 12.dp
+        val rowH = 46.dp
+        val rowHTouch = 48.dp
     }
 
     object Space {

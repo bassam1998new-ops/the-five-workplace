@@ -134,6 +134,8 @@ public enum WpTheme {
         public static let card = CGFloat(32)
         public static let tile = CGFloat(20)
         public static let inner = CGFloat(12)
+        public static let menu = CGFloat(24)
+        public static let row = CGFloat(16)
         public static let pill = CGFloat(999)
     }
 
@@ -143,6 +145,8 @@ public enum WpTheme {
         public static let iconBtnMax = CGFloat(56)
         public static let chipH = CGFloat(24)
         public static let dot = CGFloat(12)
+        public static let rowH = CGFloat(46)
+        public static let rowHTouch = CGFloat(48)
     }
 
     public enum Space {
