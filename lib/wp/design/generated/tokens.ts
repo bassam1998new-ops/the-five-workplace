@@ -185,6 +185,8 @@ export const wpTokens = {
     "card": "32px",
     "tile": "20px",
     "inner": "12px",
+    "menu": "24px",
+    "row": "16px",
     "pill": "999px"
   },
   "size": {
@@ -192,7 +194,9 @@ export const wpTokens = {
     "icon-btn-min": "40px",
     "icon-btn-max": "56px",
     "chip-h": "24px",
-    "dot": "12px"
+    "dot": "12px",
+    "row-h": "46px",
+    "row-h-touch": "48px"
   },
   "space": {
     "1": "4px",

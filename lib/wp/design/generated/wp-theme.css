@@ -79,12 +79,16 @@
   --radius-card: var(--wp-radius-card);
   --radius-tile: var(--wp-radius-tile);
   --radius-inner: var(--wp-radius-inner);
+  --radius-menu: var(--wp-radius-menu);
+  --radius-row: var(--wp-radius-row);
   --radius-pill: var(--wp-radius-pill);
   --spacing-pill-h: var(--wp-size-pill-h);
   --spacing-icon-btn-min: var(--wp-size-icon-btn-min);
   --spacing-icon-btn-max: var(--wp-size-icon-btn-max);
   --spacing-chip-h: var(--wp-size-chip-h);
   --spacing-dot: var(--wp-size-dot);
+  --spacing-row-h: var(--wp-size-row-h);
+  --spacing-row-h-touch: var(--wp-size-row-h-touch);
   --ease-wp: var(--wp-motion-ease);
 }
 
@@ -176,12 +180,16 @@
   --wp-radius-card: 32px;
   --wp-radius-tile: 20px;
   --wp-radius-inner: 12px;
+  --wp-radius-menu: 24px;
+  --wp-radius-row: 16px;
   --wp-radius-pill: 999px;
   --wp-size-pill-h: 44px;
   --wp-size-icon-btn-min: 40px;
   --wp-size-icon-btn-max: 56px;
   --wp-size-chip-h: 24px;
   --wp-size-dot: 12px;
+  --wp-size-row-h: 46px;
+  --wp-size-row-h-touch: 48px;
   --wp-space-1: 4px;
   --wp-space-2: 8px;
   --wp-space-3: 12px;
