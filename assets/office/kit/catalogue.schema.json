@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "items"],
+  "properties": {
+    "version": { "const": 1 },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "group",
+          "ui_category",
+          "name",
+          "footprint",
+          "height_m",
+          "place",
+          "blocks",
+          "layer",
+          "rot_step"
+        ],
+        "properties": {
+          "key": { "type": "string", "pattern": "^kit_[a-z]+_[a-z0-9_]+_v[0-9]+$" },
+          "group": {
+            "enum": ["floor", "wall", "door", "tech", "plant", "seating", "table", "storage", "fun"]
+          },
+          "ui_category": {
+            "enum": ["structure", "desk_tech", "plants", "seating", "tables_storage", "fun"]
+          },
+          "name": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["en", "ar"],
+            "properties": { "en": { "type": "string" }, "ar": { "type": "string" } }
+          },
+          "footprint": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 1, "maximum": 16 },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "height_m": { "type": "number", "minimum": 0, "maximum": 4 },
+          "place": { "enum": ["floor", "wall", "opening", "surface", "decal"] },
+          "surface": { "type": "boolean", "default": false },
+          "surface_height_m": { "type": "number" },
+          "blocks": { "type": "boolean" },
+          "layer": { "enum": ["object", "decal", "structure"] },
+          "rot_step": { "enum": [90, 180, 360] },
+          "sit_spots": {
+            "type": "array",
+            "items": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+          },
+          "animations": { "type": "array", "items": { "enum": ["open"] } },
+          "tri_budget": { "type": "integer", "maximum": 40000 },
+          "byte_budget": { "type": "integer", "maximum": 1048576 }
+        }
+      }
+    }
+  }
+}
