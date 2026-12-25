@@ -5,7 +5,7 @@ export const TRACK = "relative grid h-pill-h auto-cols-fr grid-flow-col rounded-
 
 export const OPTION = [
   "wp-tap relative cursor-pointer rounded-pill px-4 text-body font-semibold whitespace-nowrap text-quiet outline-head",
-  "focus-visible:outline-2 disabled:cursor-default disabled:opacity-40",
+  "focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-40",
   "data-[state=active]:text-cta-fg data-[state=checked]:text-cta-fg",
 ].join(" ");
 
