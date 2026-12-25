@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import WorkplaceLayout from "../../../../app/wp/layout";
 import { ThemeRoot, useWpTheme } from "../../../../components/wp/ui";
 
-vi.mock("next/headers", () => ({ cookies: vi.fn() }));
+vi.mock("next/headers", () => ({ cookies: vi.fn(), headers: vi.fn() }));
 
 afterEach(cleanup);
 
@@ -45,11 +45,13 @@ it("cannot be read outside a ThemeRoot", () => {
 });
 
 it.each([
-  ["night", '<div class="wp t-night">page</div>'],
-  ["day", '<div class="wp">page</div>'],
-  ["purple", '<div class="wp">page</div>'],
-  [undefined, '<div class="wp">page</div>'],
-])("paints the %s cookie on the server", async (stored, page) => {
+  ["night", "en", '<div class="wp t-night" dir="ltr" lang="en">page</div>'],
+  ["day", "ar", '<div class="wp" dir="rtl" lang="ar">page</div>'],
+  ["purple", "en", '<div class="wp" dir="ltr" lang="en">page</div>'],
+  [undefined, null, '<div class="wp" dir="ltr" lang="en">page</div>'],
+])("paints the %s cookie on the server for %s", async (stored, language, page) => {
+  const sent = new Headers(language === null ? {} : { "accept-language": language });
+  vi.mocked(headers).mockResolvedValue(sent);
   const jar = { get: () => (stored === undefined ? undefined : { name: "wp_theme", value: stored }) };
   vi.mocked(cookies).mockResolvedValue(jar as unknown as Awaited<ReturnType<typeof cookies>>);
   expect(renderToStaticMarkup(await WorkplaceLayout({ children: "page" }))).toBe(page);
