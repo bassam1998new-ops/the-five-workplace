@@ -1,10 +1,11 @@
 "use client";
 
 import * as Primitive from "@radix-ui/react-dialog";
-import { useRef, type ReactElement, type ReactNode } from "react";
+import { useRef, useState, type ReactElement, type ReactNode, type RefObject } from "react";
 import { cx } from "../cx";
 import { IconButton } from "../IconButton";
 import { useWpPortal } from "../ThemeRoot";
+import { NIGHT_EDGE } from "./edge";
 
 export interface ModalProps {
   /** Shown at the top, and the name a screen reader gives the popup. */
@@ -21,6 +22,52 @@ export interface ModalProps {
   readonly onOpenChange?: (open: boolean) => void;
 }
 
+// A closing popup only fades: what lies under it must already answer a pointer.
+const LEAVING = "wp-leave data-[state=closed]:pointer-events-none!";
+
+function Heading({ title, closeLabel }: Pick<ModalProps, "title" | "closeLabel">): ReactElement {
+  return (
+    <div className="flex items-center gap-3">
+      <Primitive.Title className="min-w-0 flex-1 font-head text-title-m wrap-break-word">
+        {title}
+      </Primitive.Title>
+      <Primitive.Close asChild>
+        <IconButton label={closeLabel} variant="quiet">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 fill-none stroke-current stroke-2">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </IconButton>
+      </Primitive.Close>
+    </div>
+  );
+}
+
+interface Opener {
+  readonly remember: () => void;
+  readonly giveBack: (event: Event) => void;
+}
+
+/**
+ * Radix only knows the way back to its own trigger, so whatever opened the popup is kept. Some
+ * browsers do not focus a pressed button, so a trigger wins over what had the focus at the time.
+ */
+function useOpener(trigger: RefObject<HTMLElement | null>): Opener {
+  const opener: RefObject<Element | null> = useRef(null);
+  return {
+    remember: () => {
+      opener.current = document.activeElement;
+    },
+    // Radix calls this once the popup has left the page. Sooner, the opener would still be hidden
+    // from screen readers and the move would go unheard.
+    giveBack: (event) => {
+      event.preventDefault();
+      const target = trigger.current ?? opener.current;
+      // A reader who has gone elsewhere during the fade is not pulled back.
+      if (document.activeElement === document.body && target instanceof HTMLElement) target.focus();
+    },
+  };
+}
+
 /** What Dialog and Sheet share; they differ only in where the box sits and how it arrives. */
 export function Modal({
   title,
@@ -29,44 +76,40 @@ export function Modal({
   footer,
   trigger,
   className,
-  ...state
+  open,
+  defaultOpen = false,
+  onOpenChange,
 }: ModalProps & { readonly className: string }): ReactElement {
   const portal = useWpPortal();
-  const opener = useRef<Element | null>(null);
+  const [own, setOwn] = useState(defaultOpen);
+  const shown = open ?? own;
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const opener = useOpener(triggerRef);
+  const change = (next: boolean): void => {
+    setOwn(next);
+    onOpenChange?.(next);
+  };
   return (
-    <Primitive.Root {...state}>
-      {trigger && <Primitive.Trigger asChild>{trigger}</Primitive.Trigger>}
+    <Primitive.Root open={shown} onOpenChange={change}>
+      {trigger && (
+        <Primitive.Trigger asChild ref={triggerRef}>
+          {trigger}
+        </Primitive.Trigger>
+      )}
       <Primitive.Portal container={portal}>
-        <Primitive.Overlay className="fixed inset-0 z-50 bg-veil" />
+        <Primitive.Overlay className={cx("fixed inset-0 z-50 bg-veil", LEAVING)} />
         <Primitive.Content
           aria-describedby={undefined}
-          onOpenAutoFocus={() => {
-            opener.current = document.activeElement;
-          }}
-          onCloseAutoFocus={(event) => {
-            // Radix only knows the way back to its own trigger.
-            if (trigger || !(opener.current instanceof HTMLElement)) return;
-            event.preventDefault();
-            opener.current.focus();
-          }}
-          className={cx("fixed z-50 flex flex-col gap-4 bg-surface p-6 text-head shadow-lift", className)}
+          onOpenAutoFocus={opener.remember}
+          onCloseAutoFocus={opener.giveBack}
+          className={cx(
+            "fixed z-50 flex flex-col gap-4 bg-surface p-6 text-head shadow-lift",
+            NIGHT_EDGE,
+            LEAVING,
+            className,
+          )}
         >
-          <div className="flex items-center gap-3">
-            <Primitive.Title className="min-w-0 flex-1 font-head text-title-m wrap-break-word">
-              {title}
-            </Primitive.Title>
-            <Primitive.Close asChild>
-              <IconButton label={closeLabel} variant="quiet">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="size-4 fill-none stroke-current stroke-2"
-                >
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
-              </IconButton>
-            </Primitive.Close>
-          </div>
+          <Heading title={title} closeLabel={closeLabel} />
           {/* Reachable by keyboard, so long text with nothing to press in it can still be scrolled. */}
           <div
             data-scroll
