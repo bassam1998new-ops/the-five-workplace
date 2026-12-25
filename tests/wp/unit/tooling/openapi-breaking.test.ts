@@ -1,9 +1,13 @@
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { runCommand } from "../../../../scripts/quality/lib/exec";
-import { breakingChanges, type Oasdiff } from "../../../../scripts/wp/lib/openapi-breaking";
+import {
+  breakingChanges,
+  withoutGitVariables,
+  type Oasdiff,
+} from "../../../../scripts/wp/lib/openapi-breaking";
 
 const PLAIN = "info: { title: a }\n";
 const FROZEN = "info: { title: a, x-wp-frozen: true }\n";
@@ -13,22 +17,35 @@ const found: Oasdiff = (args) =>
   Promise.resolve({ exitCode: args.includes("--fail-on") ? 1 : 0, stdout: "1 breaking change", stderr: "" });
 const broken: Oasdiff = () => Promise.resolve({ exitCode: 127, stdout: "", stderr: "oasdiff: not found" });
 
+/** Always without the hook's variables, or the throwaway commands would hit the real repository. */
+async function git(cwd: string, ...args: string[]): Promise<string> {
+  const identity = ["-c", "user.name=t", "-c", "user.email=t@example.com"];
+  const result = await runCommand("git", [...identity, ...args], { cwd, env: withoutGitVariables() });
+  if (result.exitCode !== 0) throw new Error(`git ${args.join(" ")}: ${result.stderr}`);
+  return result.stdout;
+}
+
+async function emptyRepository(): Promise<string> {
+  const folder = await mkdtemp(join(tmpdir(), "wp-breaking-"));
+  await git(folder, "init", "--quiet");
+  await git(folder, "commit", "--quiet", "--allow-empty", "--message", "start");
+  return folder;
+}
+
 describe("the breaking-change report", () => {
   let root = "";
 
   afterEach(async () => {
+    vi.unstubAllEnvs();
     await rm(root, { recursive: true, force: true });
   });
 
   async function repository(base: string | null, head: string): Promise<void> {
-    root = await mkdtemp(join(tmpdir(), "wp-breaking-"));
+    root = await emptyRepository();
     await mkdir(join(root, "openapi"));
-    const git = (...args: string[]) =>
-      runCommand("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: root });
-    await git("init", "--quiet");
     if (base !== null) await writeFile(join(root, "openapi", "workplace.v1.yaml"), base);
-    await git("add", "--all");
-    await git("commit", "--quiet", "--allow-empty", "--message", "base");
+    await git(root, "add", "--all");
+    await git(root, "commit", "--quiet", "--allow-empty", "--message", "base");
     await writeFile(join(root, "openapi", "workplace.v1.yaml"), head);
   }
 
@@ -67,5 +84,19 @@ describe("the breaking-change report", () => {
     await repository(PLAIN, PLAIN);
 
     await expect(report(found, "no-such-ref")).rejects.toThrow("git rev-parse");
+  });
+
+  it("leaves the repository a git hook points at alone", async () => {
+    const hooked = await emptyRepository();
+    const state = async () =>
+      `${await git(hooked, "log", "--oneline")}${await git(hooked, "config", "core.bare")}`;
+    const before = await state();
+    vi.stubEnv("GIT_DIR", join(hooked, ".git"));
+
+    await repository(PLAIN, PLAIN);
+    expect((await report(found)).exitCode).toBe(0);
+
+    expect(await state()).toBe(before);
+    await rm(hooked, { recursive: true, force: true });
   });
 });
