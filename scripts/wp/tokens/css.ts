@@ -39,7 +39,6 @@ function themeEntries(token: Token): [string, string][] {
   switch (token.type) {
     case "color":
     case "shadow":
-    case "radius":
     case "fontFamily":
       return [[`--${group}-${short}`, use()]];
     case "cubicBezier":
