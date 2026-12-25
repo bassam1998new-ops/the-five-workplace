@@ -38,12 +38,41 @@ it("opens its list inside the themed root and reports the choice", async () => {
   expect(pick).toHaveBeenCalledWith("lounge");
 });
 
+it("looks quiet until something is chosen", () => {
+  const { rerender } = render(<Select label="Room" placeholder="Room" options={OPTIONS} />);
+  const field = screen.getByRole("combobox");
+  expect(field.hasAttribute("data-placeholder")).toBe(true);
+  expect(field.className).toContain("data-placeholder:text-quiet");
+
+  rerender(<Select label="Room" placeholder="Room" options={OPTIONS} value="lounge" />);
+  expect(field.hasAttribute("data-placeholder")).toBe(false);
+});
+
+it.each(["Open", "OpenInvalid"] as const)(
+  "shows the list in the %s story, with the field still marked",
+  async (name) => {
+    const Story = composeStories(selectStories, preview)[name];
+    const { container } = render(<Story />);
+    await Story.play?.({ canvasElement: container });
+
+    const list = await screen.findByRole("listbox", { name: "Room" });
+    expect(container.querySelector(".wp")?.contains(list)).toBe(true);
+    // The open popup hides the rest of the page from screen readers, the field included.
+    const field = screen.getByRole("combobox", { hidden: true });
+    expect([field.getAttribute("data-state"), field.classList.contains("wp-field")]).toStrictEqual([
+      "open",
+      true,
+    ]);
+  },
+);
+
 it.each(Object.values(composeStories(selectStories, preview)))(
   "renders the %# select story",
   async (Story) => {
     const { container } = render(<Story />);
     await Story.play?.({ canvasElement: container });
 
-    expect(screen.getByRole("combobox", { name: "Room" })).toBeDefined();
+    // Read as an attribute: an open popup hides the field, and a hidden element has no computed name.
+    expect(container.querySelector("[role=combobox]")?.getAttribute("aria-label")).toBe("Room");
   },
 );

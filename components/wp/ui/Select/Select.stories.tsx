@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { fireEvent } from "storybook/test";
 import { Select } from "./Select";
 
 const meta = {
@@ -27,3 +28,13 @@ export const Keyboard: Story = {
   },
 };
 export const Wrong: Story = { ...Keyboard, args: { "aria-invalid": true } };
+
+// By keyboard, as a person would, so the chosen row shows its ring and check mark.
+export const Open: Story = {
+  args: { defaultValue: "meeting" },
+  play: async ({ canvasElement }) => {
+    const field = canvasElement.querySelector("button");
+    if (field) await fireEvent.keyDown(field, { key: "Enter" });
+  },
+};
+export const OpenInvalid: Story = { ...Open, args: { "aria-invalid": true } };

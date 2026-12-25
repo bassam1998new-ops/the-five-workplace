@@ -35,7 +35,11 @@ export function Select({
       <Primitive.Trigger
         aria-label={label}
         aria-invalid={invalid}
-        className={cx(FIELD, "flex h-12 cursor-pointer items-center justify-between gap-2", className)}
+        className={cx(
+          FIELD,
+          "flex h-12 cursor-pointer items-center justify-between gap-2 data-placeholder:text-quiet",
+          className,
+        )}
       >
         <Primitive.Value placeholder={placeholder} />
         <Primitive.Icon>
@@ -46,6 +50,7 @@ export function Select({
       </Primitive.Trigger>
       <Primitive.Portal container={portal}>
         <Primitive.Content
+          aria-label={label}
           position="popper"
           sideOffset={8}
           className="wp-rise max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-2xl bg-surface p-2 text-head shadow-lift"
