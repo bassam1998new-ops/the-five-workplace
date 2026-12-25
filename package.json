@@ -28,6 +28,8 @@
     "guard": "node scripts/quality/run.ts guard",
     "wp:openapi:lint": "spectral lint openapi/workplace.v1.yaml --ruleset .spectral.yaml",
     "wp:openapi:gen": "node scripts/wp/openapi-generate.ts",
+    "wp:openapi:routes": "node scripts/wp/check-openapi-routes.ts",
+    "wp:openapi:breaking": "node scripts/wp/openapi-breaking.ts",
     "checks:self-test": "node scripts/quality/self-test.ts",
     "proof": "node scripts/quality/proof.ts",
     "wp:tokens": "node scripts/wp/build-tokens.ts"
@@ -65,6 +67,7 @@
     "style-dictionary": "5.8.1",
     "typescript": "5.9.3",
     "typescript-eslint": "8.75.0",
-    "vitest": "4.1.12"
+    "vitest": "4.1.12",
+    "yaml": "2.9.1"
   }
 }
