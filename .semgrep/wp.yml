@@ -1,0 +1,33 @@
+# Workplace's own rules. Their samples are in tooling/quality-fixtures/semgrep/.
+rules:
+  - id: wp-no-service-role-in-client
+    message: The service role bypasses row level security and must not reach screens or parts.
+    severity: ERROR
+    languages: [regex]
+    paths:
+      include: ["app/wp/**", "components/wp/**"]
+    pattern-regex: SUPABASE_SERVICE_ROLE_KEY|createAdminClient
+
+  - id: wp-no-core-sql-write
+    message: Workplace never writes to the shared core schema (AGENTS.md).
+    severity: ERROR
+    languages: [regex]
+    paths:
+      include: ["supabase/migrations/*_wp_*.sql"]
+    pattern-regex: (?i)\b(insert\s+into|update|delete\s+from)\s+(only\s+)?"?core"?\s*\.
+
+  - id: wp-definer-search-path
+    message: A security definer function sets search_path to '' right after, so no other schema can stand in.
+    severity: ERROR
+    languages: [regex]
+    paths:
+      include: ["supabase/migrations/*_wp_*.sql"]
+    pattern-regex: (?i)security\s+definer(?!\s+set\s+search_path\s*(=|to)\s*'')
+
+  - id: wp-no-dangerously-set-inner-html
+    message: Raw HTML in a part can run a stranger's script. Render text and elements instead.
+    severity: ERROR
+    languages: [regex]
+    paths:
+      include: ["components/wp/**"]
+    pattern-regex: dangerouslySetInnerHTML

@@ -54,7 +54,9 @@ describe("an Avatar with a picture", () => {
   it("falls back when it failed before the page became interactive", async () => {
     const element = <Avatar name="Maya" picture="/people/gone.png" />;
     const container = document.body.appendChild(document.createElement("div"));
-    container.innerHTML = renderToString(element);
+    const server = new DOMParser().parseFromString(renderToString(element), "text/html");
+    // React writes its preload link ahead of the picture, which the parser files under head.
+    container.replaceChildren(...server.head.childNodes, ...server.body.childNodes);
     // What a browser does when a broken picture is given its address again.
     vi.spyOn(HTMLImageElement.prototype, "src", "set").mockImplementation(function (this: HTMLImageElement) {
       this.dispatchEvent(new Event("error"));

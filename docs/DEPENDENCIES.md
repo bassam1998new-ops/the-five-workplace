@@ -83,3 +83,5 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | SwiftPM | `apple/swift-openapi-generator` 1.14.4 | Generates the Swift client from the OpenAPI file while it builds (clients/swift) |
 | SwiftPM | `apple/swift-openapi-runtime` 1.13.4 | The code the generated Swift client runs on |
 | SwiftPM | `apple/swift-openapi-urlsession` 1.4.0 | Sends the generated Swift client's requests with URLSession |
+| Docker image | `semgrep/semgrep` 1.190.0 | The static security scan; run only by CI, pinned by digest, without an account and with metrics off (ci.yml) |
+| Git repository | `semgrep/semgrep-rules` at `bcee624` | Public security rules under the [Semgrep Rules License v1.0](https://semgrep.dev/legal/rules-license): "You may use the rules only for your own internal business purposes." It does not allow passing them on, so CI fetches them on each run and they are never copied into this repo (ci.yml) |
