@@ -86,7 +86,7 @@ Each record: context, options, choice, consequence. Status is Proposed until the
 
 **ADR-01 Where Workplace lives.** **Superseded by ADR-12 (owner, 21 Dec 2026): Workplace now lives in its own repo and app (option a). Kept as history.** Options: (a) separate repo and app, (b) module inside the HR monorepo, (c) separate app in the same repo. Choice on 11 Dec: (b). Consequence: shared auth, RLS helpers, billing, Dina, CI; Workplace build time adds to HR build; module boundaries enforced by ESLint import rules (section 2).
 
-**ADR-02 Database schema.** Options: (a) new tables in `public` with prefix, (b) new schema `workplace`. Choice: (b). Consequence: `grant usage on schema workplace to authenticated`; PostgREST exposes it via `db-schemas`; removal of old `public.workplace_*` cannot collide; every RLS policy calls `public.current_org()`.
+**ADR-02 Database schema.** Options: (a) new tables in `public` with prefix, (b) new schema `workplace`. Choice: (b). Consequence: `grant usage on schema workplace to authenticated`; PostgREST exposes it via `db-schemas`; removal of old `public.workplace_*` cannot collide; every RLS policy calls `core.current_org()`.
 
 **ADR-03 Office realtime transport.** **Superseded by ADR-11 (11 Dec 2026). Do not build this; kept as history.** Options: (a) Supabase Realtime presence, (b) Colyseus 0.16 authoritative rooms, (c) raw `ws` server, (d) hosted service. Choice: (b) with `@colyseus/redis-presence` and `@colyseus/redis-driver`. Why: server-authoritative movement at 10 Hz needs a stateful process; Supabase presence has no server authority and broadcasts every move to every client. Consequence: one more server to run; WP00 soak showed heap growth of about 20 MiB/hour in the old harness, so a 24-hour soak is an exit gate (ticket OFF-09).
 
@@ -394,7 +394,7 @@ Owner decision Q5: Workplace calls and the office server run on the existing AWS
 
 **JWT claims used:** standard Supabase claims only: `sub` (user id), `role` = `authenticated`, `email`, `aal` (MFA level), `session_id`, `exp`. No custom access-token hook exists today (none found in migrations), and this spec adds none: tenant and role are resolved in the database on every request, so a role change takes effect immediately.
 
-**Tenant resolution:** `public.current_org()` (confirmed) returns the caller's `profiles.org_id` after the MFA session gate. Every `workplace.*` RLS policy starts with `org_id = (select public.current_org())`.
+**Tenant resolution:** every `workplace.*` RLS policy starts with `org_id = (select core.current_org())` (contract item B2). It returns the company the request names (header `X-Workplace-Id`, else cookie `tf_org`), only while the caller is an active person there and the company is not archived or suspended, else null. A request that names no company gets the caller's single active company. `public.current_org()` belongs to HR, knows one company per account, and is never used in Workplace code. It does not check two-step sign-in. The database API does that before the query runs; a story that reads through Realtime or Storage adds its own check and a test for it.
 
 **Workplace role:** stored in core.product\_access (product 'workplace') with role in ('owner','admin','team\_lead','member','guest') (Q31, decided 11 Dec). Access and role come only from Workplace's access rules and manual grants (section 11, Company directory and access rules); nothing is read from HR, and Workplace works the same with or without the HR app. Owner here means the company Owner (public.orgs.owner\_person\_id), who always holds the Workplace owner role while Workplace is on. A Team lead runs the teams they lead: core.group\_members.is\_lead = true marks the lead of a group, and Team lead rights in section 4a apply to those groups, their channels and projects. Guests exist only in Workplace. SQL helper:
 
@@ -403,7 +403,7 @@ create function workplace.my_role() returns text
 language sql stable security definer set search_path = '' as $$
   select a.role from core.product_access a
   join core.people p on p.id = a.person_id
-  where p.org_id = (select public.current_org())
+  where p.org_id = (select core.current_org())
     and p.user_id = (select auth.uid())
     and a.product = 'workplace'
     and a.revoked_at is null
@@ -729,7 +729,7 @@ language sql stable security definer set search_path = '' as $$
 $$;
 
 create policy messages_read on workplace.messages for select to authenticated using (
-  org_id = (select public.current_org())
+  org_id = (select core.current_org())
   and (select workplace.my_role()) is not null
   and workplace.is_channel_member(channel_id)
 );
@@ -1087,7 +1087,7 @@ create index on workplace.capture_views (org_id, subject_id, viewed_at desc);
 - `workplace.is_monitored(p_person uuid) returns boolean`: true when settings are enabled, the person has Workplace access, is not a guest, matches the scope (everyone, a member of any `scope_group_ids`, or listed in `scope_person_ids`) and has accepted the current `terms_version`.
 - `workplace.can_view_captures(p_subject uuid) returns boolean`: viewer is the subject, the subject's `manager_id`, or the owner.
 - `monitoring_settings`: select for every member (people must see what is on); writes only through `set_monitoring`.
-- `monitoring_captures`: select where `org_id = public.current_org()` and `workplace.can_view_captures(person_id)`. Writes only through RPCs.
+- `monitoring_captures`: select where `org_id = (select core.current_org())` and `workplace.can_view_captures(person_id)`. Writes only through RPCs.
 - `capture_views`: select for the owner and for the subject (a person sees who viewed their captures).
 - Storage bucket `wp-captures` (private): read only through a signed URL from `GET /monitoring/captures/{id}/image`, which writes `capture_views` first; upload only through a signed upload URL from `POST /monitoring/captures/upload-url`.
 

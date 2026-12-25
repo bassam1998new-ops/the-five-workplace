@@ -257,7 +257,7 @@ create table workplace.ai_byok_keys (               -- pricing doc, plus class m
 );
 ```
 
-RLS (all company tables): `org_id = public.current_org()` and Workplace member. People read their own rows in `ai_person_week_usage`, `ai_allowance_requests`, `ai_allowance_boosts`. Owner and Workplace admins read every row of their company. Nobody reads `ai_byok_keys.vault_secret_id`; a view `ai_byok_keys_public` hides it. All writes go through the security definer functions below; direct `insert/update/delete` revoked from `authenticated`.
+RLS (all company tables): `org_id = (select core.current_org())` and Workplace member. People read their own rows in `ai_person_week_usage`, `ai_allowance_requests`, `ai_allowance_boosts`. Owner and Workplace admins read every row of their company. Nobody reads `ai_byok_keys.vault_secret_id`; a view `ai_byok_keys_public` hides it. All writes go through the security definer functions below; direct `insert/update/delete` revoked from `authenticated`.
 
 ## 5. Allowance math
 
