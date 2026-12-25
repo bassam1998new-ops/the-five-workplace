@@ -7,10 +7,14 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | Registry | Name | Why it is here |
 | --- | --- | --- |
 | npm | `@eslint-community/eslint-plugin-eslint-comments` | Forces a reason on every eslint-disable comment and fails unused disables |
+| npm | `@eslint/css` | Lints the Workplace CSS files, so a physical left or right fails the lint check |
 | npm | `@eslint/js` | ESLint's own recommended JavaScript rules, the base of the lint config |
 | npm | `@hey-api/openapi-ts` | Generates the Zod validators of the API from the OpenAPI file |
 | npm | `@next/eslint-plugin-next` | The Next.js lint rules, at the same version as Next.js |
 | npm | `@stoplight/spectral-cli` | Lints the OpenAPI file with the standard and the Workplace rules |
+| npm | `@tailwindcss/postcss` | Runs Tailwind CSS in the Next.js build |
+| npm | `@testing-library/dom` | The DOM queries the React testing library is built on, its required peer |
+| npm | `@testing-library/react` | Renders components and drives them in the unit tests (issue #75) |
 | npm | `@types/node` | Node.js types for the check scripts and server code (Node 24) |
 | npm | `@types/react` | React types for the app and its tests |
 | npm | `@types/react-dom` | React DOM types for the app and its tests |
@@ -23,16 +27,20 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `eslint-plugin-boundaries` | Enforces the layer rules of SPEC.md section 1b on every import |
 | npm | `eslint-plugin-react-hooks` | Lint rules for React hooks and the rules of React |
 | npm | `jscpd` | Finds copied blocks of code across TypeScript, Rust and SQL |
+| npm | `jsdom` | The browser environment of the component tests |
 | npm | `knip` | Finds unused files, exports and dependencies, and dependencies used but not listed |
 | npm | `lefthook` | Runs the checks as git hooks on the agent's machine before commit and push |
 | npm | `next` | The web framework: App Router, server components and route handlers (SPEC.md section 1) |
 | npm | `openapi-fetch` | The typed fetch client of the Workplace API, typed by the generated types |
 | npm | `openapi-typescript` | Generates the TypeScript types of the API from the OpenAPI file |
+| npm | `postcss` | Lets a test compile the Workplace stylesheet the way the build does |
 | npm | `prettier` | The one code formatter for TypeScript, JSON, YAML and CSS |
 | npm | `react` | The UI library Next.js renders with, at the version HR uses (SPEC.md section 1) |
 | npm | `react-dom` | React's renderer for the browser and the server, always the same version as React |
 | npm | `smol-toml` | Reads Cargo.toml and rust-toolchain.toml in the dependency and Rust checks |
 | npm | `style-dictionary` | Builds the CSS, TypeScript, Swift and Kotlin theme files from the design tokens (SPEC.md section 23) |
+| npm | `tailwind-csstree` | Lets the CSS lint check read Tailwind's own at-rules |
+| npm | `tailwindcss` | The styling of web and desktop, themed from the design tokens (SPEC.md section 23) |
 | npm | `typescript` | The TypeScript compiler: type checks and the parser the comment check uses |
 | npm | `typescript-eslint` | Type-aware lint rules (strictTypeChecked and stylisticTypeChecked) |
 | npm | `vitest` | The unit and integration test runner (SPEC.md section 1) |

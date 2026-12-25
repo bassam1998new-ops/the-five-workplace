@@ -1,0 +1,26 @@
+/* Sources are named, so classes in the prototype and the plans never reach the app's stylesheet. */
+@import "tailwindcss" source("..");
+@import "../../lib/wp/design/generated/wp-theme.css";
+@source "../../components/wp";
+
+@layer base {
+  .wp {
+    min-block-size: 100dvh;
+    background-color: var(--wp-color-page);
+    color: var(--wp-color-text);
+    color-scheme: light;
+    font: var(--wp-type-body-weight) var(--wp-type-body-size) / var(--wp-type-body-line-height)
+      var(--wp-font-ui);
+  }
+
+  .wp.t-night {
+    color-scheme: dark;
+  }
+
+  /* No specificity, so a part with its own movement replaces the theme fade. */
+  :where(.wp, .wp *) {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+    transition-duration: var(--wp-motion-duration-fade);
+    transition-timing-function: var(--wp-motion-ease);
+  }
+}

@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["scripts/quality/{run,self-test,proof,main-status}.ts"],
   "project": [
-    "**/*.{ts,tsx,mts,cts,js,mjs,cjs}",
+    "**/*.{ts,tsx,mts,cts,js,mjs,cjs,css}",
     "!tooling/quality-fixtures/**",
     "!prototype/**",
     "!docs/**"
