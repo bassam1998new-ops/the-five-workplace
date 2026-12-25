@@ -58,9 +58,7 @@ export function Avatar({
       >
         <UserRound aria-hidden="true" className={SIZES[size].icon} strokeWidth={1.9} />
       </span>
-      {presence !== undefined && (
-        <PresenceDot {...presence} className="absolute -end-px -bottom-px border-2 border-surface" />
-      )}
+      {presence !== undefined && <PresenceDot {...presence} onFace className="absolute end-px bottom-px" />}
     </span>
   );
 }

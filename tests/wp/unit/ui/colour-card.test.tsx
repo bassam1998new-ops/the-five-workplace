@@ -22,7 +22,7 @@ it("is headed by its title and says live only when told to", () => {
   expect(screen.getByText("Live")).toBeDefined();
 });
 
-const { signal, room } = wpTokens.color;
+const { signal, room, presence } = wpTokens.color;
 const FIXED = new Map<string, string>([
   ...Object.entries(signal).map(([name, colour]) => [`var(--wp-color-signal-${name})`, colour] as const),
   ...Object.entries(room).map(([name, colour]) => [`var(--wp-color-room-${name})`, colour] as const),
@@ -56,22 +56,23 @@ function pinned(element: Element | null, token: string): string {
 }
 
 const grounds = [
-  ["a paper bar", <PaperBar key="bar" />, signal.paper] as const,
+  ["a paper bar", <PaperBar key="bar" />] as const,
   ...(Object.keys(room) as (keyof typeof room)[]).map(
-    (name) => [`the ${name} card`, <ColourCard key={name} room={name} title="Room" />, room[name]] as const,
+    (name) => [`the ${name} card`, <ColourCard key={name} room={name} title="Room" />] as const,
   ),
 ];
 
-it.each(grounds)("keeps the parts on %s readable in both themes", (_, part, ground) => {
+it.each(grounds)("keeps the parts on %s readable in both themes", (_, part) => {
   const { container } = render(part);
   const element = container.firstElementChild;
 
-  // The ring around a face has to disappear into what the face stands on.
-  expect(pinned(element, "surface")).toBe(ground);
   // "+4" on its circle, a soft chip and a quiet button under the pointer.
   for (const fill of ["surface2", "tint", "hover"])
     expect(contrast(pinned(element, "head"), pinned(element, fill))).toBeGreaterThanOrEqual(4.5);
   for (const text of ["quiet", "text"]) expect(pinned(element, text)).toBe(signal.ink);
+  // Away is left out, as everywhere: it never shows as a bare dot.
+  for (const dot of [presence.available, presence["in-call"], presence.focusing])
+    expect(contrast(dot, pinned(element, "surface"))).toBeGreaterThanOrEqual(3);
 });
 
 const all = [
