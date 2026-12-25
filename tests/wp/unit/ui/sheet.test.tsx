@@ -59,6 +59,13 @@ it.each([
   fireEvent.click(screen.getByRole("button", { name: "Keep writing" }));
   expect(screen.queryByRole("group")).toBeNull();
   expect(screen.getByRole("button", { name: "Save" })).toBeTruthy();
+  expect(document.activeElement).toBe(text);
+
+  // The same way of closing, tried again while asked, goes back to the text too.
+  await close();
+  await close();
+  expect(screen.queryByRole("group")).toBeNull();
+  expect(document.activeElement).toBe(text);
   expect(changed).not.toHaveBeenCalled();
 });
 
