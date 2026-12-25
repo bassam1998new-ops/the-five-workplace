@@ -36,6 +36,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `jscpd` | Finds copied blocks of code across TypeScript, Rust and SQL |
 | npm | `jsdom` | The browser environment of the component tests |
 | npm | `knip` | Finds unused files, exports and dependencies, and dependencies used but not listed |
+| npm | `lucide-react` | The icon set of the Workplace parts, at the version issue #75 names |
 | npm | `lefthook` | Runs the checks as git hooks on the agent's machine before commit and push |
 | npm | `next` | The web framework: App Router, server components and route handlers (SPEC.md section 1) |
 | npm | `openapi-fetch` | The typed fetch client of the Workplace API, typed by the generated types |
