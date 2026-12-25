@@ -72,4 +72,7 @@ jobs:
           path: assets/office/src/
           if-no-files-found: warn
       - name: The committed lock is the one this build gives
-        run: git diff --exit-code assets/office/src/export/export-lock.json
+        # `git diff` says nothing about a file that was never committed, so that is asked first.
+        run: |
+          git ls-files --error-unmatch assets/office/src/export/export-lock.json
+          git diff --exit-code assets/office/src/export/export-lock.json

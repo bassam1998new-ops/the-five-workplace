@@ -132,4 +132,6 @@ def bake_ao(item):
 
 def save(path):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
+    # No .blend1 backup beside a file that is always rebuilt.
+    bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(path).resolve()), compress=True)
