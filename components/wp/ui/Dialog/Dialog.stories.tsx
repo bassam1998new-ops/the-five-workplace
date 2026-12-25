@@ -31,6 +31,7 @@ export const Destructive: Story = {
 export const LongContent: Story = {
   args: {
     defaultOpen: true,
+    footer: <Button>Done</Button>,
     children: Array.from({ length: 40 }, (_, line) => <p key={line}>Meeting note {line + 1}</p>),
   },
 };
