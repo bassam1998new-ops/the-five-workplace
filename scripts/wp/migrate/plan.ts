@@ -48,11 +48,23 @@ export function pending(all: readonly Migration[], history: readonly Applied[]):
     }
   }
   const done = new Set(history.map((applied) => applied.version));
-  return all.filter((one) => !done.has(one.version));
+  const toApply = all.filter((one) => !done.has(one.version));
+  // Run out of order, a database with a history and a new one would end up different.
+  const newest = [...done].sort().at(-1) ?? "";
+  const late = toApply.find((one) => one.version < newest);
+  if (late !== undefined) {
+    throw new Error(`${late.file} is older than the applied migration ${newest}; rename it with a new date`);
+  }
+  return toApply;
 }
 
 /** Stops the whole run, so that no file of it is applied. */
 export function assertContract(toApply: readonly Migration[], database: number): void {
+  if (!Number.isInteger(database) || database < 1) {
+    throw new Error(
+      `The core contract number of the database is not a whole number of 1 or more: ${String(database)}`,
+    );
+  }
   const early = toApply.find((one) => one.contract > database);
   if (early === undefined) return;
   throw new Error(

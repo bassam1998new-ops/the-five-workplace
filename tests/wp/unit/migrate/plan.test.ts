@@ -50,6 +50,26 @@ describe("the migration plan", () => {
     expect(() => migrations(twins)).toThrow("Two migrations");
   });
 
+  it("refuses a file older than the newest applied one", () => {
+    const all = migrations(files());
+
+    expect(() => {
+      pending(all, all.slice(1));
+    }).toThrow(`${FIRST} is older than the applied migration 20260102000000; rename it with a new date`);
+  });
+
+  it.each([Number.NaN, 0, -1, 1.5, Number.POSITIVE_INFINITY])(
+    "stops when the database says %s",
+    (database) => {
+      expect(() => {
+        assertContract(migrations(files()), database);
+      }).toThrow("not a whole number");
+      expect(() => {
+        assertContract([], database);
+      }).toThrow("not a whole number");
+    },
+  );
+
   it("applies nothing when one file needs a newer core", () => {
     const all = migrations(files());
 
