@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState, type ReactElement } from "react";
+import { STATES } from "../Button/story-states";
 import { Tabs, type TabsProps } from "./Tabs";
 
 function Switching(props: TabsProps): ReactElement {
@@ -26,3 +27,4 @@ export default meta;
 
 export const FirstOpen: StoryObj<typeof meta> = {};
 export const SecondOpen: StoryObj<typeof meta> = { args: { value: "rooms" } };
+export const Focused: StoryObj<typeof meta> = STATES.focused;

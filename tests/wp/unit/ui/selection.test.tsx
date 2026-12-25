@@ -60,6 +60,17 @@ it("shows the panel of the tab that was picked", () => {
   expect(screen.getByRole("tab", { selected: true }).textContent).toBe("Rooms · 8");
 });
 
+it.each([
+  ["tab", composeStories(tabsStories, preview).Focused],
+  ["switch", composeStories(dayNightStories, preview).Focused],
+])("puts keyboard focus on the %s in its Focused story", async (role, Story) => {
+  const { container } = render(<Story />);
+  await Story.play?.({ canvasElement: container });
+
+  expect(document.activeElement?.getAttribute("role")).toBe(role);
+  expect(document.activeElement?.classList.contains("focus-visible:outline-2")).toBe(true);
+});
+
 it("turns the whole Workplace to night and back", () => {
   const { container } = render(
     <ThemeRoot theme="day" dir="ltr">
