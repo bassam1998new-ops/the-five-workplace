@@ -37,6 +37,7 @@
     "wp:tokens": "node scripts/wp/build-tokens.ts",
     "wp:storybook": "storybook dev --config-dir .storybook-wp --port 6006",
     "wp:storybook:build": "storybook build --config-dir .storybook-wp --output-dir storybook-static",
+    "office:kit:lint": "node scripts/wp/office-kit/cli.ts lint",
     "office:kit:budget": "node scripts/wp/office-kit/cli.ts budget"
   },
   "dependencies": {

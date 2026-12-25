@@ -63,4 +63,5 @@ An orthographic camera, turned 45 degrees and looking 30 degrees down. It is the
 
 ## Checks
 
+- `pnpm office:kit:lint` compares the catalogue, the scripts, the built files and the lock, and measures each raw `.glb` against its footprint.
 - `pnpm office:kit:budget <folder>` measures each catalogue item's `.glb` in that folder against its budgets.
