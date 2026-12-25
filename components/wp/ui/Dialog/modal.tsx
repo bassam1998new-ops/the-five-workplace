@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type FocusEvent,
+  type MouseEvent,
   type ReactElement,
   type ReactNode,
   type RefObject,
@@ -54,15 +55,8 @@ function Heading({ title, closeLabel }: Pick<ModalProps, "title" | "closeLabel">
 }
 
 // A press on the veil must not take the focus to the page: it would leave the text.
-function Veil(): ReactElement {
-  return (
-    <Primitive.Overlay
-      className={cx("fixed inset-0 z-50 bg-veil", LEAVING)}
-      onMouseDown={(event) => {
-        event.preventDefault();
-      }}
-    />
-  );
+function stay(event: MouseEvent): void {
+  event.preventDefault();
 }
 
 interface Opener {
@@ -167,7 +161,7 @@ export function Modal({
         </Primitive.Trigger>
       )}
       <Primitive.Portal container={portal}>
-        <Veil />
+        <Primitive.Overlay className={cx("fixed inset-0 z-50 bg-veil", LEAVING)} onMouseDown={stay} />
         <Primitive.Content
           aria-describedby={undefined}
           onOpenAutoFocus={opener.remember}
