@@ -1,0 +1,152 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, it } from "vitest";
+import { problemsIn, TOKENS_FILE } from "../../../../scripts/wp/tokens/build";
+
+const root = join(import.meta.dirname, "../../../..");
+
+interface Leaf {
+  readonly $value: unknown;
+  readonly $extensions?: { readonly "space.thefive": { readonly textTransform: string } };
+}
+interface Typography {
+  readonly fontFamily: string;
+  readonly fontWeight: number;
+  readonly fontSize: string;
+  readonly lineHeight: number;
+  readonly letterSpacing: string;
+}
+type Tree = Record<string, unknown>;
+
+const source = (): Tree => JSON.parse(readFileSync(join(root, TOKENS_FILE), "utf8")) as Tree;
+
+const isLeaf = (node: unknown): node is Leaf => typeof node === "object" && node !== null && "$value" in node;
+
+function leaves(tree: Tree, path = ""): [string, Leaf][] {
+  return Object.entries(tree)
+    .filter(([key]) => !key.startsWith("$"))
+    .flatMap(([key, node]): [string, Leaf][] => {
+      const at = path === "" ? key : `${path}.${key}`;
+      return isLeaf(node) ? [[at, node]] : leaves(node as Tree, at);
+    });
+}
+
+/** A type style in the shorthand the issue lists it in. */
+function shorthand(leaf: Leaf): unknown {
+  if (typeof leaf.$value !== "object" || leaf.$value === null || !("fontSize" in leaf.$value))
+    return leaf.$value;
+  const style = leaf.$value as Typography;
+  const family = style.fontFamily.replace(/\{font\.(\w+)\}/u, "$1");
+  const spacing = style.letterSpacing === "0em" ? "" : `, ${style.letterSpacing}`;
+  const transform = leaf.$extensions?.["space.thefive"].textTransform;
+  return `${String(style.fontWeight)} ${style.fontSize}/${String(style.lineHeight)} ${family}${spacing}${transform === undefined ? "" : `, ${transform}`}`;
+}
+
+const themed = (day: string[], night: string[], names: string[]): Tree =>
+  Object.fromEntries(
+    names.flatMap((name, index) => [
+      [`color.day.${name}`, day[index]],
+      [`color.night.${name}`, night[index]],
+    ]),
+  );
+
+const group = (name: string, values: Record<string, unknown>): Tree =>
+  Object.fromEntries(Object.entries(values).map(([key, value]) => [`${name}.${key}`, value]));
+
+/** The Data block of issue #75, value for value. */
+const EXPECTED: Tree = {
+  ...themed(
+    ["#F3F2EE", "#FFFFFF", "#F4F4F6", "#F1F1F4", "#E6E4DD", "#2B2B28", "#6B6A63", "#111111"].concat([
+      "color-mix(in srgb,#111 5%,#fff)",
+      "#111111",
+      "#FFFFFF",
+      "#111111",
+      "#FFFFFF",
+    ]),
+    ["#161616", "#232323", "#2E2E2E", "#2A2A2A", "#363636", "#EDEDE8", "#A3A39B", "#FFFFFF"].concat([
+      "color-mix(in srgb,#fff 6%,#232323)",
+      "#F7CB57",
+      "#111111",
+      "#F7CB57",
+      "#111111",
+    ]),
+    ["page", "surface", "surface2", "hover", "line", "text", "quiet", "head"].concat([
+      "tint",
+      "cta-bg",
+      "cta-fg",
+      "toast-bg",
+      "toast-fg",
+    ]),
+  ),
+  ...group("color.signal", { butter: "#F6D06A", coral: "#E8574B", ink: "#111111" }),
+  ...group("color.signal", { paper: "#FFFFFF", ok: "#3E9B4F", away: "#9A998F" }),
+  ...group("color.room", { meeting: "#F6D06A", "open-workspace": "#D5E39C", "team-desks": "#C3D9F1" }),
+  ...group("color.room", { "focus-booths": "#D3CDF6", lounge: "#F5CBB6", "game-corner": "#E6E5DF" }),
+  ...group("color.room", { garden: "#CBE9D3", "front-desk": "#FFFFFF" }),
+  ...group("color.presence", { available: "#3E9B4F", "in-call": "#E8574B" }),
+  ...group("color.presence", { focusing: "#8E7FE0", away: "#9A998F" }),
+  ...group("color.glass", { bg: "#1F2024", bg2: "#2A2B30", line: "#3A3B40" }),
+  ...group("color.glass", { fg: "#E6E6E1", quiet: "#9A9BA0" }),
+  "shadow.day.soft": "0 1px 2px rgb(17 17 17 / 5%), 0 10px 30px rgb(17 17 17 / 6%)",
+  "shadow.day.lift": "0 18px 50px rgb(17 17 17 / 14%)",
+  "shadow.night.soft": "none",
+  "shadow.night.lift": "0 24px 60px rgb(0 0 0 / 50%)",
+  "font.head": ["Inter Tight", "IBM Plex Sans Arabic", "sans-serif"],
+  "font.ui": ["Poppins", "IBM Plex Sans Arabic", "sans-serif"],
+  ...group("type", {
+    "title-xl": "700 40px/1.1 head, -0.02em",
+    "title-l": "700 26px/1.15 head, -0.02em",
+    "title-m": "700 20px/1.2 head, -0.02em",
+    "title-s": "700 16px/1.25 head, -0.02em",
+    body: "400 15px/1.5 ui",
+    label: "500 13px/1.4 ui",
+    caption: "400 12px/1.4 ui",
+    overline: "600 11px/1.3 ui, 0.08em, uppercase",
+    numbers: "tabular-nums",
+  }),
+  ...group("radius", { card: "32px", tile: "20px", inner: "12px", pill: "999px" }),
+  ...group("size", { "pill-h": "44px", "icon-btn-min": "40px", "icon-btn-max": "56px" }),
+  ...group("size", { "chip-h": "24px", dot: "12px" }),
+  "space.base": "4px",
+  ...Object.fromEntries(
+    [4, 8, 12, 16, 20, 24, 32, 40, 48, 64].map((step) => [`space.${String(step / 4)}`, `${String(step)}px`]),
+  ),
+  ...group("motion.duration", { rise: "350ms", slide: "320ms", walk: "900ms", morph: "450ms" }),
+  ...group("motion.duration", { fade: "350ms", pulse: "2s" }),
+  "motion.ease": [0.22, 1, 0.36, 1],
+  "motion.rise-distance": "10px",
+  "motion.press-scale": 0.96,
+};
+
+it("holds every value of the issue and nothing else", () => {
+  const actual = Object.fromEntries(leaves(source()).map(([path, leaf]) => [path, shorthand(leaf)]));
+  expect(actual).toStrictEqual(EXPECTED);
+});
+
+it("passes its schema", async () => {
+  expect(await problemsIn(root, source())).toStrictEqual([]);
+});
+
+it.each([
+  ["a colour that is not a colour", { color: { day: { page: { $value: "paper" } } } }, "/color/day/page"],
+  ["a length without a unit", { radius: { card: { $value: "32" } } }, "/radius/card"],
+  ["an unknown group", { gradient: {} }, "additional properties"],
+  [
+    "a colour that only Day has",
+    { color: { day: { extra: { $value: "#000000" } } } },
+    "day and night must have the same names",
+  ],
+])("rejects %s", async (_, change, problem) => {
+  expect((await problemsIn(root, merge(source(), change))).join("\n")).toContain(problem);
+});
+
+function merge(into: Tree, change: Tree): Tree {
+  const merged = Object.entries(change).map(([key, value]): [string, unknown] => {
+    const old = into[key];
+    return [
+      key,
+      typeof old === "object" && typeof value === "object" ? merge(old as Tree, value as Tree) : value,
+    ];
+  });
+  return { ...into, ...Object.fromEntries(merged) };
+}

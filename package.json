@@ -29,7 +29,8 @@
     "wp:openapi:lint": "spectral lint openapi/workplace.v1.yaml --ruleset .spectral.yaml",
     "wp:openapi:gen": "node scripts/wp/openapi-generate.ts",
     "checks:self-test": "node scripts/quality/self-test.ts",
-    "proof": "node scripts/quality/proof.ts"
+    "proof": "node scripts/quality/proof.ts",
+    "wp:tokens": "node scripts/wp/build-tokens.ts"
   },
   "dependencies": {
     "next": "16.3.8",
@@ -49,6 +50,7 @@
     "@types/react-dom": "19.2.7",
     "@vitest/coverage-v8": "4.1.12",
     "@vitest/eslint-plugin": "1.6.27",
+    "ajv": "8.20.0",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-import-resolver-typescript": "4.4.6",
@@ -60,6 +62,7 @@
     "openapi-typescript": "7.13.0",
     "prettier": "3.10.3",
     "smol-toml": "1.9.1",
+    "style-dictionary": "5.8.1",
     "typescript": "5.9.3",
     "typescript-eslint": "8.75.0",
     "vitest": "4.1.12"
