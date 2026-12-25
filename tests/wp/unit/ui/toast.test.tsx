@@ -122,6 +122,7 @@ it("wraps long words beside a whole Undo, and rings the list inside the screen",
     toast({ text: "Room removed", undo: () => undefined });
   });
   const list = document.querySelector("ol");
+  expect(screen.getByRole("region", { name: "Notifications (F8)" })).toBeTruthy();
 
   expect([...(list?.classList ?? [])]).toContain("focus-visible:-outline-offset-2");
   expect([...screen.getByRole("button", { name: "Undo" }).classList]).toContain("shrink-0");
