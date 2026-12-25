@@ -57,11 +57,11 @@ describe("the runner on PostgreSQL, as a role that owns only Workplace's schemas
       const sql =
         "-- requires-core-contract: 1\ncreate table workplace.early (x int);\nalter table workplace.busy add column y int;\n";
 
-      const stopped = expect(run(1, [["29990101000000_wp_busy.sql", sql]])).rejects.toThrow("lock timeout");
+      const stopped = run(1, [["29990101000000_wp_busy.sql", sql]]).then(String, String);
       await expect.poll(waiting).toBe(1);
       const writer = other`insert into workplace.busy values (2)`.execute();
       await expect.poll(waiting).toBe(2);
-      await stopped;
+      expect(await stopped).toContain("lock timeout");
       await writer;
       await holder`commit`;
       holder.release();
