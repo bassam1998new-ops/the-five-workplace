@@ -20,11 +20,8 @@ export function Button({
   className,
   ...props
 }: ButtonProps): ReactElement {
-  return (
-    <Action
-      {...props}
-      variant={variant}
-      className={cx(SIZES[size], shine && variant === "main" && "wp-shine", className)}
-    />
-  );
+  // A button that cannot be pressed has nothing to draw the eye to.
+  const shines = shine && variant === "main" && !props.disabled && !props.loading;
+
+  return <Action {...props} variant={variant} className={cx(SIZES[size], shines && "wp-shine", className)} />;
 }

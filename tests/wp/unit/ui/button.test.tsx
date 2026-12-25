@@ -53,6 +53,16 @@ describe("Button", () => {
 
     expect(screen.getByRole("button").classList.contains("wp-shine")).toBe(shines);
   });
+
+  it.each([{ disabled: true }, { loading: true }])("does not shine when %o", (state) => {
+    render(
+      <Button variant="main" shine {...state}>
+        Walk over
+      </Button>,
+    );
+
+    expect(screen.getByRole("button").classList.contains("wp-shine")).toBe(false);
+  });
 });
 
 describe("a loading Button", () => {
