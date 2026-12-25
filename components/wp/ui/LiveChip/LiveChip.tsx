@@ -5,7 +5,7 @@ import { Chip, type ChipProps } from "../Chip";
 export function LiveChip({ children, ...props }: Omit<ChipProps, "tone">): ReactElement {
   return (
     <Chip {...props} tone="ink">
-      <span aria-hidden="true" className="wp-pulse size-2 rounded-pill bg-signal-coral" />
+      <span aria-hidden="true" className="wp-pulse size-1.75 rounded-pill bg-signal-coral" />
       {children}
     </Chip>
   );

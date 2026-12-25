@@ -15,7 +15,7 @@ export function Chip({ tone = "soft", className, ...props }: ChipProps): ReactEl
     <span
       {...props}
       className={cx(
-        "inline-flex h-chip-h shrink-0 items-center gap-2 rounded-pill px-3 text-label font-semibold whitespace-nowrap",
+        "inline-flex h-chip-h shrink-0 items-center gap-2 rounded-pill px-2.5 text-label font-semibold whitespace-nowrap",
         TONES[tone],
         className,
       )}

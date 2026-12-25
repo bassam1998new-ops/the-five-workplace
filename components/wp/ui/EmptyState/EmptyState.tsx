@@ -16,14 +16,14 @@ export function EmptyState({
   ...props
 }: EmptyStateProps): ReactElement {
   return (
-    <div {...props} className={cx("flex flex-col items-center gap-3.5 px-2.5 py-6 text-center", className)}>
+    <div {...props} className={cx("flex flex-col items-center gap-3.5 px-2.5 py-6.5 text-center", className)}>
       <span
         aria-hidden="true"
         className="flex size-21 items-center justify-center rounded-card bg-room-focus-booths text-signal-ink [&>svg]:size-8.5"
       >
         {icon}
       </span>
-      <h3 className="font-head text-title-m text-head">{title}</h3>
+      <h3 className="font-head text-title-l text-head">{title}</h3>
       {children !== undefined && <p className="max-w-110 text-quiet">{children}</p>}
       {action}
     </div>

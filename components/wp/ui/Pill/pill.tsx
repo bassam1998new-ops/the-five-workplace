@@ -4,7 +4,7 @@ import type { CSSProperties, ReactElement } from "react";
 export const TRACK = "relative grid h-pill-h auto-cols-fr grid-flow-col rounded-pill bg-surface2 p-1";
 
 export const OPTION = [
-  "relative cursor-pointer rounded-pill px-4 text-body font-semibold whitespace-nowrap text-quiet outline-head",
+  "wp-tap relative cursor-pointer rounded-pill px-4 text-body font-semibold whitespace-nowrap text-quiet outline-head",
   "focus-visible:outline-2 disabled:cursor-default disabled:opacity-40",
   "data-[state=active]:text-signal-ink data-[state=checked]:text-signal-ink",
 ].join(" ");

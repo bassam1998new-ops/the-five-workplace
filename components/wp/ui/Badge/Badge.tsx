@@ -16,7 +16,7 @@ export function Badge({ tone = "main", className, ...props }: BadgeProps): React
     <span
       {...props}
       className={cx(
-        "inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-pill px-1.5 text-caption font-semibold tabular-nums",
+        "inline-flex h-5.5 min-w-5.5 shrink-0 items-center justify-center rounded-pill px-1.5 text-caption font-semibold tabular-nums",
         TONES[tone],
         className,
       )}

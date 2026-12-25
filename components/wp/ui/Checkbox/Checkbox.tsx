@@ -10,7 +10,7 @@ export function Checkbox({ className, ...props }: ComponentProps<typeof Primitiv
     <Primitive.Root
       {...props}
       className={cx(
-        "grid size-6 shrink-0 cursor-pointer place-items-center rounded-lg border-2 border-quiet outline-head",
+        "wp-tap grid size-6 shrink-0 cursor-pointer place-items-center rounded-lg border-2 border-quiet outline-head",
         "focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-40",
         "data-[state=checked]:border-cta-bg data-[state=checked]:bg-cta-bg data-[state=checked]:text-cta-fg",
         className,

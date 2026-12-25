@@ -19,7 +19,7 @@ export interface FaceStackProps extends Omit<ComponentProps<"ul">, "children" | 
 }
 
 const ITEM = cx(
-  "flex not-first:-ms-2.5 group-hover:not-first:ms-1 group-focus-visible:not-first:ms-1",
+  "flex group-hover:not-first:ms-0.5 group-focus-visible:not-first:ms-0.5",
   "motion-safe:transition-[margin] motion-safe:duration-(--wp-motion-duration-slide) motion-safe:ease-wp",
 );
 
@@ -36,16 +36,17 @@ export function FaceStack({ label, faces, more, className, ...props }: FaceStack
       )}
     >
       {faces.map(({ id, ...face }) => (
-        <li key={id} className={ITEM}>
+        <li key={id} className={cx(ITEM, "not-first:-ms-2.5")}>
           <Avatar {...face} size="sm" className="ring-3 ring-surface" />
         </li>
       ))}
+      {/* The count overlaps less than a face does, so it stays readable. */}
       {more !== undefined && more.count > 0 && (
-        <li className={ITEM}>
+        <li className={cx(ITEM, "not-first:-ms-1.5")}>
           <span
             role="img"
             aria-label={more.label}
-            className="inline-flex h-8 min-w-9 items-center justify-center rounded-pill bg-surface2 px-2 text-label font-semibold text-head ring-3 ring-surface"
+            className="inline-flex h-8 min-w-9 items-center justify-center rounded-pill bg-surface2 px-2.25 text-label font-semibold text-head ring-3 ring-surface"
           >
             <bdi dir="ltr">+{more.count}</bdi>
           </span>

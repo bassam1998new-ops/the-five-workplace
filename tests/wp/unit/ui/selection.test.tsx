@@ -86,3 +86,31 @@ it.each(stories)("renders the %# selection story", async (Story) => {
 
   expect(container.querySelector("[role=radiogroup], [role=tablist], [role=switch]")).not.toBeNull();
 });
+
+it("shows a quiet sun and moon on the track that screen readers skip", () => {
+  render(
+    <ThemeRoot theme="day" dir="ltr">
+      <DayNightSwitch label="Night mode" />
+    </ThemeRoot>,
+  );
+  const track = [...screen.getByRole("switch").querySelectorAll(":scope > svg")];
+
+  expect(
+    track.map((icon) => [icon.getAttribute("aria-hidden"), icon.classList.contains("text-quiet")]),
+  ).toStrictEqual([
+    ["true", true],
+    ["true", true],
+  ]);
+});
+
+it("gives the knob and every option the press", () => {
+  render(
+    <ThemeRoot theme="day" dir="ltr">
+      <DayNightSwitch label="Night mode" />
+      <SegmentedPill label="Range" options={OPTIONS} value="day" onValueChange={vi.fn()} />
+    </ThemeRoot>,
+  );
+  const controls = [screen.getByRole("switch"), ...screen.getAllByRole("radio")];
+
+  expect(controls.filter((control) => !control.classList.contains("wp-tap"))).toStrictEqual([]);
+});

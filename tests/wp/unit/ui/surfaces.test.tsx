@@ -22,6 +22,12 @@ describe("Panel and Tile", () => {
 
     expect(screen.getByRole("region", { name: "Rooms" }).textContent).toBe("6 seats");
   });
+
+  it("brings the panel in with a rise", () => {
+    render(<Panel aria-label="Rooms" />);
+
+    expect(screen.getByRole("region").classList.contains("wp-rise")).toBe(true);
+  });
 });
 
 describe("Skeleton", () => {

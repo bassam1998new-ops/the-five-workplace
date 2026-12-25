@@ -24,6 +24,12 @@ describe.each([
     expect(change.mock.calls).toStrictEqual([[true], [false]]);
   });
 
+  it("shrinks while pressed", () => {
+    render(<Part aria-label="Invite" />);
+
+    expect(screen.getByRole(role).classList.contains("wp-tap")).toBe(true);
+  });
+
   it("stays as it is while disabled", () => {
     const change = vi.fn();
     render(<Part aria-label="Invite" disabled onCheckedChange={change} />);
