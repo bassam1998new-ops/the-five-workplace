@@ -34,6 +34,12 @@
   }
 }
 
+@utility wp-pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wp-pulse var(--wp-motion-duration-pulse) ease-in-out infinite;
+  }
+}
+
 @keyframes wp-shine {
   0%,
   55% {
@@ -42,5 +48,11 @@
 
   100% {
     transform: translateX(130%);
+  }
+}
+
+@keyframes wp-pulse {
+  50% {
+    opacity: 0.4;
   }
 }
