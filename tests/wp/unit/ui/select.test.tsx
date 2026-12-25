@@ -3,7 +3,7 @@ import { composeStories } from "@storybook/react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeAll, expect, it, vi } from "vitest";
 import preview from "../../../../.storybook-wp/preview";
-import { Select, ThemeRoot } from "../../../../components/wp/ui";
+import { Field, Select, ThemeRoot } from "../../../../components/wp/ui";
 import * as selectStories from "../../../../components/wp/ui/Select/Select.stories";
 
 // jsdom lays nothing out, so it has neither of these; the popup asks for both.
@@ -46,6 +46,25 @@ it("looks quiet until something is chosen", () => {
 
   rerender(<Select label="Room" placeholder="Room" options={OPTIONS} value="lounge" />);
   expect(field.hasAttribute("data-placeholder")).toBe(false);
+});
+
+it("takes its name, its list's name and its error from a Field around it", async () => {
+  render(
+    <ThemeRoot theme="day" dir="ltr">
+      <Field label="Room" optional="(optional)" error="Choose a room.">
+        {(control) => <Select {...control} placeholder="None" options={OPTIONS} />}
+      </Field>
+    </ThemeRoot>,
+  );
+  const field = screen.getByRole("combobox", { name: "Room (optional)" });
+  const alert = screen.getByRole("alert");
+  expect([field.getAttribute("aria-invalid"), field.getAttribute("aria-describedby")]).toStrictEqual([
+    "true",
+    alert.id,
+  ]);
+
+  fireEvent.click(screen.getByText("Room"));
+  expect(await screen.findByRole("listbox", { name: "Room (optional)" })).toBeDefined();
 });
 
 it.each(["Open", "OpenInvalid"] as const)(

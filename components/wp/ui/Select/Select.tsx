@@ -3,14 +3,16 @@
 import * as Primitive from "@radix-ui/react-select";
 import type { ReactElement } from "react";
 import { cx } from "../cx";
-import { FIELD } from "../field";
+import { FIELD, labelIdFor } from "../field";
 import { useWpPortal } from "../ThemeRoot";
 
 const ICON = "size-4 shrink-0 fill-none stroke-current stroke-2";
 
-export interface SelectProps {
-  /** Names the field for a screen reader. */
-  readonly label: string;
+/** Either the Select names itself, or a Field around it does and hands over the id. */
+type SelectName =
+  { readonly label: string; readonly id?: string } | { readonly label?: never; readonly id: string };
+
+export type SelectProps = SelectName & {
   readonly options: readonly { readonly value: string; readonly label: string }[];
   readonly placeholder: string;
   readonly value?: string;
@@ -18,23 +20,28 @@ export interface SelectProps {
   readonly onValueChange?: (value: string) => void;
   readonly disabled?: boolean;
   readonly "aria-invalid"?: boolean;
+  readonly "aria-describedby"?: string;
   readonly className?: string;
-}
+};
 
 export function Select({
   label,
+  id,
   options,
   placeholder,
   className,
   "aria-invalid": invalid,
+  "aria-describedby": describedBy,
   ...props
 }: SelectProps): ReactElement {
   const portal = useWpPortal();
   return (
     <Primitive.Root {...props}>
       <Primitive.Trigger
+        id={id}
         aria-label={label}
         aria-invalid={invalid}
+        aria-describedby={describedBy}
         className={cx(
           FIELD,
           "flex h-12 cursor-pointer items-center justify-between gap-2 data-placeholder:text-quiet",
@@ -51,6 +58,7 @@ export function Select({
       <Primitive.Portal container={portal}>
         <Primitive.Content
           aria-label={label}
+          aria-labelledby={label === undefined ? labelIdFor(id) : undefined}
           position="popper"
           sideOffset={8}
           className="wp-rise max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-menu bg-surface p-2 text-head shadow-lift"
