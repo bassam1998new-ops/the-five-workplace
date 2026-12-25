@@ -7,6 +7,7 @@ const meta = {
   title: "DayNightSwitch",
   component: DayNightSwitch,
   args: { label: "Night mode" },
+  parameters: { frame: "paper" },
 } satisfies Meta<typeof DayNightSwitch>;
 
 export default meta;

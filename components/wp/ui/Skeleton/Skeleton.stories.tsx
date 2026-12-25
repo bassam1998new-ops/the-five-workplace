@@ -1,9 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Skeleton } from "./Skeleton";
 
-const meta = { title: "Skeleton", component: Skeleton, args: { label: "Loading rooms" } } satisfies Meta<
-  typeof Skeleton
->;
+// The lines have no width of their own, so the story gives them one.
+const meta = {
+  title: "Skeleton",
+  component: Skeleton,
+  args: { label: "Loading rooms", className: "w-60" },
+} satisfies Meta<typeof Skeleton>;
 
 export default meta;
 

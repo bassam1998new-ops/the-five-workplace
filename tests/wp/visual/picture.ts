@@ -14,6 +14,10 @@ interface Box {
 /** The box around everything the story drew, portals included, so a picture holds no empty screen. */
 export async function storyBox(page: Page): Promise<Box> {
   return page.evaluate((margin) => {
+    // The screenshot shows movements at their end, so the box must be measured there too.
+    for (const animation of document.getAnimations()) {
+      if (animation.effect?.getComputedTiming().endTime !== Infinity) animation.finish();
+    }
     const own = ":not([class*='sb-'], [id^='storybook-'], script, style)";
     // The frame is the empty room around a part, which the margin below already gives.
     const drawn = `#storybook-root > .wp :not([data-story-frame]), body > ${own}, body > ${own} *`;
