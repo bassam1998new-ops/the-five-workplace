@@ -115,6 +115,7 @@ export function Modal({
           className={cx(
             "fixed z-50 flex flex-col gap-4 bg-surface p-6 text-head shadow-lift",
             NIGHT_EDGE,
+            LEAVING,
             className,
           )}
         >

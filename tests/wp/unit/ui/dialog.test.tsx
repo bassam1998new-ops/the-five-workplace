@@ -45,6 +45,13 @@ it.each(PARTS)("%s takes the focus, is named by its title and gives the focus ba
   }
 });
 
+async function closeByCross(opener: HTMLElement): Promise<void> {
+  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  await waitFor(() => {
+    expect(document.activeElement).toBe(opener);
+  });
+}
+
 function HeldByTheScreen(): ReactElement {
   const [open, setOpen] = useState(false);
   return (
@@ -69,11 +76,7 @@ it("returns to whatever opened it when the screen holds the open state", async (
   const opener = screen.getByRole("button", { name: "Elsewhere" });
   opener.focus();
   fireEvent.click(opener);
-  fireEvent.click(screen.getByRole("button", { name: "Close" }));
-
-  await waitFor(() => {
-    expect(document.activeElement).toBe(opener);
-  });
+  await closeByCross(opener);
 });
 
 it("keeps the focus inside, going round at both ends", () => {
@@ -240,9 +243,5 @@ it("returns to its trigger in a browser that does not focus a pressed button", a
   );
   const opener = screen.getByRole("button", { name: "Open" });
   fireEvent.click(opener);
-  fireEvent.click(screen.getByRole("button", { name: "Close" }));
-
-  await waitFor(() => {
-    expect(document.activeElement).toBe(opener);
-  });
+  await closeByCross(opener);
 });
