@@ -1,7 +1,16 @@
 "use client";
 
 import * as Primitive from "@radix-ui/react-dialog";
-import { useRef, useState, type ReactElement, type ReactNode, type RefObject } from "react";
+import {
+  useCallback,
+  useRef,
+  useState,
+  type FocusEvent,
+  type MouseEvent,
+  type ReactElement,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { cx } from "../cx";
 import { IconButton } from "../IconButton";
 import { useWpPortal } from "../ThemeRoot";
@@ -43,6 +52,11 @@ function Heading({ title, closeLabel }: Pick<ModalProps, "title" | "closeLabel">
       </Primitive.Close>
     </div>
   );
+}
+
+// A press on the veil must not take the focus to the page: it would leave the text.
+function stay(event: MouseEvent): void {
+  event.preventDefault();
 }
 
 interface Opener {
@@ -98,6 +112,31 @@ function useClosing({ open, defaultOpen = false, onOpenChange, unsaved }: Partia
   };
 }
 
+interface Typing {
+  readonly box: RefObject<HTMLDivElement | null>;
+  readonly remember: (event: FocusEvent<HTMLElement>) => void;
+  readonly goBack: () => void;
+}
+
+/**
+ * Where the reader was typing. It cannot be read when the question is asked: a press on the cross
+ * or the veil has moved the focus off the text by then.
+ */
+function useTyping(): Typing {
+  const box = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLElement | null>(null);
+  return {
+    box,
+    // The box takes the focus on the way past it by keyboard, which must not lose the field.
+    remember: (event) => {
+      if (event.target !== event.currentTarget) field.current = event.target;
+    },
+    goBack: useCallback(() => {
+      (field.current?.isConnected ? field.current : box.current)?.focus();
+    }, []),
+  };
+}
+
 /** What Dialog and Sheet share; they differ only in where the box sits and how it arrives. */
 export function Modal({
   title,
@@ -113,6 +152,7 @@ export function Modal({
   const { shown, asking, keep, discard, change } = useClosing({ ...held, unsaved });
   const triggerRef = useRef<HTMLButtonElement>(null);
   const opener = useOpener(triggerRef);
+  const { box, remember, goBack } = useTyping();
   return (
     <Primitive.Root open={shown} onOpenChange={change}>
       {trigger && (
@@ -121,7 +161,7 @@ export function Modal({
         </Primitive.Trigger>
       )}
       <Primitive.Portal container={portal}>
-        <Primitive.Overlay className={cx("fixed inset-0 z-50 bg-veil", LEAVING)} />
+        <Primitive.Overlay className={cx("fixed inset-0 z-50 bg-veil", LEAVING)} onMouseDown={stay} />
         <Primitive.Content
           aria-describedby={undefined}
           onOpenAutoFocus={opener.remember}
@@ -137,13 +177,15 @@ export function Modal({
           {/* Reachable by keyboard, so long text with nothing to press in it can still be scrolled. */}
           <div
             data-scroll
+            ref={box}
+            onFocus={remember}
             tabIndex={0}
             className="min-h-0 overflow-y-auto overscroll-contain outline-head focus-visible:outline-2"
           >
             {children}
           </div>
           {asking && unsaved ? (
-            <Ask {...unsaved} onKeep={keep} onDiscard={discard} />
+            <Ask {...unsaved} onKeep={keep} onDiscard={discard} goBack={goBack} />
           ) : (
             footer && <div className="flex flex-wrap justify-end gap-2">{footer}</div>
           )}
