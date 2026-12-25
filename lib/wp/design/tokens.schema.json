@@ -56,7 +56,15 @@
     "space": { "$ref": "#/$defs/dimensions" },
     "motion": {
       "type": "object",
-      "required": ["duration", "ease", "rise-distance", "press-scale"],
+      "required": [
+        "duration",
+        "ease",
+        "rise-distance",
+        "press-scale",
+        "morph-distance",
+        "morph-scale",
+        "morph-blur"
+      ],
       "additionalProperties": false,
       "properties": {
         "duration": {
@@ -90,6 +98,24 @@
           "required": ["$type", "$value"],
           "additionalProperties": false,
           "properties": { "$type": { "const": "number" }, "$value": { "type": "number" } }
+        },
+        "morph-distance": {
+          "type": "object",
+          "required": ["$type", "$value"],
+          "additionalProperties": false,
+          "properties": { "$type": { "const": "dimension" }, "$value": { "$ref": "#/$defs/px" } }
+        },
+        "morph-scale": {
+          "type": "object",
+          "required": ["$type", "$value"],
+          "additionalProperties": false,
+          "properties": { "$type": { "const": "number" }, "$value": { "type": "number" } }
+        },
+        "morph-blur": {
+          "type": "object",
+          "required": ["$type", "$value"],
+          "additionalProperties": false,
+          "properties": { "$type": { "const": "dimension" }, "$value": { "$ref": "#/$defs/px" } }
         }
       }
     }

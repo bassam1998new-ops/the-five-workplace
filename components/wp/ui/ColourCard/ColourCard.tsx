@@ -41,7 +41,7 @@ export function ColourCard({
     <section
       {...props}
       className={cx(
-        "flex flex-col items-stretch gap-3 rounded-card p-4",
+        "wp-morph flex flex-col items-stretch gap-3 rounded-card p-4",
         room === "front-desk" ? FRONT_DESK : cx(PINNED, ROOMS[room]),
         className,
       )}

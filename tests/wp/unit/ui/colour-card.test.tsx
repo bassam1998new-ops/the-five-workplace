@@ -91,6 +91,12 @@ it("lets the front desk follow the theme at night, with a shadow by day", () => 
     expect(contrast(text, night.surface2)).toBeGreaterThanOrEqual(4.5);
 });
 
+it("grows in out of a blur", () => {
+  const { container } = render(<ColourCard room="garden" title="Garden" />);
+
+  expect(container.firstElementChild?.classList.contains("wp-morph")).toBe(true);
+});
+
 const all = [
   ...Object.values(composeStories(stories, preview)),
   ...Object.values(composeStories(paperBarStories, preview)),
