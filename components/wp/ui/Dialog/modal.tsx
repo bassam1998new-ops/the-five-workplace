@@ -53,6 +53,18 @@ function Heading({ title, closeLabel }: Pick<ModalProps, "title" | "closeLabel">
   );
 }
 
+// A press on the veil must not take the focus to the page: it would leave the text.
+function Veil(): ReactElement {
+  return (
+    <Primitive.Overlay
+      className={cx("fixed inset-0 z-50 bg-veil", LEAVING)}
+      onMouseDown={(event) => {
+        event.preventDefault();
+      }}
+    />
+  );
+}
+
 interface Opener {
   readonly remember: () => void;
   readonly giveBack: (event: Event) => void;
@@ -146,7 +158,7 @@ export function Modal({
   const { shown, asking, keep, discard, change } = useClosing({ ...held, unsaved });
   const triggerRef = useRef<HTMLButtonElement>(null);
   const opener = useOpener(triggerRef);
-  const typing = useTyping();
+  const { box, remember, goBack } = useTyping();
   return (
     <Primitive.Root open={shown} onOpenChange={change}>
       {trigger && (
@@ -155,13 +167,7 @@ export function Modal({
         </Primitive.Trigger>
       )}
       <Primitive.Portal container={portal}>
-        {/* A press on the veil must not take the focus to the page: it would leave the text. */}
-        <Primitive.Overlay
-          className={cx("fixed inset-0 z-50 bg-veil", LEAVING)}
-          onMouseDown={(event) => {
-            event.preventDefault();
-          }}
-        />
+        <Veil />
         <Primitive.Content
           aria-describedby={undefined}
           onOpenAutoFocus={opener.remember}
@@ -177,15 +183,15 @@ export function Modal({
           {/* Reachable by keyboard, so long text with nothing to press in it can still be scrolled. */}
           <div
             data-scroll
-            ref={typing.box}
-            onFocus={typing.remember}
+            ref={box}
+            onFocus={remember}
             tabIndex={0}
             className="min-h-0 overflow-y-auto overscroll-contain outline-head focus-visible:outline-2"
           >
             {children}
           </div>
           {asking && unsaved ? (
-            <Ask {...unsaved} onKeep={keep} onDiscard={discard} goBack={typing.goBack} />
+            <Ask {...unsaved} onKeep={keep} onDiscard={discard} goBack={goBack} />
           ) : (
             footer && <div className="flex flex-wrap justify-end gap-2">{footer}</div>
           )}
