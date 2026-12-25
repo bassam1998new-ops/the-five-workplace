@@ -107,6 +107,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Keep the generator and Gradle between runs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/downloads
+          key: wp-kotlin-tools-${{ hashFiles('.github/workflows/wp-api.yml') }}
       - name: Download the generator and Gradle (pinned versions and SHA-256)
         env:
           GENERATOR_VERSION: "7.28.0"
@@ -114,23 +119,38 @@ jobs:
           GRADLE_VERSION: "8.14.9"
           GRADLE_SHA256: a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff
         run: |
-          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/generator.jar" \
-            "https://github.com/OpenAPITools/openapi-generator/releases/download/v$GENERATOR_VERSION/openapi-generator-cli-$GENERATOR_VERSION.jar"
-          echo "$GENERATOR_SHA256  $RUNNER_TEMP/generator.jar" | sha256sum --check --strict
-          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/gradle.zip" \
-            "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"
-          echo "$GRADLE_SHA256  $RUNNER_TEMP/gradle.zip" | sha256sum --check --strict
-          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          downloads="$RUNNER_TEMP/downloads"
+          mkdir -p "$downloads"
+          # A file the cache restored is checked like a fresh one.
+          if [ ! -f "$downloads/generator.jar" ]; then
+            curl --fail --silent --show-error --location --output "$downloads/generator.jar" \
+              "https://github.com/OpenAPITools/openapi-generator/releases/download/v$GENERATOR_VERSION/openapi-generator-cli-$GENERATOR_VERSION.jar"
+          fi
+          echo "$GENERATOR_SHA256  $downloads/generator.jar" | sha256sum --check --strict
+          if [ ! -f "$downloads/gradle.zip" ]; then
+            curl --fail --silent --show-error --location --output "$downloads/gradle.zip" \
+              "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip"
+          fi
+          echo "$GRADLE_SHA256  $downloads/gradle.zip" | sha256sum --check --strict
+          unzip -q "$downloads/gradle.zip" -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/gradle-$GRADLE_VERSION/bin" >> "$GITHUB_PATH"
           echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
       - name: Generate the Kotlin client
         run: |
-          "$JAVA_HOME/bin/java" -jar "$RUNNER_TEMP/generator.jar" generate \
+          "$JAVA_HOME/bin/java" -jar "$RUNNER_TEMP/downloads/generator.jar" generate \
             --config clients/kotlin/workplace-api/openapi-generator-config.yaml \
             --input-spec openapi/workplace.v1.yaml \
             --output clients/kotlin/workplace-api
           # The generator chooses the library versions; keep them readable next to docs/DEPENDENCIES.md.
           cat clients/kotlin/workplace-api/build.gradle
+      # Maven Central answers 429 to runners that ask for every library again on each run.
+      # Only the downloads are kept: the client is compiled from nothing every time.
+      - name: Keep Gradle's downloads between runs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.gradle/caches/modules-2
+          key: wp-kotlin-gradle-${{ hashFiles('clients/kotlin/workplace-api/*.gradle') }}
+          restore-keys: wp-kotlin-gradle-
       - name: Compile it
         working-directory: clients/kotlin/workplace-api
         run: gradle build --no-daemon
@@ -151,6 +171,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Give the package the one OpenAPI file
         run: cp ../../../openapi/workplace.v1.yaml Sources/WorkplaceAPI/openapi.yaml
+      # Only the fetched repositories are kept: the package and its libraries are compiled every time.
+      - name: Keep SwiftPM's downloads between runs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/Library/Caches/org.swift.swiftpm/repositories
+          key: wp-swiftpm-${{ hashFiles('clients/swift/WorkplaceAPI/Package.resolved') }}
+          restore-keys: wp-swiftpm-
       - name: The committed Package.resolved is what these versions resolve to
         run: |
           swift package resolve
