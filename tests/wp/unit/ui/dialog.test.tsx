@@ -5,13 +5,16 @@ import { useState, type ReactElement } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import preview from "../../../../.storybook-wp/preview";
 import { openRoomList, stubPopupLayout } from "./popup-dom";
-import { Button, Dialog, Select, ThemeRoot } from "../../../../components/wp/ui";
+import { Button, Dialog, Select, Sheet, ThemeRoot } from "../../../../components/wp/ui";
 import * as dialogStories from "../../../../components/wp/ui/Dialog/Dialog.stories";
 
 stubPopupLayout();
 afterEach(cleanup);
 
-const PARTS = [["Dialog", Dialog]] as const;
+const PARTS = [
+  ["Dialog", Dialog],
+  ["Sheet", Sheet],
+] as const;
 
 it.each(PARTS)("%s takes the focus, is named by its title and gives the focus back", async (_, Part) => {
   const { container } = render(

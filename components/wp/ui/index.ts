@@ -21,6 +21,7 @@ export { PresenceDot } from "./PresenceDot";
 export * from "./PresenceLabel";
 export * from "./SegmentedPill";
 export * from "./Select";
+export * from "./Sheet";
 export * from "./Skeleton";
 export * from "./Switch";
 export * from "./Tabs";
