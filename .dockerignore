@@ -1,0 +1,15 @@
+# Only what `next build` needs goes into the image build.
+*
+!app
+!components
+!lib
+!public
+!next.config.ts
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!postcss.config.mjs
+!tsconfig.base.json
+!tsconfig.json
+**/.env
+**/.env.*

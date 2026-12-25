@@ -128,6 +128,7 @@ The checks run in CI (`.github/workflows/ci.yml`) on every pull request to `main
 | `format` | A file Prettier would change |
 | `typecheck` | `tsc` errors under strict settings (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, no unused locals or parameters), for the app (Next.js, `tsconfig.json`) and for the scripts Node runs directly (`scripts/tsconfig.json`) |
 | `build` | `next build` fails: a broken build or two routes that claim the same path |
+| `image` | The Docker image does not build, does not start, or its health route does not name the commit it was built from; or `Dockerfile` and `.nvmrc` name different Node versions |
 | `test` | A failing Vitest test, no test at all, or coverage under the bars (80% of lines in `lib/wp/*/domain` and `lib/wp/*/application`, 60% overall) |
 | `knip` | An unused file, export or dependency, or a dependency used but not listed |
 | `dupes` | A copied block of 50 tokens or more (jscpd) |
