@@ -85,3 +85,5 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | SwiftPM | `apple/swift-openapi-urlsession` 1.4.0 | Sends the generated Swift client's requests with URLSession |
 | Docker image | `semgrep/semgrep` 1.190.0 | The static security scan; run only by CI, pinned by digest, without an account and with metrics off (ci.yml) |
 | Git repository | `semgrep/semgrep-rules` at `bcee624` | Public security rules under the [Semgrep Rules License v1.0](https://semgrep.dev/legal/rules-license): "You may use the rules only for your own internal business purposes." It does not allow passing them on, so CI fetches them on each run and they are never copied into this repo (ci.yml) |
+| GitHub release | `google/osv-scanner` 2.8.0 | Checks every lockfile against the OSV database; downloaded only by CI and checked by SHA-256 (ci.yml) |
+| GitHub release | `aquasecurity/trivy` 0.77.0 | Scans for vulnerable packages, unsafe configuration and secrets; downloaded only by CI and checked by SHA-256 (ci.yml) |

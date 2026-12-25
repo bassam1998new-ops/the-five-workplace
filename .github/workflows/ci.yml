@@ -194,6 +194,81 @@ jobs:
           echo "Files scanned: $scanned"
           test "$scanned" -ge 100
 
+  osv:
+    name: osv
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OSV_VERSION: "2.8.0"
+      OSV_SHA256: 8ef2f8645e489d8801cfa658c6e7baca2a51e8972170a09e80bedd4ccb768494
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install OSV-Scanner (pinned version and SHA-256)
+        run: |
+          curl --fail --silent --show-error --location --output "$RUNNER_TEMP/osv-scanner" \
+            "https://github.com/google/osv-scanner/releases/download/v$OSV_VERSION/osv-scanner_linux_amd64"
+          echo "$OSV_SHA256  $RUNNER_TEMP/osv-scanner" | sha256sum --check --strict
+          chmod +x "$RUNNER_TEMP/osv-scanner"
+      - name: A known vulnerable package turns the scan red
+        run: |
+          proof="$(mktemp --directory)"
+          printf '%s' '{"name":"proof","lockfileVersion":3,"packages":{"node_modules/lodash":{"version":"4.17.20"}}}' \
+            > "$proof/package-lock.json"
+          code=0
+          "$RUNNER_TEMP/osv-scanner" scan source --config=osv-scanner.toml \
+            --lockfile="$proof/package-lock.json" || code=$?
+          test "$code" = 1
+      - name: Scan every lockfile (any finding fails)
+        run: '"$RUNNER_TEMP/osv-scanner" scan source --config=osv-scanner.toml --recursive .'
+
+  trivy:
+    name: trivy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TRIVY_VERSION: "0.77.0"
+      TRIVY_SHA256: c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6
+      TRIVY_DISABLE_TELEMETRY: "true"
+      TRIVY_SKIP_VERSION_CHECK: "true"
+      # The misconfiguration checks built into the pinned release, not ones downloaded on the day.
+      TRIVY_SKIP_CHECK_UPDATE: "true"
+      TRIVY_SEVERITY: HIGH,CRITICAL
+      TRIVY_EXIT_CODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Trivy (pinned version and SHA-256)
+        run: |
+          archive="$RUNNER_TEMP/trivy.tar.gz"
+          curl --fail --silent --show-error --location --output "$archive" \
+            "https://github.com/aquasecurity/trivy/releases/download/v$TRIVY_VERSION/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "$TRIVY_SHA256  $archive" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/trivy"
+          tar --extract --gzip --file "$archive" --directory "$RUNNER_TEMP/trivy" trivy
+          echo "$RUNNER_TEMP/trivy" >> "$GITHUB_PATH"
+      # The bad inputs are written on the runner and never committed; the key is random and opens nothing.
+      - name: A bad Dockerfile and a made-up key each turn the scan red
+        run: |
+          proof="$(mktemp --directory)"
+          mkdir "$proof/image" "$proof/tests"
+          printf 'FROM alpine:3.22\nUSER root\n' > "$proof/image/Dockerfile"
+          printf 'aws_access_key_id = AKIA%s\n' "$(tr --delete --complement 'A-Z2-7' < /dev/urandom | head --bytes 16)" \
+            > "$proof/tests/settings.ini"
+          code=0
+          trivy fs --scanners misconfig --format json --output "$proof/misconfig.json" "$proof/image" || code=$?
+          test "$code" = 1
+          jq --exit-status 'any(.Results[].Misconfigurations[]?; .Severity == "HIGH")' "$proof/misconfig.json"
+          code=0
+          trivy fs --scanners secret --secret-config trivy-secret.yaml --format json \
+            --output "$proof/secret.json" "$proof/tests" || code=$?
+          test "$code" = 1
+          jq --exit-status 'any(.Results[].Secrets[]?; .RuleID == "aws-access-key-id")' "$proof/secret.json"
+      - name: Vulnerabilities and configuration
+        run: >-
+          trivy fs --scanners vuln,misconfig --include-dev-deps --ignorefile .trivyignore
+          --skip-dirs prototype --skip-dirs docs --skip-dirs tooling/quality-fixtures .
+      - name: Secrets, nothing left out
+        run: trivy fs --scanners secret --secret-config trivy-secret.yaml --ignorefile .trivyignore .
+
   checks-self-test:
     name: checks-self-test
     runs-on: ubuntu-latest
@@ -227,7 +302,7 @@ jobs:
 
   wp-gate:
     name: wp-gate
-    needs: [checks, build, image, rust, checks-self-test, semgrep]
+    needs: [checks, build, image, rust, checks-self-test, semgrep, osv, trivy]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
