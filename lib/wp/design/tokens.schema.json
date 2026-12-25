@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The Five Workplace design tokens (W3C design-token format)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["color", "shadow", "font", "type", "radius", "size", "space", "motion"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "color": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/themed" }],
+      "required": ["day", "night", "signal", "room", "presence", "glass"],
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "$ref": "#/$defs/color" }
+      },
+      "properties": { "$type": { "const": "color" } }
+    },
+    "shadow": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/themed" }],
+      "required": ["day", "night"],
+      "additionalProperties": false,
+      "properties": {
+        "$type": { "const": "shadow" },
+        "day": { "$ref": "#/$defs/shadows" },
+        "night": { "$ref": "#/$defs/shadows" }
+      }
+    },
+    "font": {
+      "type": "object",
+      "required": ["$type", "head", "ui"],
+      "additionalProperties": false,
+      "properties": {
+        "$type": { "const": "fontFamily" },
+        "head": { "$ref": "#/$defs/fontFamily" },
+        "ui": { "$ref": "#/$defs/fontFamily" }
+      }
+    },
+    "type": {
+      "type": "object",
+      "required": ["$type", "numbers"],
+      "properties": {
+        "$type": { "const": "typography" },
+        "numbers": {
+          "type": "object",
+          "required": ["$type", "$value"],
+          "additionalProperties": false,
+          "properties": { "$type": { "const": "fontVariantNumeric" }, "$value": { "const": "tabular-nums" } }
+        }
+      },
+      "additionalProperties": { "$ref": "#/$defs/typography" }
+    },
+    "radius": { "$ref": "#/$defs/dimensions" },
+    "size": { "$ref": "#/$defs/dimensions" },
+    "space": { "$ref": "#/$defs/dimensions" },
+    "motion": {
+      "type": "object",
+      "required": ["duration", "ease", "rise-distance", "press-scale"],
+      "additionalProperties": false,
+      "properties": {
+        "duration": {
+          "type": "object",
+          "required": ["$type"],
+          "properties": { "$type": { "const": "duration" } },
+          "additionalProperties": {
+            "type": "object",
+            "required": ["$value"],
+            "additionalProperties": false,
+            "properties": { "$value": { "type": "string", "pattern": "^\\d+(ms|s)$" } }
+          }
+        },
+        "ease": {
+          "type": "object",
+          "required": ["$type", "$value"],
+          "additionalProperties": false,
+          "properties": {
+            "$type": { "const": "cubicBezier" },
+            "$value": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }
+          }
+        },
+        "rise-distance": {
+          "type": "object",
+          "required": ["$type", "$value"],
+          "additionalProperties": false,
+          "properties": { "$type": { "const": "dimension" }, "$value": { "$ref": "#/$defs/px" } }
+        },
+        "press-scale": {
+          "type": "object",
+          "required": ["$type", "$value"],
+          "additionalProperties": false,
+          "properties": { "$type": { "const": "number" }, "$value": { "type": "number" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "themed": {
+      "type": "object",
+      "$comment": "A token one theme has and the other lacks would leave a part unpainted after the switch.",
+      "properties": {
+        "day": { "type": "object" },
+        "night": { "type": "object" }
+      }
+    },
+    "px": { "type": "string", "pattern": "^\\d+px$" },
+    "color": {
+      "type": "object",
+      "required": ["$value"],
+      "additionalProperties": false,
+      "properties": {
+        "$value": {
+          "type": "string",
+          "pattern": "^(#[0-9A-F]{6}|color-mix\\(in srgb,#([0-9a-f]{3}){1,2} \\d{1,2}%,#([0-9a-f]{3}){1,2}\\))$"
+        }
+      }
+    },
+    "shadows": {
+      "type": "object",
+      "required": ["soft", "lift"],
+      "additionalProperties": false,
+      "properties": { "soft": { "$ref": "#/$defs/shadow" }, "lift": { "$ref": "#/$defs/shadow" } }
+    },
+    "shadow": {
+      "type": "object",
+      "required": ["$value"],
+      "additionalProperties": false,
+      "properties": { "$value": { "type": "string" } }
+    },
+    "fontFamily": {
+      "type": "object",
+      "required": ["$value"],
+      "additionalProperties": false,
+      "properties": { "$value": { "type": "array", "items": { "type": "string" }, "minItems": 2 } }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["$value"],
+      "additionalProperties": false,
+      "properties": {
+        "$value": {
+          "type": "object",
+          "required": ["fontFamily", "fontWeight", "fontSize", "lineHeight", "letterSpacing"],
+          "additionalProperties": false,
+          "properties": {
+            "fontFamily": { "enum": ["{font.head}", "{font.ui}"] },
+            "fontWeight": { "type": "integer" },
+            "fontSize": { "$ref": "#/$defs/px" },
+            "lineHeight": { "type": "number" },
+            "letterSpacing": { "type": "string", "pattern": "^-?\\d+(\\.\\d+)?em$" }
+          }
+        },
+        "$extensions": { "type": "object" }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "required": ["$type"],
+      "properties": { "$type": { "const": "dimension" } },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["$value"],
+        "additionalProperties": false,
+        "properties": { "$value": { "$ref": "#/$defs/px" } }
+      }
+    }
+  }
+}

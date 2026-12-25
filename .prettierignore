@@ -5,6 +5,7 @@ prototype/
 tooling/quality-fixtures/
 # Generated or owned by tools.
 lib/wp/api/generated/
+lib/wp/design/generated/
 pnpm-lock.yaml
 .quality/
 coverage/

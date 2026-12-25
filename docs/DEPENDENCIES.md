@@ -16,6 +16,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `@types/react-dom` | React DOM types for the app and its tests |
 | npm | `@vitest/coverage-v8` | Line coverage for Vitest, measured against the bars in the Definition of Done |
 | npm | `@vitest/eslint-plugin` | Lint rules for tests: no focused or skipped tests, every test asserts something |
+| npm | `ajv` | Checks the design tokens against their JSON Schema before anything is generated from them |
 | npm | `eslint` | The linter that runs the code rules in eslint.config.ts |
 | npm | `eslint-config-prettier` | Turns off lint rules that fight Prettier, so formatting has one owner |
 | npm | `eslint-import-resolver-typescript` | Resolves TypeScript imports and path aliases so the layer rules see every import |
@@ -31,6 +32,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `react` | The UI library Next.js renders with, at the version HR uses (SPEC.md section 1) |
 | npm | `react-dom` | React's renderer for the browser and the server, always the same version as React |
 | npm | `smol-toml` | Reads Cargo.toml and rust-toolchain.toml in the dependency and Rust checks |
+| npm | `style-dictionary` | Builds the CSS, TypeScript, Swift and Kotlin theme files from the design tokens (SPEC.md section 23) |
 | npm | `typescript` | The TypeScript compiler: type checks and the parser the comment check uses |
 | npm | `typescript-eslint` | Type-aware lint rules (strictTypeChecked and stylisticTypeChecked) |
 | npm | `vitest` | The unit and integration test runner (SPEC.md section 1) |
