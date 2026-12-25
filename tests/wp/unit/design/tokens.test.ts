@@ -64,6 +64,7 @@ const EXPECTED: Tree = {
       "#FFFFFF",
       "#7C6CD6",
       "#C4352B",
+      "rgb(17 17 17 / 26%)",
     ]),
     ["#161616", "#232323", "#2E2E2E", "#2A2A2A", "#363636", "#EDEDE8", "#A3A39B", "#FFFFFF"].concat([
       "color-mix(in srgb,#fff 6%,#232323)",
@@ -73,6 +74,7 @@ const EXPECTED: Tree = {
       "#111111",
       "#8E7FE0",
       "#FF8A80",
+      "rgb(0 0 0 / 55%)",
     ]),
     ["page", "surface", "surface2", "hover", "line", "text", "quiet", "head"].concat([
       "tint",
@@ -82,6 +84,7 @@ const EXPECTED: Tree = {
       "toast-fg",
       "field-focus",
       "danger-text",
+      "veil",
     ]),
   ),
   ...group("color.signal", { butter: "#F6D06A", coral: "#E8574B", ink: "#111111" }),
@@ -120,7 +123,7 @@ const EXPECTED: Tree = {
     [4, 8, 12, 16, 20, 24, 32, 40, 48, 64].map((step) => [`space.${String(step / 4)}`, `${String(step)}px`]),
   ),
   ...group("motion.duration", { rise: "350ms", slide: "320ms", walk: "900ms", morph: "450ms" }),
-  ...group("motion.duration", { fade: "350ms", pulse: "2s" }),
+  ...group("motion.duration", { fade: "350ms", pulse: "2s", leave: "150ms" }),
   "motion.ease": [0.22, 1, 0.36, 1],
   "motion.rise-distance": "10px",
   "motion.press-scale": 0.96,

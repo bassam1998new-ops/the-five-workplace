@@ -33,6 +33,7 @@ public struct WpPalette: Sendable {
     public let toastFg: Color
     public let fieldFocus: Color
     public let dangerText: Color
+    public let veil: Color
     public let shadowSoft: [WpShadow]
     public let shadowLift: [WpShadow]
 }
@@ -54,6 +55,7 @@ public enum WpTheme {
         toastFg: Color(.sRGB, red: 255 / 255, green: 255 / 255, blue: 255 / 255, opacity: 1),
         fieldFocus: Color(.sRGB, red: 124 / 255, green: 108 / 255, blue: 214 / 255, opacity: 1),
         dangerText: Color(.sRGB, red: 196 / 255, green: 53 / 255, blue: 43 / 255, opacity: 1),
+        veil: Color(.sRGB, red: 17 / 255, green: 17 / 255, blue: 17 / 255, opacity: 0.26),
         shadowSoft: [WpShadow(color: Color(.sRGB, red: 17 / 255, green: 17 / 255, blue: 17 / 255, opacity: 0.05), x: 0, y: 1, blur: 2), WpShadow(color: Color(.sRGB, red: 17 / 255, green: 17 / 255, blue: 17 / 255, opacity: 0.06), x: 0, y: 10, blur: 30)],
         shadowLift: [WpShadow(color: Color(.sRGB, red: 17 / 255, green: 17 / 255, blue: 17 / 255, opacity: 0.14), x: 0, y: 18, blur: 50)]
     )
@@ -74,6 +76,7 @@ public enum WpTheme {
         toastFg: Color(.sRGB, red: 17 / 255, green: 17 / 255, blue: 17 / 255, opacity: 1),
         fieldFocus: Color(.sRGB, red: 142 / 255, green: 127 / 255, blue: 224 / 255, opacity: 1),
         dangerText: Color(.sRGB, red: 255 / 255, green: 138 / 255, blue: 128 / 255, opacity: 1),
+        veil: Color(.sRGB, red: 0 / 255, green: 0 / 255, blue: 0 / 255, opacity: 0.55),
         shadowSoft: [],
         shadowLift: [WpShadow(color: Color(.sRGB, red: 0 / 255, green: 0 / 255, blue: 0 / 255, opacity: 0.5), x: 0, y: 24, blur: 60)]
     )
@@ -170,6 +173,7 @@ public enum WpTheme {
         public static let durationMorph = 0.45 as Double
         public static let durationFade = 0.35 as Double
         public static let durationPulse = 2 as Double
+        public static let durationLeave = 0.15 as Double
         public static let ease = [0.22, 1, 0.36, 1]
         public static let riseDistance = CGFloat(10)
         public static let pressScale = 0.96

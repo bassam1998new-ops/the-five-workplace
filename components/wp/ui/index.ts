@@ -6,6 +6,7 @@ export * from "./Chip";
 export * from "./ColourCard";
 export * from "./DataTable";
 export * from "./DayNightSwitch";
+export * from "./Dialog";
 export * from "./EmptyState";
 export * from "./ErrorState";
 export * from "./FaceStack";

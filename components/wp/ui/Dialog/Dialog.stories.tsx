@@ -1,0 +1,36 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Button } from "../Button";
+import { Dialog } from "./Dialog";
+
+const meta = {
+  title: "Dialog",
+  component: Dialog,
+  args: {
+    title: "Leave the meeting?",
+    closeLabel: "Close",
+    trigger: <Button>Open</Button>,
+    children: "The others stay in the room.",
+  },
+} satisfies Meta<typeof Dialog>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Closed: Story = {};
+export const Open: Story = { args: { defaultOpen: true } };
+// Destructive confirmations are dialogs, never sheets: a sheet reads as a side view to glance past.
+export const Destructive: Story = {
+  args: {
+    defaultOpen: true,
+    title: "Delete this room?",
+    children: "Its notes go with it.",
+    footer: <Button variant="danger">Delete</Button>,
+  },
+};
+export const LongContent: Story = {
+  args: {
+    defaultOpen: true,
+    children: Array.from({ length: 40 }, (_, line) => <p key={line}>Meeting note {line + 1}</p>),
+  },
+};

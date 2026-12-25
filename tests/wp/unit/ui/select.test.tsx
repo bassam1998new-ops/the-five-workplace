@@ -1,21 +1,13 @@
 // @vitest-environment jsdom
 import { composeStories } from "@storybook/react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeAll, expect, it, vi } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import preview from "../../../../.storybook-wp/preview";
 import { Field, Select, ThemeRoot } from "../../../../components/wp/ui";
 import * as selectStories from "../../../../components/wp/ui/Select/Select.stories";
+import { stubPopupLayout } from "./popup-dom";
 
-// jsdom lays nothing out, so it has neither of these; the popup asks for both.
-beforeAll(() => {
-  Element.prototype.scrollIntoView = () => undefined;
-  globalThis.ResizeObserver = class {
-    observe = (): void => undefined;
-    unobserve = (): void => undefined;
-    disconnect = (): void => undefined;
-  };
-});
-
+stubPopupLayout();
 afterEach(cleanup);
 
 const OPTIONS = [

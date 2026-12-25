@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { wpTokens } from "../../../../lib/wp/design/generated/tokens";
-import { THEMES } from "../../../../scripts/wp/tokens/model";
+import { parseColor, THEMES } from "../../../../scripts/wp/tokens/model";
 import { contrast } from "./wcag";
 
 const TEXT = 4.5;
@@ -66,4 +66,24 @@ it.each([
   [signal.away, signal.paper, 2.87],
 ])("measures %s on %s as %f to 1", (fore, back, ratio) => {
   expect(contrast(fore, back)).toBeCloseTo(ratio, 2);
+});
+
+/** What the eye gets where the veil lies over the page. */
+function veiled(page: string, veil: string): string {
+  const under = parseColor(page);
+  const over = parseColor(veil);
+  const mix = (channel: "red" | "green" | "blue"): string =>
+    Math.round(over[channel] * over.alpha + under[channel] * (1 - over.alpha))
+      .toString(16)
+      .padStart(2, "0");
+  return `#${mix("red")}${mix("green")}${mix("blue")}`;
+}
+
+// A popup's edge is not text or a control, so there is no floor; a changed colour is still noticed.
+it.each([
+  ["day", 2],
+  ["night", 1.26],
+] as const)("sets a popup off the veiled %s page by %f to 1", (theme, ratio) => {
+  const { surface, page, veil } = wpTokens.color[theme];
+  expect(contrast(surface, veiled(page, veil))).toBeCloseTo(ratio, 2);
 });

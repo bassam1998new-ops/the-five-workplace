@@ -16,6 +16,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `@next/eslint-plugin-next` | The Next.js lint rules, at the same version as Next.js |
 | npm | `@stoplight/spectral-cli` | Lints the OpenAPI file with the standard and the Workplace rules |
 | npm | `@radix-ui/react-checkbox` | The accessible checkbox under the Workplace one, at the version issue #75 names |
+| npm | `@radix-ui/react-dialog` | The focus trap and Escape handling under Dialog and Sheet (issue #75) |
 | npm | `@radix-ui/react-direction` | Tells the Workplace's Radix parts which way the language reads |
 | npm | `@radix-ui/react-radio-group` | The pick-one behaviour and arrow keys under SegmentedPill |
 | npm | `@radix-ui/react-select` | The accessible select under the Workplace one (issue #75) |
