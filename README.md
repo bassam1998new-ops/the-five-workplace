@@ -28,7 +28,7 @@ The Five Workplace is a virtual office for companies: people see each other in a
 | `.github/` | Issue templates, code owners, CI workflows (`ci.yml` with the automatic checks, `secret-scan.yml`) |
 | `scripts/quality/` | The automatic checks (`pnpm check`), their self-test and the proof comment |
 | `tooling/quality-fixtures/` | Bad and good samples that prove each check fails and passes as it should |
-| `engine/` | The Rust workspace settings (pinned toolchain, lints, rustfmt, cargo-deny) for the office engine and server; the crates come with OFF-1 |
+| `engine/` | The Rust workspace of the office engine and server ([engine/README.md](engine/README.md)) |
 
 Code goes in the folders listed in [docs/SPEC.md](docs/SPEC.md) section 2, and the README of each folder names the stories that fill it: `app/wp`, `components/wp`, `lib/wp`, `tests/wp`, `scripts/wp`, `supabase/migrations` (Workplace schemas only), `engine/` (Rust office engine and server), `assets/office/` and `ops/`.
 
