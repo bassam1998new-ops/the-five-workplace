@@ -14,4 +14,18 @@ it("compiles the Workplace stylesheet with both themes", async () => {
   expect(css).toContain(".wp.t-night");
   expect(css).toContain("--wp-color-page");
   expect(css).toContain('url("/wp/fonts/poppins-latin-400-normal.woff2")');
+  // Every movement and fade, from any part, sits behind the reduced-motion question.
+  const movement: boolean[] = [];
+  postcss.parse(css).walkDecls(/^(animation|transition)(-|$)|^(translate|scale)$/, (declaration) => {
+    let parent: postcss.Node["parent"] = declaration.parent;
+    while (
+      parent &&
+      !(parent.type === "atrule" && "params" in parent && String(parent.params).includes("no-preference"))
+    ) {
+      parent = parent.parent;
+    }
+    movement.push(parent !== undefined);
+  });
+  expect(movement.length).toBeGreaterThan(0);
+  expect(movement).not.toContain(false);
 }, 30_000);

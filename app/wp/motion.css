@@ -1,0 +1,46 @@
+/* One place for movement, so reduced motion switches all of it off here. */
+@utility wp-press {
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: background-color, border-color, color, box-shadow, translate, scale;
+    transition-duration: var(--wp-motion-duration-fade);
+    transition-timing-function: var(--wp-motion-ease);
+
+    /* Pointer feedback has to feel quicker than the theme fade. */
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      transition-duration: 200ms;
+      translate: 0 -1px;
+    }
+
+    &:active:not(:disabled, [aria-disabled="true"]) {
+      scale: var(--wp-motion-press-scale);
+    }
+  }
+}
+
+/* The board's slow light sweep, the one gradient it allows. */
+@utility wp-shine {
+  position: relative;
+  overflow: hidden;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 38%) 50%, transparent 70%);
+      animation: wp-shine 3.6s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes wp-shine {
+  0%,
+  55% {
+    transform: translateX(-130%);
+  }
+
+  100% {
+    transform: translateX(130%);
+  }
+}
