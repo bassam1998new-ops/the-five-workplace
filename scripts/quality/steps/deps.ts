@@ -10,11 +10,14 @@ import {
 import { parseDependencyDocs } from "../lib/deps-docs.ts";
 import { parseCargoToml, parsePackageJson, type DeclaredDependency } from "../lib/deps-manifests.ts";
 import { officialRegistry } from "../lib/deps-registry.ts";
+import { mapLimited } from "../lib/limited.ts";
 import { DEPENDENCIES_DOC, DEPS_ALLOWLIST } from "../lib/paths.ts";
 import { TOOLING_ROOT, verdict, type Step, type StepContext } from "./context.ts";
 import { filesToScan } from "./scan.ts";
 
 const MINIMUM_AGE_DAYS = 7;
+// Full package documents run to megabytes; a slow line cannot carry all of them inside one timeout.
+const DOWNLOADS_AT_ONCE = 8;
 const isManifest = (path: string): boolean => ["package.json", "Cargo.toml"].includes(basename(path));
 
 async function declared(root: string, manifests: readonly string[]): Promise<DeclaredDependency[]> {
@@ -51,8 +54,8 @@ export const deps: Step = async (context: StepContext) => {
   const manifests = await filesToScan(context, isManifest);
   const dependencies = await declared(context.root, manifests);
   const { policy, docProblems } = await policyFor();
-  const registry = await Promise.all(
-    dependencies.map((dependency) => checkRegistry(dependency, policy, officialRegistry)),
+  const registry = await mapLimited(dependencies, DOWNLOADS_AT_ONCE, (dependency) =>
+    checkRegistry(dependency, policy, officialRegistry),
   );
   const problems = [
     ...docProblems,
