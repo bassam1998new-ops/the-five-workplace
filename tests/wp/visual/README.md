@@ -1,0 +1,29 @@
+# tests/wp/visual
+
+A picture and an accessibility test of every Storybook story, in Day and Night, English and Arabic. A new story is picked up from the build; no test changes. `.github/workflows/wp-visual.yml` runs them on GitHub.
+
+## Hover and pressed pictures
+
+A story asks for them with tags, and names the one element the pointer goes to:
+
+```ts
+export const Main: Story = {
+  tags: ["picture-hover", "picture-pressed"],
+  parameters: { pictureTarget: "button" },
+};
+```
+
+Focus needs no pointer: move it in the story's `play` function.
+
+## New or changed pictures
+
+The pictures in `__screenshots__/` come only from GitHub's runner, because fonts render differently elsewhere. Never make them on your own machine. A missing or changed picture turns `wp-visual` red.
+
+1. Push your branch and open the pull request. Wait for `wp-visual` to fail.
+2. Read the failure first. Only a missing or changed picture is answered with a new one; an accessibility, font or story error is fixed in the code. To see old, new and difference side by side, download the report: `gh run download <run id> -n wp-visual-report -D <empty folder>`.
+3. Download the new pictures: `gh run download <run id> -n wp-visual-pictures -D <another empty folder>`. It holds the whole set, changed ones replaced.
+4. Copy them over `tests/wp/visual/__screenshots__/`. Delete the pictures of stories you removed or renamed (the run names them).
+5. `git status` now lists what differs. Open every one of those pictures and check it against the board: each theme, each language, each state. A wrong picture committed here is what every later run will defend.
+6. Commit, push, and wait for `wp-visual` to be green.
+
+If `main` changed pictures while your branch was open, rebase, take `main`'s version of a conflicting picture, push, and repeat the steps above.

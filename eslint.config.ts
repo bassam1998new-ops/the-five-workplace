@@ -198,6 +198,8 @@ export default defineConfig(
     "node_modules/",
     "coverage/",
     "storybook-static/",
+    "playwright-report/",
+    "test-results/",
     ".quality/",
     ".next/",
     "out/",

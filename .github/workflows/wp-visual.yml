@@ -1,0 +1,65 @@
+name: wp-visual
+
+# Pictures and accessibility of every Storybook story in Day and Night, English and Arabic (issue #75).
+# tests/wp/visual/README.md says how new pictures are made, looked at and committed.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wp-visual-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+env:
+  LEFTHOOK: "0"
+
+jobs:
+  wp-visual:
+    name: wp-visual
+    # A named image, so the pictures do not change under us when "latest" moves.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Install the browser of the pinned Playwright
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Build Storybook
+        run: pnpm wp:storybook:build
+      - name: Test the pictures and accessibility of every story
+        run: pnpm wp:visual
+      - name: Keep the report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wp-visual-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
+      # This run has already failed; taking the pictures again only offers them for review.
+      - name: Take the new pictures
+        if: failure()
+        run: pnpm wp:visual ui.spec.ts --update-snapshots=changed
+      - name: Keep the pictures for review
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wp-visual-pictures
+          path: tests/wp/visual/__screenshots__/
+          if-no-files-found: ignore
+          retention-days: 14
