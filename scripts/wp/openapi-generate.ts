@@ -11,6 +11,22 @@ const output = join(root, "lib", "wp", "api", "generated");
 
 // The Zod run empties the folder first, so the types are written after it.
 // Only the schemas come from @hey-api: its fetch runtime does not compile under exactOptionalPropertyTypes.
-await createClient({ input: spec, output: { path: output, entryFile: false }, plugins: ["zod"] });
+await createClient({
+  input: spec,
+  output: { path: output, entryFile: false },
+  plugins: [
+    {
+      name: "zod",
+      // The default object validator strips unknown keys, which would accept a body the contract refuses.
+      $resolvers: {
+        object: (ctx) => {
+          const extra = ctx.schema.additionalProperties;
+          if (extra === undefined || (extra !== false && extra.type !== "never")) return undefined;
+          return ctx.nodes.base(ctx).attr("strict").call();
+        },
+      },
+    },
+  ],
+});
 const types = astToString(await openapiTS(pathToFileURL(spec)));
 await writeFile(join(output, "types.gen.ts"), COMMENT_HEADER + types);
