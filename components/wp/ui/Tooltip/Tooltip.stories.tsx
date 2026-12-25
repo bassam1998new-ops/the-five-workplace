@@ -23,3 +23,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Closed: Story = {};
 export const Open: Story = { args: { defaultOpen: true } };
+// Longer than a phone is wide: the one place the hint may take a second line.
+export const OpenLongText: Story = {
+  args: {
+    defaultOpen: true,
+    text: "Copy the link to the quiet corner on the second floor, past the kitchen and the print room",
+  },
+};

@@ -174,6 +174,9 @@ public enum WpTheme {
         public static let durationFade = 0.35 as Double
         public static let durationPulse = 2 as Double
         public static let durationLeave = 0.15 as Double
+        public static let durationTipDelay = 0.3 as Double
+        public static let durationTipFade = 0.18 as Double
+        public static let durationTipMove = 0.25 as Double
         public static let ease = [0.22, 1, 0.36, 1]
         public static let riseDistance = CGFloat(10)
         public static let pressScale = 0.96

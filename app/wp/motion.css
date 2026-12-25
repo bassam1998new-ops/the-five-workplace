@@ -91,6 +91,19 @@
   }
 }
 
+/* A hint fading in as it rises. It takes no rise, and no fade either, under reduced motion. */
+@utility wp-tip {
+  @media (prefers-reduced-motion: no-preference) {
+    animation:
+      wp-fade-in var(--wp-motion-duration-tip-fade) var(--wp-motion-ease),
+      wp-lift-in var(--wp-motion-duration-tip-move) var(--wp-motion-ease);
+
+    &[data-state="closed"] {
+      animation: wp-leave var(--wp-motion-duration-tip-fade) var(--wp-motion-ease) forwards;
+    }
+  }
+}
+
 @utility wp-pulse {
   @media (prefers-reduced-motion: no-preference) {
     animation: wp-pulse var(--wp-motion-duration-pulse) ease-in-out infinite;
@@ -126,6 +139,18 @@
 @keyframes wp-rise {
   from {
     opacity: 0;
+    transform: translateY(var(--wp-motion-rise-distance));
+  }
+}
+
+@keyframes wp-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes wp-lift-in {
+  from {
     transform: translateY(var(--wp-motion-rise-distance));
   }
 }
