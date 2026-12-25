@@ -49,7 +49,7 @@ So the Workplace team does **not** build the core. It uses it. This page says ex
 | G1 | Merge two companies (`core.merge_orgs`) | none | Not planned; after general availability | WP Sprint 13 |
 | H1 | Publish `@thefive/core-client` by git tag | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 1 |
 | H2 | Migration order rule and `core.contract_version()` | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 1 |
-| H3 | Database role for Workplace's migration runner, limited to Workplace schemas | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 1 |
+| H3 | Database role for Workplace's migration runner, limited to Workplace schemas, and those schemas | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247; schemas added 25 Dec | WP Sprint 1 |
 | H4 | Delete the old Workplace and old Teams chat in the HR repo (WP-92, WP-93) | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 1 |
 | H5 | Workplace runs its own event consumers from its own repo | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 4 |
 
@@ -362,8 +362,12 @@ The HR repo publishes one small package that Workplace installs. It is free: no 
 | May | own and change every object in schemas `workplace`, `workplace_api` and the DBOS system schema `wp_dbos`; `create` on those schemas; `usage` on schema `core` and `execute` on `core.contract_version()` and on the `core.*` functions Workplace's migrations call in grants and policies (for example `core.has_access`); `references` on `core.people(id)` and `public.orgs(id)` so Workplace tables can point at them; grant on Workplace objects to `authenticated` and `service_role` |
 | May not | create, change or drop anything in `core`, `public`, `auth`, `storage` or any HR schema; read or write HR's migration history |
 | Who creates it | the HR team, in a core migration, because roles are database-wide |
+| Schemas (owner, 25 Dec 2026) | HR creates the empty schemas `workplace`, `workplace_api` and `wp_dbos` in the **same tracked core migration** as the role, owned by the role. No SQL by hand and no one-time script: every database that runs the core migrations gets them. Workplace's runner never creates a schema; it stops with a clear message when one is missing |
+| Note for the migration | since PostgreSQL 16 the role that runs `create schema ... authorization workplace_migrator` must be allowed to `set role` to it; a superuser is, `postgres` on Supabase is not one, so grant it the membership first |
 
-**Delivered when:** a test connects as `workplace_migrator` on staging, creates and drops a table in `workplace`, and is refused when it tries the same in `core` and `public`.
+**Proposed, waits for the owner:** two owners instead of one. The same HR migration also creates the role `wp_dbos_worker`, and that role owns `wp_dbos`, because DBOS changes its own tables when the worker starts ([02-AI-HARNESS.md](../ai/02-AI-HARNESS.md), section 11). `workplace_migrator` then owns `workplace` and `workplace_api` only. HR's migration creates both roles without a password; the passwords are set outside the repo and live in the secret store. Until the owner answers, please do not build the `wp_dbos` part.
+
+**Delivered when:** a test connects as `workplace_migrator` on staging, creates and drops a table in `workplace`, and is refused when it tries the same in `core` and `public` and when it tries to create a schema. With the proposal, also: `workplace_migrator` is refused in `wp_dbos`, and `wp_dbos_worker` in `workplace` and `workplace_api`.
 
 ### H4. Delete the old Workplace and old Teams chat in the HR repo
 

@@ -86,6 +86,14 @@ export function connect(address: string): Connection {
     }
   };
   return {
+    async missingSchemas() {
+      const rows = await ask(
+        () => sql<{ name: string }[]>`
+          select name from unnest(array['workplace', 'workplace_api']) as name
+          where not coalesce(has_schema_privilege(to_regnamespace(name)::oid, 'create'), false)`,
+      );
+      return rows.map((row) => row.name);
+    },
     async history() {
       const [table] = await ask(
         () => sql`select to_regclass('workplace.schema_migrations') is not null as present`,

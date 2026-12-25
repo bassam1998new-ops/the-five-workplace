@@ -33,6 +33,18 @@ describe("the runner on PostgreSQL, as a role that owns only Workplace's schemas
     expect(await database.history()).toEqual([]);
   });
 
+  it("applies nothing on a database where HR has not made the schemas", async () => {
+    const bare = new URL(url);
+    bare.pathname = "/postgres";
+    const run = main(["--database-url-env", "WP_DB_URL"], { WP_DB_URL: bare.href });
+
+    await expect(run).rejects.toThrow("Schema workplace and workplace_api is missing");
+  });
+
+  it("may not make a schema itself, not even past the guard", async () => {
+    await expect(other`create schema workplace_extra`).rejects.toThrow("permission denied for database");
+  });
+
   it("applies every file to an empty database, records each and applies none twice", async () => {
     expect(await run()).toEqual([...files.keys()].sort());
     expect(await database.history()).toHaveLength(files.size);

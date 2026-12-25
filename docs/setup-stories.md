@@ -120,16 +120,17 @@ All four follow the working rules in the root [AGENTS.md](../AGENTS.md) (owner, 
 
 **Scope in:**
 - `scripts/wp/migrate/` (Node and TypeScript, using the `postgres` client): reads `supabase/migrations/*_wp_*.sql` in name order, applies each pending file in its own transaction, and records it in `workplace.schema_migrations`.
-- The first migration `supabase/migrations/<timestamp>_wp_schema_migrations.sql`, header `-- requires-core-contract: 1`, that creates schema `workplace` if missing and the history table:
+- The first migration `supabase/migrations/<timestamp>_wp_schema_migrations.sql`, header `-- requires-core-contract: 1`, that creates the history table:
   `workplace.schema_migrations (version text primary key, name text not null, checksum text not null, applied_at timestamptz not null default now(), applied_by text not null, core_contract int not null)`.
 - Header check: every file must start with `-- requires-core-contract: <N>`; a file without it fails.
 - Order check: before applying anything, the runner asks for the database's core contract number through a function passed to it; the command always reads `select core.contract_version()` and, where that does not exist, stops and applies nothing. If any pending file needs a higher number, stop with the message `Workplace migration <file> needs core contract <N>; database has <M>. Land the core change first (the-five-hr repo).` and apply nothing.
+- Schema check: HR creates the schemas in a core migration (contract item H3; owner, 25 Dec 2026). When `workplace` or `workplace_api` is missing, or the role may not create in it, the runner stops with a clear message and applies nothing. A migration that creates, renames or drops a schema is refused.
 - Checksum check: a file already applied whose checksum changed fails the run (files are never edited after they are pushed).
 - Schema guard: an allowlist. A file may change objects in `workplace`, `workplace_api` and `wp_dbos` only, written with their schema; anything else, and SQL the scan cannot judge, is refused. It reads text, so the database role from contract item H3 is the real guard.
 - CI job `db-migrate-check` (added to `wp-gate`): on a disposable Postgres, run the runner from empty. On every push to `main`, once H2 and H3 are delivered, also run the order check (read only) against the shared staging database with `WP_STAGING_MIGRATOR_DB_URL`.
 - Deploy: `deploy.yml` (WP-125) runs the runner against the shared staging database (the beta's database) before calling the Coolify webhook. A production database comes later, when there are users.
 
-**Scope out:** Workplace tables beyond the history table (WP-1 and later stories); `core.contract_version()` and the role `workplace_migrator` (HR team, contract items H2 and H3).
+**Scope out:** Workplace tables beyond the history table (WP-1 and later stories); `core.contract_version()`, the role `workplace_migrator` and the schemas (HR team, contract items H2 and H3).
 
 **Where the code goes:** `scripts/wp/migrate/`, `supabase/migrations/`, `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`, `docs/runbooks/migrations.md`.
 

@@ -44,6 +44,7 @@ jobs:
           create database wp_test;
           \connect wp_test
           create schema workplace authorization workplace_migrator;
+          create schema workplace_api authorization workplace_migrator;
           SQL
       - name: Apply the migrations and try what must stop
         run: pnpm exec vitest run --config vitest.db.config.ts

@@ -11,6 +11,7 @@ const file = (table: string, contract = 1) =>
 function memory() {
   const applied: { version: string; checksum: string }[] = [];
   const database: Database = {
+    missingSchemas: () => Promise.resolve([]),
     history: () => Promise.resolve([...applied]),
     apply: ({ version, checksum }) => {
       applied.push({ version, checksum });
@@ -50,6 +51,17 @@ describe("a migration run", () => {
     await expect(run(database, { [FIRST]: file("workplace.a"), [SECOND]: bad })).rejects.toThrow(reason);
     expect(applied).toEqual([]);
   });
+
+  it.each([true, false])(
+    "applies nothing where HR has not made the schemas (only checking: %j)",
+    async (only) => {
+      const { database, applied } = memory();
+      const without = { ...database, missingSchemas: () => Promise.resolve(["workplace", "workplace_api"]) };
+
+      await expect(run(without, two, only)).rejects.toThrow("Schema workplace and workplace_api is missing");
+      expect(applied).toEqual([]);
+    },
+  );
 
   it("stops on a file changed after it was applied", async () => {
     const { database } = memory();
