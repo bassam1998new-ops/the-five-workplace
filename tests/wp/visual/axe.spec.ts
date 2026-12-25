@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { focusEscapes, focusIsInPopup, withoutThePageBehind } from "./popup";
 import { allStories, LOOKS, openStory } from "./stories";
 
 const BLOCKING = new Set(["serious", "critical"]);
@@ -13,7 +14,10 @@ for (const { id } of allStories()) {
         .filter((violation) => BLOCKING.has(violation.impact ?? ""))
         .map(({ id: rule, nodes }) => ({ rule, targets: nodes.map((node) => node.target.join(" ")) }));
 
-      expect(blocking).toEqual([]);
+      const inPopup = await focusIsInPopup(page);
+
+      expect(inPopup ? await withoutThePageBehind(page, blocking) : blocking).toEqual([]);
+      expect(inPopup ? await focusEscapes(page) : []).toEqual([]);
     });
   }
 }
