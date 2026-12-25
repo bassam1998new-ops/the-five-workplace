@@ -41,3 +41,38 @@ jobs:
         run: |
           git add --intent-to-add lib/wp/api/generated
           git diff --exit-code
+      - name: Route handlers and the OpenAPI file describe the same API
+        run: pnpm wp:openapi:routes
+
+  wp-openapi-breaking:
+    name: wp-openapi-breaking
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Install oasdiff (pinned version and SHA-256)
+        env:
+          OASDIFF_VERSION: "1.46.0"
+          OASDIFF_SHA256: f426537c8798109d096d2b72e63b02bfcc1de03f3b732c215032b872f76b39c9
+        run: |
+          archive="$RUNNER_TEMP/oasdiff.tar.gz"
+          curl --fail --silent --show-error --location --output "$archive" \
+            "https://github.com/oasdiff/oasdiff/releases/download/v$OASDIFF_VERSION/oasdiff_${OASDIFF_VERSION}_linux_amd64.tar.gz"
+          echo "$OASDIFF_SHA256  $archive" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/oasdiff"
+          tar --extract --gzip --file "$archive" --directory "$RUNNER_TEMP/oasdiff" oasdiff
+          echo "$RUNNER_TEMP/oasdiff" >> "$GITHUB_PATH"
+      - name: Report breaking changes against main
+        env:
+          # A pull request and a push name their base; by hand it is main, or the commit before on main.
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || (github.ref == 'refs/heads/main' && 'HEAD^' || 'origin/main') }}
+        run: pnpm wp:openapi:breaking "$BASE"
