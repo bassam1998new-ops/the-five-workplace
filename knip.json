@@ -7,7 +7,7 @@
     "!prototype/**",
     "!docs/**"
   ],
-  "ignore": ["tooling/quality-fixtures/**"],
+  "ignore": ["tooling/quality-fixtures/**", "lib/wp/api/generated/**"],
   "ignoreExportsUsedInFile": false,
   "includeEntryExports": true,
   "rules": {

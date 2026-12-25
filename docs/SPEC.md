@@ -235,6 +235,7 @@ flowchart TB
 | Layer | Lives in | May import | Must not import |
 | --- | --- | --- | --- |
 | Presentation | `app/wp/**`, `components/wp/**` | application (via server actions), `lib/wp/*/ui`, shared UI | infrastructure, Supabase clients |
+| HTTP API kit | `lib/wp/api/**` (route kit, generated types, validators and the fetch client) | `lib/wp/shared`, packages | contexts, apps, I/O SDKs |
 | Application | `lib/wp/<context>/application/**` | domain, ports, other contexts' application public API | infrastructure, React, Next.js |
 | Domain | `lib/wp/<context>/domain/**` | nothing but other domain files of the same context and `lib/wp/shared/domain` | anything with I/O |
 | Ports | `lib/wp/<context>/ports.ts` | domain types | implementations |
@@ -846,7 +847,7 @@ The 7-day grace and 30-day restricted periods are **Assumed**; they copy what Th
 
 ## 6. API contract
 
-**One HTTP API for every client** (web, desktop, iPhone, Android, outside agents). Base: `https://workplace.thefive.space/api/workplace/v1`. JSON only, UTF-8, ISO-8601 UTC times, UUID v7 ids. The contract is written first as `docs/openapi.yaml` (OpenAPI 3.1); TypeScript types, Zod validators, the Swift client and the Kotlin client are all generated from it in CI. A route that is not in the spec fails the build.
+**One HTTP API for every client** (web, desktop, iPhone, Android, outside agents). Base: `https://workplace.thefive.space/api/workplace/v1`. JSON only, UTF-8, ISO-8601 UTC times, UUID v7 ids. The contract is written first as `openapi/workplace.v1.yaml` (OpenAPI 3.1); TypeScript types, Zod validators, the Swift client and the Kotlin client are all generated from it in CI. A route that is not in the spec fails the build.
 
 **Common rules**
 

@@ -4,6 +4,7 @@ prototype/
 # Deliberately bad samples for the checks' self-test (some are badly formatted on purpose).
 tooling/quality-fixtures/
 # Generated or owned by tools.
+lib/wp/api/generated/
 pnpm-lock.yaml
 .quality/
 coverage/

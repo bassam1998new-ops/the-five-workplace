@@ -8,7 +8,9 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | --- | --- | --- |
 | npm | `@eslint-community/eslint-plugin-eslint-comments` | Forces a reason on every eslint-disable comment and fails unused disables |
 | npm | `@eslint/js` | ESLint's own recommended JavaScript rules, the base of the lint config |
+| npm | `@hey-api/openapi-ts` | Generates the Zod validators of the API from the OpenAPI file |
 | npm | `@next/eslint-plugin-next` | The Next.js lint rules, at the same version as Next.js |
+| npm | `@stoplight/spectral-cli` | Lints the OpenAPI file with the standard and the Workplace rules |
 | npm | `@types/node` | Node.js types for the check scripts and server code (Node 24) |
 | npm | `@types/react` | React types for the app and its tests |
 | npm | `@types/react-dom` | React DOM types for the app and its tests |
@@ -23,6 +25,8 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `knip` | Finds unused files, exports and dependencies, and dependencies used but not listed |
 | npm | `lefthook` | Runs the checks as git hooks on the agent's machine before commit and push |
 | npm | `next` | The web framework: App Router, server components and route handlers (SPEC.md section 1) |
+| npm | `openapi-fetch` | The typed fetch client of the Workplace API, typed by the generated types |
+| npm | `openapi-typescript` | Generates the TypeScript types of the API from the OpenAPI file |
 | npm | `prettier` | The one code formatter for TypeScript, JSON, YAML and CSS |
 | npm | `react` | The UI library Next.js renders with, at the version HR uses (SPEC.md section 1) |
 | npm | `react-dom` | React's renderer for the browser and the server, always the same version as React |
@@ -30,6 +34,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `typescript` | The TypeScript compiler: type checks and the parser the comment check uses |
 | npm | `typescript-eslint` | Type-aware lint rules (strictTypeChecked and stylisticTypeChecked) |
 | npm | `vitest` | The unit and integration test runner (SPEC.md section 1) |
+| npm | `zod` | Validates API bodies and messages, at the version HR uses (SPEC.md section 1) |
 | crates | `axum` | The office server's HTTP and, later, WebSocket framework (SPEC.md section 7a) |
 | crates | `office-protocol` | Our own crate in engine/crates, linked by path: the wire contract server and client share |
 | crates | `serde` | Turns the office server's answers into JSON |

@@ -38,6 +38,7 @@ const ELEMENTS = [
   { type: "wp-application", pattern: "lib/wp/*/application", capture: ["context"] },
   { type: "wp-infra", pattern: "lib/wp/*/infra", capture: ["context"] },
   { type: "wp-ui", pattern: "lib/wp/*/ui", capture: ["context"] },
+  { type: "wp-api", pattern: "lib/wp/api" },
   { type: "wp-routes", pattern: "app/api" },
   { type: "wp-presentation", pattern: "app/wp" },
   { type: "wp-presentation", pattern: "components/wp" },
@@ -113,6 +114,11 @@ const layerPolicies = [
     disallow: { to: external(...IO_SDKS) },
   },
   {
+    from: { element: { type: "wp-api" } },
+    allow: toElements("wp-api", "wp-shared"),
+    disallow: { to: external(...IO_SDKS) },
+  },
+  {
     from: { element: { type: "wp-routes" } },
     allow: [toElements("wp-routes", "wp-shared"), toPublic],
   },
@@ -179,6 +185,7 @@ export default defineConfig(
     "prototype/",
     "tooling/quality-fixtures/",
     "next-env.d.ts",
+    "lib/wp/api/generated/",
   ]),
   {
     linterOptions: {

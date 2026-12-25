@@ -1,0 +1,210 @@
+# The one source of truth for the Workplace HTTP API (SPEC.md section 6).
+# Field names: camelCase, except the envelope fields SPEC.md section 6 writes in snake_case
+# (request_id, next_cursor).
+openapi: 3.1.0
+info:
+  title: The Five Workplace API
+  version: 0.1.0
+  description: One HTTP API for every Workplace client. Times are ISO-8601 UTC, ids are UUIDs.
+  contact:
+    name: The Five Workplace
+    url: https://github.com/bassam1998new-ops/the-five-workplace
+servers:
+  - url: https://workplace.thefive.space/api/workplace/v1
+    description: Workplace
+security:
+  - bearerAuth: []
+  - cookieAuth: []
+tags:
+  - name: system
+    description: The state of the service itself.
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      tags: [system]
+      summary: Whether the service is up, and which commit it runs
+      description: Answers without sign-in, for deploy and uptime checks.
+      security: []
+      responses:
+        "200":
+          description: The service is up.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "500":
+          $ref: "#/components/responses/ServerError"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Supabase access token
+    cookieAuth:
+      # A documentation name: the real cookie is Supabase SSR's sb-<project-ref>-auth-token on .thefive.space.
+      type: apiKey
+      in: cookie
+      name: sb-auth-token
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema:
+        type: string
+        format: uuid
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    WorkplaceId:
+      name: X-Workplace-Id
+      in: header
+      required: false
+      schema:
+        type: string
+        format: uuid
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 50
+    Cursor:
+      name: cursor
+      in: query
+      schema:
+        type: string
+  headers:
+    RateLimit-Limit:
+      schema:
+        type: integer
+    RateLimit-Remaining:
+      schema:
+        type: integer
+    Retry-After:
+      schema:
+        type: integer
+    X-Request-Id:
+      schema:
+        type: string
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id]
+          properties:
+            code:
+              type: string
+              examples: [WP_NO_ACCESS]
+            message:
+              type: string
+            details:
+              type: object
+              additionalProperties: true
+            request_id:
+              type: string
+    Page:
+      type: object
+      required: [data, next_cursor]
+      properties:
+        data:
+          type: array
+          items: {}
+        next_cursor:
+          type: [string, "null"]
+    Health:
+      type: object
+      required: [status, version, time]
+      properties:
+        status:
+          type: string
+          const: ok
+        version:
+          type: string
+          description: The git commit the server runs.
+        time:
+          type: string
+          format: date-time
+  responses:
+    BadRequest:
+      description: The request failed validation.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unauthorized:
+      description: No valid sign-in.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Forbidden:
+      description: The signed-in user may not do this.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: No such resource.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Conflict:
+      description: The current state does not allow this.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Gone:
+      description: The resource has expired.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    PreconditionFailed:
+      description: The revision in If-Match is stale.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    PayloadTooLarge:
+      description: The request body is too large.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Unprocessable:
+      description: A business rule refused the request.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    TooManyRequests:
+      description: The rate limit is reached.
+      headers:
+        Retry-After:
+          $ref: "#/components/headers/Retry-After"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    ServerError:
+      description: Something failed on the server.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
