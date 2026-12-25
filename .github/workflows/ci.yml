@@ -112,6 +112,38 @@ jobs:
       - name: The build changed no tracked file
         run: git diff --exit-code
 
+  image:
+    name: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IMAGE: workplace:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: The image and .nvmrc use the same Node version
+        run: |
+          expected="node:$(cat .nvmrc)-"
+          if grep '^FROM node:' Dockerfile | grep --invert-match --fixed-strings "$expected"; then
+            echo "The line above does not use $expected (.nvmrc)."
+            exit 1
+          fi
+      - name: Build the image (never pushed to a registry)
+        run: docker build --build-arg "SOURCE_COMMIT=$GITHUB_SHA" --tag "$IMAGE" .
+      - name: The image starts, turns healthy and names its commit
+        run: |
+          docker run --detach --name workplace --publish 127.0.0.1:3000:3000 "$IMAGE"
+          for _ in $(seq 60); do
+            state="$(docker inspect --format '{{.State.Health.Status}}' workplace)"
+            if [ "$state" != "starting" ]; then break; fi
+            sleep 1
+          done
+          docker logs workplace
+          test "$state" = "healthy"
+          test "$(docker exec workplace id --user --name)" = "node"
+          answer="$(curl --fail --silent --show-error http://127.0.0.1:3000/api/workplace/v1/health)"
+          echo "$answer"
+          test "$(jq --raw-output .version <<< "$answer")" = "$GITHUB_SHA"
+
   checks-self-test:
     name: checks-self-test
     runs-on: ubuntu-latest
@@ -145,7 +177,7 @@ jobs:
 
   wp-gate:
     name: wp-gate
-    needs: [checks, build, rust, checks-self-test]
+    needs: [checks, build, image, rust, checks-self-test]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
