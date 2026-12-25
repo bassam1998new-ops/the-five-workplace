@@ -1,8 +1,29 @@
 import type { Decorator, Preview } from "@storybook/nextjs-vite";
+import type { CSSProperties } from "react";
 import { ThemeRoot } from "../components/wp/ui";
 import { themeFrom } from "../lib/wp/design/theme";
 import { directionOf, type Locale } from "../lib/wp/shared/i18n/locale";
 import "../app/wp/wp.css";
+
+// Inline, because the app's stylesheet does not scan this folder for classes.
+const PANEL: CSSProperties = {
+  padding: "var(--wp-space-6)",
+  borderRadius: "var(--wp-radius-card)",
+  background: "var(--wp-color-surface)",
+  boxShadow: "var(--wp-shadow-soft)",
+};
+
+// Parts stand on a white panel, as on the Language board, with room for focus rings and shadows.
+const onPanel: Decorator = (Story, { parameters }) =>
+  parameters["frame"] === "page" ? (
+    <Story />
+  ) : (
+    <div data-story-frame style={{ padding: "var(--wp-space-6)", width: "fit-content" }}>
+      <div style={PANEL}>
+        <Story />
+      </div>
+    </div>
+  );
 
 const inThemeRoot: Decorator = (Story, { globals }) => {
   const theme = themeFrom(String(globals["theme"]));
@@ -16,7 +37,7 @@ const inThemeRoot: Decorator = (Story, { globals }) => {
 };
 
 const preview: Preview = {
-  decorators: [inThemeRoot],
+  decorators: [onPanel, inThemeRoot],
   // The picture tests put the pointer here; a story with more than one button names its own.
   parameters: { layout: "fullscreen", pictureTarget: "button" },
   initialGlobals: { theme: "day", locale: "en" },
