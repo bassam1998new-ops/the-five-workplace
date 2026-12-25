@@ -16,7 +16,8 @@ export const wpTokens = {
       "toast-bg": "#111111",
       "toast-fg": "#FFFFFF",
       "field-focus": "#7C6CD6",
-      "danger-text": "#C4352B"
+      "danger-text": "#C4352B",
+      "veil": "rgb(17 17 17 / 26%)"
     },
     "night": {
       "page": "#161616",
@@ -33,7 +34,8 @@ export const wpTokens = {
       "toast-bg": "#F7CB57",
       "toast-fg": "#111111",
       "field-focus": "#8E7FE0",
-      "danger-text": "#FF8A80"
+      "danger-text": "#FF8A80",
+      "veil": "rgb(0 0 0 / 55%)"
     },
     "signal": {
       "butter": "#F6D06A",
@@ -218,7 +220,8 @@ export const wpTokens = {
       "walk": "900ms",
       "morph": "450ms",
       "fade": "350ms",
-      "pulse": "2s"
+      "pulse": "2s",
+      "leave": "150ms"
     },
     "ease": [
       0.22,

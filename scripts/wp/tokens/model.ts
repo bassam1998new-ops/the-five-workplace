@@ -61,8 +61,15 @@ function parseHex(hex: string): Rgba {
 
 const MIX = /^color-mix\(in srgb,(#[0-9a-f]+) (\d+)%,(#[0-9a-f]+)\)$/iu;
 
+const SHEER = /^rgb\((\d+) (\d+) (\d+) \/ (\d+)%\)$/u;
+
 /** A token colour as channels; `color-mix` is computed the way CSS does it in sRGB. */
 export function parseColor(value: string): Rgba {
+  const sheer = SHEER.exec(value);
+  if (sheer !== null) {
+    const [, red = "", green = "", blue = "", alpha = ""] = sheer;
+    return { red: Number(red), green: Number(green), blue: Number(blue), alpha: Number(alpha) / 100 };
+  }
   const mix = MIX.exec(value);
   if (mix === null) return parseHex(value);
   const [, first = "", percent = "", second = ""] = mix;

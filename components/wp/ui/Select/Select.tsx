@@ -61,7 +61,7 @@ export function Select({
           aria-labelledby={label === undefined ? labelIdFor(id) : undefined}
           position="popper"
           sideOffset={8}
-          className="wp-rise max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-menu bg-surface p-2 text-head shadow-lift"
+          className="wp-rise z-50 max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-menu bg-surface p-2 text-head shadow-lift"
         >
           <Primitive.Viewport>
             {options.map((option) => (

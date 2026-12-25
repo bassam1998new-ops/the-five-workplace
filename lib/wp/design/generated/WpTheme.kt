@@ -35,6 +35,7 @@ data class WpPalette(
     val toastFg: Color,
     val fieldFocus: Color,
     val dangerText: Color,
+    val veil: Color,
     val shadowSoft: List<WpShadow>,
     val shadowLift: List<WpShadow>,
 )
@@ -56,6 +57,7 @@ object WpTheme {
         toastFg = Color(0xFFFFFFFF),
         fieldFocus = Color(0xFF7C6CD6),
         dangerText = Color(0xFFC4352B),
+        veil = Color(0x42111111),
         shadowSoft = listOf(WpShadow(color = Color(0x0D111111), x = 0.dp, y = 1.dp, blur = 2.dp), WpShadow(color = Color(0x0F111111), x = 0.dp, y = 10.dp, blur = 30.dp)),
         shadowLift = listOf(WpShadow(color = Color(0x24111111), x = 0.dp, y = 18.dp, blur = 50.dp)),
     )
@@ -76,6 +78,7 @@ object WpTheme {
         toastFg = Color(0xFF111111),
         fieldFocus = Color(0xFF8E7FE0),
         dangerText = Color(0xFFFF8A80),
+        veil = Color(0x8C000000),
         shadowSoft = listOf(),
         shadowLift = listOf(WpShadow(color = Color(0x80000000), x = 0.dp, y = 24.dp, blur = 60.dp)),
     )
@@ -172,6 +175,7 @@ object WpTheme {
         val durationMorph = 450
         val durationFade = 350
         val durationPulse = 2000
+        val durationLeave = 150
         val ease = listOf(0.22f, 1f, 0.36f, 1f)
         val riseDistance = 10.dp
         val pressScale = 0.96f

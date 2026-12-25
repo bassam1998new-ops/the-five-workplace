@@ -1,21 +1,13 @@
 // @vitest-environment jsdom
 import { composeStories } from "@storybook/react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeAll, expect, it, vi } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import preview from "../../../../.storybook-wp/preview";
 import { Field, Select, ThemeRoot } from "../../../../components/wp/ui";
 import * as selectStories from "../../../../components/wp/ui/Select/Select.stories";
+import { openRoomList, stubPopupLayout } from "./popup-dom";
 
-// jsdom lays nothing out, so it has neither of these; the popup asks for both.
-beforeAll(() => {
-  Element.prototype.scrollIntoView = () => undefined;
-  globalThis.ResizeObserver = class {
-    observe = (): void => undefined;
-    unobserve = (): void => undefined;
-    disconnect = (): void => undefined;
-  };
-});
-
+stubPopupLayout();
 afterEach(cleanup);
 
 const OPTIONS = [
@@ -30,8 +22,7 @@ it("opens its list inside the themed root and reports the choice", async () => {
       <Select label="Room" placeholder="Room" options={OPTIONS} onValueChange={pick} />
     </ThemeRoot>,
   );
-  fireEvent.keyDown(screen.getByRole("combobox", { name: "Room" }), { key: "Enter" });
-  const option = await screen.findByRole("option", { name: "Lounge" });
+  const option = await openRoomList();
 
   expect(container.querySelector(".wp.t-night")?.contains(option)).toBe(true);
   fireEvent.keyDown(option, { key: "Enter" });
