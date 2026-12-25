@@ -1,8 +1,10 @@
 export * from "./Badge";
 export { Button } from "./Button";
+export * from "./Checkbox";
 export * from "./Chip";
 export * from "./IconButton";
 export * from "./Input";
 export * from "./LiveChip";
+export * from "./Switch";
 export * from "./Textarea";
 export * from "./ThemeRoot";
