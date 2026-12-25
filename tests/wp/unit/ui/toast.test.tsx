@@ -1,0 +1,91 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { ThemeRoot, toast, Toaster, type ToastMessage } from "../../../../components/wp/ui";
+
+beforeEach(() => {
+  vi.useFakeTimers();
+});
+
+afterEach(() => {
+  // Runs every toast out, so the next test starts with none.
+  act(() => {
+    vi.runAllTimers();
+  });
+  cleanup();
+  vi.useRealTimers();
+});
+
+const wait = (ms: number): void => {
+  act(() => {
+    vi.advanceTimersByTime(ms);
+  });
+};
+
+function show(message: ToastMessage): HTMLElement {
+  render(
+    <ThemeRoot theme="day" dir="ltr">
+      <Toaster label="Notifications" undoLabel="Undo" />
+    </ThemeRoot>,
+  );
+  act(() => {
+    toast(message);
+  });
+  return screen.getByRole("list");
+}
+
+const listed = (text: string): boolean => screen.queryByRole("list")?.textContent.includes(text) ?? false;
+
+it.each([
+  ["five seconds unless told otherwise", undefined, 5000],
+  ["as long as it was given", 900, 900],
+])("stays %s", (_, ms, lasts) => {
+  show({ text: "Link copied", ...(ms && { ms }) });
+  wait(lasts - 1);
+  expect(listed("Link copied")).toBe(true);
+  wait(1);
+  expect(listed("Link copied")).toBe(false);
+});
+
+it("is announced to a screen reader", () => {
+  show({ text: "Link copied" });
+  wait(100);
+
+  expect(screen.getByRole("status").textContent).toContain("Link copied");
+});
+
+it("calls back on Undo and leaves", () => {
+  const undo = vi.fn();
+  show({ text: "Room removed", undo });
+  fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+
+  expect(undo).toHaveBeenCalledOnce();
+  expect(listed("Room removed")).toBe(false);
+});
+
+// A pointer leaving does not bubble, and Radix listens on the box round the list.
+const pointerOut = (list: HTMLElement): boolean => fireEvent.pointerLeave(list.parentElement ?? list);
+
+it.each([
+  ["a mouse is over it", fireEvent.pointerMove, pointerOut],
+  ["the focus is in it", fireEvent.focusIn, fireEvent.focusOut],
+])("waits, bar and all, while %s", (_, enter, leave) => {
+  const list = show({ text: "Room removed", ms: 1000 });
+  const bar = (): Element | null => list.querySelector(".wp-drain");
+  wait(600);
+  enter(list);
+  expect(bar()?.hasAttribute("data-paused")).toBe(true);
+  wait(5000);
+  expect(listed("Room removed")).toBe(true);
+
+  leave(list);
+  expect(bar()?.hasAttribute("data-paused")).toBe(false);
+  wait(400);
+  expect(listed("Room removed")).toBe(false);
+});
+
+it("times the bar by the toast's own length", () => {
+  const list = show({ text: "Link copied", ms: 900 });
+
+  expect(list.querySelector<HTMLElement>(".wp-drain")?.style.getPropertyValue("--wp-drain")).toBe("900ms");
+});

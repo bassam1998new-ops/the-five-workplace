@@ -82,6 +82,17 @@
   }
 }
 
+/* The time a toast has left, running out. */
+@utility wp-drain {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wp-drain var(--wp-drain) linear forwards;
+
+    &[data-paused] {
+      animation-play-state: paused;
+    }
+  }
+}
+
 /* Radix keeps a closing popup in the page until this ends, so there is something to fade. */
 @utility wp-leave {
   @media (prefers-reduced-motion: no-preference) {
@@ -158,6 +169,12 @@
 @keyframes wp-slide-in {
   from {
     transform: translateX(var(--wp-slide-from));
+  }
+}
+
+@keyframes wp-drain {
+  to {
+    transform: scaleX(0);
   }
 }
 
