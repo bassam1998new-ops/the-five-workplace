@@ -59,7 +59,7 @@ An item is at most 40,000 triangles and 1,048,576 bytes. `tri_budget` and `byte_
 
 ## Previews
 
-An orthographic camera, turned 45 degrees and tilted 35 degrees down.
+An orthographic camera, turned 45 degrees and looking 30 degrees down. It is the prototype's own projection: `.world.iso` in `prototype/project/Main.dc.html` draws the floor with `scale(1,.5) rotate(45deg)`, a 2:1 floor, and sin 30 degrees is 0.5.
 
 ## Checks
 
