@@ -7,6 +7,7 @@ export interface Face {
   readonly name: string;
   readonly tint?: AvatarTint;
   readonly presence?: AvatarPresence;
+  readonly picture?: string;
 }
 
 export interface FaceStackProps extends Omit<ComponentProps<"ul">, "children" | "aria-label"> {
