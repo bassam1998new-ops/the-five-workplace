@@ -1,6 +1,7 @@
 # Git hooks for every agent; `pnpm install` installs them (package.json "prepare").
 # pre-commit checks the staged files; pre-push runs the checks the pushed change touches.
 # CI runs the full set on every pull request. Never skip a hook with --no-verify (AGENTS.md).
+# The Rust checks run in CI only (owner, 25 Dec 2026): Bevy is too heavy to build on the owner's PC.
 glob_matcher: doublestar
 
 pre-commit:
@@ -39,6 +40,3 @@ pre-push:
     - name: dependencies
       glob: "**/{package.json,Cargo.toml}"
       run: node scripts/quality/run.ts deps --files {push_files}
-    - name: rust
-      glob: "engine/**"
-      run: node scripts/quality/run.ts rust
