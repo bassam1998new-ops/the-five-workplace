@@ -53,14 +53,14 @@ export function Select({
           aria-label={label}
           position="popper"
           sideOffset={8}
-          className="wp-rise max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-2xl bg-surface p-2 text-head shadow-lift"
+          className="wp-rise max-h-(--radix-select-content-available-height) w-(--radix-select-trigger-width) overflow-hidden rounded-menu bg-surface p-2 text-head shadow-lift"
         >
           <Primitive.Viewport>
             {options.map((option) => (
               <Primitive.Item
                 key={option.value}
                 value={option.value}
-                className="flex h-10 cursor-pointer items-center justify-between gap-2 rounded-inner px-3 text-body outline-head focus-visible:outline-2 data-highlighted:bg-tint"
+                className="flex min-h-row-h cursor-pointer items-center justify-between gap-2 rounded-row px-3 text-body outline-head focus-visible:outline-2 data-highlighted:bg-tint pointer-coarse:min-h-row-h-touch"
               >
                 <Primitive.ItemText>{option.label}</Primitive.ItemText>
                 <Primitive.ItemIndicator>
