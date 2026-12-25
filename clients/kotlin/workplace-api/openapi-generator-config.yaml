@@ -2,8 +2,10 @@ generatorName: kotlin
 library: jvm-ktor
 # A free-form value would become kotlin.Any, which kotlinx.serialization cannot read or write.
 typeMappings:
-  object: kotlinx.serialization.json.JsonElement
-  AnyType: kotlinx.serialization.json.JsonElement
+  object: JsonElement
+  AnyType: JsonElement
+importMappings:
+  JsonElement: kotlinx.serialization.json.JsonElement
 additionalProperties:
   serializationLibrary: kotlinx_serialization
   packageName: space.thefive.workplace.api
