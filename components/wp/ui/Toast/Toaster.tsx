@@ -2,7 +2,7 @@
 
 import * as Primitive from "@radix-ui/react-toast";
 import { useState, useSyncExternalStore, type CSSProperties, type ReactElement } from "react";
-import { close, current, NO_TOASTS, subscribe, type ShownToast } from "./store";
+import { close, current, NO_TOASTS, subscribe, takeBack, type ShownToast } from "./store";
 
 const DEFAULT_MS = 5000;
 
@@ -34,7 +34,9 @@ function Toast({ shown, undoLabel }: { shown: ShownToast; undoLabel: string }): 
       {shown.undo && (
         <Primitive.Action
           altText={undoLabel}
-          onClick={shown.undo}
+          onClick={() => {
+            takeBack(shown.id);
+          }}
           className="wp-tap shrink-0 cursor-pointer rounded-pill px-2 py-1 text-body font-semibold underline outline-current focus-visible:outline-2"
         >
           {undoLabel}
@@ -58,6 +60,7 @@ export function Toaster({ label, undoLabel }: ToasterProps): ReactElement {
       {toasts.map((shown) => (
         <Toast key={shown.id} shown={shown} undoLabel={undoLabel} />
       ))}
+      {/* Known limit: while a Dialog or Sheet is open, its focus trap keeps the keyboard from Undo. */}
       {/* The list's name carries the key that jumps to it, the quick way to Undo by keyboard. */}
       <Primitive.Viewport
         label={`${label} ({hotkey})`}

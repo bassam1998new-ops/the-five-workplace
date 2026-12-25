@@ -31,6 +31,15 @@ export function close(id: number): void {
   publish(toasts.map((shown) => (shown.id === id ? { ...shown, open: false } : shown)));
 }
 
+// The button stays in the page while its toast fades, where it must no longer do anything.
+export function takeBack(id: number): void {
+  const shown = toasts.find((candidate) => candidate.id === id);
+  if (!shown?.open) return;
+  // Closed first, so that whatever undo does, it cannot be run for this toast again.
+  close(id);
+  shown.undo?.();
+}
+
 export const current = (): readonly ShownToast[] => toasts;
 
 export function subscribe(listener: () => void): () => void {

@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { Dialog, ThemeRoot, toast, Toaster, type ToastMessage } from "../../../../components/wp/ui";
+import { keepClosingParts } from "./popup-dom";
 
 // jsdom runs no animation, which is what a reader who asks for less movement gets: the bar stands
 // still and full, so the leaving and the waiting below are all the timer's own.
@@ -127,4 +128,28 @@ it("wraps long words beside a whole Undo, and rings the list inside the screen",
   expect([...(list?.classList ?? [])]).toContain("focus-visible:-outline-offset-2");
   expect([...screen.getByRole("button", { name: "Undo" }).classList]).toContain("shrink-0");
   expect(list?.querySelector(".wrap-anywhere")?.textContent).toBe("Room removed");
+});
+
+it.each([
+  ["pressed twice", true],
+  ["pressed once its time has run out", false],
+])("takes back at most once while a closed toast is still fading: %s", (_, inTime) => {
+  keepClosingParts();
+  const undo = vi.fn();
+  render(
+    <ThemeRoot theme="day" dir="ltr">
+      <Toaster label="Notifications" undoLabel="Undo" />
+    </ThemeRoot>,
+  );
+  act(() => {
+    toast({ text: "Room removed", undo });
+  });
+  if (!inTime) wait(5000);
+  const button = screen.getByRole("button", { name: "Undo" });
+  fireEvent.click(button);
+  fireEvent.click(button);
+
+  // Still in the page, as it is in a browser while it fades.
+  expect(button.isConnected).toBe(true);
+  expect(undo).toHaveBeenCalledTimes(inTime ? 1 : 0);
 });
