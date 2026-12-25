@@ -10,6 +10,8 @@
   },
   "scripts": {
     "prepare": "lefthook install",
+    "dev": "next dev",
+    "build": "next build",
     "check": "node scripts/quality/run.ts all",
     "lint": "node scripts/quality/run.ts lint",
     "format": "prettier --write .",
@@ -27,16 +29,25 @@
     "checks:self-test": "node scripts/quality/self-test.ts",
     "proof": "node scripts/quality/proof.ts"
   },
+  "dependencies": {
+    "next": "16.3.8",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/js": "10.0.1",
+    "@next/eslint-plugin-next": "16.3.8",
     "@types/node": "24.19.5",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
     "@vitest/coverage-v8": "4.1.12",
     "@vitest/eslint-plugin": "1.6.27",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-import-resolver-typescript": "4.4.6",
     "eslint-plugin-boundaries": "7.4.5",
+    "eslint-plugin-react-hooks": "7.1.1",
     "jscpd": "5.4.3",
     "knip": "6.56.0",
     "lefthook": "2.3.3",

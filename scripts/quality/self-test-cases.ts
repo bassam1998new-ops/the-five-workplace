@@ -55,6 +55,8 @@ export const CASES: readonly SelfTestCase[] = [
   bad("business-number.ts", "lint", "A business number is typed in code"),
   bad("plan-name.ts", "lint", "A plan name is typed in code"),
   bad("boundaries/lib/wp/chat/domain/message.ts", "lint", "Layer rule (SPEC.md section 1b): wp-domain"),
+  bad("conditional-hook.tsx", "lint", "[react-hooks/rules-of-hooks]"),
+  bad("plain-img.tsx", "lint", "[@next/next/no-img-element]"),
   bad("todo-stub.ts", "stubs", "[marker-comment]"),
   bad("todo-stub.ts", "stubs", "[unfinished-stub]"),
   bad("rust-todo/src/lib.rs", "stubs", "[rust-stub-macro]"),

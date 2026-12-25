@@ -8,17 +8,24 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | --- | --- | --- |
 | npm | `@eslint-community/eslint-plugin-eslint-comments` | Forces a reason on every eslint-disable comment and fails unused disables |
 | npm | `@eslint/js` | ESLint's own recommended JavaScript rules, the base of the lint config |
+| npm | `@next/eslint-plugin-next` | The Next.js lint rules, at the same version as Next.js |
 | npm | `@types/node` | Node.js types for the check scripts and server code (Node 24) |
+| npm | `@types/react` | React types for the app and its tests |
+| npm | `@types/react-dom` | React DOM types for the app and its tests |
 | npm | `@vitest/coverage-v8` | Line coverage for Vitest, measured against the bars in the Definition of Done |
 | npm | `@vitest/eslint-plugin` | Lint rules for tests: no focused or skipped tests, every test asserts something |
 | npm | `eslint` | The linter that runs the code rules in eslint.config.ts |
 | npm | `eslint-config-prettier` | Turns off lint rules that fight Prettier, so formatting has one owner |
 | npm | `eslint-import-resolver-typescript` | Resolves TypeScript imports and path aliases so the layer rules see every import |
 | npm | `eslint-plugin-boundaries` | Enforces the layer rules of SPEC.md section 1b on every import |
+| npm | `eslint-plugin-react-hooks` | Lint rules for React hooks and the rules of React |
 | npm | `jscpd` | Finds copied blocks of code across TypeScript, Rust and SQL |
 | npm | `knip` | Finds unused files, exports and dependencies, and dependencies used but not listed |
 | npm | `lefthook` | Runs the checks as git hooks on the agent's machine before commit and push |
+| npm | `next` | The web framework: App Router, server components and route handlers (SPEC.md section 1) |
 | npm | `prettier` | The one code formatter for TypeScript, JSON, YAML and CSS |
+| npm | `react` | The UI library Next.js renders with, at the version HR uses (SPEC.md section 1) |
+| npm | `react-dom` | React's renderer for the browser and the server, always the same version as React |
 | npm | `smol-toml` | Reads Cargo.toml and rust-toolchain.toml in the dependency and Rust checks |
 | npm | `typescript` | The TypeScript compiler: type checks and the parser the comment check uses |
 | npm | `typescript-eslint` | Type-aware lint rules (strictTypeChecked and stylisticTypeChecked) |

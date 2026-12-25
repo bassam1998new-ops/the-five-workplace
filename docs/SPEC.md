@@ -2028,6 +2028,7 @@ Workplace is sold globally, so the rules follow the strictest common ground (GDP
 | Lint | ESLint flat config: typescript-eslint `strictTypeChecked` and `stylisticTypeChecked`, eslint-comments, Vitest rules, `eslint-plugin-boundaries` with the layer rules of section 1b, a ban on business numbers and plan names typed in product code (they come from admin-controlled settings, owner 23 Dec 2026), a ban on imports of old Workplace, Teams chat and HR code; size limits (400 lines per file, 60 per function, complexity 12, depth 4, 4 parameters) | no errors, no warnings | In place; SwiftLint and ktlint live in the phone repos |
 | Format | Prettier (TypeScript, JSON, YAML, CSS); rustfmt for Rust | no changes needed | In place |
 | Types | `tsc --noEmit`, strict with `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, no unused locals or parameters | no errors | In place |
+| Build | `next build` on every pull request and on `main` | the app builds; no two routes claim the same path | In place |
 | Unit tests | Vitest 4 with v8 coverage (web, server, scripts); `cargo test` (office engine and server) | pass, at least one test; coverage 80% lines on `lib/wp/*/domain` and `application`, 60% overall | In place (Rust from the first crate, OFF-1) |
 | Unused code | Knip: unused files, exports, types and dependencies, and dependencies used but not listed; `cargo machete` for Rust | none | In place |
 | Copied code | jscpd over TypeScript, Rust, SQL and CSS (50 tokens, 5 lines) | no copied block | In place |

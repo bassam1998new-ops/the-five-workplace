@@ -4,7 +4,7 @@ The Five Workplace is a virtual office for companies: people see each other in a
 
 ## Status
 
-**Planning. There is no application code yet.** This repo holds the full build plan, the owner's prototype and the automatic checks every change must pass ([AGENTS.md](AGENTS.md), "Automatic checks"). Building starts with the setup stories in [docs/setup-stories.md](docs/setup-stories.md).
+**Building.** This repo holds the app root (Next.js), the full build plan, the owner's prototype and the automatic checks every change must pass ([AGENTS.md](AGENTS.md), "Automatic checks"). The first stories are the setup stories in [docs/setup-stories.md](docs/setup-stories.md).
 
 ## Where to start
 
@@ -30,7 +30,7 @@ The Five Workplace is a virtual office for companies: people see each other in a
 | `tooling/quality-fixtures/` | Bad and good samples that prove each check fails and passes as it should |
 | `engine/` | The Rust workspace settings (pinned toolchain, lints, rustfmt, cargo-deny) for the office engine and server; the crates come with OFF-1 |
 
-When building starts, code goes in the folders listed in [docs/SPEC.md](docs/SPEC.md) section 2: `app/wp`, `components/wp`, `lib/wp`, `tests/wp`, `scripts/wp`, `supabase/migrations` (Workplace schemas only), `engine/` (Rust office engine and server), `assets/office/` and `ops/`.
+Code goes in the folders listed in [docs/SPEC.md](docs/SPEC.md) section 2, and the README of each folder names the stories that fill it: `app/wp`, `components/wp`, `lib/wp`, `tests/wp`, `scripts/wp`, `supabase/migrations` (Workplace schemas only), `engine/` (Rust office engine and server), `assets/office/` and `ops/`.
 
 ## How work flows
 
