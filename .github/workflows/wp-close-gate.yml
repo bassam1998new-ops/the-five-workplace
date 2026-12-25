@@ -1,0 +1,46 @@
+name: wp-close-gate
+
+# A Workplace story closed as completed must carry its proof (docs/DEFINITION-OF-READY-AND-DONE.md).
+# One that does not is reopened and told what is missing. It reports only: it blocks no push.
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  contents: read
+  # To reopen, comment and label.
+  issues: write
+  # To read the result of the runs a proof links.
+  actions: read
+
+# Closes of one issue are checked one after the other, and none is cut off between reopen and comment.
+concurrency:
+  group: wp-close-gate-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  wp-close-gate:
+    name: wp-close-gate
+    if: >-
+      contains(github.event.issue.labels.*.name, 'workplace-v2') &&
+      contains(github.event.issue.labels.*.name, 'wp:type-story') &&
+      github.event.issue.state_reason != 'not_planned' &&
+      github.event.issue.state_reason != 'duplicate'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          # The script has no dependencies, so there is nothing to install or cache.
+          package-manager-cache: false
+      - name: Check the proof of done
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: node scripts/wp/close-gate.ts --issue "$ISSUE_NUMBER"
