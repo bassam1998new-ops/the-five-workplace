@@ -219,7 +219,7 @@ self.positions.insert(person_id, position);
 - Write tests first for domain logic and RPCs; add pgTAP RLS tests for every new table.
 - New tables go in schema `workplace` (or `workplace_api` for read views other products use) through forward-only migrations in `supabase/migrations/` named `<timestamp>_wp_<name>.sql`. The first line of each file is `-- requires-core-contract: <N>` (SPEC.md section 24, "Workplace migrations"). Never touch schemas `core`, `public`, `auth`, `storage` or HR schemas.
 - Every person reference is `person_id` to `core.people`; never copy a person's name, email or title into a product table (ADR-10).
-- API changes start in the OpenAPI spec; generated clients must build. The Swift and Kotlin builds run on `main` always, and on a pull request only when `openapi/`, `clients/` or `.github/workflows/wp-api.yml` changed.
+- API changes start in the OpenAPI spec; generated clients must build. The Swift and Kotlin builds run only when `openapi/`, `clients/`, `.github/workflows/wp-api.yml` or `scripts/wp/changed-since-green.sh` changed, compared with `main` (a pull request) or with its last green run (a push).
 - Strings in English and Arabic; logical CSS properties only.
 - Build screens from the prototype's own parts and nothing else (see "Hard rules for every screen").
 - Office engine work (lane L9) stays on the pinned Bevy version; no Bevy upgrades outside the quarterly upgrade issue.
