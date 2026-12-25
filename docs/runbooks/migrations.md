@@ -21,6 +21,12 @@ Workplace changes its own tables with its own runner and history (`workplace.sch
 | `This database has no core.contract_version()` | HR has not delivered contract item H2 there. Nothing can be applied until then. |
 | `... was changed after it was applied` | Restore the file as it was and put the change in a new file. |
 | `... is older than the applied migration` | Rename the new file with a new date. |
+| `... due to lock timeout` | HR was busy with a table the file needs. Nothing of that file was applied: run it again later. |
+| `The database connection failed (code ...)` | Check the address in the variable, the network and the role's login. The message leaves the address out because the logs are public. |
 | A guard reason | Rewrite the SQL. If the guard is wrong, change it by pull request with a test. |
+
+Each file has 5 seconds to get a lock and 60 seconds for a statement.
+
+For a database on another machine the connection is always encrypted, and `sslmode=disable` is refused. **The server's certificate is not checked** unless the address says `sslmode=verify-full` (which needs a certificate the machine trusts, or `NODE_EXTRA_CA_CERTS`): without it, somebody on the network path could pose as the database.
 
 A file that fails leaves nothing behind; the files before it stay applied.

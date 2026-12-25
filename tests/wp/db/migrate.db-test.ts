@@ -1,4 +1,5 @@
 /** Against a real, empty, throwaway PostgreSQL only: run by .github/workflows/wp-db.yml. */
+import postgres from "postgres";
 import { afterAll, describe, expect, it } from "vitest";
 import { main, migrationFiles } from "../../../scripts/wp/migrate/cli";
 import { connect } from "../../../scripts/wp/migrate/database";
@@ -7,6 +8,10 @@ import { migrate } from "../../../scripts/wp/migrate/run";
 const url = process.env["WP_DB_URL"] ?? "";
 const database = connect(url);
 const files = migrationFiles();
+/** A second client: the part of HR, which writes while the runner wants its lock. */
+const other = postgres(url, { max: 3 });
+const waiting = async () =>
+  (await other`select count(*)::int as n from pg_locks where not granted`)[0]?.["n"] as number;
 const run = (contract = 1, extra: [string, string][] = []) =>
   migrate({
     files: new Map([...files, ...extra]),
@@ -17,6 +22,7 @@ const run = (contract = 1, extra: [string, string][] = []) =>
 
 afterAll(async () => {
   await database.close();
+  await other.end();
 });
 
 describe("the runner on PostgreSQL, as a role that owns only Workplace's schemas", () => {
@@ -39,6 +45,32 @@ describe("the runner on PostgreSQL, as a role that owns only Workplace's schemas
     await expect(run(1, [["29990101000000_wp_newer.sql", newer]])).rejects.toThrow("database has 1");
     expect(await database.history()).toHaveLength(files.size);
   });
+
+  it(
+    "gives up on a lock, leaves nothing behind and lets the queued writer through",
+    { timeout: 30_000 },
+    async () => {
+      await other`create table workplace.busy (x int)`;
+      const holder = await other.reserve();
+      await holder`begin`;
+      await holder`insert into workplace.busy values (1)`;
+      const sql =
+        "-- requires-core-contract: 1\ncreate table workplace.early (x int);\nalter table workplace.busy add column y int;\n";
+
+      const stopped = expect(run(1, [["29990101000000_wp_busy.sql", sql]])).rejects.toThrow("lock timeout");
+      await expect.poll(waiting).toBe(1);
+      const writer = other`insert into workplace.busy values (2)`.execute();
+      await expect.poll(waiting).toBe(2);
+      await stopped;
+      await writer;
+      await holder`commit`;
+      holder.release();
+
+      const [left] = await other`select to_regclass('workplace.early') is null as gone`;
+      expect(left?.["gone"]).toBe(true);
+      expect(await database.history()).toHaveLength(files.size);
+    },
+  );
 
   it("leaves nothing behind of a file that fails half way", async () => {
     const half =
