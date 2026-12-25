@@ -23,7 +23,6 @@ impl Plugin for OfficeClientPlugin {
 }
 
 /// The office in a window, or on the page's canvas in a browser.
-#[must_use]
 pub fn build_app() -> App {
     let mut app = App::new();
     app.add_plugins((DefaultPlugins, OfficeClientPlugin));
@@ -31,7 +30,6 @@ pub fn build_app() -> App {
 }
 
 /// The office without a window or a renderer, for tests and machines with no display.
-#[must_use]
 pub fn build_headless_app() -> App {
     let mut app = App::new();
     app.add_plugins((MinimalPlugins, OfficeClientPlugin));
