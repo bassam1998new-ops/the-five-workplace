@@ -1,0 +1,9 @@
+/* The thumb of a pick-one pill: as wide as one option, sitting on the chosen one, from the start of the line. */
+@utility wp-thumb {
+  position: absolute;
+  inset-block: var(--wp-space-1);
+  inline-size: calc((100% - 2 * var(--wp-space-1)) / var(--wp-thumb-count));
+  inset-inline-start: calc(
+    var(--wp-space-1) + var(--wp-thumb-at) * (100% - 2 * var(--wp-space-1)) / var(--wp-thumb-count)
+  );
+}

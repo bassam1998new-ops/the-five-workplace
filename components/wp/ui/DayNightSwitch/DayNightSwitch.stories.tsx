@@ -1,0 +1,13 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { DayNightSwitch } from "./DayNightSwitch";
+
+/** It shows the theme of the surrounding ThemeRoot, so the toolbar picks its two states. */
+const meta = {
+  title: "DayNightSwitch",
+  component: DayNightSwitch,
+  args: { label: "Night mode" },
+} satisfies Meta<typeof DayNightSwitch>;
+
+export default meta;
+
+export const Following: StoryObj<typeof meta> = {};

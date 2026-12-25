@@ -1,5 +1,6 @@
 "use client";
 
+import { DirectionProvider } from "@radix-ui/react-direction";
 import { createContext, use, useMemo, useState, type ReactElement, type ReactNode } from "react";
 import { themeCookie, type ThemeName } from "../../../../lib/wp/design/theme";
 import type { Direction, Locale } from "../../../../lib/wp/shared/i18n/locale";
@@ -24,8 +25,8 @@ function remember(theme: ThemeName): void {
 interface ThemeRootProps {
   /** The theme the server read from the cookie. */
   readonly theme: ThemeName;
-  /** Left out inside the app, where `<html>` already carries the request's language and direction. */
-  readonly dir?: Direction;
+  /** Radix parts would otherwise assume left to right and lay themselves out that way in Arabic. */
+  readonly dir: Direction;
   readonly lang?: Locale;
   readonly children: ReactNode;
 }
@@ -45,7 +46,7 @@ export function ThemeRoot({ theme, dir, lang, children }: ThemeRootProps): React
   return (
     <ThemeContext value={choice}>
       <div className={chosen === "night" ? "wp t-night" : "wp"} dir={dir} lang={lang}>
-        {children}
+        <DirectionProvider dir={dir}>{children}</DirectionProvider>
       </div>
     </ThemeContext>
   );
