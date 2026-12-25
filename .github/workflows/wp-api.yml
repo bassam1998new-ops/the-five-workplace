@@ -2,19 +2,13 @@ name: wp-api
 
 # The API contract checks (SPEC.md section 6): openapi/workplace.v1.yaml and what is generated from it.
 
+# ci.yml calls this on every pull request to main and on main, so the gate waits for it.
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: wp-api-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: true
 
 env:
   LEFTHOOK: "0"
@@ -191,3 +185,22 @@ jobs:
           path: clients/swift/WorkplaceAPI/Package.resolved
       - name: Generate the Swift client and compile it
         run: swift build --only-use-versions-from-resolved-file
+
+  # A job skipped by mistake must not look like a pass. Only the two client builds may be skipped, and
+  # only when the comparison ran and said that no client file changed.
+  wp-api-complete:
+    name: wp-api-complete
+    needs: [wp-openapi, wp-openapi-breaking, wp-client-inputs, wp-client-kotlin, wp-client-swift]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job ran and passed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq --exit-status '
+            (."wp-client-inputs".outputs.changed == "false") as $unchanged
+            | to_entries
+            | all(.value.result == "success" or ($unchanged and .value.result == "skipped"
+                and (.key == "wp-client-kotlin" or .key == "wp-client-swift")))' <<< "$NEEDS"

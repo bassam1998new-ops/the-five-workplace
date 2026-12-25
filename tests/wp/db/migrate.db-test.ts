@@ -1,4 +1,4 @@
-/** Against a real, empty, throwaway PostgreSQL only: run by .github/workflows/wp-db.yml. */
+/** Against a real, empty, throwaway PostgreSQL only: run by job db-migrate-check of ci.yml. */
 import postgres from "postgres";
 import { afterAll, describe, expect, it } from "vitest";
 import { main, migrationFiles } from "../../../scripts/wp/migrate/cli";
