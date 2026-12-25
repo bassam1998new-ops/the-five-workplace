@@ -15,3 +15,6 @@ export const Available: Story = {};
 export const InCall: Story = { args: { state: "in-call", children: "In a call" } };
 export const Focusing: Story = { args: { state: "focusing", children: "Focusing" } };
 export const Away: Story = { args: { state: "away", children: "Away" } };
+export const WithHint: Story = {
+  args: { state: "focusing", children: "Focusing", hint: "message or knock" },
+};
