@@ -1,0 +1,78 @@
+name: deploy
+
+# Deploys the beta at workplace.thefive.space after the checks on `main` pass (docs/runbooks/deploy.md).
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: deploy
+    # A pull request from a fork can also have a branch called `main`, so the event is checked too.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      HEALTH_URL: https://workplace.thefive.space/api/workplace/v1/health
+    steps:
+      - name: Is this commit still the newest on main?
+        id: newest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Coolify builds the newest commit of main. When a newer one exists, its own checks decide
+          # about the deploy: deploying now could put a commit live that has not passed.
+          newest="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          if [ "$newest" = "$SHA" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Not deployed: $newest is newer than $SHA." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Ask Coolify to deploy
+        if: steps.newest.outputs.deploy == 'true'
+        env:
+          WP_COOLIFY_WEBHOOK: ${{ secrets.WP_COOLIFY_WEBHOOK }}
+          WP_COOLIFY_TOKEN: ${{ secrets.WP_COOLIFY_TOKEN }}
+        run: |
+          if [ -z "$WP_COOLIFY_WEBHOOK" ] || [ -z "$WP_COOLIFY_TOKEN" ]; then
+            echo "The secrets WP_COOLIFY_WEBHOOK and WP_COOLIFY_TOKEN are not both set (docs/ACCESS-AND-SECRETS.md)."
+            exit 1
+          fi
+          # The token can start a deploy of any app of the team, the HR app too, so the address must name
+          # `thefive-workplace` (its Coolify id) and nothing else.
+          if [[ ! "$WP_COOLIFY_WEBHOOK" =~ ^https://[^?[:space:]]+/api/v1/deploy\?uuid=s2gumakwppiyatnq9kxdsy47(\&force=(true|false))?$ ]]; then
+            echo "WP_COOLIFY_WEBHOOK is not the https deploy webhook of thefive-workplace. Nothing was deployed."
+            exit 1
+          fi
+          # The header comes from standard input, so the token is not in the process list.
+          printf 'Authorization: Bearer %s' "$WP_COOLIFY_TOKEN" |
+            curl --fail --silent --show-error --max-time 30 --output /dev/null --header @- "$WP_COOLIFY_WEBHOOK"
+      - name: Wait until this commit is live
+        if: steps.newest.outputs.deploy == 'true'
+        run: |
+          live="no answer"
+          for _ in $(seq 60); do
+            live="$(curl --silent --max-time 10 "$HEALTH_URL" | jq --raw-output '.version // "no version"' || true)"
+            if [ "$live" = "$SHA" ]; then
+              echo "Live: $SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "After 10 minutes the beta still answers '$live', not $SHA. See docs/runbooks/deploy.md." | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
