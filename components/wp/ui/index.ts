@@ -3,6 +3,7 @@ export * from "./Badge";
 export { Button } from "./Button";
 export * from "./Checkbox";
 export * from "./Chip";
+export * from "./DataTable";
 export * from "./DayNightSwitch";
 export * from "./EmptyState";
 export * from "./ErrorState";
