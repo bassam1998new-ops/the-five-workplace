@@ -8,7 +8,7 @@ The beta runs at `https://workplace.thefive.space`. It is the Coolify app `thefi
 2. When `ci` is green, `.github/workflows/deploy.yml` starts. When `ci` is red, nothing deploys, and the next green push deploys.
 3. The job checks that the commit is still the newest one on `main`. Coolify always builds the newest commit, so an older one is left to the run of the newer one.
 4. The job calls the Coolify webhook. Coolify builds `Dockerfile`, starts the new container, waits until its health check passes, and only then stops the old one. If the build or the health check fails, the old version stays live.
-5. The job waits up to 10 minutes until the health route answers with the new commit. If it does not, the job is red.
+5. The job waits up to 25 minutes until the health route answers with the new commit, or with a later one that contains it. Coolify builds one app at a time, so a deploy can wait behind one of the HR app. If the commit is not live by then, the job is red.
 
 Do not turn on automatic deploys in Coolify: they would skip steps 2 and 3.
 

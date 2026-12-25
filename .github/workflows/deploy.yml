@@ -24,7 +24,7 @@ jobs:
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     env:
       SHA: ${{ github.event.workflow_run.head_sha }}
       HEALTH_URL: https://workplace.thefive.space/api/workplace/v1/health
@@ -64,15 +64,24 @@ jobs:
             curl --request POST --fail --silent --show-error --max-time 30 --output /dev/null --header @- "$WP_COOLIFY_WEBHOOK"
       - name: Wait until this commit is live
         if: steps.newest.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # Coolify builds one app at a time, so this deploy may wait behind one of the HR app. It then
+          # builds what is newest on main by that time, which may be a later commit that contains this one.
           live="no answer"
-          for _ in $(seq 60); do
+          for _ in $(seq 150); do
             live="$(curl --silent --max-time 10 "$HEALTH_URL" | jq --raw-output '.version // "no version"' || true)"
             if [ "$live" = "$SHA" ]; then
               echo "Live: $SHA" | tee -a "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
+            if [[ "$live" =~ ^[0-9a-f]{40}$ ]] &&
+              [ "$(gh api "repos/$GITHUB_REPOSITORY/compare/$SHA...$live" --jq .status || true)" = ahead ]; then
+              echo "Live: $live, a later commit that contains $SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
             sleep 10
           done
-          echo "After 10 minutes the beta still answers '$live', not $SHA. See docs/runbooks/deploy.md." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "After 25 minutes the beta still answers '$live', not $SHA. See docs/runbooks/deploy.md." | tee -a "$GITHUB_STEP_SUMMARY"
           exit 1
