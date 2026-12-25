@@ -2,9 +2,9 @@
 import { composeStories } from "@storybook/react";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState, type ReactElement } from "react";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, expect, it } from "vitest";
 import preview from "../../../../.storybook-wp/preview";
-import { openRoomList, stubPopupLayout } from "./popup-dom";
+import { keepClosingParts, openRoomList, stubPopupLayout } from "./popup-dom";
 import { Button, Dialog, Select, Sheet, ThemeRoot } from "../../../../components/wp/ui";
 import * as dialogStories from "../../../../components/wp/ui/Dialog/Dialog.stories";
 
@@ -183,12 +183,7 @@ it.each([
   ["gives the focus to the opener once it has left and screen readers can hear it", false],
   ["leaves alone a reader who has gone elsewhere during the fade", true],
 ])("fades a closed popup and veil out of the pointer's way, and %s", async (_, goes) => {
-  // jsdom runs no animation; naming one per state is what makes Radix wait for it to end.
-  const style = document.createElement("style");
-  style.textContent =
-    '[data-state="open"] { animation-name: wp-rise } [data-state="closed"] { animation-name: wp-leave }';
-  document.head.append(style);
-  vi.stubGlobal("CSS", { escape: (name: string) => name });
+  keepClosingParts();
   const opener = renderOpen();
   const closing = [screen.getByRole("dialog"), document.querySelector(".bg-veil") ?? document.body];
 
@@ -218,8 +213,6 @@ it.each([
   expect(document.activeElement).toBe(goes ? elsewhere : opener);
   expect(opener.closest("[aria-hidden]")).toBeNull();
   elsewhere.remove();
-  style.remove();
-  vi.unstubAllGlobals();
 });
 
 it("returns the focus when the screen takes an open dialog off the page", async () => {

@@ -24,6 +24,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `@radix-ui/react-select` | The accessible select under the Workplace one (issue #75) |
 | npm | `@radix-ui/react-switch` | The accessible switch under the Workplace one (issue #75) |
 | npm | `@radix-ui/react-tabs` | The accessible tabs under the Workplace ones (issue #75) |
+| npm | `@radix-ui/react-toast` | Announcing, timing and pausing under Toast (issue #75) |
 | npm | `@radix-ui/react-tooltip` | Opening on keyboard and pointer under Tooltip (issue #75) |
 | npm | `@storybook/nextjs-vite` | Runs the Storybook stories with Next.js and Tailwind, built by Vite (issue #75) |
 | npm | `@storybook/react` | Renders a story with the preview decorators in the unit tests (Storybook portable stories) |
