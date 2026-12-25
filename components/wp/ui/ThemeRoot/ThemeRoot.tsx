@@ -22,6 +22,16 @@ function remember(theme: ThemeName): void {
   document.cookie = themeCookie(theme);
 }
 
+const PortalContext = createContext<HTMLElement | null>(null);
+
+/**
+ * Where popups are rendered: inside `.wp`, because the theme variables do not exist on `<body>`.
+ * Null outside a ThemeRoot and on the server, where nothing is open yet.
+ */
+export function useWpPortal(): HTMLElement | null {
+  return use(PortalContext);
+}
+
 interface ThemeRootProps {
   /** The theme the server read from the cookie. */
   readonly theme: ThemeName;
@@ -33,6 +43,7 @@ interface ThemeRootProps {
 
 export function ThemeRoot({ theme, dir, lang, children }: ThemeRootProps): ReactElement {
   const [chosen, setChosen] = useState(theme);
+  const [portal, setPortal] = useState<HTMLDivElement | null>(null);
   const choice = useMemo(
     () => ({
       theme: chosen,
@@ -46,7 +57,10 @@ export function ThemeRoot({ theme, dir, lang, children }: ThemeRootProps): React
   return (
     <ThemeContext value={choice}>
       <div className={chosen === "night" ? "wp t-night" : "wp"} dir={dir} lang={lang}>
-        <DirectionProvider dir={dir}>{children}</DirectionProvider>
+        <DirectionProvider dir={dir}>
+          <PortalContext value={portal}>{children}</PortalContext>
+        </DirectionProvider>
+        <div ref={setPortal} />
       </div>
     </ThemeContext>
   );

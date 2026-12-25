@@ -45,10 +45,10 @@ it("cannot be read outside a ThemeRoot", () => {
 });
 
 it.each([
-  ["night", "en", '<div class="wp t-night" dir="ltr" lang="en">page</div>'],
-  ["day", "ar", '<div class="wp" dir="rtl" lang="ar">page</div>'],
-  ["purple", "en", '<div class="wp" dir="ltr" lang="en">page</div>'],
-  [undefined, null, '<div class="wp" dir="ltr" lang="en">page</div>'],
+  ["night", "en", '<div class="wp t-night" dir="ltr" lang="en">page<div></div></div>'],
+  ["day", "ar", '<div class="wp" dir="rtl" lang="ar">page<div></div></div>'],
+  ["purple", "en", '<div class="wp" dir="ltr" lang="en">page<div></div></div>'],
+  [undefined, null, '<div class="wp" dir="ltr" lang="en">page<div></div></div>'],
 ])("paints the %s cookie on the server for %s", async (stored, language, page) => {
   const sent = new Headers(language === null ? {} : { "accept-language": language });
   vi.mocked(headers).mockResolvedValue(sent);
