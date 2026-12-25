@@ -2097,11 +2097,12 @@ Bassam runs more than one builder agent at once. GitHub holds the order, so agen
 
 - **Lane labels** (`wp:lane-L0` to `wp:lane-L9`, `wp:lane-QA`, and `wp:lane-L6a` / `wp:lane-L6b` for the two AI tracks). One agent per lane label. AI stories keep `wp:lane-L6` too.
 - **Blocked-by links.** Every story lists the stories it needs as GitHub "blocked by" links (taken from its "Depends on" section). A story is not started while one of its Workplace blockers is open.
-- **`wp:parallel-ready`.** The story has no open Workplace blocker: an agent can start it now. This label is refreshed when stories close.
+- **`wp:parallel-ready`.** The story has no open Workplace blocker: an agent can start it now, next to others. A story that waits for HR only keeps the label, together with its gate label. The agent that closes a story adds the label to the stories this leaves without an open blocker.
 - **Gate labels.** `wp:gate-core-ready`: the story needs items from the HR team's shared core ([#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247)); build against the contract and close the story only when those items are ticked. `wp:gate-billing-ready`: needs Workplace plans and billing (WP-6 and [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) D2) before it can be finished. `wp:gate-pilot-ready`: must be done before the pilot (launch blockers).
+- **What to finish first** (owner, 25 Dec 2026). Being ready does not make a story the most urgent. A started story comes before a new one, and within a sprint the story that most other stories wait for comes first: count its GitHub "blocking" links and the stories behind those. A story that cannot close before HR or the owner delivers something gives first place to the next one that can.
 - **Sprint milestones** stay the plan. No story sits in an earlier sprint than any of its blockers (checked 21 Dec 2026).
 
-How an agent picks its next story: open issues with its lane label and `wp:parallel-ready`, lowest sprint milestone first; read the blocked-by links and gate labels; claim it (assign yourself and comment) before starting; then follow the agent loop above: a small pull request per issue, merged by the agent when every check is green, never force-push `main`. The full rules are in the root [AGENTS.md](../AGENTS.md).
+How an agent picks its next story: open issues with its lane label and `wp:parallel-ready`, lowest sprint milestone first, then in the order of "What to finish first" above; read the blocked-by links and gate labels; claim it (assign yourself and comment) before starting; then follow the agent loop above: a small pull request per issue, merged by the agent when every check is green, never force-push `main`. The full rules are in the root [AGENTS.md](../AGENTS.md).
 
 ### Sprint roadmap
 
