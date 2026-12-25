@@ -19,3 +19,9 @@ export const UNSAVED_NOTE = {
 export async function askByEscape(): Promise<void> {
   await userEvent.keyboard("{Escape}");
 }
+
+/** Played, so the pictures show the last line with no fade left over it. */
+export function scrollToEnd(): void {
+  const box = document.querySelector("[data-scroll]");
+  if (box) box.scrollTop = box.scrollHeight;
+}
