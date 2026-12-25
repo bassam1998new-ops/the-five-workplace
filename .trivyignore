@@ -1,0 +1,2 @@
+# Findings Trivy is allowed to pass over, one ID a line, each with the reason above it and an end date:
+# CVE-2026-00000 exp:2027-01-31
