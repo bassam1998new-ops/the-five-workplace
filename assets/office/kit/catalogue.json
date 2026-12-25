@@ -1,1 +1,20 @@
-{ "version": 1, "items": [] }
+{
+  "version": 1,
+  "items": [
+    {
+      "key": "kit_floor_wood_v1",
+      "group": "floor",
+      "ui_category": "structure",
+      "name": {
+        "en": "Wood floor",
+        "ar": "أرضية خشبية"
+      },
+      "footprint": [2, 2],
+      "height_m": 0.04,
+      "place": "floor",
+      "blocks": false,
+      "layer": "structure",
+      "rot_step": 90
+    }
+  ]
+}
