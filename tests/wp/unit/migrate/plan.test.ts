@@ -49,7 +49,9 @@ describe("the migration plan", () => {
 
     expect(() => migrations(twins)).toThrow("Two migrations");
   });
+});
 
+describe("what stops a whole run", () => {
   it("refuses a file older than the newest applied one", () => {
     const all = migrations(files());
 
