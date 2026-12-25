@@ -2,6 +2,7 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { globSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
+import { parse as parseToml, stringify } from "smol-toml";
 import { runCommand } from "./lib/exec.ts";
 import { say, shout } from "./lib/output.ts";
 import { FIXTURES_ROOT, RUST_WORKSPACE_DIR } from "./lib/paths.ts";
@@ -24,6 +25,13 @@ interface CaseOutcome {
   readonly evidence: string;
 }
 
+/** Cargo refuses a workspace that lists a member folder it cannot find, and the copy has only the sample. */
+async function keepOnlySampleMembers(manifest: string): Promise<void> {
+  const settings = parseToml(await readFile(manifest, "utf8")) as { workspace: { members: string[] } };
+  settings.workspace.members = ["crates/*"];
+  await writeFile(manifest, stringify(settings));
+}
+
 /** A throwaway copy of the real engine workspace config holding just the sample crate. */
 async function rustWorkspace(sampleDir: string, scratch: string, needsLock: boolean): Promise<string> {
   const root = await mkdtemp(join(scratch, "rust-"));
@@ -31,6 +39,7 @@ async function rustWorkspace(sampleDir: string, scratch: string, needsLock: bool
   await mkdir(join(workspace, "crates"), { recursive: true });
   for (const file of RUST_CONFIG)
     await cp(join(TOOLING_ROOT, RUST_WORKSPACE_DIR, file), join(workspace, file));
+  await keepOnlySampleMembers(join(workspace, "Cargo.toml"));
   await cp(sampleDir, join(workspace, "crates", basename(sampleDir)), { recursive: true });
   if (needsLock) {
     const lock = await runCommand("cargo", ["generate-lockfile", "--offline"], { cwd: workspace });
