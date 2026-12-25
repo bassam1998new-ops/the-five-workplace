@@ -2,6 +2,7 @@
 @import "tailwindcss" source("..");
 @import "../../lib/wp/design/generated/wp-theme.css";
 @import "../../lib/wp/design/fonts/wp-fonts.css";
+@import "./motion.css";
 @source "../../components/wp";
 
 @layer base {
@@ -19,9 +20,11 @@
   }
 
   /* No specificity, so a part with its own movement replaces the theme fade. */
-  :where(.wp, .wp *) {
-    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
-    transition-duration: var(--wp-motion-duration-fade);
-    transition-timing-function: var(--wp-motion-ease);
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.wp, .wp *) {
+      transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+      transition-duration: var(--wp-motion-duration-fade);
+      transition-timing-function: var(--wp-motion-ease);
+    }
   }
 }
