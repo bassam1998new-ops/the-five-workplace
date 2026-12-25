@@ -17,7 +17,9 @@
   border: 1px solid var(--wp-color-line);
   background-color: var(--wp-field-fill);
 
-  &:focus-within {
+  /* An open list takes the focus out of its field, which must not look left alone. */
+  &:focus-within,
+  &[data-state="open"] {
     border-color: var(--wp-color-field-focus);
     background-color: var(--wp-field-fill-focus);
     /* Unseen, but forced-colors mode still paints it. */

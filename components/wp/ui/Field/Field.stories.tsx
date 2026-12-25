@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Input } from "../Input";
+import { Select } from "../Select";
 import { Textarea } from "../Textarea";
 import { Field } from "./Field";
 
@@ -22,3 +23,19 @@ export const LongText: Story = {
 export const InvalidLongText: Story = {
   args: { ...LongText.args, error: "Keep the note under 200 letters." },
 };
+export const PickOne: Story = {
+  args: {
+    label: "Room",
+    children: (control) => (
+      <Select
+        {...control}
+        placeholder="Choose a room"
+        options={[
+          { value: "meeting", label: "Meeting room" },
+          { value: "lounge", label: "Lounge" },
+        ]}
+      />
+    ),
+  },
+};
+export const InvalidPickOne: Story = { args: { ...PickOne.args, error: "Choose a room." } };

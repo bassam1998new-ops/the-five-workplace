@@ -1,6 +1,7 @@
 import { TriangleAlert } from "lucide-react";
 import { useId, type ReactElement, type ReactNode } from "react";
 import { cx } from "../cx";
+import { labelIdFor } from "../field";
 
 /** What the field's control has to carry, so the label and the error belong to it. */
 interface FieldControl {
@@ -26,7 +27,7 @@ export function Field({ label, optional, error, className, children }: FieldProp
 
   return (
     <div className={cx("font-semibold text-head", className)}>
-      <label htmlFor={id} className="mb-2 block">
+      <label id={labelIdFor(id)} htmlFor={id} className="mb-2 block">
         {label}
         {optional !== undefined && (
           <>

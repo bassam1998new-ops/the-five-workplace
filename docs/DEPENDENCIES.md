@@ -18,6 +18,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `@radix-ui/react-checkbox` | The accessible checkbox under the Workplace one, at the version issue #75 names |
 | npm | `@radix-ui/react-direction` | Tells the Workplace's Radix parts which way the language reads |
 | npm | `@radix-ui/react-radio-group` | The pick-one behaviour and arrow keys under SegmentedPill |
+| npm | `@radix-ui/react-select` | The accessible select under the Workplace one (issue #75) |
 | npm | `@radix-ui/react-switch` | The accessible switch under the Workplace one (issue #75) |
 | npm | `@radix-ui/react-tabs` | The accessible tabs under the Workplace ones (issue #75) |
 | npm | `@storybook/nextjs-vite` | Runs the Storybook stories with Next.js and Tailwind, built by Vite (issue #75) |

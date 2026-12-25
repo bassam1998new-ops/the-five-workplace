@@ -1,1 +1,1 @@
-export { ThemeRoot, useWpTheme } from "./ThemeRoot";
+export { ThemeRoot, useWpPortal, useWpTheme } from "./ThemeRoot";

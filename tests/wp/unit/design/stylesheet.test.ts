@@ -19,6 +19,13 @@ it("compiles the Workplace stylesheet with both themes", async () => {
     css.indexOf("--wp-color-field-focus)", css.indexOf(".wp-field")),
   );
 
+  // An open list holds the focus, so the field needs the look without it.
+  const marked: string[] = [];
+  postcss.parse(css).walkRules(/\[data-state="open"\]/, (rule) => {
+    rule.walkDecls("border-color", (declaration) => void marked.push(declaration.value));
+  });
+  expect(marked).toContain("var(--wp-color-field-focus)");
+
   // Every movement and fade, from any part, sits behind the reduced-motion question.
   const movement: boolean[] = [];
   postcss.parse(css).walkDecls(/^(animation|transition)(-|$)|^(translate|scale)$/, (declaration) => {
