@@ -46,3 +46,4 @@ export const Live: Story = {
   },
 };
 export const Garden: Story = { args: { room: "garden", title: "Garden" } };
+export const FrontDesk: Story = { args: { room: "front-desk", title: "Front desk" } };
