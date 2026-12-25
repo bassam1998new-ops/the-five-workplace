@@ -53,6 +53,12 @@ jobs:
             echo "The secrets WP_COOLIFY_WEBHOOK and WP_COOLIFY_TOKEN are not both set (docs/ACCESS-AND-SECRETS.md)."
             exit 1
           fi
+          # The token can start a deploy of any app of the team, the HR app too, so the address must name
+          # `thefive-workplace` (its Coolify id) and nothing else.
+          if [[ ! "$WP_COOLIFY_WEBHOOK" =~ ^https://[^?[:space:]]+/api/v1/deploy\?uuid=s2gumakwppiyatnq9kxdsy47(\&force=(true|false))?$ ]]; then
+            echo "WP_COOLIFY_WEBHOOK is not the https deploy webhook of thefive-workplace. Nothing was deployed."
+            exit 1
+          fi
           # The header comes from standard input, so the token is not in the process list.
           printf 'Authorization: Bearer %s' "$WP_COOLIFY_TOKEN" |
             curl --fail --silent --show-error --max-time 30 --output /dev/null --header @- "$WP_COOLIFY_WEBHOOK"

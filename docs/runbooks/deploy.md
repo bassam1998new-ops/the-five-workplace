@@ -33,4 +33,4 @@ curl --fail https://workplace.thefive.space/api/workplace/v1/health
 
 ## Secrets
 
-`WP_COOLIFY_WEBHOOK` and `WP_COOLIFY_TOKEN` are repository Actions secrets that the owner sets (`docs/ACCESS-AND-SECRETS.md`). The webhook is the deploy address of `thefive-workplace` and of no other app. The token needs only the "deploy" permission. Coolify tokens cover a whole team, so this one could also start a deploy of the HR app: treat it like an HR secret, and change it every 90 days. To change it, make a new token in Coolify, "Keys & Tokens", put it in the GitHub secret, then delete the old one.
+`WP_COOLIFY_WEBHOOK` and `WP_COOLIFY_TOKEN` are repository Actions secrets that the owner sets (`docs/ACCESS-AND-SECRETS.md`). The webhook is the deploy address of `thefive-workplace` and of no other app. The job refuses any other address. The token needs only the "deploy" permission. Coolify tokens cover a whole team, so this one could also start a deploy of the HR app: treat it like an HR secret, and change it every 90 days. To change it, make a new token in Coolify, "Keys & Tokens", put it in the GitHub secret, then delete the old one.
