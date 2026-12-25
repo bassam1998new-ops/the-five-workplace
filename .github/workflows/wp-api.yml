@@ -105,6 +105,8 @@ jobs:
             --config clients/kotlin/workplace-api/openapi-generator-config.yaml \
             --input-spec openapi/workplace.v1.yaml \
             --output clients/kotlin/workplace-api
+          # The generator chooses the library versions; keep them readable next to docs/DEPENDENCIES.md.
+          cat clients/kotlin/workplace-api/build.gradle
       - name: Compile it
         working-directory: clients/kotlin/workplace-api
         run: gradle build --no-daemon
