@@ -20,7 +20,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Main: Story = {};
+export const Main: Story = { tags: ["picture-hover", "picture-pressed"] };
 export const Secondary: Story = { args: { variant: "secondary" } };
 export const Quiet: Story = { args: { variant: "quiet" } };
 export const Danger: Story = { args: { variant: "danger" } };
