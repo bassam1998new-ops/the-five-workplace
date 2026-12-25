@@ -1,10 +1,14 @@
+export * from "./Avatar";
 export * from "./Badge";
 export { Button } from "./Button";
 export * from "./Checkbox";
 export * from "./Chip";
+export * from "./FaceStack";
 export * from "./IconButton";
 export * from "./Input";
 export * from "./LiveChip";
+export { PresenceDot } from "./PresenceDot";
+export * from "./PresenceLabel";
 export * from "./Switch";
 export * from "./Textarea";
 export * from "./ThemeRoot";
