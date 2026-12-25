@@ -99,6 +99,6 @@ export const CASES: readonly SelfTestCase[] = [
   good("allowed_comments.rs", "comments"),
   good("requires-core-contract.sql", "comments"),
   good("requires-core-contract.sql", "stubs"),
-  good("coverage", "test"),
+  good("covered", "test"),
   good("rust-crate", "rust", ["fmt", "clippy", "test"]),
 ];
