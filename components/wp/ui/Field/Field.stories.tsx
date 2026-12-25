@@ -1,0 +1,24 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Input } from "../Input";
+import { Textarea } from "../Textarea";
+import { Field } from "./Field";
+
+const meta = {
+  title: "Field",
+  component: Field,
+  args: { label: "Room name", children: (control) => <Input {...control} /> },
+} satisfies Meta<typeof Field>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Plain: Story = {};
+export const Optional: Story = { args: { optional: "(optional)" } };
+export const Invalid: Story = { args: { error: "Give the room a name." } };
+export const LongText: Story = {
+  args: { label: "Note", optional: "(optional)", children: (control) => <Textarea {...control} /> },
+};
+export const InvalidLongText: Story = {
+  args: { ...LongText.args, error: "Keep the note under 200 letters." },
+};

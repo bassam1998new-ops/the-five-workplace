@@ -16,6 +16,7 @@
   --color-toast-bg: var(--wp-color-toast-bg);
   --color-toast-fg: var(--wp-color-toast-fg);
   --color-field-focus: var(--wp-color-field-focus);
+  --color-danger-text: var(--wp-color-danger-text);
   --shadow-soft: var(--wp-shadow-soft);
   --shadow-lift: var(--wp-shadow-lift);
   --color-signal-butter: var(--wp-color-signal-butter);
@@ -102,6 +103,7 @@
   --wp-color-toast-bg: #111111;
   --wp-color-toast-fg: #FFFFFF;
   --wp-color-field-focus: #7C6CD6;
+  --wp-color-danger-text: #C4352B;
   --wp-shadow-soft: 0 1px 2px rgb(17 17 17 / 5%), 0 10px 30px rgb(17 17 17 / 6%);
   --wp-shadow-lift: 0 18px 50px rgb(17 17 17 / 14%);
   --wp-color-signal-butter: #F6D06A;
@@ -220,6 +222,7 @@
   --wp-color-toast-bg: #F7CB57;
   --wp-color-toast-fg: #111111;
   --wp-color-field-focus: #8E7FE0;
+  --wp-color-danger-text: #FF8A80;
   --wp-shadow-soft: none;
   --wp-shadow-lift: 0 24px 60px rgb(0 0 0 / 50%);
 }

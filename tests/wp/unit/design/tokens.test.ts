@@ -53,7 +53,7 @@ const themed = (day: string[], night: string[], names: string[]): Tree =>
 const group = (name: string, values: Record<string, unknown>): Tree =>
   Object.fromEntries(Object.entries(values).map(([key, value]) => [`${name}.${key}`, value]));
 
-/** The Data block of issue #75, value for value, and `field-focus`, approved later on the same issue. */
+/** The Data block of issue #75, value for value, and `field-focus` and `danger-text`, approved later on the same issue. */
 const EXPECTED: Tree = {
   ...themed(
     ["#F3F2EE", "#FFFFFF", "#F4F4F6", "#F1F1F4", "#E6E4DD", "#2B2B28", "#6B6A63", "#111111"].concat([
@@ -63,6 +63,7 @@ const EXPECTED: Tree = {
       "#111111",
       "#FFFFFF",
       "#7C6CD6",
+      "#C4352B",
     ]),
     ["#161616", "#232323", "#2E2E2E", "#2A2A2A", "#363636", "#EDEDE8", "#A3A39B", "#FFFFFF"].concat([
       "color-mix(in srgb,#fff 6%,#232323)",
@@ -71,6 +72,7 @@ const EXPECTED: Tree = {
       "#F7CB57",
       "#111111",
       "#8E7FE0",
+      "#FF8A80",
     ]),
     ["page", "surface", "surface2", "hover", "line", "text", "quiet", "head"].concat([
       "tint",
@@ -79,6 +81,7 @@ const EXPECTED: Tree = {
       "toast-bg",
       "toast-fg",
       "field-focus",
+      "danger-text",
     ]),
   ),
   ...group("color.signal", { butter: "#F6D06A", coral: "#E8574B", ink: "#111111" }),
