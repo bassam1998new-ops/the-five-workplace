@@ -68,6 +68,8 @@ A story may be taken only when every box is true. The issue template [story.md](
 
 The builder posts exactly this comment on the issue, filled in, after its last pull request for the issue is merged, and then closes the issue as completed. Test counts, coverage and check results are not typed by hand: the builder links the "Automatic checks" comment that CI posted on the issue for the last merge.
 
+The close check (`wp-close-gate`) reads this comment at every close as completed and reopens the story, labelled `needs-review`, when a line is missing, empty or still a placeholder, a criterion is unticked, `Pull requests` names no merge commit, a merge commit is not on `main`, or `Automatic checks` does not link CI's comment for one of those merges with a green run.
+
 ```markdown
 ### Proof of done
 - Pull requests: #<pr> (merged as <sha>), #<pr> (merged as <sha>); each title names WP-<nn> and (#<issue>)
