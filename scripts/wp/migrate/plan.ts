@@ -1,7 +1,7 @@
 /** Which migrations to apply, in what order, and why none may be (SPEC.md section 24). */
 import { createHash } from "node:crypto";
 
-interface Migration {
+export interface Migration {
   readonly file: string;
   readonly version: string;
   readonly name: string;
@@ -10,7 +10,7 @@ interface Migration {
   readonly contract: number;
 }
 
-interface Applied {
+export interface Applied {
   readonly version: string;
   readonly checksum: string;
 }
