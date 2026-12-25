@@ -6,7 +6,7 @@ import { cx } from "../cx";
 import { NIGHT_EDGE } from "../Dialog/edge";
 import { useWpPortal } from "../ThemeRoot";
 
-export interface MenuItem {
+interface MenuItem {
   readonly label: string;
   readonly onSelect: () => void;
   readonly disabled?: boolean;
