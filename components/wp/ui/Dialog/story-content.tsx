@@ -2,7 +2,12 @@ import { userEvent } from "storybook/test";
 import { Textarea } from "../Textarea";
 
 /** What the Dialog and Sheet stories both show. */
-export const LONG_NOTES = Array.from({ length: 40 }, (_, line) => <p key={line}>Meeting note {line + 1}</p>);
+// The line height makes the pictures cut a line in half, which is what shows that there is more.
+export const LONG_NOTES = Array.from({ length: 40 }, (_, line) => (
+  <p key={line} className="leading-7">
+    Meeting note {line + 1}
+  </p>
+));
 
 export const UNSAVED_NOTE = {
   defaultOpen: true,

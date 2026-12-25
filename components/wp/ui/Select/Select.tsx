@@ -68,7 +68,7 @@ export function Select({
               <Primitive.Item
                 key={option.value}
                 value={option.value}
-                className="flex min-h-row-h cursor-pointer items-center justify-between gap-2 rounded-row px-3 text-body wrap-anywhere outline-head focus-visible:outline-2 focus-visible:-outline-offset-2 data-highlighted:bg-tint pointer-coarse:min-h-row-h-touch"
+                className="flex min-h-row-h cursor-pointer items-center justify-between gap-2 rounded-row px-3 py-2 text-body wrap-anywhere outline-head focus-visible:outline-2 focus-visible:-outline-offset-2 data-highlighted:bg-tint pointer-coarse:min-h-row-h-touch"
               >
                 <Primitive.ItemText>{option.label}</Primitive.ItemText>
                 <Primitive.ItemIndicator>

@@ -74,7 +74,7 @@ it("sizes its corners and rows from the tokens", () => {
 
   expect(screen.getByRole("menu").className).toContain("rounded-menu");
   expect(item("Copy link").className.split(" ")).toEqual(
-    expect.arrayContaining(["rounded-row", "min-h-row-h", "pointer-coarse:min-h-row-h-touch"]),
+    expect.arrayContaining(["rounded-row", "min-h-row-h", "py-2", "pointer-coarse:min-h-row-h-touch"]),
   );
 });
 

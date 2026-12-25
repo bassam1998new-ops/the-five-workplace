@@ -28,16 +28,19 @@ export function Ask({
     return goBack;
   }, [goBack]);
   return (
-    <div role="group" aria-labelledby={id} className="flex flex-wrap items-center justify-end gap-2">
-      <p id={id} className="me-auto text-body">
+    <div role="group" aria-labelledby={id} className="flex flex-col gap-3">
+      <p id={id} className="text-body">
         {question}
       </p>
-      <Button ref={keep} variant="quiet" onClick={onKeep}>
-        {keepLabel}
-      </Button>
-      <Button variant="danger" onClick={onDiscard}>
-        {discardLabel}
-      </Button>
+      {/* A row of their own: where the two do not fit side by side, both take a line. */}
+      <div className="flex flex-wrap justify-end gap-2">
+        <Button ref={keep} onClick={onKeep}>
+          {keepLabel}
+        </Button>
+        <Button variant="danger" onClick={onDiscard}>
+          {discardLabel}
+        </Button>
+      </div>
     </div>
   );
 }
