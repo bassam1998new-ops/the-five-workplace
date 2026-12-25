@@ -12,6 +12,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `@fontsource/ibm-plex-sans-arabic` | The source of the self-hosted Arabic font files and their licence |
 | npm | `@fontsource/inter-tight` | The source of the self-hosted heading font files and their licence |
 | npm | `@fontsource/poppins` | The source of the self-hosted interface font files and their licence |
+| npm | `@gltf-transform/core` | Reads the office kit's glTF files for the lint and budget checks (issue #37) |
 | npm | `@hey-api/openapi-ts` | Generates the Zod validators of the API from the OpenAPI file |
 | npm | `@next/eslint-plugin-next` | The Next.js lint rules, at the same version as Next.js |
 | npm | `@stoplight/spectral-cli` | Lints the OpenAPI file with the standard and the Workplace rules |

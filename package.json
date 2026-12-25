@@ -36,7 +36,8 @@
     "wp:migrate": "node scripts/wp/migrate/cli.ts",
     "wp:tokens": "node scripts/wp/build-tokens.ts",
     "wp:storybook": "storybook dev --config-dir .storybook-wp --port 6006",
-    "wp:storybook:build": "storybook build --config-dir .storybook-wp --output-dir storybook-static"
+    "wp:storybook:build": "storybook build --config-dir .storybook-wp --output-dir storybook-static",
+    "office:kit:budget": "node scripts/wp/office-kit/cli.ts budget"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "1.4.1",
@@ -64,6 +65,7 @@
     "@fontsource/ibm-plex-sans-arabic": "5.3.1",
     "@fontsource/inter-tight": "5.3.1",
     "@fontsource/poppins": "5.3.1",
+    "@gltf-transform/core": "4.5.1",
     "@hey-api/openapi-ts": "0.99.0",
     "@next/eslint-plugin-next": "16.4.6",
     "@stoplight/spectral-cli": "6.17.1",
