@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactElement, type ReactNode, type Re
 import { cx } from "../cx";
 import { IconButton } from "../IconButton";
 import { useWpPortal } from "../ThemeRoot";
+import { NIGHT_EDGE } from "./edge";
 
 export interface ModalProps {
   /** Shown at the top, and the name a screen reader gives the popup. */
@@ -113,9 +114,7 @@ export function Modal({
           onCloseAutoFocus={opener.giveBack}
           className={cx(
             "fixed z-50 flex flex-col gap-4 bg-surface p-6 text-head shadow-lift",
-            // The night shadow hardly shows on the dark page, so a line marks the edge there.
-            "in-[.t-night]:inset-ring in-[.t-night]:inset-ring-line",
-            LEAVING,
+            NIGHT_EDGE,
             className,
           )}
         >
