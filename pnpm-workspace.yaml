@@ -8,6 +8,9 @@ allowBuilds:
   lefthook: true
   # Spectral's usage analytics; refused, so installing sends nothing.
   "@scarf/scarf": false
+  # Storybook's bundler. Its script only re-checks the platform binary that the optional package already
+  # ships, so it stays refused.
+  esbuild: false
 
 # Exact versions only (SPEC.md section 1): `pnpm add` writes "1.2.3", not "^1.2.3".
 saveExact: true

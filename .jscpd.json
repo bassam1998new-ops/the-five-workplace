@@ -8,6 +8,7 @@
     "**/node_modules/**",
     "**/.quality/**",
     "**/coverage/**",
+    "storybook-static/**",
     "**/target/**",
     "docs/**",
     "prototype/**",

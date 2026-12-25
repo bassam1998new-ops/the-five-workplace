@@ -33,7 +33,9 @@
     "checks:self-test": "node scripts/quality/self-test.ts",
     "proof": "node scripts/quality/proof.ts",
     "wp:fonts": "node scripts/wp/build-fonts.ts",
-    "wp:tokens": "node scripts/wp/build-tokens.ts"
+    "wp:tokens": "node scripts/wp/build-tokens.ts",
+    "wp:storybook": "storybook dev --config-dir .storybook-wp --port 6006",
+    "wp:storybook:build": "storybook build --config-dir .storybook-wp --output-dir storybook-static"
   },
   "dependencies": {
     "@tailwindcss/postcss": "4.3.5",
@@ -54,6 +56,8 @@
     "@hey-api/openapi-ts": "0.99.0",
     "@next/eslint-plugin-next": "16.3.8",
     "@stoplight/spectral-cli": "6.17.1",
+    "@storybook/nextjs-vite": "11.0.7",
+    "@storybook/react": "11.0.7",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@types/node": "24.19.5",
@@ -75,10 +79,12 @@
     "postcss": "8.5.35",
     "prettier": "3.10.3",
     "smol-toml": "1.9.1",
+    "storybook": "11.0.7",
     "style-dictionary": "5.8.1",
     "tailwind-csstree": "0.4.4",
     "typescript": "5.9.3",
     "typescript-eslint": "8.75.0",
+    "vite": "8.4.4",
     "vitest": "4.1.12",
     "yaml": "2.9.1"
   }
