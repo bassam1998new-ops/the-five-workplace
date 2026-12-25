@@ -30,3 +30,16 @@
     }
   }
 }
+
+/*
+ * Arabic letters join, and spacing them breaks the word. Outside the layers, because the values it
+ * replaces are set on `.wp` outside them too.
+ */
+.wp:lang(ar),
+.wp :lang(ar) {
+  --wp-type-title-xl-letter-spacing: 0em;
+  --wp-type-title-l-letter-spacing: 0em;
+  --wp-type-title-m-letter-spacing: 0em;
+  --wp-type-title-s-letter-spacing: 0em;
+  --wp-type-overline-letter-spacing: 0em;
+}
