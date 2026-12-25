@@ -3,6 +3,8 @@ import { refusals, viewsOf } from "./guard.ts";
 import { assertContract, migrations, pending, type Applied, type Migration } from "./plan.ts";
 
 export interface Database {
+  /** Workplace's schemas that are not there, or that this role may not fill. */
+  missingSchemas: () => Promise<readonly string[]>;
   /** Empty when the history table is not there yet: the first file makes it. */
   history: () => Promise<readonly Applied[]>;
   /** Runs one file and records it, in one transaction. */
@@ -27,6 +29,12 @@ function guard(all: readonly Migration[]): void {
 export async function migrate({ files, database, contract, checkOnly }: Run): Promise<string[]> {
   const all = migrations(files);
   guard(all);
+  const missing = await database.missingSchemas();
+  if (missing.length > 0) {
+    throw new Error(
+      `Schema ${missing.join(" and ")} is missing, or this role may not create in it: HR makes it in a core migration (contract item H3). Nothing was applied.`,
+    );
+  }
   const toApply = pending(all, await database.history());
   const version = await contract();
   assertContract(toApply, version);

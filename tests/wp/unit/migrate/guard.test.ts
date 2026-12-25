@@ -6,7 +6,6 @@ const routine = (body: string, language = "plpgsql") =>
 
 describe("the schema guard allows", () => {
   it.each([
-    "do $$ begin if to_regnamespace('workplace') is null then create schema workplace; end if; end $$;",
     "create table if not exists workplace.t (person_id uuid references core.people(id) on delete cascade on update cascade);",
     "create unique index if not exists t_i on workplace.t (a); drop index workplace.t_i;",
     "alter table workplace.t enable row level security; alter table only workplace.t drop column a, drop constraint c;",
@@ -27,7 +26,7 @@ describe("the schema guard allows", () => {
     "alter table workplace.t alter column a drop default, alter column b drop not null; alter type workplace.k drop attribute a;",
     "grant create on schema workplace to anon; revoke grant option for select on workplace.t from anon;",
     "alter function workplace.f() security definer set search_path = '';",
-    "create schema if not exists workplace; grant execute on function workplace.f() to anon; revoke execute on function workplace.f() from public;",
+    "grant execute on function workplace.f() to anon; revoke execute on function workplace.f() from public;",
     "alter function workplace.f() set search_path to ''; alter table workplace.t enable row level security, force row level security;",
     routine(
       "declare a int; b text := 'x'; begin a := 1; b = 'y'; c.d[1] := 2; select 1 into a; <<l>> for r in select 1 loop null; end loop; end",
@@ -91,6 +90,11 @@ const REFUSED = [
   "create index on core.people (id);",
   "comment on table core.people is 'x';",
   "create schema core;",
+  "create schema workplace;",
+  "create schema if not exists workplace;",
+  "do $$ begin if to_regnamespace('workplace') is null then create schema workplace; end if; end $$;",
+  "drop schema workplace;",
+  "drop schema if exists workplace_api restrict;",
   "alter schema workplace rename to core;",
   "create extension pgcrypto;",
   "alter table workplace.t set schema public;",

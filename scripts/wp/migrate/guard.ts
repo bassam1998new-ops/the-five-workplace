@@ -93,6 +93,10 @@ const RULES: readonly (readonly [(s: readonly Token[], i: number) => boolean, st
   [spreads, "cascade can reach objects of another schema"],
   [isStray, "a change is named where it cannot be judged"],
   [intoQualified, "select into may only fill a variable of the block"],
+  [
+    (s, i) => ["create", "alter", "drop"].includes(word(s, i)) && word(s, i + 1) === "schema",
+    "HR makes the schemas, never a migration (contract item H3)",
+  ],
   [(s, i) => word(s, i) === "set" && word(s, i + 1) === "schema", "an object is never moved between schemas"],
   [
     (s, i) => named(s, i) && s[i]?.text === "search_path" && !emptiesSearchPath(s, i),
@@ -113,15 +117,6 @@ function routineShape(s: readonly Token[]): string | null {
   const asOwner = s.some((_, i) => word(s, i) === "security" && word(s, i + 1) === "definer");
   const emptied = s.some((_, i) => word(s, i) === "set" && emptiesSearchPath(s, i + 1));
   return asOwner && !emptied ? "a security definer routine must set search_path to ''" : null;
-}
-
-/** `create schema` may hold nothing but a name, since it takes further statements inside. */
-function shape(s: readonly Token[]): string | null {
-  const routine = routineShape(s);
-  if (routine !== null) return routine;
-  const schema = s.findIndex((_, i) => word(s, i) === "create" && word(s, i + 1) === "schema");
-  if (schema === -1 || s.length === skip(s, schema + 2) + 1) return null;
-  return "create schema takes a name and nothing after it";
 }
 
 /** Past the words of plpgsql that lead up to a statement: `if .. then`, `for .. loop`, labels. */
@@ -190,7 +185,7 @@ const shown = (s: readonly Token[]): string =>
 
 function reasons(s: readonly Token[], body: Body | null, views: ReadonlySet<string>): string[] {
   const found = RULES.filter(([broken]) => s.some((_, i) => broken(s, i))).map(([, reason]) => reason);
-  const odd = shape(s);
+  const odd = routineShape(s);
   if (odd !== null) found.push(odd);
   // In the SQL language `select .. into` makes a table; in plpgsql it fills a variable.
   const makes =
