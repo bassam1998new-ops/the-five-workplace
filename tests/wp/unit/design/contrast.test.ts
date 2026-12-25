@@ -42,6 +42,12 @@ describe.each(THEMES)("%s", (theme) => {
     ["the available dot", presence.available, colors.surface],
     ["the in-call dot", presence["in-call"], colors.surface],
     ["the focusing dot", presence.focusing, colors.surface],
+    ["a focused field's border on page", colors["field-focus"], colors.page],
+    ["a focused field's border on surface", colors["field-focus"], colors.surface],
+    ["a focused field's border on surface2", colors["field-focus"], colors.surface2],
+    ["an invalid field's border on page", signal.coral, colors.page],
+    ["an invalid field's border on surface", signal.coral, colors.surface],
+    ["an invalid field's border on surface2", signal.coral, colors.surface2],
   ])("shows %s", (_, fore, back) => {
     expect(contrast(fore, back)).toBeGreaterThanOrEqual(LARGE_OR_CONTROL);
   });

@@ -3,6 +3,7 @@
 @import "../../lib/wp/design/generated/wp-theme.css";
 @import "../../lib/wp/design/fonts/wp-fonts.css";
 @import "./motion.css";
+@import "./field.css";
 @source "../../components/wp";
 
 @layer base {
