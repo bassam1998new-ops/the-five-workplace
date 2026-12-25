@@ -13,7 +13,8 @@
     "prototype/**",
     "tooling/quality-fixtures/**",
     "lib/wp/api/generated/**",
-    "lib/wp/design/generated/**"
+    "lib/wp/design/generated/**",
+    "lib/wp/design/fonts/**"
   ],
   "reporters": ["json"],
   "output": ".quality/jscpd"
