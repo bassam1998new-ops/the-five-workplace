@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactElement } from "react";
+import { useEffect, useId, useRef, type ReactElement } from "react";
 import { Button } from "../Button";
 
 export interface Unsaved {
@@ -14,17 +14,19 @@ export function Ask({
   discardLabel,
   onKeep,
   onDiscard,
-}: Unsaved & { readonly onKeep: () => void; readonly onDiscard: () => void }): ReactElement {
+  goBack,
+}: Unsaved & {
+  readonly onKeep: () => void;
+  readonly onDiscard: () => void;
+  /** Puts the focus back in the text once the question goes. Must stay the same function. */
+  readonly goBack: () => void;
+}): ReactElement {
   const id = useId();
   const keep = useRef<HTMLButtonElement>(null);
-  // Read while rendering: once the question is on the page the focus has already left the text.
-  const [typing] = useState(() => document.activeElement);
   useEffect(() => {
     keep.current?.focus();
-    return () => {
-      if (typing instanceof HTMLElement) typing.focus();
-    };
-  }, [typing]);
+    return goBack;
+  }, [goBack]);
   return (
     <div role="group" aria-labelledby={id} className="flex flex-wrap items-center justify-end gap-2">
       <p id={id} className="me-auto text-body">

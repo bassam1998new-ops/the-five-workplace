@@ -21,11 +21,18 @@ const pressVeil = async (): Promise<void> => {
   // Radix starts listening for outside presses a moment after it opens.
   await new Promise((resolve) => setTimeout(resolve, 0));
   fireEvent.pointerDown(veil);
+  // As a browser does: a mousedown that is let through takes the focus off the text.
+  if (fireEvent.mouseDown(veil) && document.activeElement instanceof HTMLElement) {
+    document.activeElement.blur();
+  }
   fireEvent.click(veil);
 };
 
 const pressCross = (): Promise<void> => {
-  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  const cross = screen.getByRole("button", { name: "Close" });
+  // A real browser has focused a pressed button by the time it is clicked.
+  cross.focus();
+  fireEvent.click(cross);
   return Promise.resolve();
 };
 
