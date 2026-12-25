@@ -15,6 +15,7 @@ export * from "./IconButton";
 export * from "./Input";
 export * from "./ListRow";
 export * from "./LiveChip";
+export * from "./Menu";
 export * from "./Panel";
 export * from "./PaperBar";
 export { PresenceDot } from "./PresenceDot";
