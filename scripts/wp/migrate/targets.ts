@@ -7,7 +7,7 @@ interface Name {
   readonly object: string;
 }
 
-const DDL = ["create", "alter", "drop", "grant", "revoke"];
+export const DDL = ["create", "alter", "drop", "grant", "revoke"];
 const MODIFIERS = [
   "or",
   "replace",
@@ -128,7 +128,7 @@ export function writes(s: readonly Token[]): Name[] {
 }
 
 /** A DDL word that opens a statement; the later ones are its clauses ("alter table x drop column y"). */
-function openings(s: readonly Token[]): number[] {
+export function openings(s: readonly Token[]): number[] {
   const all = s.map((_, i) => i).filter((i) => DDL.includes(word(s, i)));
   return all.filter((i, nth) => nth === 0 || ["then", "else", "loop", "begin"].includes(word(s, i - 1)));
 }
