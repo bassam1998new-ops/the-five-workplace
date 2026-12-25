@@ -36,7 +36,7 @@ export async function writeGlb(file: string, { width = 1, floor = 0, triangles =
   await new NodeIO().write(file, document);
 }
 
-export const write = (office: string, file: string, content: string): void => {
+const write = (office: string, file: string, content: string): void => {
   mkdirSync(path.dirname(path.join(office, file)), { recursive: true });
   writeFileSync(path.join(office, file), content);
 };
