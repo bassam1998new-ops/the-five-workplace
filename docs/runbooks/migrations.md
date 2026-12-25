@@ -30,3 +30,11 @@ Each file has 5 seconds to get a lock and 60 seconds for a statement.
 For a database on another machine the connection is always encrypted, and `sslmode=disable` is refused. **The server's certificate is not checked** unless the address says `sslmode=verify-full` (which needs a certificate the machine trusts, or `NODE_EXTRA_CA_CERTS`): without it, somebody on the network path could pose as the database.
 
 A file that fails leaves nothing behind; the files before it stay applied.
+
+## Still to do (#145)
+
+| Waits for | What |
+| --- | --- |
+| H2: `core.contract_version()` on the shared staging database | A test of the real read; the read-only order check on every push to `main`; the step in `deploy.yml` that runs the migrations before the app deploy. Until then that step would fail and stop every deploy of the beta, so it is not added. |
+| H3: the role `workplace_migrator` | Running as that role, which is the real limit behind the text scan. |
+| The owner | Add the secret `WP_STAGING_MIGRATOR_DB_URL` once H3 is there. Decide whether to give the runner the database's certificate authority, so that `verify-full` can check the server. |
