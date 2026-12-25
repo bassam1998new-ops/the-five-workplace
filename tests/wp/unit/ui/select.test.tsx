@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import preview from "../../../../.storybook-wp/preview";
 import { Field, Select, ThemeRoot } from "../../../../components/wp/ui";
 import * as selectStories from "../../../../components/wp/ui/Select/Select.stories";
-import { stubPopupLayout } from "./popup-dom";
+import { openRoomList, stubPopupLayout } from "./popup-dom";
 
 stubPopupLayout();
 afterEach(cleanup);
@@ -22,8 +22,7 @@ it("opens its list inside the themed root and reports the choice", async () => {
       <Select label="Room" placeholder="Room" options={OPTIONS} onValueChange={pick} />
     </ThemeRoot>,
   );
-  fireEvent.keyDown(screen.getByRole("combobox", { name: "Room" }), { key: "Enter" });
-  const option = await screen.findByRole("option", { name: "Lounge" });
+  const option = await openRoomList();
 
   expect(container.querySelector(".wp.t-night")?.contains(option)).toBe(true);
   fireEvent.keyDown(option, { key: "Enter" });

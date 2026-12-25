@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { useState, type ReactElement } from "react";
 import { afterEach, expect, it } from "vitest";
 import preview from "../../../../.storybook-wp/preview";
-import { stubPopupLayout } from "./popup-dom";
+import { openRoomList, stubPopupLayout } from "./popup-dom";
 import { Button, Dialog, Select, ThemeRoot } from "../../../../components/wp/ui";
 import * as dialogStories from "../../../../components/wp/ui/Dialog/Dialog.stories";
 
@@ -105,8 +105,7 @@ it("lets a list opened inside it be used, and closes only the list on Escape", a
       </Dialog>
     </ThemeRoot>,
   );
-  fireEvent.keyDown(screen.getByRole("combobox", { name: "Room" }), { key: "Enter" });
-  const option = await screen.findByRole("option", { name: "Lounge" });
+  const option = await openRoomList();
   // The list has to lie over the popup it was opened from, which is in the same layer of the page.
   expect(screen.getByRole("listbox").className).toContain("z-50");
   fireEvent.keyDown(option, { key: "Escape" });
