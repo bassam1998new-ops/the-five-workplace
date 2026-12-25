@@ -48,6 +48,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `openapi-typescript` | Generates the TypeScript types of the API from the OpenAPI file |
 | npm | `postcss` | Lets a test compile the Workplace stylesheet the way the build does |
 | npm | `prettier` | The one code formatter for TypeScript, JSON, YAML and CSS |
+| npm | `postgres` | The database client of the Workplace migration runner (issue #145) |
 | npm | `react` | The UI library Next.js renders with, at the version HR uses (SPEC.md section 1) |
 | npm | `react-dom` | React's renderer for the browser and the server, always the same version as React |
 | npm | `smol-toml` | Reads Cargo.toml and rust-toolchain.toml in the dependency and Rust checks |
