@@ -1,0 +1,42 @@
+[package]
+name = "office-client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# The browser builds turn defaults off and pick exactly one of webgpu and webgl2.
+[features]
+default = ["native"]
+native = ["bevy/multi_threaded"]
+webgpu = ["bevy/webgpu"]
+webgl2 = ["bevy/webgl2"]
+
+[dependencies.bevy]
+workspace = true
+features = [
+    "std",
+    "default_app",
+    "bevy_window",
+    "bevy_winit",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_pbr",
+    "scene",
+    "bevy_gltf",
+    "bevy_animation",
+    "gltf_animation",
+    "ktx2",
+    "zstd_rust",
+    "tonemapping_luts",
+]
+
+# A Linux window needs a windowing system, with or without the native feature, or winit does not build.
+# X11 only, which Wayland desktops also run: winit's Wayland window frames need an unmaintained font
+# crate (RUSTSEC-2026-0192).
+[target.'cfg(target_os = "linux")'.dependencies.bevy]
+workspace = true
+features = ["x11"]
+
+[lints]
+workspace = true
