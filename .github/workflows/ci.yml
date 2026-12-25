@@ -160,11 +160,8 @@ jobs:
           git init --quiet "$RUNNER_TEMP/rules"
           git -C "$RUNNER_TEMP/rules" fetch --quiet --depth 1 https://github.com/semgrep/semgrep-rules "$RULES_COMMIT"
           git -C "$RUNNER_TEMP/rules" checkout --quiet FETCH_HEAD
-      - name: Our rules pass their samples
-        run: >-
-          docker run --rm --network none --volume "$PWD:/src:ro" --workdir /src "$SEMGREP"
-          semgrep scan --test --metrics=off --config .semgrep/ tooling/quality-fixtures/semgrep/
-      - name: A hit on each of our rules turns the scan red
+      # Not `semgrep --test`: it finds no samples here and does not apply a rule's paths.
+      - name: Our rules hit exactly the marked sample lines, and a hit turns the scan red
         run: |
           proof="$(mktemp --directory)"
           mkdir -p "$proof/components/wp" "$proof/supabase/migrations"
@@ -174,18 +171,28 @@ jobs:
           code=0
           docker run --rm --network none --volume "$proof:/src" --workdir /src "$SEMGREP" \
             semgrep scan --metrics=off --disable-version-check --error --config rules.yml \
-            --json --output found.json components supabase || code=$?
+            --json-output=found.json . || code=$?
           test "$code" = 1
-          for rule in $(sed -n 's/^  - id: //p' .semgrep/wp.yml); do
-            jq --exit-status --arg rule "$rule" 'any(.results[]; .check_id | endswith($rule))' "$proof/found.json"
-          done
+          (cd "$proof" && awk '/ruleid: / { rule = $0; sub(/.*ruleid: /, "", rule); sub(/[^a-z-].*/, "", rule)
+              print FILENAME ":" FNR + 1 ":" rule }' components/wp/* supabase/migrations/*) | sort > "$proof/expected"
+          jq --raw-output '.results[] | "\(.path):\(.start.line):\(.check_id | split(".") | last)"' \
+            "$proof/found.json" | sort > "$proof/actual"
+          diff "$proof/expected" "$proof/actual"
+          for rule in $(sed -n 's/^  - id: //p' .semgrep/wp.yml); do grep -q ":$rule$" "$proof/expected"; done
       - name: Scan the repository
-        run: >-
-          docker run --rm --network none --volume "$PWD:/src:ro" --volume "$RUNNER_TEMP/rules:/rules:ro"
-          --workdir /src "$SEMGREP"
-          semgrep scan --metrics=off --disable-version-check --error --severity ERROR
-          --config .semgrep/wp.yml --config /rules/typescript --config /rules/javascript
-          --config /rules/yaml/github-actions --config /rules/dockerfile .
+        run: |
+          mkdir "$RUNNER_TEMP/out"
+          docker run --rm --network none --volume "$PWD:/src:ro" --volume "$RUNNER_TEMP/rules:/rules:ro" \
+            --volume "$RUNNER_TEMP/out:/out" --workdir /src "$SEMGREP" \
+            semgrep scan --metrics=off --disable-version-check --error --severity ERROR \
+            --config .semgrep/wp.yml --config /rules/typescript --config /rules/javascript \
+            --config /rules/yaml/github-actions --config /rules/dockerfile --json-output=/out/scan.json .
+      - name: The scan looked at the repository
+        if: always()
+        run: |
+          scanned="$(jq '.paths.scanned | length' "$RUNNER_TEMP/out/scan.json")"
+          echo "Files scanned: $scanned"
+          test "$scanned" -ge 100
 
   checks-self-test:
     name: checks-self-test
