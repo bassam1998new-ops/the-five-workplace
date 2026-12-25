@@ -77,3 +77,16 @@ it("sizes its corners and rows from the tokens", () => {
     expect.arrayContaining(["rounded-row", "min-h-row-h", "pointer-coarse:min-h-row-h-touch"]),
   );
 });
+
+// jsdom lays nothing out, so this holds the classes; the picture tests show what they do.
+it("stays within the screen and wraps long words beside a whole icon, ring inside the row", () => {
+  renderOpen();
+
+  expect([...screen.getByRole("menu").classList]).toContain(
+    "max-w-[min(20rem,var(--radix-dropdown-menu-content-available-width))]",
+  );
+  expect([...item("Copy link").classList]).toEqual(
+    expect.arrayContaining(["wrap-anywhere", "focus-visible:-outline-offset-2"]),
+  );
+  expect([...(item("Copy link").querySelector("[aria-hidden]")?.classList ?? [])]).toContain("shrink-0");
+});

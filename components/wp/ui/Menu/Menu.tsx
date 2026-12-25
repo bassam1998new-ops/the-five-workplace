@@ -34,7 +34,7 @@ export function Menu({ trigger, items, ...state }: MenuProps): ReactElement {
           align="start"
           sideOffset={8}
           className={cx(
-            "wp-rise z-50 max-h-(--radix-dropdown-menu-content-available-height) max-w-80 min-w-48 overflow-y-auto rounded-menu bg-surface p-2 text-head shadow-lift",
+            "wp-rise z-50 max-h-(--radix-dropdown-menu-content-available-height) max-w-[min(20rem,var(--radix-dropdown-menu-content-available-width))] min-w-48 overflow-y-auto rounded-menu bg-surface p-2 text-head shadow-lift",
             NIGHT_EDGE,
           )}
         >
@@ -43,9 +43,13 @@ export function Menu({ trigger, items, ...state }: MenuProps): ReactElement {
               key={item.label}
               disabled={item.disabled ?? false}
               onSelect={item.onSelect}
-              className="flex min-h-row-h cursor-pointer items-center gap-3 rounded-row px-4 text-body outline-head focus-visible:outline-2 data-disabled:cursor-default data-disabled:opacity-40 data-highlighted:bg-tint pointer-coarse:min-h-row-h-touch"
+              className="flex min-h-row-h cursor-pointer items-center gap-3 rounded-row px-4 text-body wrap-anywhere outline-head focus-visible:outline-2 focus-visible:-outline-offset-2 data-disabled:cursor-default data-disabled:opacity-40 data-highlighted:bg-tint pointer-coarse:min-h-row-h-touch"
             >
-              {item.icon && <span aria-hidden="true">{item.icon}</span>}
+              {item.icon && (
+                <span aria-hidden="true" className="shrink-0">
+                  {item.icon}
+                </span>
+              )}
               {item.label}
             </Primitive.Item>
           ))}
