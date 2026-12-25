@@ -1,5 +1,6 @@
-/** The states Button and IconButton share. Hover and pressed need a real pointer, so the picture tests make them. */
+/** The states several parts share. Hover and pressed need a real pointer, so the picture tests make them. */
 export const STATES = {
+  on: { args: { defaultChecked: true } },
   disabled: { args: { disabled: true } },
   loading: { args: { loading: true } },
   focused: {

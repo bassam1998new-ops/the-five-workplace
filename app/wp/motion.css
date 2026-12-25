@@ -34,6 +34,21 @@
   }
 }
 
+/* A knob or a pill gliding to its new place. */
+@utility wp-slide {
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: background-color, margin-inline-start, translate;
+    transition-duration: var(--wp-motion-duration-slide);
+    transition-timing-function: var(--wp-motion-ease);
+  }
+}
+
+@utility wp-pop {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wp-pop 300ms var(--wp-motion-ease);
+  }
+}
+
 @utility wp-pulse {
   @media (prefers-reduced-motion: no-preference) {
     animation: wp-pulse var(--wp-motion-duration-pulse) ease-in-out infinite;
@@ -48,6 +63,13 @@
 
   100% {
     transform: translateX(130%);
+  }
+}
+
+@keyframes wp-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
   }
 }
 
