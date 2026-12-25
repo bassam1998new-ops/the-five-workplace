@@ -45,13 +45,6 @@ it.each(PARTS)("%s takes the focus, is named by its title and gives the focus ba
   }
 });
 
-async function closeByCross(opener: HTMLElement): Promise<void> {
-  fireEvent.click(screen.getByRole("button", { name: "Close" }));
-  await waitFor(() => {
-    expect(document.activeElement).toBe(opener);
-  });
-}
-
 function HeldByTheScreen(): ReactElement {
   const [open, setOpen] = useState(false);
   return (
@@ -71,12 +64,26 @@ function HeldByTheScreen(): ReactElement {
   );
 }
 
-it("returns to whatever opened it when the screen holds the open state", async () => {
-  render(<HeldByTheScreen />);
-  const opener = screen.getByRole("button", { name: "Elsewhere" });
-  opener.focus();
+it.each([
+  ["whatever opened it, when the screen holds the open state", <HeldByTheScreen />, "Elsewhere", true],
+  [
+    "its trigger in a browser that does not focus a pressed button",
+    <Dialog title="Room details" closeLabel="Close" trigger={<Button>Open</Button>}>
+      Text
+    </Dialog>,
+    "Open",
+    false,
+  ],
+])("returns to %s", async (_, popup, name, pressFocuses) => {
+  render(popup);
+  const opener = screen.getByRole("button", { name });
+  if (pressFocuses) opener.focus();
   fireEvent.click(opener);
-  await closeByCross(opener);
+  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+
+  await waitFor(() => {
+    expect(document.activeElement).toBe(opener);
+  });
 });
 
 it("keeps the focus inside, going round at both ends", () => {
@@ -233,15 +240,4 @@ it("draws a line round the box at night only", () => {
   renderOpen();
 
   expect(screen.getByRole("dialog").className).toContain("in-[.t-night]:inset-ring-line");
-});
-
-it("returns to its trigger in a browser that does not focus a pressed button", async () => {
-  render(
-    <Dialog title="Room details" closeLabel="Close" trigger={<Button>Open</Button>}>
-      Text
-    </Dialog>,
-  );
-  const opener = screen.getByRole("button", { name: "Open" });
-  fireEvent.click(opener);
-  await closeByCross(opener);
 });
