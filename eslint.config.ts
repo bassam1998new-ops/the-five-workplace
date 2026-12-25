@@ -1,8 +1,10 @@
 import eslintComments from "@eslint-community/eslint-plugin-eslint-comments/configs";
 import js from "@eslint/js";
+import next from "@next/eslint-plugin-next";
 import vitest from "@vitest/eslint-plugin";
 import prettier from "eslint-config-prettier";
 import { createConfig as boundariesConfig } from "eslint-plugin-boundaries/config";
+import reactHooks from "eslint-plugin-react-hooks";
 import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
@@ -39,6 +41,7 @@ const ELEMENTS = [
   { type: "wp-routes", pattern: "app/api" },
   { type: "wp-presentation", pattern: "app/wp" },
   { type: "wp-presentation", pattern: "components/wp" },
+  { type: "wp-presentation", pattern: "app" },
 ];
 const FILES = [
   { pattern: "lib/wp/*/ports.ts", category: "wp-ports", capture: ["context"] },
@@ -284,6 +287,10 @@ export default defineConfig(
       ],
     },
   }),
+  {
+    files: ["{app,components,lib}/**/*.{ts,tsx}", "tooling/quality-fixtures/**/*.tsx"],
+    extends: [next.configs["core-web-vitals"], reactHooks.configs.flat["recommended-latest"]],
+  },
   {
     files: TEST_FILES,
     plugins: { vitest },

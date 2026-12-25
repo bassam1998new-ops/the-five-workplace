@@ -8,7 +8,7 @@ The owner is Bassam (GitHub `bassam1998new-ops`). He runs several builder agents
 
 - The Five Workplace: a virtual office, chat, calls, work (projects, tasks, time) and the AI assistant Dina, for companies. It is its own product, in its own repo (owner, 21 Dec 2026).
 - The plan is in [docs/](docs/README.md). The binding design is the prototype in [prototype/](prototype/README.md).
-- Status: planning. No application code yet. The automatic checks are in place (see "Automatic checks" below); the first stories set up the rest of the repo ([docs/setup-stories.md](docs/setup-stories.md)).
+- Status: building. The app root and the automatic checks are in place (see "Automatic checks" below); the setup stories add the deploy, the migrations runner and the core client ([docs/setup-stories.md](docs/setup-stories.md)).
 - This repo is **public** (owner, 21 Dec 2026). Read "Public repo rules" before your first commit.
 
 ## Hard rule: quality first, no shortcuts
@@ -124,9 +124,10 @@ The checks run in CI (`.github/workflows/ci.yml`) on every pull request to `main
 
 | Check | What fails it |
 | --- | --- |
-| `lint` | ESLint `strictTypeChecked` and `stylisticTypeChecked`; `any` and unsafe use of `any`; `@ts-ignore`, and `@ts-expect-error` or `eslint-disable` without a reason; empty or swallowing `catch`; a business number or plan name typed in product code (see "business values come from admin settings"); `console` outside the one output module; floating or misused promises; a `switch` that misses a case; files over 400 lines, functions over 60 lines, complexity over 12, nesting over 4, more than 4 parameters; focused, skipped or assertion-free tests; an import that breaks the layers of SPEC.md section 1b; any import of old Workplace, Teams chat or HR code |
+| `lint` | ESLint `strictTypeChecked` and `stylisticTypeChecked`; `any` and unsafe use of `any`; `@ts-ignore`, and `@ts-expect-error` or `eslint-disable` without a reason; empty or swallowing `catch`; a business number or plan name typed in product code (see "business values come from admin settings"); `console` outside the one output module; floating or misused promises; a `switch` that misses a case; files over 400 lines, functions over 60 lines, complexity over 12, nesting over 4, more than 4 parameters; focused, skipped or assertion-free tests; an import that breaks the layers of SPEC.md section 1b; any import of old Workplace, Teams chat or HR code; a broken Next.js or React rule (hooks called conditionally, a plain `<img>`) |
 | `format` | A file Prettier would change |
-| `typecheck` | `tsc` errors under strict settings (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, no unused locals or parameters) |
+| `typecheck` | `tsc` errors under strict settings (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, no unused locals or parameters), for the app (Next.js, `tsconfig.json`) and for the scripts Node runs directly (`scripts/tsconfig.json`) |
+| `build` | `next build` fails: a broken build or two routes that claim the same path |
 | `test` | A failing Vitest test, no test at all, or coverage under the bars (80% of lines in `lib/wp/*/domain` and `lib/wp/*/application`, 60% overall) |
 | `knip` | An unused file, export or dependency, or a dependency used but not listed |
 | `dupes` | A copied block of 50 tokens or more (jscpd) |
