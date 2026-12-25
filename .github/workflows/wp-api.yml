@@ -71,8 +71,8 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || (github.ref == 'refs/heads/main' && 'HEAD^' || 'origin/main') }}
         run: pnpm wp:openapi:breaking "$BASE"
 
-  # Both phone clients are built from these files alone. A pull request that leaves them as they are on main
-  # skips the two jobs; if this job cannot tell, they run.
+  # Both phone clients are built from these files alone. When they are as they were on main (a pull request)
+  # or at the last green run of main (a push), the two jobs are skipped; if this job cannot tell, they run.
   wp-client-inputs:
     name: wp-client-inputs
     runs-on: ubuntu-latest
@@ -82,15 +82,25 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 2
-      - name: Compare the files the clients are built from with main
+          fetch-depth: 0
+      - name: Compare the files the clients are built from
         id: compare
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # The checkout is the pull request merged into main: its first parent is main, its second the branch.
-          git rev-parse --verify HEAD^2
-          changed="$(git diff --name-only HEAD^1 HEAD -- openapi clients .github/workflows/wp-api.yml)"
-          echo "Changed: ${changed:-none}"
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            # The checkout is the pull request merged into main: its first parent is main, its second the branch.
+            git rev-parse --verify HEAD^2
+            base="HEAD^1"
+          else
+            # Not the commit before: a client build that was red there must not be forgotten by the next push.
+            base="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=1" \
+              --jq '.workflow_runs[0].head_sha // empty')"
+            if [ -z "$base" ]; then exit 0; fi
+          fi
+          changed="$(git diff --name-only "$base" HEAD -- openapi clients .github/workflows/wp-api.yml)"
+          echo "Changed since $base: ${changed:-none}"
           if [ -z "$changed" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; fi
 
   wp-client-kotlin:

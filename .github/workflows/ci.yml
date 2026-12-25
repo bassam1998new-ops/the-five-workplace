@@ -313,6 +313,10 @@ jobs:
 
   wp-api:
     name: wp-api
+    # To find the last green run of main.
+    permissions:
+      contents: read
+      actions: read
     uses: ./.github/workflows/wp-api.yml
 
   secret-scan:
