@@ -1,8 +1,9 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { Document, NodeIO } from "@gltf-transform/core";
+import { afterEach } from "vitest";
 
 export const KEY = "kit_floor_wood_v1";
 
@@ -18,6 +19,12 @@ export const ITEM = {
   layer: "structure",
   rot_step: 90,
 };
+
+const offices: string[] = [];
+
+afterEach(() => {
+  for (const office of offices.splice(0)) rmSync(office, { recursive: true, force: true });
+});
 
 /** A flat fan of triangles `width` metres wide, lying `floor` metres above the ground. */
 export async function writeGlb(file: string, { width = 1, floor = 0, triangles = 2 } = {}): Promise<void> {
@@ -36,7 +43,7 @@ export async function writeGlb(file: string, { width = 1, floor = 0, triangles =
   await new NodeIO().write(file, document);
 }
 
-const write = (office: string, file: string, content: string): void => {
+export const write = (office: string, file: string, content: string): void => {
   mkdirSync(path.dirname(path.join(office, file)), { recursive: true });
   writeFileSync(path.join(office, file), content);
 };
@@ -50,6 +57,7 @@ export const catalogue = (office: string, items: readonly object[]): void => {
 /** An office folder with one item that passes every rule. */
 export async function goodKit(glb: Parameters<typeof writeGlb>[1] = {}): Promise<string> {
   const office = mkdtempSync(path.join(tmpdir(), "kit-"));
+  offices.push(office);
   catalogue(office, [ITEM]);
   write(office, `tools/blender/items/${KEY}.py`, "item");
   write(office, "tools/blender/kit_common.py", "common");

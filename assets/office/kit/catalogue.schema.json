@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
+  "additionalProperties": false,
   "required": ["version", "items"],
   "properties": {
     "version": { "const": 1 },
@@ -8,6 +9,7 @@
       "type": "array",
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": [
           "key",
           "group",
@@ -30,6 +32,7 @@
           },
           "name": {
             "type": "object",
+            "additionalProperties": false,
             "required": ["en", "ar"],
             "properties": { "en": { "type": "string" }, "ar": { "type": "string" } }
           },
