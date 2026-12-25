@@ -1,7 +1,7 @@
 "use client";
 
 import * as Primitive from "@radix-ui/react-dialog";
-import { useEffect, useRef, useState, type ReactElement, type ReactNode, type RefObject } from "react";
+import { useRef, useState, type ReactElement, type ReactNode, type RefObject } from "react";
 import { cx } from "../cx";
 import { IconButton } from "../IconButton";
 import { useWpPortal } from "../ThemeRoot";
@@ -48,32 +48,22 @@ interface Opener {
 }
 
 /**
- * Radix hands the focus back only once a closing popup has left the page, so it is given back here
- * the moment the popup closes. Some browsers do not focus a pressed button, so the trigger wins over
- * whatever had the focus at the time.
+ * Radix only knows the way back to its own trigger, so whatever opened the popup is kept. Some
+ * browsers do not focus a pressed button, so a trigger wins over what had the focus at the time.
  */
-function useOpener(open: boolean, trigger: RefObject<HTMLElement | null>): Opener {
+function useOpener(trigger: RefObject<HTMLElement | null>): Opener {
   const opener: RefObject<Element | null> = useRef(null);
-  const returned = useRef(false);
-  const giveBack = (): void => {
-    const target = trigger.current ?? opener.current;
-    if (returned.current || !(target instanceof HTMLElement)) return;
-    returned.current = true;
-    target.focus();
-  };
-  useEffect(() => {
-    // Radix lets go of its focus trap in the same commit, before this runs.
-    if (!open) giveBack();
-  });
   return {
     remember: () => {
       opener.current = document.activeElement;
-      returned.current = false;
     },
+    // Radix calls this once the popup has left the page. Sooner, the opener would still be hidden
+    // from screen readers and the move would go unheard.
     giveBack: (event) => {
-      // A second move once the fade ends would pull the focus off wherever the user went meanwhile.
       event.preventDefault();
-      giveBack();
+      const target = trigger.current ?? opener.current;
+      // A reader who has gone elsewhere during the fade is not pulled back.
+      if (document.activeElement === document.body && target instanceof HTMLElement) target.focus();
     },
   };
 }
@@ -94,7 +84,7 @@ export function Modal({
   const [own, setOwn] = useState(defaultOpen);
   const shown = open ?? own;
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const opener = useOpener(shown, triggerRef);
+  const opener = useOpener(triggerRef);
   const change = (next: boolean): void => {
     setOwn(next);
     onOpenChange?.(next);

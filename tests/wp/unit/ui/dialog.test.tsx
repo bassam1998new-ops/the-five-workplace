@@ -176,7 +176,10 @@ it("closes on a press on the veil", async () => {
   });
 });
 
-it("fades a closed popup and veil without letting either take the pointer", async () => {
+it.each([
+  ["gives the focus to the opener once it has left and screen readers can hear it", false],
+  ["leaves alone a reader who has gone elsewhere during the fade", true],
+])("fades a closed popup and veil out of the pointer's way, and %s", async (_, goes) => {
   // jsdom runs no animation; naming one per state is what makes Radix wait for it to end.
   const style = document.createElement("style");
   style.textContent =
@@ -194,9 +197,11 @@ it("fades a closed popup and veil without letting either take the pointer", asyn
     expect(part.className).toContain("data-[state=closed]:pointer-events-none!");
   }
   expect(document.body.style.pointerEvents).not.toBe("none");
-  expect(document.activeElement).toBe(opener);
+  // Still hidden from screen readers, so the focus has not moved there yet.
+  expect(opener.closest("[aria-hidden]")).not.toBeNull();
+  expect(document.activeElement).not.toBe(opener);
   const elsewhere = document.body.appendChild(document.createElement("button"));
-  elsewhere.focus();
+  if (goes) elsewhere.focus();
 
   for (const part of closing) {
     // jsdom has no AnimationEvent, so the name Radix reads is put on by hand.
@@ -205,9 +210,10 @@ it("fades a closed popup and veil without letting either take the pointer", asyn
   await waitFor(() => {
     expect(closing.map((part) => part.isConnected)).toEqual([false, false]);
   });
-  // Radix moves the focus a tick after the popup leaves; it must not take it back from here.
+  // Radix moves the focus a tick after the popup leaves.
   await new Promise((resolve) => setTimeout(resolve, 0));
-  expect(document.activeElement).toBe(elsewhere);
+  expect(document.activeElement).toBe(goes ? elsewhere : opener);
+  expect(opener.closest("[aria-hidden]")).toBeNull();
   elsewhere.remove();
   style.remove();
   vi.unstubAllGlobals();
