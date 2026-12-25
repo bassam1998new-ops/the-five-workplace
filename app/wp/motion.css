@@ -75,6 +75,13 @@
   }
 }
 
+/* A sheet arriving from the edge it is fixed to. */
+@utility wp-slide-in {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wp-slide-in var(--wp-motion-duration-slide) var(--wp-motion-ease);
+  }
+}
+
 /* Radix keeps a closing popup in the page until this ends, so there is something to fade. */
 @utility wp-leave {
   @media (prefers-reduced-motion: no-preference) {
@@ -120,6 +127,12 @@
   from {
     opacity: 0;
     transform: translateY(var(--wp-motion-rise-distance));
+  }
+}
+
+@keyframes wp-slide-in {
+  from {
+    transform: translateX(var(--wp-slide-from));
   }
 }
 

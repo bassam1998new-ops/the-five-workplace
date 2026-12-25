@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "../Button";
 import { Dialog } from "./Dialog";
+import { askByEscape, LONG_NOTES, UNSAVED_NOTE } from "./story-content";
 
 const meta = {
   title: "Dialog",
@@ -32,6 +33,8 @@ export const LongContent: Story = {
   args: {
     defaultOpen: true,
     footer: <Button>Done</Button>,
-    children: Array.from({ length: 40 }, (_, line) => <p key={line}>Meeting note {line + 1}</p>),
+    children: LONG_NOTES,
   },
 };
+export const UnsavedText: Story = { args: { ...UNSAVED_NOTE, title: "Add a note" } };
+export const AsksBeforeClosing: Story = { ...UnsavedText, play: askByEscape };

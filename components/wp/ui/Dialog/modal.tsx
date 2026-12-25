@@ -5,6 +5,7 @@ import { useRef, useState, type ReactElement, type ReactNode, type RefObject } f
 import { cx } from "../cx";
 import { IconButton } from "../IconButton";
 import { useWpPortal } from "../ThemeRoot";
+import { Ask, type Unsaved } from "./ask";
 import { NIGHT_EDGE } from "./edge";
 
 export interface ModalProps {
@@ -20,6 +21,8 @@ export interface ModalProps {
   readonly open?: boolean;
   readonly defaultOpen?: boolean;
   readonly onOpenChange?: (open: boolean) => void;
+  /** Pass it only while there is typed text to lose: Escape, the veil and the cross then ask first. */
+  readonly unsaved?: Unsaved | undefined;
 }
 
 // A closing popup only fades: what lies under it must already answer a pointer.
@@ -68,6 +71,33 @@ function useOpener(trigger: RefObject<HTMLElement | null>): Opener {
   };
 }
 
+function useClosing({ open, defaultOpen = false, onOpenChange, unsaved }: Partial<ModalProps>) {
+  const [own, setOwn] = useState(defaultOpen);
+  const [asking, setAsking] = useState(false);
+  const shown = open ?? own;
+  if (asking && !(shown && unsaved)) setAsking(false);
+  const close = (next: boolean): void => {
+    setAsking(false);
+    setOwn(next);
+    onOpenChange?.(next);
+  };
+  return {
+    shown,
+    asking,
+    keep: (): void => {
+      setAsking(false);
+    },
+    discard: (): void => {
+      close(false);
+    },
+    // A second Escape, or press on the veil, goes back to the text rather than throwing it away.
+    change: (next: boolean): void => {
+      if (next || !unsaved) close(next);
+      else setAsking((was) => !was);
+    },
+  };
+}
+
 /** What Dialog and Sheet share; they differ only in where the box sits and how it arrives. */
 export function Modal({
   title,
@@ -76,19 +106,13 @@ export function Modal({
   footer,
   trigger,
   className,
-  open,
-  defaultOpen = false,
-  onOpenChange,
+  unsaved,
+  ...held
 }: ModalProps & { readonly className: string }): ReactElement {
   const portal = useWpPortal();
-  const [own, setOwn] = useState(defaultOpen);
-  const shown = open ?? own;
+  const { shown, asking, keep, discard, change } = useClosing({ ...held, unsaved });
   const triggerRef = useRef<HTMLButtonElement>(null);
   const opener = useOpener(triggerRef);
-  const change = (next: boolean): void => {
-    setOwn(next);
-    onOpenChange?.(next);
-  };
   return (
     <Primitive.Root open={shown} onOpenChange={change}>
       {trigger && (
@@ -118,7 +142,11 @@ export function Modal({
           >
             {children}
           </div>
-          {footer && <div className="flex flex-wrap justify-end gap-2">{footer}</div>}
+          {asking && unsaved ? (
+            <Ask {...unsaved} onKeep={keep} onDiscard={discard} />
+          ) : (
+            footer && <div className="flex flex-wrap justify-end gap-2">{footer}</div>
+          )}
         </Primitive.Content>
       </Primitive.Portal>
     </Primitive.Root>
