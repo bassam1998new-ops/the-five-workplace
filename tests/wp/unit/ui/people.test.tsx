@@ -25,6 +25,12 @@ describe("Avatar", () => {
     expect(screen.queryByRole("img")).toBeNull();
   });
 
+  it("still says the presence of a decorative avatar", () => {
+    render(<Avatar decorative presence={{ state: "available", label: "Available" }} />);
+
+    expect(screen.getAllByRole("img")).toEqual([screen.getByRole("img", { name: "Available" })]);
+  });
+
   it("says the presence it shows", () => {
     render(<Avatar name="Maya" presence={{ state: "focusing", label: "Focusing" }} />);
 

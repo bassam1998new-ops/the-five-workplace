@@ -47,13 +47,9 @@ export function Avatar({
   ...props
 }: AvatarProps): ReactElement {
   return (
-    <span
-      {...props}
-      aria-hidden={decorative}
-      className={cx("relative inline-flex shrink-0 rounded-pill", className)}
-    >
+    <span {...props} className={cx("relative inline-flex shrink-0 rounded-pill", className)}>
       <span
-        {...(name !== undefined && { role: "img", "aria-label": name })}
+        {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-label": name })}
         className={cx(
           "inline-flex items-center justify-center rounded-pill text-signal-ink",
           SIZES[size].circle,
