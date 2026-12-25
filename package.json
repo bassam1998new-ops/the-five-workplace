@@ -26,18 +26,24 @@
     "deps:verify": "node scripts/quality/run.ts deps",
     "rust": "node scripts/quality/run.ts rust",
     "guard": "node scripts/quality/run.ts guard",
+    "wp:openapi:lint": "spectral lint openapi/workplace.v1.yaml --ruleset .spectral.yaml",
+    "wp:openapi:gen": "node scripts/wp/openapi-generate.ts",
     "checks:self-test": "node scripts/quality/self-test.ts",
     "proof": "node scripts/quality/proof.ts"
   },
   "dependencies": {
     "next": "16.3.8",
+    "openapi-fetch": "0.17.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "zod": "4.4.3"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/js": "10.0.1",
+    "@hey-api/openapi-ts": "0.99.0",
     "@next/eslint-plugin-next": "16.3.8",
+    "@stoplight/spectral-cli": "6.17.1",
     "@types/node": "24.19.5",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.7",
@@ -51,6 +57,7 @@
     "jscpd": "5.4.3",
     "knip": "6.56.0",
     "lefthook": "2.3.3",
+    "openapi-typescript": "7.13.0",
     "prettier": "3.10.3",
     "smol-toml": "1.9.1",
     "typescript": "5.9.3",

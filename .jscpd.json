@@ -11,7 +11,8 @@
     "**/target/**",
     "docs/**",
     "prototype/**",
-    "tooling/quality-fixtures/**"
+    "tooling/quality-fixtures/**",
+    "lib/wp/api/generated/**"
   ],
   "reporters": ["json"],
   "output": ".quality/jscpd"
