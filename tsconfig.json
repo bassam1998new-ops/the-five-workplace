@@ -22,7 +22,9 @@
     "lib/**/*.tsx",
     "tests/**/*.ts",
     "tests/**/*.tsx",
-    "*.config.ts"
+    "*.config.ts",
+    ".storybook-wp/**/*.ts",
+    ".storybook-wp/**/*.tsx"
   ],
   "exclude": ["node_modules", "tooling/quality-fixtures", "coverage", ".quality"]
 }

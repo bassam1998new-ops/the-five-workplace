@@ -197,6 +197,7 @@ export default defineConfig(
   globalIgnores([
     "node_modules/",
     "coverage/",
+    "storybook-static/",
     ".quality/",
     ".next/",
     "out/",

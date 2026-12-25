@@ -15,6 +15,8 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `@hey-api/openapi-ts` | Generates the Zod validators of the API from the OpenAPI file |
 | npm | `@next/eslint-plugin-next` | The Next.js lint rules, at the same version as Next.js |
 | npm | `@stoplight/spectral-cli` | Lints the OpenAPI file with the standard and the Workplace rules |
+| npm | `@storybook/nextjs-vite` | Runs the Storybook stories with Next.js and Tailwind, built by Vite (issue #75) |
+| npm | `@storybook/react` | Renders a story with the preview decorators in the unit tests (Storybook portable stories) |
 | npm | `@tailwindcss/postcss` | Runs Tailwind CSS in the Next.js build |
 | npm | `@testing-library/dom` | The DOM queries the React testing library is built on, its required peer |
 | npm | `@testing-library/react` | Renders components and drives them in the unit tests (issue #75) |
@@ -41,11 +43,13 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `react` | The UI library Next.js renders with, at the version HR uses (SPEC.md section 1) |
 | npm | `react-dom` | React's renderer for the browser and the server, always the same version as React |
 | npm | `smol-toml` | Reads Cargo.toml and rust-toolchain.toml in the dependency and Rust checks |
+| npm | `storybook` | The workshop that shows every Workplace UI part in each theme and language (SPEC.md section 23) |
 | npm | `style-dictionary` | Builds the CSS, TypeScript, Swift and Kotlin theme files from the design tokens (SPEC.md section 23) |
 | npm | `tailwind-csstree` | Lets the CSS lint check read Tailwind's own at-rules |
 | npm | `tailwindcss` | The styling of web and desktop, themed from the design tokens (SPEC.md section 23) |
 | npm | `typescript` | The TypeScript compiler: type checks and the parser the comment check uses |
 | npm | `typescript-eslint` | Type-aware lint rules (strictTypeChecked and stylisticTypeChecked) |
+| npm | `vite` | The bundler Storybook builds the stories with, a required peer of `@storybook/nextjs-vite` |
 | npm | `vitest` | The unit and integration test runner (SPEC.md section 1) |
 | npm | `yaml` | Reads the OpenAPI file in the route and breaking-change checks |
 | npm | `zod` | Validates API bodies and messages, at the version HR uses (SPEC.md section 1) |
