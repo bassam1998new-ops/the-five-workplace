@@ -2,7 +2,7 @@
 import { composeStories } from "@storybook/react";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState, type ReactElement } from "react";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import preview from "../../../../.storybook-wp/preview";
 import { openRoomList, stubPopupLayout } from "./popup-dom";
 import { Button, Dialog, Select, ThemeRoot } from "../../../../components/wp/ui";
@@ -163,5 +163,86 @@ it("closes on a press on the veil", async () => {
 
   await waitFor(() => {
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+});
+
+it("fades a closed popup and veil without letting either take the pointer", async () => {
+  // jsdom runs no animation; naming one per state is what makes Radix wait for it to end.
+  const style = document.createElement("style");
+  style.textContent =
+    '[data-state="open"] { animation-name: wp-rise } [data-state="closed"] { animation-name: wp-leave }';
+  document.head.append(style);
+  vi.stubGlobal("CSS", { escape: (name: string) => name });
+  const opener = renderOpen();
+  const closing = [screen.getByRole("dialog"), document.querySelector(".bg-veil") ?? document.body];
+
+  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+
+  for (const part of closing) {
+    expect(part.isConnected).toBe(true);
+    expect(part.getAttribute("data-state")).toBe("closed");
+    expect(part.className).toContain("data-[state=closed]:pointer-events-none!");
+  }
+  expect(document.body.style.pointerEvents).not.toBe("none");
+  expect(document.activeElement).toBe(opener);
+  const elsewhere = document.body.appendChild(document.createElement("button"));
+  elsewhere.focus();
+
+  for (const part of closing) {
+    // jsdom has no AnimationEvent, so the name Radix reads is put on by hand.
+    fireEvent(part, Object.assign(new Event("animationend"), { animationName: "wp-leave" }));
+  }
+  await waitFor(() => {
+    expect(closing.map((part) => part.isConnected)).toEqual([false, false]);
+  });
+  // Radix moves the focus a tick after the popup leaves; it must not take it back from here.
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  expect(document.activeElement).toBe(elsewhere);
+  elsewhere.remove();
+  style.remove();
+  vi.unstubAllGlobals();
+});
+
+it("returns the focus when the screen takes an open dialog off the page", async () => {
+  const view = (shown: boolean): ReactElement => (
+    <>
+      <button type="button">Elsewhere</button>
+      {shown && (
+        <Dialog title="Room details" closeLabel="Close" defaultOpen>
+          Text
+        </Dialog>
+      )}
+    </>
+  );
+  const { rerender } = render(view(false));
+  const opener = screen.getByRole("button", { name: "Elsewhere" });
+  opener.focus();
+  rerender(view(true));
+  expect(document.activeElement).not.toBe(opener);
+  rerender(view(false));
+
+  await waitFor(() => {
+    expect(document.activeElement).toBe(opener);
+  });
+});
+
+it("draws a line round the box at night only", () => {
+  renderOpen();
+
+  expect(screen.getByRole("dialog").className).toContain("in-[.t-night]:inset-ring-line");
+});
+
+it("returns to its trigger in a browser that does not focus a pressed button", async () => {
+  render(
+    <Dialog title="Room details" closeLabel="Close" trigger={<Button>Open</Button>}>
+      Text
+    </Dialog>,
+  );
+  const opener = screen.getByRole("button", { name: "Open" });
+  fireEvent.click(opener);
+  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+
+  await waitFor(() => {
+    expect(document.activeElement).toBe(opener);
   });
 });

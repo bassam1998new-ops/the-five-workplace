@@ -75,6 +75,15 @@
   }
 }
 
+/* Radix keeps a closing popup in the page until this ends, so there is something to fade. */
+@utility wp-leave {
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-state="closed"] {
+      animation: wp-leave var(--wp-motion-duration-leave) var(--wp-motion-ease) forwards;
+    }
+  }
+}
+
 @utility wp-pulse {
   @media (prefers-reduced-motion: no-preference) {
     animation: wp-pulse var(--wp-motion-duration-pulse) ease-in-out infinite;
@@ -111,6 +120,13 @@
   from {
     opacity: 0;
     transform: translateY(var(--wp-motion-rise-distance));
+  }
+}
+
+@keyframes wp-leave {
+  to {
+    opacity: 0;
+    transform: translateX(var(--wp-leave-to, 0));
   }
 }
 
