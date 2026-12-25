@@ -4,7 +4,7 @@ A picture and an accessibility test of every Storybook story, in Day and Night, 
 
 ## How a story is framed
 
-The preview puts every story on a white panel with room around it, so focus rings and shadows are whole. A story that is a whole page of its own sets `parameters: { frame: "page" }`.
+The preview puts every story on a white panel with room around it, so focus rings and shadows are whole. A story that is a whole page of its own sets `parameters: { frame: "page" }`. A part that is a white surface itself sets `parameters: { frame: "paper" }` and stands on the paper, so its edge shows.
 
 ## Hover and pressed pictures
 

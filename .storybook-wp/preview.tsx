@@ -14,14 +14,19 @@ const PANEL: CSSProperties = {
 };
 
 // Parts stand on a white panel, as on the Language board, with room for focus rings and shadows.
+// A part that is a white surface itself stands on the paper instead, or its edge would not show.
 const onPanel: Decorator = (Story, { parameters }) =>
   parameters["frame"] === "page" ? (
     <Story />
   ) : (
     <div data-story-frame style={{ padding: "var(--wp-space-6)", width: "fit-content" }}>
-      <div style={PANEL}>
+      {parameters["frame"] === "paper" ? (
         <Story />
-      </div>
+      ) : (
+        <div style={PANEL}>
+          <Story />
+        </div>
+      )}
     </div>
   );
 
