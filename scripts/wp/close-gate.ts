@@ -2,7 +2,7 @@
 // Exit 0: the issue may stay as it is. 1: the proof fails, so the story is reopened (--dry-run only
 // says so). 2: the check could not finish, for example because GitHub did not answer.
 import { parseArgs } from "node:util";
-import { commentOnIssue, ensureLabel, type GitHubContext } from "../quality/lib/github.ts";
+import { commentOnIssue, type GitHubContext } from "../quality/lib/github.ts";
 import { say, shout } from "../quality/lib/output.ts";
 
 const STORY_LABELS = ["workplace-v2", "wp:type-story"];
@@ -245,7 +245,10 @@ async function reopen(context: GitHubContext, issue: number, report: string): Pr
   const path = `/issues/${String(issue)}`;
   await request(context, path, { method: "PATCH", body: JSON.stringify({ state: "open" }) });
   await commentOnIssue(context, issue, report);
-  await ensureLabel(context, REVIEW_LABEL, "Reopened: the proof of done needs another look");
+  // GitHub would silently create a label the repository lacks.
+  if ((await request(context, `/labels/${REVIEW_LABEL}`)) === null) {
+    throw new Error(`#${String(issue)} is reopened, but the label "${REVIEW_LABEL}" does not exist`);
+  }
   await request(context, `${path}/labels`, {
     method: "POST",
     body: JSON.stringify({ labels: [REVIEW_LABEL] }),

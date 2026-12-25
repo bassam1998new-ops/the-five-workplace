@@ -58,6 +58,7 @@ function makeWorld() {
     } as Record<string, object>,
     notOnMain: [LEFT_BEHIND] as string[],
     down: "",
+    reviewLabel: true,
   };
 }
 
@@ -73,7 +74,7 @@ function read(path: string): object | undefined {
   if (path.startsWith("/issues/7/comments")) return world.comments;
   if (path === "/issues/comments/900") return world.checks;
   if (path === "/issues/7") return world.issue;
-  return path === "/labels/needs-review" ? { name: "needs-review" } : undefined;
+  return path === "/labels/needs-review" && world.reviewLabel ? { name: "needs-review" } : undefined;
 }
 
 function github(url: string, init: { method?: string; body?: string } = {}): Promise<Response> {
@@ -158,6 +159,15 @@ describe("a story closed without proof", () => {
     world.comments = [{ body: PROOF, author_association: "NONE" }];
 
     expect(await outcome()).toEqual(reopened('starts with "### Proof of done"'));
+  });
+
+  it("fails the run, after reopening, when the review label is gone", async () => {
+    world.comments = [];
+    world.reviewLabel = false;
+
+    expect(await gate()).toBe(2);
+    expect(writes).toEqual(['PATCH /issues/7 {"state":"open"}', "POST /issues/7/comments"]);
+    expect(printed.join("\n")).toContain('the label "needs-review" does not exist');
   });
 
   it("is only reported in a dry run", async () => {
