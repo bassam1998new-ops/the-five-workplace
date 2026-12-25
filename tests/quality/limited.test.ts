@@ -3,6 +3,9 @@ import { mapLimited } from "../../scripts/quality/lib/limited.ts";
 
 const ITEMS = Array.from({ length: 20 }, (_, index) => index);
 const nextTurn = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
+async function turns(count: number): Promise<void> {
+  for (let turn = 0; turn < count; turn += 1) await nextTurn();
+}
 
 describe("mapLimited", () => {
   it("handles every item, in order, never more than the limit at once", async () => {
@@ -12,7 +15,7 @@ describe("mapLimited", () => {
       running += 1;
       most = Math.max(most, running);
       // Later items finish first, so the order of the results cannot come from the order of finishing.
-      for (let turn = 0; turn < 8 - (item % 8); turn += 1) await nextTurn();
+      await turns(8 - (item % 8));
       running -= 1;
       return item * 2;
     });
@@ -31,7 +34,7 @@ describe("mapLimited", () => {
     });
 
     await expect(run).rejects.toThrow("HTTP 500");
-    for (let turn = 0; turn < ITEMS.length; turn += 1) await nextTurn();
+    await turns(ITEMS.length);
     expect(started.length).toBeLessThan(8);
   });
 
