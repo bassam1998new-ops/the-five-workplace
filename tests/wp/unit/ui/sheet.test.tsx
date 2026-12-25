@@ -62,6 +62,10 @@ it.each([
   expect(screen.getByRole("dialog").contains(question)).toBe(true);
   expect(document.activeElement).toBe(screen.getByRole("button", { name: "Keep writing" }));
   expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
+  // The two answers share a row of their own, so one never wraps away alone, and neither looks switched off.
+  const keep = screen.getByRole("button", { name: "Keep writing" });
+  expect(keep.parentElement?.children).toHaveLength(2);
+  expect([...keep.classList]).toContain("bg-tint");
 
   fireEvent.click(screen.getByRole("button", { name: "Keep writing" }));
   expect(screen.queryByRole("group")).toBeNull();

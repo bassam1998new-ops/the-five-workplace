@@ -51,7 +51,7 @@ it.each(["ltr", "rtl"] as const)(
     expect([...list.classList].filter((name) => name.startsWith("w-"))).toStrictEqual([]);
     for (const row of screen.getAllByRole("option"))
       expect([...row.classList]).toEqual(
-        expect.arrayContaining(["focus-visible:-outline-offset-2", "wrap-anywhere"]),
+        expect.arrayContaining(["focus-visible:-outline-offset-2", "wrap-anywhere", "py-2", "min-h-row-h"]),
       );
   },
 );
