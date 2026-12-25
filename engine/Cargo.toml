@@ -1,14 +1,31 @@
-# The office engine and office server workspace (SPEC.md section 7a). OFF-1 adds the crates
-# under crates/; the automatic Rust checks start with the first crate. Every crate opts in to
+# The office engine and office server workspace (SPEC.md section 7a). Every crate opts in to
 # these lints with `[lints] workspace = true`, and the Rust check fails a crate that does not.
 [workspace]
 resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.97"
 publish = false
+
+# Exact pins only; a dependency is added by the story that needs it (docs/DEPENDENCIES.md).
+[workspace.dependencies]
+office-protocol = { path = "crates/office-protocol", version = "=0.1.0" }
+axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+thiserror = "=2.0.21"
+tokio = { version = "=1.54.2", features = ["macros", "net", "rt-multi-thread", "signal"] }
+tower = { version = "=0.5.3", features = ["util"] }
+tracing = "=0.1.45"
+tracing-subscriber = { version = "=0.3.24", default-features = false, features = ["env-filter", "fmt", "json"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

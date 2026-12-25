@@ -30,3 +30,12 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `typescript` | The TypeScript compiler: type checks and the parser the comment check uses |
 | npm | `typescript-eslint` | Type-aware lint rules (strictTypeChecked and stylisticTypeChecked) |
 | npm | `vitest` | The unit and integration test runner (SPEC.md section 1) |
+| crates | `axum` | The office server's HTTP and, later, WebSocket framework (SPEC.md section 7a) |
+| crates | `office-protocol` | Our own crate in engine/crates, linked by path: the wire contract server and client share |
+| crates | `serde` | Turns the office server's answers into JSON |
+| crates | `serde_json` | Reads the office server's JSON answers and log lines in its tests |
+| crates | `thiserror` | Writes the office server's typed errors without hand-written boilerplate |
+| crates | `tokio` | The async runtime the office server runs on, with its sockets and signals (SPEC.md section 7a) |
+| crates | `tower` | Calls the office server's routes in-process in its tests, without a socket |
+| crates | `tracing` | Structured log events from the office server (SPEC.md, observability) |
+| crates | `tracing-subscriber` | Writes those events as JSON lines and filters them by RUST_LOG |
