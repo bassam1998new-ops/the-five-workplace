@@ -39,6 +39,17 @@ describe("Avatar", () => {
 });
 
 describe("presence", () => {
+  // The contrast of each dot is measured against this ring (tests/wp/unit/design/contrast.test.ts).
+  it.each([
+    ["alone", <PresenceDot key="dot" state="focusing" label="Focusing" />],
+    ["on a face", <Avatar key="face" decorative presence={{ state: "focusing", label: "Focusing" }} />],
+  ])("rings the dot in the surface colour %s", (_, part) => {
+    render(part);
+    const classes = screen.getByRole("img", { name: "Focusing" }).classList;
+
+    expect([...classes]).toEqual(expect.arrayContaining(["ring-2", "ring-surface"]));
+  });
+
   it("names a dot that stands alone", () => {
     render(<PresenceDot state="in-call" label="In a call" />);
 
