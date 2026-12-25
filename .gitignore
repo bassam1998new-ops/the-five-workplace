@@ -52,3 +52,7 @@ desktop.ini
 
 # Check reports written by scripts/quality (pnpm check)
 .quality/
+
+# Kotlin (generated code is never committed): only the generator config is ours
+clients/kotlin/workplace-api/*
+!clients/kotlin/workplace-api/openapi-generator-config.yaml
