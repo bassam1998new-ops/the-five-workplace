@@ -163,7 +163,7 @@ jobs:
       - name: Our rules pass their samples
         run: >-
           docker run --rm --network none --volume "$PWD:/src:ro" --workdir /src "$SEMGREP"
-          semgrep scan --test --metrics=off --config .semgrep/wp.yml tooling/quality-fixtures/semgrep
+          semgrep scan --test --metrics=off --config .semgrep/ tooling/quality-fixtures/semgrep/
       - name: A hit on each of our rules turns the scan red
         run: |
           proof="$(mktemp --directory)"
