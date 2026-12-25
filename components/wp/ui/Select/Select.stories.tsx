@@ -38,3 +38,18 @@ export const Open: Story = {
   },
 };
 export const OpenInvalid: Story = { ...Open, args: { "aria-invalid": true } };
+// Longer than the screen is wide, so the list has to stop there and wrap.
+export const OpenLongOption: Story = {
+  ...Open,
+  args: {
+    defaultValue: "meeting",
+    options: [
+      { value: "meeting", label: "Meeting room" },
+      {
+        value: "long",
+        label:
+          "The quiet corner on the second floor, past the kitchen and the print room, next to the big window over the garden",
+      },
+    ],
+  },
+};
