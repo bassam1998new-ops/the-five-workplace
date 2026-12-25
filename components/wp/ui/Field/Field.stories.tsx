@@ -39,3 +39,20 @@ export const PickOne: Story = {
   },
 };
 export const InvalidPickOne: Story = { args: { ...PickOne.args, error: "Choose a room." } };
+
+// Arabic sample text, not reviewed by the owner; only the pictures need it.
+export const ArabicText: Story = {
+  tags: ["arabic-only"],
+  globals: { locale: "ar" },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <Field label="اسم المشروع">{(control) => <Input {...control} placeholder="مثال: موقع الشركة" />}</Field>
+      <Field label="اسم المشروع" error="اكتب اسم المشروع">
+        {(control) => <Input {...control} />}
+      </Field>
+      <Field label="اسم المشروع" error="تعذّر الحفظ. حاول مرة أخرى.">
+        {(control) => <Input {...control} defaultValue="موقع الشركة" />}
+      </Field>
+    </div>
+  ),
+};

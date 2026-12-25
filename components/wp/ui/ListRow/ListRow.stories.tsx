@@ -21,3 +21,10 @@ export const TitleOnly: Story = {
 export const Disabled: Story = STATES.disabled;
 export const Focused: Story = STATES.focused;
 export const SelectedFocused: Story = { ...STATES.focused, args: { selected: true } };
+
+// Arabic sample text, not reviewed by the owner; only the pictures need it.
+export const ArabicText: Story = {
+  tags: ["arabic-only"],
+  globals: { locale: "ar" },
+  args: { title: "مراجعة التصميم", detail: "غدًا، 2:00 م" },
+};

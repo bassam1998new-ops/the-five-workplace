@@ -29,3 +29,24 @@ export const LongContent: Story = {
 };
 export const UnsavedText: Story = { args: { ...UNSAVED_NOTE } };
 export const AsksBeforeClosing: Story = { ...UnsavedText, play: askByEscape };
+
+// Arabic sample text, not reviewed by the owner; only the pictures need it.
+// The long title and the file name show wrapping and two writing directions in one line.
+export const ArabicText: Story = {
+  tags: ["arabic-only"],
+  globals: { locale: "ar" },
+  args: {
+    defaultOpen: true,
+    title: "مراجعة تصميم الصفحة الرئيسية قبل الاجتماع الأسبوعي مع الفريق",
+    closeLabel: "إلغاء",
+    trigger: <Button>حفظ</Button>,
+    footer: <Button>حفظ</Button>,
+    children: (
+      <>
+        <p>مراجعة تصميم الصفحة الرئيسية قبل الاجتماع الأسبوعي مع الفريق</p>
+        <p>ملف Homepage v2.pdf جاهز</p>
+        <p>غدًا، 2:00 م</p>
+      </>
+    ),
+  },
+};

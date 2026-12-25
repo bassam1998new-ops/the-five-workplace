@@ -7,3 +7,16 @@ export default meta;
 
 export const Soft: StoryObj<typeof meta> = {};
 export const Ink: StoryObj<typeof meta> = { args: { tone: "ink" } };
+
+// Arabic sample text, not reviewed by the owner; only the pictures need it.
+export const ArabicText: StoryObj<typeof meta> = {
+  tags: ["arabic-only"],
+  globals: { locale: "ar" },
+  render: () => (
+    <div className="flex gap-2">
+      <Chip>قيد التنفيذ</Chip>
+      <Chip tone="ink">متأخرة</Chip>
+      <Chip>مكتملة</Chip>
+    </div>
+  ),
+};
