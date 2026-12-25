@@ -9,6 +9,9 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `@eslint-community/eslint-plugin-eslint-comments` | Forces a reason on every eslint-disable comment and fails unused disables |
 | npm | `@eslint/css` | Lints the Workplace CSS files, so a physical left or right fails the lint check |
 | npm | `@eslint/js` | ESLint's own recommended JavaScript rules, the base of the lint config |
+| npm | `@fontsource/ibm-plex-sans-arabic` | The source of the self-hosted Arabic font files and their licence |
+| npm | `@fontsource/inter-tight` | The source of the self-hosted heading font files and their licence |
+| npm | `@fontsource/poppins` | The source of the self-hosted interface font files and their licence |
 | npm | `@hey-api/openapi-ts` | Generates the Zod validators of the API from the OpenAPI file |
 | npm | `@next/eslint-plugin-next` | The Next.js lint rules, at the same version as Next.js |
 | npm | `@stoplight/spectral-cli` | Lints the OpenAPI file with the standard and the Workplace rules |

@@ -13,4 +13,5 @@ it("compiles the Workplace stylesheet with both themes", async () => {
 
   expect(css).toContain(".wp.t-night");
   expect(css).toContain("--wp-color-page");
+  expect(css).toContain('url("/wp/fonts/poppins-latin-400-normal.woff2")');
 }, 30_000);

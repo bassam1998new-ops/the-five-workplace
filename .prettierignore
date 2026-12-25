@@ -6,6 +6,7 @@ tooling/quality-fixtures/
 # Generated or owned by tools.
 lib/wp/api/generated/
 lib/wp/design/generated/
+lib/wp/design/fonts/
 pnpm-lock.yaml
 .quality/
 coverage/

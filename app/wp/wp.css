@@ -1,6 +1,7 @@
 /* Sources are named, so classes in the prototype and the plans never reach the app's stylesheet. */
 @import "tailwindcss" source("..");
 @import "../../lib/wp/design/generated/wp-theme.css";
+@import "../../lib/wp/design/fonts/wp-fonts.css";
 @source "../../components/wp";
 
 @layer base {
