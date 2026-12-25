@@ -166,5 +166,8 @@ public enum WpTheme {
         public static let ease = [0.22, 1, 0.36, 1]
         public static let riseDistance = CGFloat(10)
         public static let pressScale = 0.96
+        public static let morphDistance = CGFloat(8)
+        public static let morphScale = 0.97
+        public static let morphBlur = CGFloat(3)
     }
 }

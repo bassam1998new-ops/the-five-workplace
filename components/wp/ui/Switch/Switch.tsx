@@ -10,7 +10,7 @@ export function Switch({ className, ...props }: ComponentProps<typeof Primitive.
     <Primitive.Root
       {...props}
       className={cx(
-        "inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-pill bg-surface2 p-0.75 outline-head",
+        "wp-tap inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-pill bg-surface2 p-0.75 outline-head",
         "focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-40",
         "data-[state=checked]:bg-cta-bg",
         className,

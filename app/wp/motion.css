@@ -17,6 +17,19 @@
   }
 }
 
+/* The press alone, for a control that does not lift on hover. */
+@utility wp-tap {
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: scale;
+    transition-duration: 200ms;
+    transition-timing-function: var(--wp-motion-ease);
+
+    &:active:not(:disabled, [aria-disabled="true"]) {
+      scale: var(--wp-motion-press-scale);
+    }
+  }
+}
+
 /* The board's slow light sweep, the one gradient it allows. */
 @utility wp-shine {
   position: relative;
@@ -49,6 +62,19 @@
   }
 }
 
+/* A room card growing into place out of a blur. */
+@utility wp-morph {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wp-morph var(--wp-motion-duration-morph) var(--wp-motion-ease);
+  }
+}
+
+@utility wp-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wp-rise var(--wp-motion-duration-rise) var(--wp-motion-ease);
+  }
+}
+
 @utility wp-pulse {
   @media (prefers-reduced-motion: no-preference) {
     animation: wp-pulse var(--wp-motion-duration-pulse) ease-in-out infinite;
@@ -70,6 +96,21 @@
   from {
     opacity: 0;
     transform: scale(0.4);
+  }
+}
+
+@keyframes wp-morph {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--wp-motion-morph-distance))) scale(var(--wp-motion-morph-scale));
+    filter: blur(var(--wp-motion-morph-blur));
+  }
+}
+
+@keyframes wp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--wp-motion-rise-distance));
   }
 }
 

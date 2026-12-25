@@ -200,6 +200,9 @@
   --wp-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --wp-motion-rise-distance: 10px;
   --wp-motion-press-scale: 0.96;
+  --wp-motion-morph-distance: 8px;
+  --wp-motion-morph-scale: 0.97;
+  --wp-motion-morph-blur: 3px;
 }
 
 .wp.t-night {

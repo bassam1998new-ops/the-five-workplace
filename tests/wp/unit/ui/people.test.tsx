@@ -95,8 +95,8 @@ describe("FaceStack", () => {
     render(<FaceStack label="In the room" faces={faces} />);
     const classes = [...(screen.getAllByRole("listitem")[1]?.classList ?? [])];
 
-    expect(classes).toContain("group-hover:not-first:ms-1");
-    expect(classes).toContain("group-focus-visible:not-first:ms-1");
+    expect(classes).toContain("group-hover:not-first:ms-0.5");
+    expect(classes).toContain("group-focus-visible:not-first:ms-0.5");
     expect(classes.filter((name) => /transition|duration|ease/u.test(name))).toSatisfy(
       (moving: string[]) => moving.length > 0 && moving.every((name) => name.startsWith("motion-safe:")),
     );

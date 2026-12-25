@@ -3,7 +3,7 @@ import { cx } from "../cx";
 import { Action, type ActionProps } from "./action";
 
 const SIZES = {
-  sm: "h-8 px-4 text-label font-semibold",
+  sm: "h-8.5 px-4 text-label font-semibold",
   md: "h-pill-h px-6 text-body font-semibold",
 };
 

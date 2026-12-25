@@ -221,6 +221,9 @@ export const wpTokens = {
       1
     ],
     "rise-distance": "10px",
-    "press-scale": 0.96
+    "press-scale": 0.96,
+    "morph-distance": "8px",
+    "morph-scale": 0.97,
+    "morph-blur": "3px"
   }
 } as const;

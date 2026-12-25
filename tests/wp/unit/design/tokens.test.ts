@@ -119,6 +119,9 @@ const EXPECTED: Tree = {
   "motion.ease": [0.22, 1, 0.36, 1],
   "motion.rise-distance": "10px",
   "motion.press-scale": 0.96,
+  "motion.morph-distance": "8px",
+  "motion.morph-scale": 0.97,
+  "motion.morph-blur": "3px",
 };
 
 it("holds every value of the issue and nothing else", () => {

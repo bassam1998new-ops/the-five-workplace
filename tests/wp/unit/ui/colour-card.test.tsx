@@ -57,9 +57,9 @@ function pinned(element: Element | null, token: string): string {
 
 const grounds = [
   ["a paper bar", <PaperBar key="bar" />] as const,
-  ...(Object.keys(room) as (keyof typeof room)[]).map(
-    (name) => [`the ${name} card`, <ColourCard key={name} room={name} title="Room" />] as const,
-  ),
+  ...(Object.keys(room) as (keyof typeof room)[])
+    .filter((name) => name !== "front-desk")
+    .map((name) => [`the ${name} card`, <ColourCard key={name} room={name} title="Room" />] as const),
 ];
 
 it.each(grounds)("keeps the parts on %s readable in both themes", (_, part) => {
@@ -73,6 +73,28 @@ it.each(grounds)("keeps the parts on %s readable in both themes", (_, part) => {
   // Away is left out, as everywhere: it never shows as a bare dot.
   for (const dot of [presence.available, presence["in-call"], presence.focusing])
     expect(contrast(dot, pinned(element, "surface"))).toBeGreaterThanOrEqual(3);
+});
+
+it("lets the front desk follow the theme at night, with a shadow by day", () => {
+  const { container } = render(<ColourCard room="front-desk" title="Front desk" />);
+  const classes = [...(container.firstElementChild?.classList ?? [])];
+
+  expect(classes).toEqual(
+    expect.arrayContaining(["bg-room-front-desk", "shadow-soft", "[.t-night_&]:bg-surface2"]),
+  );
+  expect(
+    classes.filter((name) => name.startsWith("[--wp-color-") || name.startsWith("border")),
+  ).toStrictEqual([]);
+  const { night } = wpTokens.color;
+  expect([night.page, night.surface]).not.toContain(night.surface2);
+  for (const text of [night.head, night.text, night.quiet])
+    expect(contrast(text, night.surface2)).toBeGreaterThanOrEqual(4.5);
+});
+
+it("grows in out of a blur", () => {
+  const { container } = render(<ColourCard room="garden" title="Garden" />);
+
+  expect(container.firstElementChild?.classList.contains("wp-morph")).toBe(true);
 });
 
 const all = [

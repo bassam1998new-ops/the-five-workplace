@@ -168,5 +168,8 @@ object WpTheme {
         val ease = listOf(0.22f, 1f, 0.36f, 1f)
         val riseDistance = 10.dp
         val pressScale = 0.96f
+        val morphDistance = 8.dp
+        val morphScale = 0.97f
+        val morphBlur = 3.dp
     }
 }
