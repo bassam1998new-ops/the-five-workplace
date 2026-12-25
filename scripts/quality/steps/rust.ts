@@ -13,11 +13,16 @@ export interface Crate {
   readonly manifest: string;
 }
 
-/** Crates under engine/crates that have Rust source. The Rust checks start with the first one (OFF-1). */
+/** The engine workspace's members that have Rust source, wherever engine/Cargo.toml lists them. */
 export async function rustCrates(root: string): Promise<Crate[]> {
   const workspace = join(root, RUST_WORKSPACE_DIR);
-  if (!existsSync(join(workspace, "Cargo.toml"))) return [];
-  const manifests = globSync("crates/*/Cargo.toml", { cwd: workspace }).sort();
+  const workspaceManifest = join(workspace, "Cargo.toml");
+  if (!existsSync(workspaceManifest)) return [];
+  const settings = parseToml(await readFile(workspaceManifest, "utf8")) as {
+    workspace?: { members?: string[] };
+  };
+  const patterns = (settings.workspace?.members ?? []).map((member) => `${member}/Cargo.toml`);
+  const manifests = globSync(patterns, { cwd: workspace }).sort();
   const crates: Crate[] = [];
   for (const manifest of manifests) {
     if (globSync(join(manifest, "..", "**", "*.rs"), { cwd: workspace }).length === 0) continue;
@@ -131,7 +136,7 @@ export const rust: Step = async (context): Promise<Outcome> => {
     return {
       status: "waiting",
       checkedFiles: [],
-      detail: "no crate under engine/crates yet; the Rust checks start with the first crate (OFF-1)",
+      detail: "no crate in the engine workspace yet; the Rust checks start with the first crate (OFF-1)",
       problems: [],
     };
   }

@@ -26,7 +26,7 @@ export interface GuardInput {
   readonly results: readonly StepResult[];
   readonly armed: readonly string[];
   readonly appCode: AppCode;
-  /** Crates under engine/crates that have Rust source. */
+  /** Members of the engine workspace that have Rust source. */
   readonly crates: readonly string[];
 }
 
@@ -57,7 +57,7 @@ function rustProblems(result: StepResult, input: GuardInput): string[] {
       : ["rust: no crate exists, so the Rust check must report waiting"];
   }
   if (result.status === "waiting")
-    return ["rust: crates exist under engine/crates but the Rust check did not run"];
+    return ["rust: crates exist in the engine workspace but the Rust check did not run"];
   const perCrate = result.tests?.perPackage ?? {};
   return input.crates
     .filter((crate) => (perCrate[crate] ?? 0) === 0)
