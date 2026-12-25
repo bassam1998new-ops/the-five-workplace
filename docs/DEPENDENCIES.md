@@ -64,6 +64,8 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `yaml` | Reads the OpenAPI file in the route and breaking-change checks |
 | npm | `zod` | Validates API bodies and messages, at the version HR uses (SPEC.md section 1) |
 | crates | `axum` | The office server's HTTP and, later, WebSocket framework (SPEC.md section 7a) |
+| crates | `bevy` | The office engine: the renderer and its ECS (SPEC.md section 7a, ADR-11; engine/BEVY_VERSION.md) |
+| crates | `office-client` | Our own crate in engine/crates, linked by path: the Bevy app the browser bundle ships |
 | crates | `office-protocol` | Our own crate in engine/crates, linked by path: the wire contract server and client share |
 | crates | `serde` | Turns the office server's answers into JSON |
 | crates | `serde_json` | Reads the office server's JSON answers and log lines in its tests |
@@ -88,3 +90,4 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | Git repository | `semgrep/semgrep-rules` at `bcee624` | Public security rules under the [Semgrep Rules License v1.0](https://semgrep.dev/legal/rules-license): "You may use the rules only for your own internal business purposes." It does not allow passing them on, so CI fetches them on each run and they are never copied into this repo (ci.yml) |
 | GitHub release | `google/osv-scanner` 2.8.0 | Checks every lockfile against the OSV database; downloaded only by CI and checked by SHA-256 (ci.yml) |
 | GitHub release | `aquasecurity/trivy` 0.77.0 | Scans for vulnerable packages, unsafe configuration and secrets; downloaded only by CI and checked by SHA-256 (ci.yml) |
+| crates | `wasm-bindgen` | Joins the WebAssembly bundle to the page; CI installs its CLI at the same version |
