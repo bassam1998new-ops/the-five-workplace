@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { stripVTControlCharacters } from "node:util";
 import { runCommand } from "../lib/exec.ts";
 import { toRepoPath } from "../lib/files.ts";
 import { REPORT_DIR } from "../lib/paths.ts";
@@ -13,7 +14,8 @@ async function readJson(path: string): Promise<unknown> {
 }
 
 function failedLines(output: string): string[] {
-  const lines = output
+  // On GitHub Vitest colours its output, and a colour code in front of FAIL would hide the line.
+  const lines = stripVTControlCharacters(output)
     .split(/\r?\n/u)
     .filter((line) => /^\s*(?:FAIL|×|ERROR)\b|Coverage threshold|ERROR: Coverage/u.test(line))
     .map((line) => line.trim());
