@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { ThemeRoot, toast, Toaster, type ToastMessage } from "../../../../components/wp/ui";
+import { Dialog, ThemeRoot, toast, Toaster, type ToastMessage } from "../../../../components/wp/ui";
 
+// jsdom runs no animation, which is what a reader who asks for less movement gets: the bar stands
+// still and full, so the leaving and the waiting below are all the timer's own.
 beforeEach(() => {
   vi.useFakeTimers();
 });
@@ -37,7 +39,7 @@ function show(message: ToastMessage): HTMLElement {
 const listed = (text: string): boolean => screen.queryByRole("list")?.textContent.includes(text) ?? false;
 
 it.each([
-  ["five seconds unless told otherwise", undefined, 5000],
+  ["five seconds unless told otherwise, with no bar movement to go by", undefined, 5000],
   ["as long as it was given", 900, 900],
 ])("stays %s", (_, ms, lasts) => {
   show({ text: "Link copied", ...(ms && { ms }) });
@@ -88,4 +90,23 @@ it("times the bar by the toast's own length", () => {
   const list = show({ text: "Link copied", ms: 900 });
 
   expect(list.querySelector<HTMLElement>(".wp-drain")?.style.getPropertyValue("--wp-drain")).toBe("900ms");
+});
+
+it("is still shown to a screen reader while a dialog is open", () => {
+  render(
+    <ThemeRoot theme="day" dir="ltr">
+      <Dialog title="Move" closeLabel="Close" defaultOpen>
+        Text
+      </Dialog>
+      <Toaster label="Notifications" undoLabel="Undo" />
+    </ThemeRoot>,
+  );
+  act(() => {
+    toast({ text: "Room removed", undo: () => undefined });
+  });
+  wait(100);
+
+  // Both queries leave out whatever is hidden from screen readers.
+  expect(screen.getByRole("status").textContent).toContain("Room removed");
+  expect(screen.getByRole("button", { name: "Undo" })).toBeTruthy();
 });
