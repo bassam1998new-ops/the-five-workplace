@@ -221,7 +221,10 @@ export const wpTokens = {
       "morph": "450ms",
       "fade": "350ms",
       "pulse": "2s",
-      "leave": "150ms"
+      "leave": "150ms",
+      "tip-delay": "300ms",
+      "tip-fade": "180ms",
+      "tip-move": "250ms"
     },
     "ease": [
       0.22,

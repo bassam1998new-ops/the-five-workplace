@@ -176,6 +176,9 @@ object WpTheme {
         val durationFade = 350
         val durationPulse = 2000
         val durationLeave = 150
+        val durationTipDelay = 300
+        val durationTipFade = 180
+        val durationTipMove = 250
         val ease = listOf(0.22f, 1f, 0.36f, 1f)
         val riseDistance = 10.dp
         val pressScale = 0.96f

@@ -124,6 +124,7 @@ const EXPECTED: Tree = {
   ),
   ...group("motion.duration", { rise: "350ms", slide: "320ms", walk: "900ms", morph: "450ms" }),
   ...group("motion.duration", { fade: "350ms", pulse: "2s", leave: "150ms" }),
+  ...group("motion.duration", { "tip-delay": "300ms", "tip-fade": "180ms", "tip-move": "250ms" }),
   "motion.ease": [0.22, 1, 0.36, 1],
   "motion.rise-distance": "10px",
   "motion.press-scale": 0.96,

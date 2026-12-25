@@ -210,6 +210,9 @@
   --wp-motion-duration-fade: 350ms;
   --wp-motion-duration-pulse: 2s;
   --wp-motion-duration-leave: 150ms;
+  --wp-motion-duration-tip-delay: 300ms;
+  --wp-motion-duration-tip-fade: 180ms;
+  --wp-motion-duration-tip-move: 250ms;
   --wp-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --wp-motion-rise-distance: 10px;
   --wp-motion-press-scale: 0.96;
