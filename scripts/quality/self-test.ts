@@ -1,4 +1,4 @@
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { globSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
@@ -48,6 +48,16 @@ async function rustWorkspace(sampleDir: string, scratch: string, needsLock: bool
   return root;
 }
 
+/** A throwaway project holding the sample under the real Vitest settings, so the real bars judge it. */
+async function vitestProject(sampleDir: string, scratch: string): Promise<string> {
+  const root = await mkdtemp(join(scratch, "vitest-"));
+  await cp(sampleDir, root, { recursive: true });
+  await cp(join(TOOLING_ROOT, "vitest.config.ts"), join(root, "vitest.config.ts"));
+  await writeFile(join(root, "package.json"), JSON.stringify({ type: "module" }));
+  await symlink(join(TOOLING_ROOT, "node_modules"), join(root, "node_modules"), "dir");
+  return root;
+}
+
 /** The repo's jscpd settings, minus the one line that skips the samples. */
 async function jscpdConfigWithSamples(scratch: string): Promise<string> {
   const config = JSON.parse(await readFile(join(TOOLING_ROOT, ".jscpd.json"), "utf8")) as {
@@ -71,6 +81,8 @@ async function contextFor(testCase: SelfTestCase, scratch: string): Promise<Step
         files: globSync(`${sample}/**/*.ts`, { cwd: TOOLING_ROOT }).sort(),
         configOverride: await jscpdConfigWithSamples(scratch),
       };
+    case "test":
+      return { ...base, root: await vitestProject(join(TOOLING_ROOT, sample), scratch), files: null };
     case "rust": {
       const tools = testCase.rustTools ?? [];
       const needsLock = tools.includes("clippy") || tools.includes("test");

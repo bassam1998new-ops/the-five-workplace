@@ -6,9 +6,9 @@ import type { RustTool } from "./steps/context.ts";
  * Each good sample must pass its check.
  */
 export interface SelfTestCase {
-  /** Path under tooling/quality-fixtures/: a file, or a folder for knip, dupes and Rust. */
+  /** Path under tooling/quality-fixtures/: a file, or a folder for knip, dupes, test and Rust. */
   readonly sample: string;
-  readonly check: "lint" | "knip" | "dupes" | "stubs" | "comments" | "deps" | "rust";
+  readonly check: "lint" | "knip" | "dupes" | "stubs" | "comments" | "deps" | "test" | "rust";
   readonly expect: "fail" | "pass";
   /** Text one problem line must contain when the sample fails. */
   readonly mention?: string;
@@ -55,6 +55,17 @@ export const CASES: readonly SelfTestCase[] = [
   bad("business-number.ts", "lint", "A business number is typed in code"),
   bad("plan-name.ts", "lint", "A plan name is typed in code"),
   bad("boundaries/lib/wp/chat/domain/message.ts", "lint", "Layer rule (SPEC.md section 1b): wp-domain"),
+  bad(
+    "boundaries/components/wp/chat/imports-infra.ts",
+    "lint",
+    "wp-presentation may not import ../../../lib/wp/chat/infra/message-repo.ts",
+  ),
+  bad(
+    "boundaries/components/wp/chat/imports-supabase.ts",
+    "lint",
+    "wp-presentation may not import @supabase/supabase-js",
+  ),
+  bad("core-import.ts", "lint", "[no-restricted-imports]"),
   bad("conditional-hook.tsx", "lint", "[react-hooks/rules-of-hooks]"),
   bad("plain-img.tsx", "lint", "[@next/next/no-img-element]"),
   bad("physical-direction.tsx", "lint", "[wp/logical-css]"),
@@ -72,6 +83,10 @@ export const CASES: readonly SelfTestCase[] = [
   bad("change-history.ts", "comments", "[change-history]"),
   bad("banner.ts", "comments", "[banner]"),
   bad("reader-talk.ts", "comments", "[reader-talk]"),
+  bad("test-failing", "test", "adds two numbers"),
+  bad("coverage-domain", "test", 'does not meet "lib/wp/*/domain/**" threshold'),
+  bad("coverage-application", "test", 'does not meet "lib/wp/*/application/**" threshold'),
+  bad("coverage-overall", "test", "does not meet global threshold"),
   bad("rust-unwrap", "rust", "clippy::unwrap_used", ["clippy"]),
   bad("rust-todo", "rust", "clippy::todo", ["clippy"]),
   bad("rust-unused-dep", "rust", "itoa", ["machete"]),
@@ -84,5 +99,6 @@ export const CASES: readonly SelfTestCase[] = [
   good("allowed_comments.rs", "comments"),
   good("requires-core-contract.sql", "comments"),
   good("requires-core-contract.sql", "stubs"),
+  good("coverage", "test"),
   good("rust-crate", "rust", ["fmt", "clippy", "test"]),
 ];
