@@ -110,3 +110,31 @@ jobs:
       - name: Compile it
         working-directory: clients/kotlin/workplace-api
         run: gradle build --no-daemon
+
+  wp-client-swift:
+    name: wp-client-swift
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      # The generator needs Swift 6.2; the image's default Xcode is older.
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app
+    defaults:
+      run:
+        working-directory: clients/swift/WorkplaceAPI
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Give the package the one OpenAPI file
+        run: cp ../../../openapi/workplace.v1.yaml Sources/WorkplaceAPI/openapi.yaml
+      - name: The committed Package.resolved is what these versions resolve to
+        run: |
+          swift package resolve
+          git add --intent-to-add Package.resolved
+          git diff --exit-code Package.resolved
+      - name: Keep the resolved file to commit, when it differs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: swift-package-resolved
+          path: clients/swift/WorkplaceAPI/Package.resolved
+      - name: Generate the Swift client and compile it
+        run: swift build --only-use-versions-from-resolved-file

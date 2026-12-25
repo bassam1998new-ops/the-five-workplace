@@ -71,3 +71,6 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | Maven | `org.jetbrains.kotlinx:kotlinx-serialization-json` 1.11.0 | Reads and writes JSON in the generated Kotlin client (version set by the generator) |
 | Maven | `io.kotlintest:kotlintest-runner-junit5` 3.4.2 | A test library the generated Gradle file names; there are no tests (version set by the generator) |
 | Maven | `com.diffplug.spotless` 7.2.1 | A build plugin the generated Gradle file applies; it is not run |
+| SwiftPM | `apple/swift-openapi-generator` 1.14.4 | Generates the Swift client from the OpenAPI file while it builds (clients/swift) |
+| SwiftPM | `apple/swift-openapi-runtime` 1.13.4 | The code the generated Swift client runs on |
+| SwiftPM | `apple/swift-openapi-urlsession` 1.4.0 | Sends the generated Swift client's requests with URLSession |
