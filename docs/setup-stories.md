@@ -123,21 +123,21 @@ All four follow the working rules in the root [AGENTS.md](../AGENTS.md) (owner, 
 - The first migration `supabase/migrations/<timestamp>_wp_schema_migrations.sql`, header `-- requires-core-contract: 1`, that creates schema `workplace` if missing and the history table:
   `workplace.schema_migrations (version text primary key, name text not null, checksum text not null, applied_at timestamptz not null default now(), applied_by text not null, core_contract int not null)`.
 - Header check: every file must start with `-- requires-core-contract: <N>`; a file without it fails.
-- Order check: before applying anything, read `select core.contract_version()`. If any pending file needs a higher number, stop with the message `Workplace migration <file> needs core contract <N>; database has <M>. Land the core change first (the-five-hr repo).` and apply nothing.
+- Order check: before applying anything, the runner asks for the database's core contract number through a function passed to it; the command always reads `select core.contract_version()` and, where that does not exist, stops and applies nothing. If any pending file needs a higher number, stop with the message `Workplace migration <file> needs core contract <N>; database has <M>. Land the core change first (the-five-hr repo).` and apply nothing.
 - Checksum check: a file already applied whose checksum changed fails the run (files are never edited after they are pushed).
-- Schema guard: the runner refuses a file that contains `create`, `alter`, `drop`, `insert`, `update`, `delete`, `grant` or `revoke` on an object in `core`, `public`, `auth`, `storage` or any HR schema (a simple SQL scan, plus the database role from contract item H3 as the real guard).
-- CI job `db-migrate-check` (added to `wp-gate`): on a disposable Postgres, run the runner from empty; on every pull request and on `main`, also run the order check (read only) against the shared staging database with `WP_STAGING_MIGRATOR_DB_URL`. Agents run `pnpm wp:migrate --check-only` locally before they push a migration.
+- Schema guard: an allowlist. A file may change objects in `workplace`, `workplace_api` and `wp_dbos` only, written with their schema; anything else, and SQL the scan cannot judge, is refused. It reads text, so the database role from contract item H3 is the real guard.
+- CI job `db-migrate-check` (added to `wp-gate`): on a disposable Postgres, run the runner from empty. On every push to `main`, once H2 and H3 are delivered, also run the order check (read only) against the shared staging database with `WP_STAGING_MIGRATOR_DB_URL`.
 - Deploy: `deploy.yml` (WP-125) runs the runner against the shared staging database (the beta's database) before calling the Coolify webhook. A production database comes later, when there are users.
 
 **Scope out:** Workplace tables beyond the history table (WP-1 and later stories); `core.contract_version()` and the role `workplace_migrator` (HR team, contract items H2 and H3).
 
 **Where the code goes:** `scripts/wp/migrate/`, `supabase/migrations/`, `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`, `docs/runbooks/migrations.md`.
 
-**Depends on:** WP-124, WP-125. Contract items H2 and H3 (HR team) for the order check and the role on the shared staging database (and on production later); until they are delivered, the runner and its tests run against the disposable database with a test-only `core.contract_version()` function created only in that database (never in a shared database and never shipped), and the story stays open (`wp:gate-core-ready`).
+**Depends on:** WP-124, WP-125. Contract items H2 and H3 (HR team) for the order check and the role on the shared staging database (and on production later); until they are delivered, the runner and its tests run against the disposable database, the tests pass the contract number in, no stub of `core.contract_version()` is made anywhere, and the story stays open (`wp:gate-core-ready`). What waits for what: [runbooks/migrations.md](runbooks/migrations.md).
 
 **Data:** `workplace.schema_migrations` as above. RLS on, no policies (only the migrator role reads it).
 
-**API or functions:** CLI `pnpm wp:migrate [--check-only] [--database-url-env <NAME>]`.
+**API or functions:** CLI `pnpm wp:migrate [--check-only] [--database-url-env <NAME>]`; without the option it reads `WP_MIGRATOR_DB_URL`.
 
 **Events:** none.
 
