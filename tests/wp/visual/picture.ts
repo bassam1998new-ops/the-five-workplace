@@ -15,7 +15,8 @@ interface Box {
 export async function storyBox(page: Page): Promise<Box> {
   return page.evaluate((margin) => {
     const own = ":not([class*='sb-'], [id^='storybook-'], script, style)";
-    const drawn = `#storybook-root > .wp *, body > ${own}, body > ${own} *`;
+    // The frame is the empty room around a part, which the margin below already gives.
+    const drawn = `#storybook-root > .wp :not([data-story-frame]), body > ${own}, body > ${own} *`;
     const boxes = [...document.querySelectorAll(drawn)]
       .map((element) => element.getBoundingClientRect())
       .filter((box) => box.width > 0 && box.height > 0 && box.right > 0 && box.bottom > 0);

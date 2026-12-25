@@ -84,7 +84,12 @@ function TokenSheet(): ReactElement {
   );
 }
 
-const meta = { title: "ThemeRoot", component: TokenSheet } satisfies Meta<typeof TokenSheet>;
+const meta = {
+  title: "ThemeRoot",
+  component: TokenSheet,
+  // The sheet is a whole page with its own panels.
+  parameters: { frame: "page" },
+} satisfies Meta<typeof TokenSheet>;
 
 export default meta;
 

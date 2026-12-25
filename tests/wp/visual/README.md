@@ -2,6 +2,10 @@
 
 A picture and an accessibility test of every Storybook story, in Day and Night, English and Arabic. A new story is picked up from the build; no test changes. `.github/workflows/wp-visual.yml` runs them on GitHub.
 
+## How a story is framed
+
+The preview puts every story on a white panel with room around it, so focus rings and shadows are whole. A story that is a whole page of its own sets `parameters: { frame: "page" }`.
+
 ## Hover and pressed pictures
 
 A story asks for them with tags, written out in the story itself because Storybook indexes them from the source. The pointer goes to the story's `button`; a story with more than one, or with none, names its target:
