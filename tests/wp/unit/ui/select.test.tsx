@@ -104,9 +104,11 @@ it.each(["Open", "OpenInvalid"] as const)(
 );
 
 // The Arabic story has its own label; arabic-stories.test.tsx checks it.
-const { ArabicText: _, ...english } = composeStories(selectStories, preview);
+const english = Object.entries(composeStories(selectStories, preview)).filter(
+  ([name]) => name !== "ArabicText",
+);
 
-it.each(Object.values(english))("renders the %# select story", async (Story) => {
+it.each(english)("renders the %# select story", async (Story) => {
   const { container } = render(<Story />);
   await Story.play?.({ canvasElement: container });
 
