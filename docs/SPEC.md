@@ -234,8 +234,9 @@ flowchart TB
 
 | Layer | Lives in | May import | Must not import |
 | --- | --- | --- | --- |
-| Presentation | `app/wp/**`, `components/wp/**` | application (via server actions), `lib/wp/*/ui`, shared UI | infrastructure, Supabase clients |
+| Presentation | `app/wp/**`, `components/wp/**` | application (via server actions), `lib/wp/*/ui`, shared UI, `lib/wp/design` | infrastructure, Supabase clients |
 | HTTP API kit | `lib/wp/api/**` (route kit, generated types, validators and the fetch client) | `lib/wp/shared`, packages | contexts, apps, I/O SDKs |
+| Design | `lib/wp/design/**` (tokens, theme) | nothing but its own files | everything else |
 | Application | `lib/wp/<context>/application/**` | domain, ports, other contexts' application public API | infrastructure, React, Next.js |
 | Domain | `lib/wp/<context>/domain/**` | nothing but other domain files of the same context and `lib/wp/shared/domain` | anything with I/O |
 | Ports | `lib/wp/<context>/ports.ts` | domain types | implementations |

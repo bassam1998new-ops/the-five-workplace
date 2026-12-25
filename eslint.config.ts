@@ -1,14 +1,28 @@
 import eslintComments from "@eslint-community/eslint-plugin-eslint-comments/configs";
+import css from "@eslint/css";
 import js from "@eslint/js";
 import next from "@next/eslint-plugin-next";
 import vitest from "@vitest/eslint-plugin";
 import prettier from "eslint-config-prettier";
 import { createConfig as boundariesConfig } from "eslint-plugin-boundaries/config";
 import reactHooks from "eslint-plugin-react-hooks";
+import { tailwind4 } from "tailwind-csstree";
 import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
+import { logicalCssRule } from "./scripts/quality/lib/logical-css-rule.ts";
 
 const TS_FILES = ["**/*.{ts,tsx,mts,cts}"];
+/** The JavaScript and TypeScript rules below must not be applied to a CSS file. */
+const SCRIPT_FILES = ["**/*.{ts,tsx,mts,cts,js,mjs,cjs}"];
+/** Where styles are written; the fixtures are the rule's own samples. */
+const STYLED_PATHS = ["app/wp/**", "components/wp/**", "tooling/quality-fixtures/**"];
+const styled = (extensions: string): string[] => STYLED_PATHS.map((path) => `${path}/*.${extensions}`);
+/** `css/prefer-logical-properties` also asks to rename these, which no writing direction mirrors. */
+const UNMIRRORED_PROPERTIES = ["top", "bottom", "width", "height", "overflow-x", "overflow-y"].concat(
+  ["min-width", "min-height", "max-width", "max-height", "margin-top", "margin-bottom"],
+  ["padding-top", "padding-bottom", "border-top", "border-bottom"],
+);
+const UNMIRRORED_UNITS = ["vh", "vw", "dvh", "dvw", "svh", "svw", "lvh", "lvw", "cqh", "cqw"];
 const TEST_FILES = ["**/*.{test,spec}.{ts,tsx}", "tests/**/*.{ts,tsx}"];
 
 /**
@@ -32,6 +46,7 @@ const HR_REPO_PATHS = [
  * narrow ones come first. The two single files of a context (ports.ts, index.ts) are files.
  */
 const ELEMENTS = [
+  { type: "wp-design", pattern: "lib/wp/design" },
   { type: "wp-shared-domain", pattern: "lib/wp/shared/domain" },
   { type: "wp-shared", pattern: "lib/wp/shared" },
   { type: "wp-domain", pattern: "lib/wp/*/domain", capture: ["context"] },
@@ -77,6 +92,11 @@ const layerPolicies = [
   },
   { from: { element: { type: "wp-shared" } }, allow: SHARED },
   {
+    from: { element: { type: "wp-design" } },
+    allow: toElements("wp-design"),
+    disallow: { to: OUTSIDE },
+  },
+  {
     from: { element: { type: "wp-domain" } },
     allow: [domainOf("element"), toElements("wp-shared-domain")],
     disallow: { to: OUTSIDE },
@@ -110,7 +130,7 @@ const layerPolicies = [
   },
   {
     from: { element: { type: "wp-presentation" } },
-    allow: [toElements("wp-presentation", "wp-ui", "wp-shared"), toPublic],
+    allow: [toElements("wp-presentation", "wp-ui", "wp-shared", "wp-design"), toPublic],
     disallow: { to: external(...IO_SDKS) },
   },
   {
@@ -193,7 +213,7 @@ export default defineConfig(
       reportUnusedInlineConfigs: "error",
     },
   },
-  js.configs.recommended,
+  { files: SCRIPT_FILES, extends: [js.configs.recommended] },
   {
     files: TS_FILES,
     extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
@@ -225,6 +245,7 @@ export default defineConfig(
     },
   },
   {
+    files: SCRIPT_FILES,
     rules: {
       "no-empty": ["error", { allowEmptyCatch: false }],
       "no-console": "error",
@@ -260,8 +281,9 @@ export default defineConfig(
       "@typescript-eslint/max-params": ["error", { max: 4 }],
     },
   },
-  eslintComments.recommended,
+  { files: SCRIPT_FILES, extends: [eslintComments.recommended] },
   {
+    files: SCRIPT_FILES,
     rules: {
       "@eslint-community/eslint-comments/require-description": ["error", { ignore: [] }],
       "@eslint-community/eslint-comments/no-unused-disable": "error",
@@ -320,8 +342,25 @@ export default defineConfig(
     rules: { "no-restricted-syntax": ["error", ...SWALLOWED_ERROR_BANS, ...BUSINESS_VALUE_BANS] },
   },
   {
+    files: styled("{ts,tsx}"),
+    plugins: { wp: { rules: { "logical-css": logicalCssRule } } },
+    rules: { "wp/logical-css": "error" },
+  },
+  {
+    files: styled("css"),
+    plugins: { css },
+    language: "css/css",
+    languageOptions: { customSyntax: tailwind4 },
+    rules: {
+      "css/prefer-logical-properties": [
+        "error",
+        { allowProperties: UNMIRRORED_PROPERTIES, allowUnits: UNMIRRORED_UNITS },
+      ],
+    },
+  },
+  {
     files: ["scripts/quality/lib/output.ts"],
     rules: { "no-console": "off" },
   },
-  prettier,
+  { files: SCRIPT_FILES, extends: [prettier] },
 );
