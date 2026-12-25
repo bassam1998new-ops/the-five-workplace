@@ -29,3 +29,4 @@ export * from "./Tabs";
 export * from "./Textarea";
 export * from "./ThemeRoot";
 export * from "./Tile";
+export * from "./Tooltip";
