@@ -14,7 +14,8 @@ export const wpTokens = {
       "cta-bg": "#111111",
       "cta-fg": "#FFFFFF",
       "toast-bg": "#111111",
-      "toast-fg": "#FFFFFF"
+      "toast-fg": "#FFFFFF",
+      "field-focus": "#7C6CD6"
     },
     "night": {
       "page": "#161616",
@@ -29,7 +30,8 @@ export const wpTokens = {
       "cta-bg": "#F7CB57",
       "cta-fg": "#111111",
       "toast-bg": "#F7CB57",
-      "toast-fg": "#111111"
+      "toast-fg": "#111111",
+      "field-focus": "#8E7FE0"
     },
     "signal": {
       "butter": "#F6D06A",

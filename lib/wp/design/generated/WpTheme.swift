@@ -31,6 +31,7 @@ public struct WpPalette: Sendable {
     public let ctaFg: Color
     public let toastBg: Color
     public let toastFg: Color
+    public let fieldFocus: Color
     public let shadowSoft: [WpShadow]
     public let shadowLift: [WpShadow]
 }
@@ -50,6 +51,7 @@ public enum WpTheme {
         ctaFg: Color(.sRGB, red: 255 / 255, green: 255 / 255, blue: 255 / 255, opacity: 1),
         toastBg: Color(.sRGB, red: 17 / 255, green: 17 / 255, blue: 17 / 255, opacity: 1),
         toastFg: Color(.sRGB, red: 255 / 255, green: 255 / 255, blue: 255 / 255, opacity: 1),
+        fieldFocus: Color(.sRGB, red: 124 / 255, green: 108 / 255, blue: 214 / 255, opacity: 1),
         shadowSoft: [WpShadow(color: Color(.sRGB, red: 17 / 255, green: 17 / 255, blue: 17 / 255, opacity: 0.05), x: 0, y: 1, blur: 2), WpShadow(color: Color(.sRGB, red: 17 / 255, green: 17 / 255, blue: 17 / 255, opacity: 0.06), x: 0, y: 10, blur: 30)],
         shadowLift: [WpShadow(color: Color(.sRGB, red: 17 / 255, green: 17 / 255, blue: 17 / 255, opacity: 0.14), x: 0, y: 18, blur: 50)]
     )
@@ -68,6 +70,7 @@ public enum WpTheme {
         ctaFg: Color(.sRGB, red: 17 / 255, green: 17 / 255, blue: 17 / 255, opacity: 1),
         toastBg: Color(.sRGB, red: 247 / 255, green: 203 / 255, blue: 87 / 255, opacity: 1),
         toastFg: Color(.sRGB, red: 17 / 255, green: 17 / 255, blue: 17 / 255, opacity: 1),
+        fieldFocus: Color(.sRGB, red: 142 / 255, green: 127 / 255, blue: 224 / 255, opacity: 1),
         shadowSoft: [],
         shadowLift: [WpShadow(color: Color(.sRGB, red: 0 / 255, green: 0 / 255, blue: 0 / 255, opacity: 0.5), x: 0, y: 24, blur: 60)]
     )

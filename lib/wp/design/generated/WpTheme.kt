@@ -33,6 +33,7 @@ data class WpPalette(
     val ctaFg: Color,
     val toastBg: Color,
     val toastFg: Color,
+    val fieldFocus: Color,
     val shadowSoft: List<WpShadow>,
     val shadowLift: List<WpShadow>,
 )
@@ -52,6 +53,7 @@ object WpTheme {
         ctaFg = Color(0xFFFFFFFF),
         toastBg = Color(0xFF111111),
         toastFg = Color(0xFFFFFFFF),
+        fieldFocus = Color(0xFF7C6CD6),
         shadowSoft = listOf(WpShadow(color = Color(0x0D111111), x = 0.dp, y = 1.dp, blur = 2.dp), WpShadow(color = Color(0x0F111111), x = 0.dp, y = 10.dp, blur = 30.dp)),
         shadowLift = listOf(WpShadow(color = Color(0x24111111), x = 0.dp, y = 18.dp, blur = 50.dp)),
     )
@@ -70,6 +72,7 @@ object WpTheme {
         ctaFg = Color(0xFF111111),
         toastBg = Color(0xFFF7CB57),
         toastFg = Color(0xFF111111),
+        fieldFocus = Color(0xFF8E7FE0),
         shadowSoft = listOf(),
         shadowLift = listOf(WpShadow(color = Color(0x80000000), x = 0.dp, y = 24.dp, blur = 60.dp)),
     )

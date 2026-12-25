@@ -14,6 +14,11 @@ it("compiles the Workplace stylesheet with both themes", async () => {
   expect(css).toContain(".wp.t-night");
   expect(css).toContain("--wp-color-page");
   expect(css).toContain('url("/wp/fonts/poppins-latin-400-normal.woff2")');
+  // The red border must win over the focus colour, so its rule comes second.
+  expect(css.indexOf("--wp-color-signal-coral)", css.indexOf(".wp-field"))).toBeGreaterThan(
+    css.indexOf("--wp-color-field-focus)", css.indexOf(".wp-field")),
+  );
+
   // Every movement and fade, from any part, sits behind the reduced-motion question.
   const movement: boolean[] = [];
   postcss.parse(css).walkDecls(/^(animation|transition)(-|$)|^(translate|scale)$/, (declaration) => {
