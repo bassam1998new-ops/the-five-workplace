@@ -66,6 +66,7 @@ const GOOD = {
 const BROKEN: readonly [fixture: string, rule: string, document: object][] = [
   ["no-id", "wp-operation-id", document("get", { operationId: undefined })],
   ["snake-id", "wp-operation-id", document("get", { operationId: "do_thing" })],
+  ["acronym-id", "wp-operation-id", document("get", { operationId: "getAPIKey" })],
   ["two-tags", "wp-tags", document("get", { tags: ["things", "more"] })],
   ["inline-error", "wp-error-envelope", document("get", answers("404", json({ type: "object" })))],
   ["empty-error", "wp-error-envelope", document("get", answers("500", { description: "Broke." }))],

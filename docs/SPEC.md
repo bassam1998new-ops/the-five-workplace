@@ -1744,6 +1744,7 @@ Agent messages are labelled as agent posts with the owning person shown. All age
 | WP\_FCM\_SERVICE\_ACCOUNT | app | Android push |
 | WP\_AI\_KEYS\_VAULT\_PREFIX | app | where provider keys live in Vault |
 | WP\_MCP\_OAUTH\_SIGNING\_KEY | app | agent OAuth tokens |
+| WP\_GIT\_SHA | app (set in the image, WP-125) | the commit the health route reports; required outside development and tests |
 | CRON\_SECRET (existing) | app | cron routes |
 | SUPABASE\_SERVICE\_ROLE\_KEY (existing) | app jobs only | never in client builds |
 | SENTRY\_DSN, NEXT\_PUBLIC\_POSTHOG\_KEY (existing) | app, apps | errors, analytics |

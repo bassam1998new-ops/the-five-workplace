@@ -17,7 +17,8 @@ rules:
           properties:
             operationId:
               type: string
-              pattern: "^[a-z][a-zA-Z0-9]*$"
+              # No two capitals in a row: the route kit derives the generated validator names from it.
+              pattern: "^[a-z]+([A-Z][a-z0-9]+)*$"
   wp-tags:
     description: Every operation has exactly one tag.
     message: "{{description}} {{error}}"
