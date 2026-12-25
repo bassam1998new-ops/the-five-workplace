@@ -56,3 +56,9 @@ desktop.ini
 # Kotlin (generated code is never committed): only the generator config is ours
 clients/kotlin/workplace-api/*
 !clients/kotlin/workplace-api/openapi-generator-config.yaml
+
+# Swift (generated code is never committed)
+.build/
+.swiftpm/
+# A copy of openapi/workplace.v1.yaml, made before a build
+clients/swift/WorkplaceAPI/Sources/WorkplaceAPI/openapi.yaml
