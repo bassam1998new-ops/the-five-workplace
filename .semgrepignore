@@ -1,0 +1,5 @@
+# This list replaces Semgrep's own, which would skip every tests/ folder.
+prototype/
+docs/
+tooling/quality-fixtures/
+node_modules/

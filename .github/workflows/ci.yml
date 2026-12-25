@@ -144,6 +144,49 @@ jobs:
           echo "$answer"
           test "$(jq --raw-output .version <<< "$answer")" = "$GITHUB_SHA"
 
+  semgrep:
+    name: semgrep
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # semgrep 1.190.0, pinned by digest.
+      SEMGREP: semgrep/semgrep@sha256:7addb2e70ff1a67e571b3b5ace219c6148b3cb0ba533008a6e1cf5d6ef164402
+      RULES_COMMIT: bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Their licence allows our own use, not passing them on: never commit, cache or upload them.
+      - name: Fetch the registry rules at a fixed commit
+        run: |
+          git init --quiet "$RUNNER_TEMP/rules"
+          git -C "$RUNNER_TEMP/rules" fetch --quiet --depth 1 https://github.com/semgrep/semgrep-rules "$RULES_COMMIT"
+          git -C "$RUNNER_TEMP/rules" checkout --quiet FETCH_HEAD
+      - name: Our rules pass their samples
+        run: >-
+          docker run --rm --network none --volume "$PWD:/src:ro" --workdir /src "$SEMGREP"
+          semgrep scan --test --metrics=off --config .semgrep/wp.yml tooling/quality-fixtures/semgrep
+      - name: A hit on each of our rules turns the scan red
+        run: |
+          proof="$(mktemp --directory)"
+          mkdir -p "$proof/components/wp" "$proof/supabase/migrations"
+          cp tooling/quality-fixtures/semgrep/wp.tsx "$proof/components/wp/proof.tsx"
+          cp tooling/quality-fixtures/semgrep/wp.sql "$proof/supabase/migrations/20260101000000_wp_proof.sql"
+          cp .semgrep/wp.yml "$proof/rules.yml"
+          code=0
+          docker run --rm --network none --volume "$proof:/src" --workdir /src "$SEMGREP" \
+            semgrep scan --metrics=off --disable-version-check --error --config rules.yml \
+            --json --output found.json components supabase || code=$?
+          test "$code" = 1
+          for rule in $(sed -n 's/^  - id: //p' .semgrep/wp.yml); do
+            jq --exit-status --arg rule "$rule" 'any(.results[]; .check_id | endswith($rule))' "$proof/found.json"
+          done
+      - name: Scan the repository
+        run: >-
+          docker run --rm --network none --volume "$PWD:/src:ro" --volume "$RUNNER_TEMP/rules:/rules:ro"
+          --workdir /src "$SEMGREP"
+          semgrep scan --metrics=off --disable-version-check --error --severity ERROR
+          --config .semgrep/wp.yml --config /rules/typescript --config /rules/javascript
+          --config /rules/yaml/github-actions --config /rules/dockerfile .
+
   checks-self-test:
     name: checks-self-test
     runs-on: ubuntu-latest
@@ -177,7 +220,7 @@ jobs:
 
   wp-gate:
     name: wp-gate
-    needs: [checks, build, image, rust, checks-self-test]
+    needs: [checks, build, image, rust, checks-self-test, semgrep]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
