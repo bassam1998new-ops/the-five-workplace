@@ -46,12 +46,12 @@
     "@radix-ui/react-tabs": "1.2.6",
     "@tailwindcss/postcss": "4.3.5",
     "lucide-react": "1.61.0",
-    "next": "16.3.8",
+    "next": "16.4.6",
     "openapi-fetch": "0.17.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "tailwindcss": "4.3.5",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
@@ -61,7 +61,7 @@
     "@fontsource/inter-tight": "5.3.1",
     "@fontsource/poppins": "5.3.1",
     "@hey-api/openapi-ts": "0.99.0",
-    "@next/eslint-plugin-next": "16.3.8",
+    "@next/eslint-plugin-next": "16.4.6",
     "@stoplight/spectral-cli": "6.17.1",
     "@storybook/nextjs-vite": "11.0.7",
     "@storybook/react": "11.0.7",
