@@ -1,5 +1,5 @@
-# Workplace rules on top of the standard OpenAPI rules. A bad fixture per rule is in
-# tests/wp/unit/tooling/fixtures/spectral/.
+# Workplace rules on top of the standard OpenAPI rules. A broken document per rule is in
+# tests/wp/unit/tooling/spectral-rules.test.ts.
 extends:
   - ["spectral:oas", "recommended"]
 rules:
