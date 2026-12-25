@@ -5,7 +5,7 @@
  * item H3 is the real guard.
  */
 import { statements, symbol, tokens, type Token } from "./sql.ts";
-import { createdView, named, skip, targets, word, writes } from "./targets.ts";
+import { createdView, DDL, named, openings, skip, targets, word, writes } from "./targets.ts";
 
 const SCHEMAS = ["workplace", "workplace_api", "wp_dbos"];
 const STARTS = [
@@ -41,6 +41,7 @@ const PLPGSQL_BODY = [
   "assert",
 ];
 const REFUSED = ["set_config", "copy", "attach", "detach", "inherits", "atomic", "explain", "prepare"];
+const PARTS = ["column", "constraint", "default", "not", "expression", "identity", "attribute"];
 const ROUTINES = ["function", "procedure", "routine"];
 
 const isRoutine = (s: readonly Token[], i: number): boolean =>
@@ -62,9 +63,36 @@ function isDynamic(s: readonly Token[], i: number): boolean {
   return !calls && !["on", ","].includes(s[i + 1]?.text ?? "");
 }
 
+/** A DDL word `targets` did not read may only be a part of an ALTER, or a privilege of a GRANT. */
+function isStray(s: readonly Token[], i: number): boolean {
+  if (!DDL.includes(word(s, i))) return false;
+  const read = openings(s);
+  if (read.includes(i)) return false;
+  const first = word(s, read[0] ?? i);
+  if (first === "alter") return !PARTS.includes(word(s, i + 1));
+  const on = s.findIndex((_, at) => word(s, at) === "on");
+  return !["grant", "revoke"].includes(first) || (i > on && word(s, i + 1) !== "option");
+}
+
+/** In plpgsql too: a qualified target of `into` could as well be a table of another schema. */
+function intoQualified(s: readonly Token[], i: number): boolean {
+  if (word(s, i) !== "into" || ["insert", "merge"].includes(word(s, i - 1))) return false;
+  const name = word(s, i + 1) === "strict" ? i + 2 : i + 1;
+  return symbol(s[name + 1], ".");
+}
+
+/** `cascade` also reaches what depends on an object, in whatever schema that is. */
+function spreads(s: readonly Token[], i: number): boolean {
+  if (word(s, i) !== "cascade") return false;
+  return !(word(s, i - 2) === "on" && ["delete", "update"].includes(word(s, i - 1)));
+}
+
 const RULES: readonly (readonly [(s: readonly Token[], i: number) => boolean, string])[] = [
   [(s, i) => named(s, i) && REFUSED.includes(s[i]?.text ?? ""), "it cannot be judged"],
   [isDynamic, "dynamic SQL cannot be judged"],
+  [spreads, "cascade can reach objects of another schema"],
+  [isStray, "a change is named where it cannot be judged"],
+  [intoQualified, "select into may only fill a variable of the block"],
   [(s, i) => word(s, i) === "set" && word(s, i + 1) === "schema", "an object is never moved between schemas"],
   [
     (s, i) => named(s, i) && s[i]?.text === "search_path" && !emptiesSearchPath(s, i),
@@ -75,14 +103,22 @@ const RULES: readonly (readonly [(s: readonly Token[], i: number) => boolean, st
   [(s, i) => word(s, i) === "no" && word(s, i + 1) === "force", "every table keeps row level security"],
 ];
 
-/** A routine may set nothing but an empty search_path; `create schema` may hold nothing but a name. */
+/** A routine may set nothing but an empty search_path, and one that runs as its owner must set it. */
+function routineShape(s: readonly Token[]): string | null {
+  if (!s.some((_, i) => isRoutine(s, i))) return null;
+  const other = s.some(
+    (_, i) => word(s, i) === "reset" || (word(s, i) === "set" && !emptiesSearchPath(s, i + 1)),
+  );
+  if (other) return "a routine may only set search_path to ''";
+  const asOwner = s.some((_, i) => word(s, i) === "security" && word(s, i + 1) === "definer");
+  const emptied = s.some((_, i) => word(s, i) === "set" && emptiesSearchPath(s, i + 1));
+  return asOwner && !emptied ? "a security definer routine must set search_path to ''" : null;
+}
+
+/** `create schema` may hold nothing but a name, since it takes further statements inside. */
 function shape(s: readonly Token[]): string | null {
-  if (s.some((_, i) => isRoutine(s, i))) {
-    const other = s.some(
-      (_, i) => word(s, i) === "reset" || (word(s, i) === "set" && !emptiesSearchPath(s, i + 1)),
-    );
-    if (other) return "a routine may only set search_path to ''";
-  }
+  const routine = routineShape(s);
+  if (routine !== null) return routine;
   const schema = s.findIndex((_, i) => word(s, i) === "create" && word(s, i + 1) === "schema");
   if (schema === -1 || s.length === skip(s, schema + 2) + 1) return null;
   return "create schema takes a name and nothing after it";
