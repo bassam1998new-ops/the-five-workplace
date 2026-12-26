@@ -128,6 +128,26 @@ it("gives the knob and every option the press", () => {
   expect(controls.filter((control) => !control.classList.contains("wp-tap"))).toStrictEqual([]);
 });
 
+// Without the gap the ring of the chosen option melts into the thumb under it, ink on ink in Day.
+it("keeps a gap between every option and its focus ring", () => {
+  const { FirstOpen } = composeStories(tabsStories, preview);
+  render(
+    <>
+      <SegmentedPill label="Range" options={OPTIONS} value="day" onValueChange={vi.fn()} />
+      <FirstOpen />
+    </>,
+  );
+  const options = [...screen.getAllByRole("radio"), ...screen.getAllByRole("tab")];
+  const gapless = options.filter(
+    (option) =>
+      !["focus-visible:outline-2", "focus-visible:outline-offset-2"].every((name) =>
+        option.classList.contains(name),
+      ),
+  );
+
+  expect(gapless).toStrictEqual([]);
+});
+
 it("paints the chosen option like the main action, readable in both themes", () => {
   const { container } = render(
     <SegmentedPill label="Range" options={OPTIONS} value="day" onValueChange={vi.fn()} />,

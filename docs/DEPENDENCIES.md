@@ -6,6 +6,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 
 | Registry | Name | Why it is here |
 | --- | --- | --- |
+| npm | `@axe-core/playwright` | Runs axe-core on every story in the browser tests (issue #75) |
 | npm | `@eslint-community/eslint-plugin-eslint-comments` | Forces a reason on every eslint-disable comment and fails unused disables |
 | npm | `@eslint/css` | Lints the Workplace CSS files, so a physical left or right fails the lint check |
 | npm | `@eslint/js` | ESLint's own recommended JavaScript rules, the base of the lint config |
@@ -15,6 +16,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `@gltf-transform/core` | Reads the office kit's glTF files for the lint and budget checks (issue #37) |
 | npm | `@hey-api/openapi-ts` | Generates the Zod validators of the API from the OpenAPI file |
 | npm | `@next/eslint-plugin-next` | The Next.js lint rules, at the same version as Next.js |
+| npm | `@playwright/test` | Takes and compares the picture of every story and drives the browser tests (issue #75) |
 | npm | `@stoplight/spectral-cli` | Lints the OpenAPI file with the standard and the Workplace rules |
 | npm | `@radix-ui/react-checkbox` | The accessible checkbox under the Workplace one, at the version issue #75 names |
 | npm | `@radix-ui/react-dialog` | The focus trap and Escape handling under Dialog and Sheet (issue #75) |
