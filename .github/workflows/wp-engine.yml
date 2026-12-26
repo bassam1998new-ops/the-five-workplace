@@ -6,6 +6,9 @@ name: wp-engine
 
 on:
   workflow_call:
+    outputs:
+      passed:
+        value: ${{ jobs.engine-results.outputs.passed }}
   workflow_dispatch:
 
 permissions:
@@ -27,11 +30,18 @@ jobs:
         run: |
           python3 -B -m unittest discover -s ci -v
           cargo metadata --no-deps --locked --format-version 1 | python3 ci/layers.py
-      - name: Prove the blocking-call lint catches a sleeping update
+      - name: Verify the format and blocking-call checks reject bad input
         run: |
           source=crates/office-protocol/src/lib.rs
           cp "$source" "$RUNNER_TEMP/protocol.rs"
           trap 'cp "$RUNNER_TEMP/protocol.rs" "$source"' EXIT
+          echo 'pub fn format_probe( )->u8{7}' >> "$source"
+          if cargo fmt -p office-protocol -- --check > format.diff; then
+            echo "::error::The formatting probe passed rustfmt"
+            exit 1
+          fi
+          grep -F 'pub fn format_probe( )->u8{7}' format.diff
+          cp "$RUNNER_TEMP/protocol.rs" "$source"
           cat >> "$source" <<'RS'
           /// A deliberately blocking frame for the lint self-test.
           pub fn blocking_frame() {
@@ -42,7 +52,7 @@ jobs:
             echo "::error::The blocking frame passed Clippy"
             exit 1
           fi
-          jq -es 'any(.[]; .message.code.code == "clippy::disallowed_methods" and .message.level == "error")' diagnostics.jsonl
+          jq -er 'select(.message.code.code == "clippy::disallowed_methods" and .message.level == "error") | .message.rendered' diagnostics.jsonl | grep -F 'std::thread::sleep'
 
   engine-clippy-wasm:
     name: engine-clippy-wasm (${{ matrix.api }})
@@ -102,6 +112,16 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Build the office server for Linux
         run: cargo build -p office-server --release --locked --target x86_64-unknown-linux-gnu
+      - name: Check the Linux release before publishing it
+        run: |
+          WP_OFFICE_BIND=127.0.0.1:2567 ./target/x86_64-unknown-linux-gnu/release/office-server &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl -fsS --retry 5 --retry-connrefused --retry-delay 1 --max-time 3 http://127.0.0.1:2567/healthz |
+            jq -e 'select(.ok == true and (.protocol | type == "number"))'
+          kill -TERM "$server"
+          wait "$server"
+          trap - EXIT
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: office-server-linux
@@ -195,9 +215,14 @@ jobs:
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 2
+    outputs:
+      passed: ${{ steps.verify.outputs.passed }}
     steps:
       - name: Require every engine job
+        id: verify
         working-directory: .
         env:
           JOBS: ${{ toJSON(needs) }}
-        run: echo "$JOBS" | jq -e 'length == 5 and all(.[]; .result == "success")'
+        run: |
+          jq -e 'length == 5 and all(.[]; .result == "success")' <<< "$JOBS"
+          echo 'passed=true' >> "$GITHUB_OUTPUT"
