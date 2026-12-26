@@ -3,9 +3,13 @@
 //! It depends on neither Bevy nor tokio, so both sides can share it.
 
 pub mod close;
+mod codec;
 mod msg;
 
 pub use close::{KickCode, RejectCode};
+pub use codec::{
+    CodecError, decode_client, decode_server, encode_client, encode_server, peek_hello_protocol,
+};
 pub use msg::{Anim, AvatarLook, Dir8, Emote, Pos, Range, Role, Status};
 pub use msg::{ClientMsg, EntityId, LeftReason, LiveKitGrant, PlayerInfo, PlayerPos, ServerMsg};
 
