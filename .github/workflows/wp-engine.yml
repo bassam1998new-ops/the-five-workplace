@@ -30,6 +30,8 @@ jobs:
         run: |
           python3 -B -m unittest discover -s ci -v
           cargo metadata --no-deps --locked --format-version 1 | python3 ci/layers.py
+      - name: Show the full formatting diff before testing the negative fixtures
+        run: cargo fmt -p office-protocol -- --check
       - name: Verify the format and blocking-call checks reject bad input
         run: |
           source=crates/office-protocol/src/lib.rs
