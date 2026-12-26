@@ -5,7 +5,7 @@
 | From | Workplace team (product line The Five Workplace) |
 | To | HR team (owner of schema `core` and `lib/core`, HR v5 plan section 8 "S1.8 Shared core") |
 | Tracking issue | [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) |
-| Status | Open. Every state below was read again in HR's code on 26 Dec 2026 (the-five-hr `staging` at `b6917586a0`). The live databases were not looked at. **A6 and A7 block Workplace sign-up, roles and access.** Items H1 to H5 added 21 Dec 2026 for the own repo: sent to the HR team on bassam1998new-ops/the-five-hr#2247 |
+| Status | Open. Every state below was read again in HR's code on 26 Dec 2026 (the-five-hr `staging` at `b6917586a0`). A read-only look at the production database the same day shows the same: `hr` is the only app in it. The staging database was not looked at. **A6 and A7 block Workplace sign-up, roles and access.** Items H1 to H5 added 21 Dec 2026 for the own repo: sent to the HR team on bassam1998new-ops/the-five-hr#2247 |
 | Repos | Workplace: `bassam1998new-ops/the-five-workplace` (own repo since 21 Dec 2026, owner decision Q32). HR and the shared core: `bassam1998new-ops/the-five-hr` |
 | Read against | the-five-hr `staging` at `a8d623f3`, migration `supabase/migrations/20261215112136_hr_v5_core_schema.sql` and `lib/core/public.ts` |
 
@@ -153,7 +153,7 @@ Requested read rules:
 
 ### A6. Put Workplace back in the core (added 26 Dec 2026)
 
-HR's migration `20261222125218_close_workplace_team_chat.sql` deletes the old office and the old Teams chat, as item H4 asks. It also deletes parts that belong to the **new** Workplace. HR's `main` has the same file.
+HR's migration `20261222125218_close_workplace_team_chat.sql` deletes the old office and the old Teams chat, as item H4 asks. It also deletes parts that belong to the **new** Workplace. HR's `main` has the same file, and it has run on production (checked 26 Dec, read-only).
 
 | What the migration removed | Why Workplace needs it | What we ask |
 | --- | --- | --- |
