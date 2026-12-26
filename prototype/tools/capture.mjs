@@ -1,5 +1,5 @@
 // Takes the pictures of every prototype screen and state.
-//   node prototype/tools/capture.mjs <screens|designed|android|marketing> [part] [parts] [id filter]
+//   node prototype/tools/capture.mjs <screens|popups|designed|android|marketing> [part] [parts] [id filter]
 // Needs playwright-core, sharp and a Chromium: TOOLS is the folder that holds node_modules, CHROME the browser (optional).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -144,6 +144,39 @@ const kinds = {
         report.push({ id: s.id, state: st, errors: page.errors });
       }
     } catch (e) { report.push({ id: s.id, state: '*', errors: [`failed: ${e.message.split('\n')[0]}`] }); }
+    await context.close();
+  }),
+
+  // Every window, menu and message that one press opens, taken again with the same press as last time.
+  popups: () => pool(share(JSON.parse(fs.readFileSync(`${P}SCREENS.json`, 'utf8')).flatMap((s) => s.popups.map((x) => ({ ...x, id: s.id, url: s.url.replace('project/', '') }))).filter((x) => wanted.test(x.id))), async (x) => {
+    const context = await browser.newContext({ viewport: WIDE });
+    const page = await open(context, true);
+    try {
+      await board(page, x.url, 3500);
+      const seen = () => page.evaluate(() => [...document.querySelectorAll('[role=dialog],[role=alertdialog],[aria-modal=true],[role=menu],[role=listbox],[role=tooltip],[role=status],[role=alert],h1,h2,h3,h4,[role=heading]')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 30 && r.height > 10 && r.bottom > 0 && r.top < innerHeight; }).map((e) => (e.getAttribute('aria-label') || e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 60)));
+      const before = new Set(await seen());
+      const pressed = await page.evaluate(([label, shell]) => {
+        const text = (e) => (e.getAttribute('aria-label') || e.innerText || e.title || e.getAttribute('placeholder') || '').replace(/\s+/g, ' ').trim().slice(0, 50);
+        const all = [...document.querySelectorAll('button,[role=button],a[href],[role=tab],[role=switch],[role=menuitem],input[type=checkbox],select,summary')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && !e.disabled && text(e) === label; });
+        const hit = all.find((e) => !e.closest('main') === shell) || all[0];
+        if (!hit) return false;
+        hit.scrollIntoView({ block: 'center' });
+        hit.click();
+        return true;
+      }, [x.click, x.id === 'shell']);
+      await page.waitForTimeout(1100);
+      const opened = (await seen()).filter((s) => !before.has(s));
+      if (!pressed) page.errors.push(`no "${x.click}" to press`);
+      else if (!opened.length) page.errors.push(`"${x.click}" opened nothing new`);
+      else {
+        const shot = await page.screenshot({ type: 'jpeg', quality: 76 });
+        if (!(await same(x.picture, shot))) {
+          fs.mkdirSync(path.dirname(OUT + x.picture), { recursive: true });
+          fs.writeFileSync(OUT + x.picture, shot);
+        }
+      }
+      report.push({ id: x.id, state: x.picture, title: x.title, opened: opened.slice(0, 3), errors: page.errors });
+    } catch (e) { report.push({ id: x.id, state: x.picture, title: x.title, errors: [`failed: ${e.message.split('\n')[0]}`] }); }
     await context.close();
   }),
 
