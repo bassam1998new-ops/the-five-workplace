@@ -3,9 +3,8 @@ import { join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import StyleDictionary from "style-dictionary";
 import { css } from "./css.ts";
-import { kotlin } from "./kotlin.ts";
 import type { Token } from "./model.ts";
-import { swift } from "./swift.ts";
+import { sharedColours } from "./shared-colours.ts";
 import { typescript } from "./typescript.ts";
 
 const DESIGN_DIR = "lib/wp/design";
@@ -16,8 +15,7 @@ const HEADER = `Generated from ${TOKENS_FILE} by "pnpm wp:tokens". Do not edit.`
 const FILES = [
   { name: "wp-theme.css", generate: css },
   { name: "tokens.ts", generate: typescript },
-  { name: "WpTheme.swift", generate: swift },
-  { name: "WpTheme.kt", generate: kotlin },
+  { name: "shared-colours.json", generate: sharedColours },
 ] as const;
 
 export interface GeneratedFile {

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "../Button";
 import { Dialog } from "./Dialog";
-import { askByEscape, LONG_NOTES, UNSAVED_NOTE } from "./story-content";
+import { askByEscape, LONG_CONTENT, scrollToEnd, UNSAVED_NOTE } from "./story-content";
 
 const meta = {
   title: "Dialog",
@@ -29,12 +29,7 @@ export const Destructive: Story = {
     footer: <Button variant="danger">Delete</Button>,
   },
 };
-export const LongContent: Story = {
-  args: {
-    defaultOpen: true,
-    footer: <Button>Done</Button>,
-    children: LONG_NOTES,
-  },
-};
+export const LongContent: Story = { args: LONG_CONTENT };
+export const LongContentAtEnd: Story = { ...LongContent, play: scrollToEnd };
 export const UnsavedText: Story = { args: { ...UNSAVED_NOTE, title: "Add a note" } };
 export const AsksBeforeClosing: Story = { ...UnsavedText, play: askByEscape };

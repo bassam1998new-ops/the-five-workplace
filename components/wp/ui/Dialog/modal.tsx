@@ -16,6 +16,7 @@ import { IconButton } from "../IconButton";
 import { useWpPortal } from "../ThemeRoot";
 import { Ask, type Unsaved } from "./ask";
 import { NIGHT_EDGE } from "./edge";
+import { MoreBelow } from "./more-below";
 
 export interface ModalProps {
   /** Shown at the top, and the name a screen reader gives the popup. */
@@ -180,9 +181,10 @@ export function Modal({
             ref={box}
             onFocus={remember}
             tabIndex={0}
-            className="min-h-0 overflow-y-auto overscroll-contain outline-head focus-visible:outline-2"
+            className="min-h-0 scroll-pb-8 overflow-y-auto overscroll-contain outline-head focus-visible:outline-2"
           >
             {children}
+            <MoreBelow />
           </div>
           {asking && unsaved ? (
             <Ask {...unsaved} onKeep={keep} onDiscard={discard} goBack={goBack} />

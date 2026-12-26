@@ -66,20 +66,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          base=""
-          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            base=$(git rev-parse --verify HEAD^1)
-            git rev-parse --verify HEAD^2 >/dev/null || base=""
-          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            runs="repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=1"
-            base=$(gh api "$runs" --jq '.workflow_runs[0].head_sha // empty') || base=""
-          fi
-          changed=true
-          if [[ -n "$base" ]] && git merge-base --is-ancestor "$base" HEAD &&
-            git diff --quiet --no-renames "$base" HEAD -- engine assets/office .github/workflows/{ci,wp-engine}.yml; then
-            changed=false
-          fi
-          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          bash scripts/wp/changed-since-green.sh engine assets/office \
+            .github/workflows/{ci,wp-engine}.yml scripts/wp/changed-since-green.sh >> "$GITHUB_OUTPUT"
 
   engine:
     needs: engine-scope
@@ -97,10 +85,11 @@ jobs:
           SCOPE: ${{ needs.engine-scope.result }}
           CHANGED: ${{ needs.engine-scope.outputs.changed }}
           BUILD: ${{ needs.engine.result }}
+          PASSED: ${{ needs.engine.outputs.passed }}
         run: |
           echo "scope=$SCOPE changed=$CHANGED build=$BUILD"
-          case "$SCOPE:$CHANGED:$BUILD" in
-            success:true:success|success:false:skipped) exit 0 ;;
+          case "$SCOPE:$CHANGED:$BUILD:$PASSED" in
+            success:true:success:true|success:false:skipped:) exit 0 ;;
             *) exit 1 ;;
           esac
 
@@ -326,6 +315,57 @@ jobs:
       - name: Secrets, nothing left out
         run: trivy fs --scanners secret --secret-config trivy-secret.yaml --ignorefile .trivyignore .
 
+  # The Workplace migrations on a real, empty, throwaway PostgreSQL (WP-126). No secret, no real database.
+  db-migrate-check:
+    name: db-migrate-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PGHOST: localhost
+      PGUSER: admin
+      PGPASSWORD: throwaway
+      PGDATABASE: wp_test
+      WP_DB_URL: postgres://workplace_migrator:throwaway@localhost:5432/wp_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Start PostgreSQL with pgTAP
+        run: |
+          version=$(ls /usr/lib/postgresql | sort -n | tail -1)
+          sudo apt-get update
+          sudo apt-get install -y "postgresql-$version-pgtap" libtap-parser-sourcehandler-pgtap-perl
+          sudo systemctl start postgresql
+          sudo -u postgres psql -v ON_ERROR_STOP=1 <<'SQL'
+          create role admin superuser login password 'throwaway';
+          create role workplace_migrator login password 'throwaway';
+          create database wp_test;
+          \connect wp_test
+          create schema workplace authorization workplace_migrator;
+          create schema workplace_api authorization workplace_migrator;
+          SQL
+      - name: Apply the migrations and try what must stop
+        run: pnpm exec vitest run --config vitest.db.config.ts
+      - name: Check the tables (pgTAP)
+        run: pg_prove supabase/tests/*.sql
+
+  wp-api:
+    name: wp-api
+    # To find the last green run of main.
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/wp-api.yml
+
+  secret-scan:
+    name: secret-scan
+    uses: ./.github/workflows/secret-scan.yml
+
   checks-self-test:
     name: checks-self-test
     runs-on: ubuntu-latest
@@ -359,7 +399,21 @@ jobs:
 
   wp-gate:
     name: wp-gate
-    needs: [checks, build, image, rust, checks-self-test, semgrep, osv, trivy, engine-complete]
+    needs:
+      [
+        checks,
+        build,
+        image,
+        rust,
+        checks-self-test,
+        semgrep,
+        osv,
+        trivy,
+        db-migrate-check,
+        wp-api,
+        secret-scan,
+        engine-complete,
+      ]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -386,6 +440,16 @@ jobs:
         id: guard
         continue-on-error: true
         run: node scripts/quality/run.ts guard --with-self-test
+      # GitHub can call a called workflow a success while one of its jobs was cancelled, so wp-api also
+      # has to say itself that every one of its jobs passed.
+      - name: Every job succeeded
+        id: jobs
+        continue-on-error: true
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq --raw-output 'to_entries[] | "\(.key): \(.value.result)"' <<< "$NEEDS"
+          jq --exit-status 'all(.[]; .result == "success") and ."wp-api".outputs.passed == "true"' <<< "$NEEDS"
       - name: Proof (job summary and the issue comment)
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -394,10 +458,11 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          WP_GATE_RESULT: ${{ (needs.engine-complete.result != 'success' || contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || steps.guard.outcome == 'failure') && 'failure' || 'success' }}
+          WP_GATE_RESULT: ${{ steps.jobs.outcome == 'success' && steps.guard.outcome == 'success' && 'success' || 'failure' }}
+          WP_GATE_JOBS: ${{ toJSON(needs) }}
         run: node scripts/quality/main-status.ts
       - name: Gate
-        if: needs.engine-complete.result != 'success' || contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || steps.guard.outcome == 'failure'
+        if: steps.jobs.outcome != 'success' || steps.guard.outcome != 'success'
         run: |
           echo "A check failed: see the job summary and the red job above."
           exit 1

@@ -49,7 +49,8 @@ function Swatches({ title, swatches }: (typeof SWATCH_GROUPS)[number]): ReactEle
           <li key={name} className="text-caption text-quiet">
             <span className="block h-16 rounded-inner border border-line" style={{ background: colour }} />
             <strong className="mt-2 block text-label text-head">{name}</strong>
-            {`${colour} · ${use}`}
+            <bdi>{colour}</bdi>
+            {` · ${use}`}
           </li>
         ))}
       </ul>
@@ -83,7 +84,12 @@ function TokenSheet(): ReactElement {
   );
 }
 
-const meta = { title: "ThemeRoot", component: TokenSheet } satisfies Meta<typeof TokenSheet>;
+const meta = {
+  title: "ThemeRoot",
+  component: TokenSheet,
+  // The sheet is a whole page with its own panels.
+  parameters: { frame: "page" },
+} satisfies Meta<typeof TokenSheet>;
 
 export default meta;
 

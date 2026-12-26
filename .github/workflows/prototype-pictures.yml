@@ -10,6 +10,10 @@ on:
         description: Which pictures to take, as a JSON list
         type: string
         default: '["screens", "popups", "agents", "designed", "android"]'
+      only:
+        description: Only these screens, as a pattern, such as ^(2.1|13.4)$ (empty means all)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -48,7 +52,8 @@ jobs:
         env:
           KIND: ${{ matrix.kind }}
           PART: ${{ matrix.part }}
-        run: TOOLS="$RUNNER_TEMP/tools" OUT="$RUNNER_TEMP/out" node prototype/tools/capture.mjs "$KIND" "$PART" "$([ "$KIND" = marketing ] && echo 1 || echo 6)"
+          FILTER: ${{ inputs.only || '.' }}
+        run: TOOLS="$RUNNER_TEMP/tools" OUT="$RUNNER_TEMP/out" node prototype/tools/capture.mjs "$KIND" "$PART" "$([ "$KIND" = marketing ] && echo 1 || echo 6)" "$FILTER"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pictures-${{ matrix.kind }}-${{ matrix.part }}

@@ -1,0 +1,78 @@
+name: wp-kit
+
+# Builds the office kit from its scripts with Blender (#37). No .blend or .glb is committed.
+
+on:
+  pull_request:
+    paths: ["assets/office/**", "scripts/wp/office-kit/**", ".github/workflows/wp-kit.yml"]
+  push:
+    branches: [main]
+    paths: ["assets/office/**", "scripts/wp/office-kit/**", ".github/workflows/wp-kit.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  office-kit:
+    name: office-kit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BLENDER_ARCHIVE: blender-5.2.1-linux-x64.tar.xz
+      BLENDER_RELEASE: https://download.blender.org/release/Blender5.2
+      # From blender-5.2.1.sha256 beside the download.
+      BLENDER_SHA256: a31f524fa99a527d3d52b7f5aaa68c34e1a19d5a1c9473f79c5cc610fd5b10e9
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.BLENDER_ARCHIVE }}
+          key: blender-${{ env.BLENDER_SHA256 }}
+      - name: Fetch Blender and check it
+        run: |
+          if [ ! -f "$BLENDER_ARCHIVE" ]; then
+            curl -fsSL --retry 3 "$BLENDER_RELEASE/blender-5.2.1.sha256" | grep -qxF "$BLENDER_SHA256  $BLENDER_ARCHIVE"
+            curl -fsSL --retry 3 -o "$BLENDER_ARCHIVE" "$BLENDER_RELEASE/$BLENDER_ARCHIVE"
+          fi
+          # A restored cache is checked like a download.
+          echo "$BLENDER_SHA256  $BLENDER_ARCHIVE" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/blender"
+          tar -xf "$BLENDER_ARCHIVE" -C "$RUNNER_TEMP/blender" --strip-components=1
+          echo "BLENDER=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+      - name: Build and export every item
+        run: assets/office/tools/blender/build.sh
+      - name: Build again and compare, so the same scripts give the same bytes
+        run: |
+          cp assets/office/src/export/export-lock.json "$RUNNER_TEMP/first-lock.json"
+          assets/office/tools/blender/build.sh
+          diff "$RUNNER_TEMP/first-lock.json" assets/office/src/export/export-lock.json
+      - name: Lint and budgets
+        run: |
+          pnpm office:kit:lint
+          pnpm office:kit:budget assets/office/src/export
+      - name: Sizes
+        run: |
+          {
+            echo '| File | Bytes |'
+            echo '| --- | --- |'
+            find assets/office/src -type f -name '*.*' -printf '| %f | %s |\n' | sort
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: office-kit
+          path: assets/office/src/
+          if-no-files-found: warn
+      - name: The committed lock is the one this build gives
+        # `git diff` says nothing about a file that was never committed, so that is asked first.
+        run: |
+          git ls-files --error-unmatch assets/office/src/export/export-lock.json
+          git diff --exit-code assets/office/src/export/export-lock.json

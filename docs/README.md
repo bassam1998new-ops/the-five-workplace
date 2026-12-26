@@ -10,7 +10,7 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 
 | What | Where |
 |---|---|
-| The frozen prototypes: desktop (V358), Android, marketing (26 Dec 2026; run offline) | [prototype/](../prototype/README.md) |
+| The frozen prototypes: desktop (V362), Android, marketing (26 Dec 2026; run offline) | [prototype/](../prototype/README.md) |
 | The same designs online | [desktop](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) · [Android](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) · [marketing](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8) |
 | Every desktop screen in every state, with pictures | [SCREENS.md](../prototype/SCREENS.md), [DESIGNED.md](../prototype/DESIGNED.md), [agents-more.md](../prototype/agents-more.md) |
 | Every Android screen in every state, with pictures | [android/SCREENS.md](../prototype/android/SCREENS.md) |
@@ -24,6 +24,7 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 | Research: native vs cross-platform phone apps | [research/native-vs-cross-platform-phone-apps.md](research/native-vs-cross-platform-phone-apps.md) |
 | Phone apps: the two apps, their design, the order and who builds what | [phone-apps.md](phone-apps.md) |
 | Rules for agents working on Workplace (one file, for parallel builder agents) | [AGENTS.md](../AGENTS.md) |
+| How a working day starts and stops, and the lessons learned so far | [LESSONS.md](LESSONS.md) |
 | Setup stories for this repo (WP-124 to WP-127) | [setup-stories.md](setup-stories.md) |
 | When a story may start, when it is done, who closes it | [DEFINITION-OF-READY-AND-DONE.md](DEFINITION-OF-READY-AND-DONE.md) |
 | Fake seed companies W1 to W4 with named people per role | [testing/test-companies.md](testing/test-companies.md) |

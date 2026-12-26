@@ -108,7 +108,7 @@ const kinds = {
     await context.close();
   }),
 
-  // The 190 designed screens, opened with #x-<number>:<state>.
+  // The designed screens, opened with #x-<number>:<state>.
   designed: () => pool(share(list('designed').filter((s) => wanted.test(s.id))), async (s) => {
     const context = await browser.newContext({ viewport: WIDE });
     const page = await open(context, true);
@@ -117,9 +117,13 @@ const kinds = {
       const link = `x-${s.id}:${st}`;
       const take = async (fresh) => {
         page.errors = [];
+        const at = fresh ? `${url}project/${s.board}.dc.html` : page.url().split('#')[0];
         if (fresh) await board(page, `${s.board}.dc.html#${link}`, 3500);
+        else if (!at.includes(`/${s.board}.dc.html`)) throw new Error('on another board');
         else if (!(await page.evaluate(([b, l]) => window.__xsO[b](l) !== false, [s.board, link]))) throw new Error('did not open');
         await page.waitForTimeout(900);
+        // A new board needs time for its background pictures.
+        if (page.url().split('#')[0] !== at) await page.waitForTimeout(3000);
         await save(`screens/designed/${s.id}--${st}.webp`, await page.screenshot(), 66);
         report.push({ id: s.id, state: st, errors: page.errors });
       };

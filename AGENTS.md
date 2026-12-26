@@ -24,6 +24,8 @@ One plan, three code repos. The plan, every issue and every design are in this r
 
 **First five minutes:** read this file, open your issue, open the pictures under "Frozen design" in it, then run the prototype and click through the same screen: `node prototype/serve.mjs`.
 
+**Skills.** Four short step lists for the work that comes back every day, in [.claude/skills/](.claude/skills/). Any agent can read them as plain files: [start a story](.claude/skills/start-story/SKILL.md), [compare a screen with its design](.claude/skills/compare-screen/SKILL.md), [land a pull request](.claude/skills/land-pull-request/SKILL.md), [change a frozen design](.claude/skills/change-frozen-design/SKILL.md). This file sets the rules; a skill only puts them in order.
+
 ## Hard rule: quality first, no shortcuts
 
 The owner's rule for this repo (22 Dec 2026, his words: "dont use faster approach - use highest quialty output no tech dept right arch stack approach thats here rule and agents md in workplace rule as well"):
@@ -45,6 +47,8 @@ This rule wins over speed everywhere in this repo. Where any page seems to allow
 6. [docs/DEFINITION-OF-READY-AND-DONE.md](docs/DEFINITION-OF-READY-AND-DONE.md).
 7. If the story deploys, signs, sends or calls an outside service: [docs/ACCESS-AND-SECRETS.md](docs/ACCESS-AND-SECRETS.md).
 
+The main agent, which gives work to others, begins and ends every working day with the two lists in [docs/LESSONS.md](docs/LESSONS.md): it checks `main`, the stories, the labels and the project board before anything new starts. When something goes wrong that a rule did not prevent, add a short lesson there in the same pull request as the fix.
+
 ## Hard rule: beta
 
 The Five is in beta and nobody uses the app (owner, 11 Dec 2026). Delete, destroy and correct freely, and take the right decision without guards. Never keep old code "so nothing breaks", never add migration, export or data-protection steps for old data, and never add redirects, sync periods, dual-running, staged rollouts or gradual phase-outs. If a step's only purpose is protecting old code, old data or current users, delete the step. This rule applies to every Workplace decision.
@@ -55,7 +59,7 @@ The owner's prototypes in [prototype/](prototype/README.md) are the binding desi
 
 | Product | Frozen design | Every screen with its picture |
 | --- | --- | --- |
-| Desktop and web app | [prototype/project/](prototype/project/) (V358) | [SCREENS.md](prototype/SCREENS.md), [DESIGNED.md](prototype/DESIGNED.md), [agents-more.md](prototype/agents-more.md) |
+| Desktop and web app | [prototype/project/](prototype/project/) (V362) | [SCREENS.md](prototype/SCREENS.md), [DESIGNED.md](prototype/DESIGNED.md), [agents-more.md](prototype/agents-more.md) |
 | Android app | [prototype/android/](prototype/android/) | [android/SCREENS.md](prototype/android/SCREENS.md) |
 | Marketing site | [prototype/marketing/](prototype/marketing/) | [marketing/SCREENS.md](prototype/marketing/SCREENS.md) |
 | iPhone app | [prototype/ios/](prototype/ios/README.md): **not frozen yet**, no iPhone screen is closed as matching | |
@@ -217,7 +221,7 @@ self.positions.insert(person_id, position);
 - Write tests first for domain logic and RPCs; add pgTAP RLS tests for every new table.
 - New tables go in schema `workplace` (or `workplace_api` for read views other products use) through forward-only migrations in `supabase/migrations/` named `<timestamp>_wp_<name>.sql`. The first line of each file is `-- requires-core-contract: <N>` (SPEC.md section 24, "Workplace migrations"). Never touch schemas `core`, `public`, `auth`, `storage` or HR schemas.
 - Every person reference is `person_id` to `core.people`; never copy a person's name, email or title into a product table (ADR-10).
-- API changes start in the OpenAPI spec; generated clients must build. The Swift and Kotlin builds run on `main` always, and on a pull request only when `openapi/`, `clients/` or `.github/workflows/wp-api.yml` changed.
+- API changes start in the OpenAPI spec; generated clients must build. The Swift and Kotlin builds run only when `openapi/`, `clients/`, `.github/workflows/wp-api.yml` or `scripts/wp/changed-since-green.sh` changed, compared with `main` (a pull request) or with its last green run (a push).
 - Strings in English and Arabic; logical CSS properties only.
 - Build screens from the prototype's own parts and nothing else (see "Hard rules for every screen").
 - Office engine work (lane L9) stays on the pinned Bevy version; no Bevy upgrades outside the quarterly upgrade issue.

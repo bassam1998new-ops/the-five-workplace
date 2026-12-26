@@ -2,19 +2,17 @@ name: wp-api
 
 # The API contract checks (SPEC.md section 6): openapi/workplace.v1.yaml and what is generated from it.
 
+# ci.yml calls this on every pull request to main and on main, so the gate waits for it.
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
+  workflow_call:
+    outputs:
+      passed:
+        description: "true only when wp-api-complete ran and passed"
+        value: ${{ jobs.wp-api-complete.outputs.passed }}
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: wp-api-${{ github.event.pull_request.number || github.sha }}
-  cancel-in-progress: true
 
 env:
   LEFTHOOK: "0"
@@ -77,27 +75,29 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before || (github.ref == 'refs/heads/main' && 'HEAD^' || 'origin/main') }}
         run: pnpm wp:openapi:breaking "$BASE"
 
-  # Both phone clients are built from these files alone. A pull request that leaves them as they are on main
-  # skips the two jobs; if this job cannot tell, they run.
+  # Both phone clients are built from these files alone. The two jobs are skipped only when
+  # scripts/wp/changed-since-green.sh says those files did not change.
   wp-client-inputs:
     name: wp-client-inputs
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # To find the last green run of main.
+    permissions:
+      contents: read
+      actions: read
     outputs:
       changed: ${{ steps.compare.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 2
-      - name: Compare the files the clients are built from with main
+          fetch-depth: 0
+      - name: Compare the files the clients are built from
         id: compare
-        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # The checkout is the pull request merged into main: its first parent is main, its second the branch.
-          git rev-parse --verify HEAD^2
-          changed="$(git diff --name-only HEAD^1 HEAD -- openapi clients .github/workflows/wp-api.yml)"
-          echo "Changed: ${changed:-none}"
-          if [ -z "$changed" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; fi
+          bash scripts/wp/changed-since-green.sh openapi clients .github/workflows/wp-api.yml \
+            scripts/wp/changed-since-green.sh >> "$GITHUB_OUTPUT"
 
   wp-client-kotlin:
     name: wp-client-kotlin
@@ -191,3 +191,26 @@ jobs:
           path: clients/swift/WorkplaceAPI/Package.resolved
       - name: Generate the Swift client and compile it
         run: swift build --only-use-versions-from-resolved-file
+
+  # A job skipped by mistake must not look like a pass. Only the two client builds may be skipped, and
+  # only when the comparison ran and said that no client file changed.
+  wp-api-complete:
+    name: wp-api-complete
+    needs: [wp-openapi, wp-openapi-breaking, wp-client-inputs, wp-client-kotlin, wp-client-swift]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      passed: ${{ steps.every.outputs.passed }}
+    steps:
+      - name: Every job ran and passed
+        id: every
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq --exit-status '
+            (."wp-client-inputs".outputs.changed == "false") as $unchanged
+            | to_entries
+            | all(.value.result == "success" or ($unchanged and .value.result == "skipped"
+                and (.key == "wp-client-kotlin" or .key == "wp-client-swift")))' <<< "$NEEDS"
+          echo "passed=true" >> "$GITHUB_OUTPUT"
