@@ -6,10 +6,8 @@ pub mod close;
 mod msg;
 
 pub use close::{KickCode, RejectCode};
-pub use msg::{
-    Anim, AvatarLook, ClientMsg, Dir8, Emote, EntityId, LiveKitGrant, PlayerInfo, PlayerPos, Pos,
-    Range, Role, ServerMsg, Status,
-};
+pub use msg::{Anim, AvatarLook, Dir8, Emote, Pos, Range, Role, Status};
+pub use msg::{ClientMsg, EntityId, LeftReason, LiveKitGrant, PlayerInfo, PlayerPos, ServerMsg};
 
 /// Increment before changing any published wire representation.
 pub const PROTOCOL_VERSION: u16 = 1;
