@@ -36,7 +36,7 @@ After creating the issue, add its lane label (wp:lane-L0 to wp:lane-L10, wp:lane
 <!-- Events written and consumed, with payload fields and JSON Schema file. -->
 
 ## Screens
-<!-- Frozen screens this story builds exactly the same (desktop, Android or marketing), with their ids in docs/ISSUE-SCREENS.md; after adding them, put the issue in prototype/tools/issue-links.json. Prototype board file, states to build (first visit, normal day, after hours, busy day where it applies, each in Day and Night, plus loading and error), pop-ups it opens. Or: "screens arrive last from the owner" (AGENTS.md, "Screens missing from the prototype"). -->
+<!-- Frozen screens this story builds exactly the same (desktop, Android or marketing), with their ids in docs/ISSUE-SCREENS.md; after adding them, put the issue in prototype/tools/issue-links.json. Prototype board file, states to build (first visit, normal day, after hours, busy day where it applies, each in Day and Night, plus loading and error), pop-ups it opens. Or: "not drawn yet" (AGENTS.md, "Screens missing from the prototype"). -->
 
 ## Steps
 1.
@@ -56,7 +56,7 @@ After creating the issue, add its lane label (wp:lane-L0 to wp:lane-L10, wp:lane
 ## Definition of Ready
 - [ ] Every section above is filled; none says "TBD" or "see spec" alone.
 - [ ] Every table, column, function, endpoint and event is written out with its exact name and shape.
-- [ ] Every screen names its board, screen id, states and pop-ups, or says the screens arrive last.
+- [ ] Every screen names its board, screen id, states and pop-ups, or says "not drawn yet".
 - [ ] Every "blocked by" issue is closed.
 - [ ] Every shared-core item needed is "Delivered", or the story says how it works without it.
 - [ ] The seed companies and journeys that prove it are named.

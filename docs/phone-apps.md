@@ -1,6 +1,6 @@
 # Phone apps: the plan
 
-Owner, 24 Dec 2026: the iPhone app and the Android app are designed and built as their own apps, not as the web page made smaller. Building starts now, beside the web app, instead of waiting for Sprint 8.
+Owner, 24 Dec 2026: the iPhone app and the Android app are designed and built as their own apps, not as the web page made smaller. They are built beside the web app, instead of waiting for Sprint 8. On 26 Dec 2026 the owner paused the Android building until the plan is complete; it starts again when the owner says so.
 
 ## The two apps
 
@@ -44,26 +44,31 @@ The frozen Android design shows plans, prices, cards and buying credits (group 2
 
 ## Order
 
-The first four stories of each app need nothing from the server, so they start now. The rest wait for the API, as their "blocked by" links say.
+The first four stories of each app need nothing from the server. The rest wait for the API, as their "blocked by" links say. An open iPhone issue never holds back Android, and the other way round.
 
-| Step | iPhone | Android | Waits for |
-|---|---|---|---|
-| Project and automatic checks | [#167](https://github.com/bassam1998new-ops/the-five-workplace/issues/167) | [#171](https://github.com/bassam1998new-ops/the-five-workplace/issues/171) | Nothing |
-| Colours, text and parts | [#168](https://github.com/bassam1998new-ops/the-five-workplace/issues/168) | [#172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172) | The step above |
-| Tabs, moving between pages, sheets, offline | [#169](https://github.com/bassam1998new-ops/the-five-workplace/issues/169) | [#173](https://github.com/bassam1998new-ops/the-five-workplace/issues/173) | The step above |
-| The pages, ready for their data | [#170](https://github.com/bassam1998new-ops/the-five-workplace/issues/170) | [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) | The step above |
-| Sign in, company, generated client | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) | The API ([#14](https://github.com/bassam1998new-ops/the-five-workplace/issues/14), [#16](https://github.com/bassam1998new-ops/the-five-workplace/issues/16), [#21](https://github.com/bassam1998new-ops/the-five-workplace/issues/21)) |
-| Chat | [#84](https://github.com/bassam1998new-ops/the-five-workplace/issues/84), [#111](https://github.com/bassam1998new-ops/the-five-workplace/issues/111) | same | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) and the chat API |
-| Alerts | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) | same | Push keys from the owner |
-| Calls | [#86](https://github.com/bassam1998new-ops/the-five-workplace/issues/86), [#112](https://github.com/bassam1998new-ops/the-five-workplace/issues/112) | same | The call server |
-| Work and timer | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) | same | The work API |
-| Office and Dina | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) | same | The office server and Dina |
-| Reports, meetings, rooms | [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) | same | The work API |
-| Agents | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) | same | The agents API |
-| People, settings, time off, live bars | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255) to [#258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258) | same | Their web stories |
-| Stores | [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) | same | Everything above |
+| # | Step | iPhone | Android | Waits for |
+|---|---|---|---|---|
+| 1 | Project and automatic checks | [#167](https://github.com/bassam1998new-ops/the-five-workplace/issues/167) | [#171](https://github.com/bassam1998new-ops/the-five-workplace/issues/171) | Nothing |
+| 2 | Colours, text and parts | [#168](https://github.com/bassam1998new-ops/the-five-workplace/issues/168) | [#172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172) | The step above |
+| 3 | Tabs, moving between pages, links, sheets, offline | [#169](https://github.com/bassam1998new-ops/the-five-workplace/issues/169) | [#173](https://github.com/bassam1998new-ops/the-five-workplace/issues/173) | The step above |
+| 4 | The main pages, ready for their data | [#170](https://github.com/bassam1998new-ops/the-five-workplace/issues/170) | [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) | The step above |
+| 5 | Sign in, company, generated client | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) | same | The API ([#14](https://github.com/bassam1998new-ops/the-five-workplace/issues/14), [#16](https://github.com/bassam1998new-ops/the-five-workplace/issues/16), [#21](https://github.com/bassam1998new-ops/the-five-workplace/issues/21)) |
+| 6 | Chat, then threads and files | [#84](https://github.com/bassam1998new-ops/the-five-workplace/issues/84), [#111](https://github.com/bassam1998new-ops/the-five-workplace/issues/111) | same | The chat API |
+| 7 | Alerts | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) | same | The alerts API, and push keys from the owner |
+| 8 | Calls, then ringing on a locked phone | [#86](https://github.com/bassam1998new-ops/the-five-workplace/issues/86), [#112](https://github.com/bassam1998new-ops/the-five-workplace/issues/112) | same | The call server |
+| 9 | Tasks, projects and time | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) | same | The work API |
+| 10 | Calendar, meetings, rooms, reports | [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) | same | The work API |
+| 11 | Office and Dina | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) | same | The office server and Dina |
+| 12 | Agents | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) | same | The agents API |
+| 13 | People, guests, teams and places | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255) | same | Their web stories |
+| 14 | Settings, credits, plan and privacy | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) | same | Their web stories |
+| 15 | Time off, attendance and pay | [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) | same | The shared core |
+| 16 | Live bars and the lock screen | [#258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258) | same | Calls, work, office |
+| 17 | The stores | [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) | same | Everything above |
 
-[#167](https://github.com/bassam1998new-ops/the-five-workplace/issues/167) and [#171](https://github.com/bassam1998new-ops/the-five-workplace/issues/171) now do the project set-up that [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) listed in its steps 4 and 8.
+**Small tasks.** Each Android story has a part "Android tasks, in this order": one line is one pull request, with links to its screens. All 288 Android screens are in those lists. A builder ticks a line when it is merged and matches its pictures.
+
+**What the frozen Android design changed in the plan (26 Dec 2026).** These were "web only" before and are on the phone now, because the design draws them: making and deleting a project ([#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87)), editing the floor and what Dina remembers ([#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88)), recordings ([#86](https://github.com/bassam1998new-ops/the-five-workplace/issues/86)), changing and archiving a space ([#111](https://github.com/bassam1998new-ops/the-five-workplace/issues/111)), company settings ([#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256)).
 
 ## Who works on what
 
