@@ -38,6 +38,15 @@ On 25 Dec 2026 the owner said yes to what the prototypes show beyond the first s
 | Time off, attendance and pay, when the company also has HR | [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
 | Live bars and the lock screen, and widgets on iPhone | [#258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258) |
 
+## One set of brand colours
+
+| Colours | Where they are set |
+|---|---|
+| The seven soft brand colours: butter, lime, sky, lilac, peach, cloud, mint | [`tokens.json`](../lib/wp/design/tokens.json) in this repo, for every app |
+| Page, text, line, button, alert and night colours | Each app's own design: `Colours.kt` on Android, `WPTokenValues.swift` on iPhone |
+
+`pnpm wp:tokens` writes [`shared-colours.json`](../lib/wp/design/generated/shared-colours.json). A check in each phone repo reads that file from `main` here and fails when a soft colour differs. To change a brand colour (owner only): change `tokens.json`, merge it here, then change both phone theme files.
+
 ## One open point: paying inside the phone apps
 
 The frozen Android design shows plans, prices, cards and buying credits (group 2, for example [2.1 Plans](../prototype/android/pages/02.md#s2-1)). An older release rule on [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) hides all of that on phones, because of the App Store and Google Play payment rules. The owner decides before the first store release. Until then: build the frozen screens exactly as drawn, and connect no payment on phones.

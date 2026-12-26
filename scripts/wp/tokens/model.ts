@@ -1,4 +1,4 @@
-/** The resolved tokens as the generators read them, and the values native code cannot take as CSS. */
+/** The resolved tokens as the generators read them, and a token colour as channels. */
 
 export interface Token {
   readonly path: readonly string[];
@@ -22,13 +22,6 @@ export interface Rgba {
   readonly alpha: number;
 }
 
-export interface ShadowLayer {
-  readonly x: number;
-  readonly y: number;
-  readonly blur: number;
-  readonly color: Rgba;
-}
-
 export const THEMES = ["day", "night"] as const;
 export type Theme = (typeof THEMES)[number];
 
@@ -46,11 +39,6 @@ export function textOf(token: Token): string {
   if (typeof token.value === "string" || typeof token.value === "number") return String(token.value);
   throw new Error(`Token ${token.path.join(".")} has no single value`);
 }
-
-export const pixels = (value: string): number => Number(value.replace(/px$/u, ""));
-
-export const milliseconds = (value: string): number =>
-  value.endsWith("ms") ? Number(value.slice(0, -2)) : Number(value.slice(0, -1)) * 1000;
 
 function parseHex(hex: string): Rgba {
   const digits = hex.slice(1);
@@ -79,25 +67,3 @@ export function parseColor(value: string): Rgba {
   const blend = (one: number, other: number): number => Math.round(one * share + other * (1 - share));
   return { red: blend(a.red, b.red), green: blend(a.green, b.green), blue: blend(a.blue, b.blue), alpha: 1 };
 }
-
-const LAYER = /^(\S+) (\S+) (\S+) rgb\((\d+) (\d+) (\d+) \/ (\d+)%\)$/u;
-
-/** The layers of a CSS `box-shadow` value. */
-export function parseShadow(value: string): ShadowLayer[] {
-  if (value === "none") return [];
-  return value.split(/,\s*/u).map((layer) => {
-    const parts = LAYER.exec(layer);
-    if (parts === null) throw new Error(`Unreadable shadow layer: ${layer}`);
-    const [, x = "", y = "", blur = "", red = "", green = "", blue = "", alpha = ""] = parts;
-    return {
-      x: pixels(x),
-      y: pixels(y),
-      blur: pixels(blur),
-      color: { red: Number(red), green: Number(green), blue: Number(blue), alpha: Number(alpha) / 100 },
-    };
-  });
-}
-
-/** `open-workspace` as `openWorkspace`, `surface2` unchanged. */
-export const camelCase = (name: string): string =>
-  name.replace(/-(\w)/gu, (_, letter: string) => letter.toUpperCase());

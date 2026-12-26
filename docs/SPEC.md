@@ -1987,7 +1987,7 @@ Workplace is sold globally, so the rules follow the strictest common ground (GDP
 
 ## 23. Design system in code and accessibility
 
-**Source of truth:** the design canvas's "Language" board becomes tokens in `lib/wp/design/tokens.json` (W3C design-token format): colour (light and dark), type scale, spacing (4 px base), radius, shadow, motion durations. A build step (Style Dictionary, Assumed) generates Tailwind 4 theme variables for web and desktop, a Swift `Theme` file and a Kotlin `Theme` object, so all five clients share one palette.
+**Source of truth:** the design canvas's "Language" board becomes tokens in `lib/wp/design/tokens.json` (W3C design-token format): colour (light and dark), type scale, spacing (4 px base), radius, shadow, motion durations. A build step (Style Dictionary) generates Tailwind 4 theme variables for web and desktop, and `shared-colours.json`: the seven soft brand colours that are the same in every app. Each phone app keeps its own theme file, because its page, text, button and night colours come from its own frozen design; a check in each phone repo compares its soft colours with `shared-colours.json` ([phone-apps.md](phone-apps.md#one-set-of-brand-colours)).
 
 **Components:** `components/wp/ui/*` built on Radix primitives (Assumed; matches common Tailwind practice) for focus and keyboard handling: Button, IconButton, Input, Textarea with mentions, Select, Menu, Dialog, Sheet, Tabs, Tooltip, Toast, Avatar with presence ring, Badge, Card, DataTable, Kanban column, Calendar grid, CallTile, ChatMessage, Composer, EmptyState. Each has a Storybook story in light, dark, English and Arabic, and a visual regression snapshot (Playwright screenshots in CI).
 

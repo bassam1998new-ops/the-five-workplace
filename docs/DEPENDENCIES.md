@@ -59,7 +59,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `react-dom` | React's renderer for the browser and the server, always the same version as React |
 | npm | `smol-toml` | Reads Cargo.toml and rust-toolchain.toml in the dependency and Rust checks |
 | npm | `storybook` | The workshop that shows every Workplace UI part in each theme and language (SPEC.md section 23) |
-| npm | `style-dictionary` | Builds the CSS, TypeScript, Swift and Kotlin theme files from the design tokens (SPEC.md section 23) |
+| npm | `style-dictionary` | Builds the CSS and TypeScript theme files and the shared colours of the phone apps from the design tokens (SPEC.md section 23) |
 | npm | `tailwind-csstree` | Lets the CSS lint check read Tailwind's own at-rules |
 | npm | `tailwindcss` | The styling of web and desktop, themed from the design tokens (SPEC.md section 23) |
 | npm | `typescript` | The TypeScript compiler: type checks and the parser the comment check uses |
