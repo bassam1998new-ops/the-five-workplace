@@ -54,7 +54,10 @@ fn reject_invalid_layouts() -> Result<(), Box<dyn std::error::Error>> {
             assert!(!validator.is_valid(&value), "{pointer}");
         }
         let office: OfficeManifest = serde_json::from_value(value)?;
-        assert!(office.validate().is_err_and(|v| v.contains(&expected)), "{pointer}");
+        assert!(
+            office.validate().is_err_and(|v| v.contains(&expected)),
+            "{pointer}"
+        );
     }
     Ok(())
 }

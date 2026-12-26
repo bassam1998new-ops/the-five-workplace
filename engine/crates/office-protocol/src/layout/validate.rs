@@ -50,9 +50,10 @@ impl Grid {
     }
 
     fn cells(&self, rects: &[[u16; 4]]) -> bool {
-        !rects.is_empty() && rects.iter().all(|&[x, y, u, v]| {
-            x <= u && y <= v && self.cell([u, v])
-        })
+        !rects.is_empty()
+            && rects
+                .iter()
+                .all(|&[x, y, u, v]| x <= u && y <= v && self.cell([u, v]))
     }
 }
 
@@ -60,13 +61,18 @@ impl Object {
     /// Width and depth in cells after applying a quarter turn.
     #[must_use]
     pub const fn footprint(&self) -> [u16; 2] {
-        if matches!(self.rot, 90 | 270) { [self.size[1], self.size[0]] } else { self.size }
+        if matches!(self.rot, 90 | 270) {
+            [self.size[1], self.size[0]]
+        } else {
+            self.size
+        }
     }
 
     fn fits(&self, grid: &Grid) -> bool {
         let [w, h] = self.footprint();
         matches!(self.rot, 0 | 90 | 180 | 270)
-            && w > 0 && h > 0
+            && w > 0
+            && h > 0
             && self.at[0].checked_add(w).is_some_and(|n| n <= grid.cols)
             && self.at[1].checked_add(h).is_some_and(|n| n <= grid.rows)
     }
@@ -86,19 +92,31 @@ impl Wall {
         let i = self.axis()?;
         let a = door.at[i];
         let b = a.checked_add(door.width_cells)?;
-        (door.floor == self.floor && door.axis == ["x", "y"][i]
-            && door.at[1-i] == self.from[1-i]
-            && self.from[i].min(self.to[i]) <= a && a < b && b <= self.from[i].max(self.to[i]))
-            .then_some((a, b))
+        (door.floor == self.floor
+            && door.axis == ["x", "y"][i]
+            && door.at[1 - i] == self.from[1 - i]
+            && self.from[i].min(self.to[i]) <= a
+            && a < b
+            && b <= self.from[i].max(self.to[i]))
+        .then_some((a, b))
     }
 }
 
 fn asset(key: &str) -> bool {
-    let Some((category, tail)) = key.strip_prefix("kit_").and_then(|s| s.split_once('_')) else {return false};
-    let Some((name, version)) = tail.rsplit_once("_v") else {return false};
-    !category.is_empty() && category.bytes().all(|b| b.is_ascii_lowercase())
-        && !name.is_empty() && name.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
-        && !version.is_empty() && version.bytes().all(|b| b.is_ascii_digit())
+    let Some((category, tail)) = key.strip_prefix("kit_").and_then(|s| s.split_once('_')) else {
+        return false;
+    };
+    let Some((name, version)) = tail.rsplit_once("_v") else {
+        return false;
+    };
+    !category.is_empty()
+        && category.bytes().all(|b| b.is_ascii_lowercase())
+        && !name.is_empty()
+        && name
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
+        && !version.is_empty()
+        && version.bytes().all(|b| b.is_ascii_digit())
 }
 
 impl OfficeManifest {
@@ -109,11 +127,16 @@ impl OfficeManifest {
     pub fn validate(&self) -> Result<(), Vec<LayoutIssue>> {
         let mut issues = BTreeSet::new();
         let mut check = |valid: bool, problem| {
-            if !valid { issues.insert(problem); }
+            if !valid {
+                issues.insert(problem);
+            }
         };
         let g = &self.grid;
         check(self.schema == "wp.office-manifest/1", I::Schema);
-        check(g.cell_cm == 50 && (8..=400).contains(&g.cols) && (8..=400).contains(&g.rows), I::Grid);
+        check(
+            g.cell_cm == 50 && (8..=400).contains(&g.cols) && (8..=400).contains(&g.rows),
+            I::Grid,
+        );
         check(!self.floors.is_empty(), I::Floor);
         check(!self.spawns.is_empty(), I::Spawn);
         let floors: BTreeSet<_> = self.floors.iter().map(|f| &f.id).collect();
@@ -130,25 +153,38 @@ impl OfficeManifest {
         for arrival in &self.spawns {
             check(g.cell(arrival.at), I::Position);
         }
-        if issues.is_empty() { Ok(()) } else { Err(issues.into_iter().collect()) }
+        if issues.is_empty() {
+            Ok(())
+        } else {
+            Err(issues.into_iter().collect())
+        }
     }
 
-    fn check_ids(&self, check:&mut impl FnMut(bool,I), floors:&BTreeSet<&String>) {
+    fn check_ids(&self, check: &mut impl FnMut(bool, I), floors: &BTreeSet<&String>) {
         let mut ids = BTreeSet::new();
-        for id in self.floors.iter().map(|v| &v.id)
+        for id in self
+            .floors
+            .iter()
+            .map(|v| &v.id)
             .chain(self.walls.iter().map(|v| &v.id))
             .chain(self.doors.iter().map(|v| &v.id))
             .chain(self.objects.iter().map(|v| &v.id))
         {
             check(!id.is_empty() && ids.insert(id.clone()), I::Id);
         }
-        for id in self.rooms.iter().map(|v| v.id)
+        for id in self
+            .rooms
+            .iter()
+            .map(|v| v.id)
             .chain(self.zones.iter().map(|v| v.id))
             .chain(self.desks.iter().map(|v| v.id))
         {
             check(ids.insert(id.to_string()), I::Id);
         }
-        for floor in self.walls.iter().map(|v| &v.floor)
+        for floor in self
+            .walls
+            .iter()
+            .map(|v| &v.floor)
             .chain(self.doors.iter().map(|v| &v.floor))
             .chain(self.rooms.iter().map(|v| &v.floor))
             .chain(self.objects.iter().map(|v| &v.floor))
@@ -159,22 +195,35 @@ impl OfficeManifest {
         }
     }
 
-    fn check_areas(&self, check:&mut impl FnMut(bool,I)) {
+    fn check_areas(&self, check: &mut impl FnMut(bool, I)) {
         let rooms: BTreeMap<_, _> = self.rooms.iter().map(|r| (r.id, r.floor.as_str())).collect();
-        let g=&self.grid;
+        let g = &self.grid;
         for wall in &self.walls {
-            check(wall.axis().is_some() && g.line_point(wall.from) && g.line_point(wall.to), I::Wall);
+            check(
+                wall.axis().is_some() && g.line_point(wall.from) && g.line_point(wall.to),
+                I::Wall,
+            );
             check(asset(&wall.asset) && !wall.kind.is_empty(), I::Asset);
         }
         for door in &self.doors {
             check(self.walls.iter().any(|w| w.opening(door).is_some()), I::Door);
             check(asset(&door.asset), I::Asset);
-            check(door.room.is_none_or(|id| rooms.get(&id).copied() == Some(door.floor.as_str())), I::RoomRef);
+            check(
+                door.room
+                    .is_none_or(|id| rooms.get(&id).copied() == Some(door.floor.as_str())),
+                I::RoomRef,
+            );
         }
         for room in &self.rooms {
-            check(matches!(room.kind.as_str(), "meeting" | "focus" | "open" | "lounge" | "private")
-                && room.colour.len() == 7 && room.colour.starts_with('#')
-                && room.colour.bytes().skip(1).all(|b| b.is_ascii_hexdigit()), I::Room);
+            check(
+                matches!(
+                    room.kind.as_str(),
+                    "meeting" | "focus" | "open" | "lounge" | "private"
+                ) && room.colour.len() == 7
+                    && room.colour.starts_with('#')
+                    && room.colour.bytes().skip(1).all(|b| b.is_ascii_hexdigit()),
+                I::Room,
+            );
             check(g.cells(&room.cells), I::Cells);
         }
         for zone in &self.zones {
@@ -182,7 +231,11 @@ impl OfficeManifest {
             check(g.cells(&zone.cells), I::Cells);
         }
         for desk in &self.desks {
-            check(desk.room.is_none_or(|id| rooms.get(&id).copied() == Some(desk.floor.as_str())), I::RoomRef);
+            check(
+                desk.room
+                    .is_none_or(|id| rooms.get(&id).copied() == Some(desk.floor.as_str())),
+                I::RoomRef,
+            );
             check(g.cell(desk.at) && desk.facing != Dir8::None, I::Position);
         }
     }
