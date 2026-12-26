@@ -2,16 +2,19 @@
 # these lints with `[lints] workspace = true`, and the Rust check fails a crate that does not.
 [workspace]
 resolver = "3"
-members = ["crates/*"]
+members = ["crates/*", "web/office-web"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.97.1"
 publish = false
 
 # Exact pins only; a dependency is added by the story that needs it (docs/DEPENDENCIES.md).
+# Bevy and Rust change only in the quarterly upgrade story (BEVY_VERSION.md).
 [workspace.dependencies]
+bevy = { version = "=0.20.1", default-features = false }
+office-client = { path = "crates/office-client", version = "=0.1.0", default-features = false }
 office-protocol = { path = "crates/office-protocol", version = "=0.1.0" }
 axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
 serde = { version = "=1.0.230", features = ["derive"] }
@@ -21,11 +24,23 @@ tokio = { version = "=1.54.2", features = ["macros", "net", "rt-multi-thread", "
 tower = { version = "=0.5.3", features = ["util"] }
 tracing = "=0.1.45"
 tracing-subscriber = { version = "=0.3.24", default-features = false, features = ["env-filter", "fmt", "json"] }
+wasm-bindgen = "=0.2.130"
+
+# Bevy is far too slow to use in an unoptimised build.
+[profile.dev.package."*"]
+opt-level = 2
 
 [profile.release]
 lto = "fat"
 codegen-units = 1
 opt-level = 3
+
+# The browser bundle is downloaded before the office opens, so size beats speed.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+panic = "abort"
+strip = "debuginfo"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
