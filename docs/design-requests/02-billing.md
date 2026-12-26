@@ -18,7 +18,7 @@ The plans changed after the boards were drawn. The boards show Free, Starter, Pr
 Rules for every item here:
 - Prices are not in this file on purpose. Draw "$000" and "EGP 0,000". The product owner gives you the real numbers. In the product they always come from the plan table, never from a picture.
 - One price for the company, not for each person. Say so next to the price: "One price for up to 50 people".
-- Yearly and monthly prices both exist. Companies in Egypt see the same price in EGP. 14% VAT is added on top, as the boards already show for Egypt.
+- Yearly and monthly prices both exist. Companies in Egypt see their own special price in EGP, with 14% VAT added on top. Everyone else sees dollars (owner, 26 Dec 2026).
 - Only the owner changes or cancels a plan. The owner can give anyone "billing access": they pay, change the card, buy credit packs and can buy a new product.
 
 ## Choosing and changing a plan
@@ -36,7 +36,7 @@ Rules for every item here:
 - Four cards: Free, Team, Pro, Business. Each: name, big price, "One price for up to 50 people", 4 to 6 lines with ticks (from the table above), button.
 - Business has no price: "Let's talk", "For more than 150 people", button "Contact us".
 - "Monthly / Yearly" switch as drawn. Under yearly: how much it saves, as a number from the plan table.
-- Under the cards for Egypt: "Prices in EGP for December 2026. The rate is set once a month. 14% VAT is added at checkout."
+- Under the cards for Egypt: "For companies in Egypt. 14% VAT is added at checkout."
 - The "Compare plans" table gets new rows: People, Dina credits, Meeting notes, Calls, Recordings, Company sign-in (SSO), Audit log, Help. The rows Floors, Meeting hours, Live transcript and Board objects go away, because Free is the full product. The "Calls" row says "Up to 4 people" on Free and "Any number of people" on the other plans.
 - "Most teams" sits on Team.
 - "Add-ons": the three new pack sizes (1,000, 5,000 and 20,000 credits, "good for one year").

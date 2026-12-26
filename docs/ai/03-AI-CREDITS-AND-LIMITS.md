@@ -15,7 +15,7 @@ Written 18 Dec 2026, updated 19 Dec 2026, from the pricing doc "Workplace pricin
 | Week resets Monday 00:00 in the company's time zone | Decided 18 Dec |
 | Each person has their own meter; admins can move credits between people | In the pricing doc (18 Dec); built here |
 | What 100% means per person | Decided 19 Dec: 150 credits per person a month on Team, Pro and Business (38 a week); Free 200 credits a month per company, split equally |
-| Team and Pro prices | Decided 19 Dec: Team $149 a month on yearly billing, $179 monthly; Pro $499 yearly, $599 monthly. Egypt pays the same price, shown in EGP. These are plan prices (WP-6 billing), not AI rows |
+| Team and Pro prices | Decided 19 Dec: Team $149 a month on yearly billing, $179 monthly; Pro $499 yearly, $599 monthly. Egypt has its own special price in EGP, shown only to companies in Egypt (owner, 26 Dec 2026). These are plan prices (WP-6 billing), not AI rows |
 | Fixed credit price per action, or charge the real cost | Decided 19 Dec: fixed credits per action. 1 credit must cost us at most USD 0.01 (margin check) |
 | Switch offer | Decided 19 Dec: 3 months free on a yearly plan with proof of a paid bill from a similar tool (billing, not AI) |
 | Pack prices: 1,000 for $19, 5,000 for $85, 20,000 for $299 | Decided 21 Dec (P2): as proposed; seeded as config, credits valid 365 days |

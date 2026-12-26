@@ -33,7 +33,7 @@ Workplace AI is Workplace's own system. It uses nothing from The Five HR's AI co
 | At launch we read real Dina chats only from our own teams and test companies; nobody reads customer chats; errors, latency, cost and failures are tracked for every company with no chat text (D6 and owner rule) | 21 Dec |
 | Meeting notes: free hours outside credits (Free 5 trial meetings once, Team 2 hours a month, Pro 5 hours a month, Business 15 hours a month), then 50 credits an hour; voice notes 1 credit a minute (P1) | 21 Dec |
 | Credit packs: 1,000 for $19, 5,000 for $85, 20,000 for $299, valid 365 days (P2) | 21 Dec |
-| Team $149 yearly / $179 monthly; Pro $499 yearly / $599 monthly; Egypt same price in EGP; switch offer 3 months free on yearly with proof of a paid bill | 19 Dec (billing, kept as plan config) |
+| Team $149 yearly / $179 monthly; Pro $499 yearly / $599 monthly; Egypt has its own special price in EGP (26 Dec); switch offer 3 months free on yearly with proof of a paid bill | 19 Dec (billing, kept as plan config) |
 | D1 Job engine: DBOS Transact for TypeScript (MIT), self-hosted on our Supabase Postgres, no paid DBOS Conductor or DBOS Cloud (02 section 11) | 20 Dec |
 
 ## Waiting on the owner

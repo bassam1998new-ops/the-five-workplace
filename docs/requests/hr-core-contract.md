@@ -262,7 +262,7 @@ Delivered 16 Dec. The daily job is the database schedule `core-product-purge-dai
    | Pro | 150 | 599 USD | 499 USD |
    | Business | more than 150, agreed with each company | agreed with each company | agreed with each company |
 
-   One price for the whole company, not for each person. Egypt pays the same price, shown in EGP. Dina credits and meeting notes for each plan are in [ai/03-AI-CREDITS-AND-LIMITS.md](../ai/03-AI-CREDITS-AND-LIMITS.md). The Five changes plan names, limits and prices itself from its admin dashboard (owner, 23 Dec 2026), so none of them may be fixed in code or in a database check. See [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18).
+   One price for the whole company, not for each person. Egypt has its own special price in EGP, shown only to companies in Egypt (owner, 26 Dec 2026). Dina credits and meeting notes for each plan are in [ai/03-AI-CREDITS-AND-LIMITS.md](../ai/03-AI-CREDITS-AND-LIMITS.md). The Five changes plan names, limits and prices itself from its admin dashboard (owner, 23 Dec 2026), so none of them may be fixed in code or in a database check. See [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18).
 2. **Where they are stored.** In the same table: a `product` column on `public.saas_plan_versions` (owner decision Q4: one billing engine; SPEC.md, "Workplace subscription"). So the check that allows only `free`, `growth`, `scale` and `enterprise` as `plan_id` has to go for Workplace, and a company needs one subscription for each app.
 
 `core.apply_access` reads the limit from `public.saas_plan_versions.entitlements->>'max_employees'` and falls back to 10 for `free`. Workplace needs:
