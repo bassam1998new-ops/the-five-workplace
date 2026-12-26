@@ -16,6 +16,7 @@ publish = false
 bevy = { version = "=0.20.1", default-features = false }
 office-client = { path = "crates/office-client", version = "=0.1.0", default-features = false }
 office-protocol = { path = "crates/office-protocol", version = "=0.1.0" }
+uuid = { version = "=1.29.3", features = ["serde"] }
 axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
 serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = "=1.0.157"

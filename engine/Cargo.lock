@@ -4096,6 +4096,10 @@ dependencies = [
 [[package]]
 name = "office-protocol"
 version = "0.1.0"
+dependencies = [
+ "serde",
+ "uuid",
+]
 
 [[package]]
 name = "office-server"

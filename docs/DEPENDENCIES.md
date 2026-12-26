@@ -72,6 +72,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | crates | `bevy` | The office engine: the renderer and its ECS (SPEC.md section 7a, ADR-11; engine/BEVY_VERSION.md) |
 | crates | `office-client` | Our own crate in engine/crates, linked by path: the Bevy app the browser bundle ships |
 | crates | `office-protocol` | Our own crate in engine/crates, linked by path: the wire contract server and client share |
+| crates | `uuid` | Shares typed office and person identifiers with the browser without generating new IDs |
 | crates | `serde` | Turns the office server's answers into JSON |
 | crates | `serde_json` | Reads the office server's JSON answers and log lines in its tests |
 | crates | `thiserror` | Writes the office server's typed errors without hand-written boilerplate |
