@@ -9,7 +9,7 @@ The map from every open `workplace-v2` issue to the frozen screens and states it
 
 Your issue needs a screen or state that no board has? Look in [design-requests/](design-requests/README.md). It says what the screen must show and where it is drawn now. The few that are not drawn are listed in [AGENTS.md](../AGENTS.md#screens-missing-from-the-prototype).
 
-The full screen list is in [prototype/SCREENS.md](../prototype/SCREENS.md). For scripts and agents the same data is in [ISSUE-SCREENS.json](ISSUE-SCREENS.json) and [prototype/SCREENS.json](../prototype/SCREENS.json). Desktop version V358, frozen 26 Dec 2026.
+The full screen list is in [prototype/SCREENS.md](../prototype/SCREENS.md). For scripts and agents the same data is in [ISSUE-SCREENS.json](ISSUE-SCREENS.json) and [prototype/SCREENS.json](../prototype/SCREENS.json). Desktop version V362, frozen 26 Dec 2026. What each feature must do: [product map](product/README.md).
 
 ## Epics
 

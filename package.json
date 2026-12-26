@@ -34,6 +34,7 @@
     "proof": "node scripts/quality/proof.ts",
     "wp:fonts": "node scripts/wp/build-fonts.ts",
     "wp:migrate": "node scripts/wp/migrate/cli.ts",
+    "wp:product": "node scripts/wp/product-map.ts",
     "wp:tokens": "node scripts/wp/build-tokens.ts",
     "wp:storybook": "storybook dev --config-dir .storybook-wp --port 6006",
     "wp:storybook:build": "storybook build --config-dir .storybook-wp --output-dir storybook-static",
