@@ -44,6 +44,7 @@ A story may be taken only when every box is true. The issue template [story.md](
 ## Definition of Done (before the builder closes the issue)
 
 - [ ] Before the pull request, the running screen (locally, with the seed companies) and the linked prototype board were compared screen by screen, in every state the issue names, and they match. The comparison is posted on the issue. A screen that fails it is not merged; a check after the merge does not count.
+- [ ] Every control on the screen does its real work, with real data, in every state the frozen prototype shows. A control that looks right and does nothing is not done.
 - [ ] Every screen is built from the prototype's own parts (its score rings, windows, pickers and so on), made as new Workplace components. No part comes from the old app, the old Workplace, the old Teams chat or HR.
 - [ ] Everything is built new. No code, component, screen, route or table of the old Workplace or the old Teams chat is reused, built on or linked to.
 - [ ] Each screen shows only what its board shows: no extra buttons, tip bars, banners, receipts, fields or steps.

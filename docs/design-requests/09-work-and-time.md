@@ -10,6 +10,8 @@ Tasks, events and timesheets. 11 items.
 
 ### 9.1 Task that is in review, blocked or cancelled
 
+**Frozen design:** [9.1](../../prototype/designed/09.md#s9-1) in 11 states. Build exactly that.
+
 **Who and when.** Daniel finishes "Homepage copy". Lina must check it before it counts as done. Another day Daniel cannot go on because the client has not answered, and marks the task blocked.
 
 **What it shows and does.** Add to the task detail panel, under "Person":
@@ -39,6 +41,8 @@ Kind: gap found in the review
 
 ### 9.2 Delete a task
 
+**Frozen design:** [9.2](../../prototype/designed/09.md#s9-2) in 5 states. Build exactly that.
+
 **Who and when.** Lina made a task twice. Lina opens the copy and deletes it. Daniel opens the same task and does not see the choice.
 
 **What it shows and does.** A quiet "Delete task" at the bottom of the task detail panel, and as the last line of the right-click menu on a task (today: Open, Peek, Mark done, Track time). It deletes at once and shows the message "Task deleted · <task name>" with "Undo". If other tasks wait on it, ask first: "Delete <task name>? 2 tasks are waiting on it. They will no longer wait." with "Keep it" and "Delete".
@@ -60,6 +64,8 @@ Kind: gap found in the review
 <a id="d9-3"></a>
 
 ### 9.3 Refused moves and small refusals in Work
+
+**Frozen design:** [9.3](../../prototype/designed/09.md#s9-3) in 3 states. Build exactly that.
 
 **Who and when.** Daniel drags a card from Done back to To do. The app says no and says why.
 
@@ -84,6 +90,8 @@ Kind: flagged by ticket
 <a id="d9-4"></a>
 
 ### 9.4 Event details, answer and edit
+
+**Frozen design:** [9.4](../../prototype/designed/09.md#s9-4) in 10 states. Build exactly that.
 
 **Who and when.** Lina invites Daniel to "Design review". Daniel opens the event in Calendar, sees who is coming and answers. Later Lina moves it to another time.
 
@@ -113,6 +121,8 @@ Kind: gap found in the review
 
 ### 9.5 Calendar: move between months, pick any day and any time
 
+**Frozen design:** [9.5](../../prototype/designed/09.md#s9-5) in 9 states. Build exactly that.
+
 **Who and when.** Karim wants to plan a meeting on 14 January at 9:15. Today the board shows only November 2026, four days and four times.
 
 **What it shows and does.**
@@ -138,6 +148,8 @@ Kind: gap found in the review
 <a id="d9-6"></a>
 
 ### 9.6 Connect my Google or Outlook calendar
+
+**Frozen design:** [9.6](../../prototype/designed/09.md#s9-6) in 11 states. Build exactly that.
 
 **Who and when.** Maya presses "Connect" next to Google Calendar in My settings. Today the board jumps from "Connecting…" to "Connected" in one second.
 
@@ -167,6 +179,8 @@ Kind: gap found in the review
 
 ### 9.7 Reminder and event messages
 
+**Frozen design:** [9.7](../../prototype/designed/09.md#s9-7) in 6 states. Build exactly that.
+
 **Who and when.** Ten minutes before "Weekly sync" Daniel is reading chat. Later Lina moves the event and Daniel must know.
 
 **What it shows and does.** A message at the bottom of any page: "Weekly sync in 10 min · Meeting room" with "Walk over" and "Dismiss". Bell rows in the board's row style: "Lina invited you to Design review" ("Accept", "Decline"), "Design review moved to 3:00" ("Open"), "Design review was cancelled", "Omar can't come to Design review" (to the organiser). In the same go, the bell rows for tasks: "Lina gave you a task" exists; add "Due tomorrow · <task>", "Lina asks you to review <task>", "Lina asked for changes on <task>", "Your timesheet was approved", "Lina sent your timesheet back", "Daniel sent a timesheet" ("Review").
@@ -190,6 +204,8 @@ Kind: gap found in the review
 <a id="d9-8"></a>
 
 ### 9.8 My timesheet: check it and send it
+
+**Frozen design:** [9.8](../../prototype/designed/09.md#s9-8) in 12 states. Build exactly that.
 
 **Who and when.** Friday afternoon. Daniel has tracked 38 hours. Daniel checks the week and sends it to Lina.
 
@@ -218,6 +234,8 @@ Kind: flagged by ticket
 <a id="d9-9"></a>
 
 ### 9.9 Review a timesheet: approve or send back
+
+**Frozen design:** [9.9](../../prototype/designed/09.md#s9-9) in 11 states. Build exactly that.
 
 **Who and when.** Lina gets "Daniel sent a timesheet". Lina checks the days and approves, or sends it back with a reason. Omar and Karim can do it for everyone.
 
@@ -248,6 +266,8 @@ Kind: flagged by ticket
 
 ### 9.10 Edit a time entry
 
+**Frozen design:** [9.10](../../prototype/designed/09.md#s9-10) in 6 states. Build exactly that.
+
 **Who and when.** Daniel forgot to stop the timer at lunch. Daniel fixes the entry from 5h to 4h.
 
 **What it shows and does.** Pressing a row in "Entries" opens it in place, like the "Add time" form: "What did you work on?", "Project", "Task" (missing today), "Day", "From" and "To" times or a length, "Cancel", "Save". Message "Saved · 4h 00m" with "Undo". In "Add time" also add the "Task" pills and "Other" for length and day (up to 14 days back).
@@ -269,6 +289,8 @@ Kind: gap found in the review
 <a id="d9-11"></a>
 
 ### 9.11 Timer that stopped by itself
+
+**Frozen design:** [9.11](../../prototype/designed/09.md#s9-11) in 3 states. Build exactly that.
 
 **Who and when.** Maya left the timer on over night. The app stopped it at 16 hours.
 

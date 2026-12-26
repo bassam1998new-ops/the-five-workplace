@@ -1,8 +1,10 @@
 # Design requests: every screen the plan still needs
 
-The prototype ([V332](../../prototype/README.md)) is the binding design. This folder lists only what it does not have, or what a newer decision changed: 236 screens, states and flows, checked against every ticket on 23 Dec 2026. The checklist is in [#147](https://github.com/bassam1998new-ops/the-five-workplace/issues/147). The full description of each item is here.
+The frozen prototypes ([V358](../../prototype/README.md)) are the binding design. This folder says what 236 extra screens, states and flows must do. **On 26 Dec 2026, 190 of them are drawn and frozen for the desktop, and the phone ones for Android**: each item below has a "Frozen design" line with its drawing. Where the words here and the drawing differ, the drawing wins. The checklist is in [#147](https://github.com/bassam1998new-ops/the-five-workplace/issues/147). The full description of each item is here.
 
 ## Rules
+
+These rules were for drawing. An item that is drawn is now built exactly as drawn.
 
 1. **The prototype stays.** Same layout, parts, words, colours and motion. Draw only what is on this list. Where an item says "decision changed a board", change only the part it names.
 2. **Nobody waits for a drawing.** Builders build the whole feature first with plain placeholder screens. Your drawing is the last step of their ticket.

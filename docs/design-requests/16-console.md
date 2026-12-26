@@ -12,6 +12,8 @@ Only The Five's own team sees these pages. They sit inside the platform console 
 
 ### 16.1 Console frame and AI home
 
+**Frozen design:** [16.1](../../prototype/designed/16.md#s16-1) in 6 states. Build exactly that.
+
 **Who and when.** The product owner opens the console on Monday morning to see if AI is healthy.
 
 **What it shows and does.** Left menu "Workplace AI" with: Home, Actions, Prices, Models, Prompts, Switches, Company credits, Jobs, Dashboards, Runs, Alerts, Review, Experiments, Model swaps, Reports, To do, Launch, Pilot. Home: one row of big numbers for today (runs, errors in percent, time to first word, cost, credits used), open alerts with "Open", what needs me (price reviews, swaps to approve, dead jobs), and the switches that are off, in red. Shared parts to draw once: table with search and filters, detail side panel, "Reason" window with "Save", history list ("who, when, from, to, why"), chips for state, small line chart.
@@ -33,6 +35,8 @@ Kind: flagged by ticket (the frame, menu and home: gap found in the review)
 <a id="d16-2"></a>
 
 ### 16.2 Actions (every AI feature and its switch)
+
+**Frozen design:** [16.2](../../prototype/designed/16.md#s16-2) in 8 states. Build exactly that.
 
 **Who and when.** The owner turns "Catch up" on after its tests pass.
 
@@ -56,6 +60,8 @@ Kind: flagged by ticket
 
 ### 16.3 Prices, plan credits, free hours, packs and limits
 
+**Frozen design:** [16.3](../../prototype/designed/16.md#s16-3) in 9 states. Build exactly that.
+
 **Who and when.** The owner raises the price of a voice minute from next month.
 
 **What it shows and does.** Five tabs. "Action prices": per action the price list over time (credits, per what, most units, held at start, step, from date, notice sent, ended) and "New price". "Plan credits": per plan the credits for each person or company, weekly share, which model classes, voice yes or no. "Free hours": Free 5 meetings once, Team 2, Pro 5, Business 15 hours. "Packs": credits, price, currency, days, on or off, order. "Limits": who, how many, in what time (20 an hour for a person, 200 a day, 120 a minute for a company). Each save makes a new version with a from date and a reason.
@@ -77,6 +83,8 @@ Kind: flagged by ticket (free hours tab: gap found in the review)
 <a id="d16-4"></a>
 
 ### 16.4 Models, providers and routes
+
+**Frozen design:** [16.4](../../prototype/designed/16.md#s16-4) in 11 states. Build exactly that.
 
 **Who and when.** A provider is slow, so the owner moves another model to first place.
 
@@ -100,6 +108,8 @@ Kind: flagged by ticket
 
 ### 16.5 Prompts and tools
 
+**Frozen design:** [16.5](../../prototype/designed/16.md#s16-5) in 8 states. Build exactly that.
+
 **Who and when.** A new prompt version passed its tests and the owner makes it live.
 
 **What it shows and does.** List: prompt, live version, versions with state (draft, approved, retired), last test result and date, which actions use it. Prompt page: each version with its details, "Approve", "Make live", "Roll back", "Retire", "Compare". Compare: two versions side by side with changes marked. Second tab "Tools": tool, version, reads or writes, order, open to outside agents, on or off, last changed.
@@ -121,6 +131,8 @@ Kind: flagged by ticket
 <a id="d16-6"></a>
 
 ### 16.6 Switches and launch sign-off
+
+**Frozen design:** [16.6](../../prototype/designed/16.md#s16-6) in 9 states. Build exactly that.
 
 **Who and when.** Something goes wrong and the owner stops all AI in one press. Before release the product owner signs that AI is safe to turn on.
 
@@ -144,6 +156,8 @@ Kind: flagged by ticket (stopped by itself: gap found in the review)
 
 ### 16.7 One company's credits
 
+**Frozen design:** [16.7](../../prototype/designed/16.md#s16-7) in 9 states. Build exactly that.
+
 **Who and when.** Northwind writes that credits are missing. The owner looks it up and gives 200 back.
 
 **What it shows and does.** Search a company. Head: name, plan, people, "Pause AI for this company". Cards: "Credits given" (from where, given, left, ends), "Held now" (run, action, how many, until), "This week" (people with share, used, percent), "Free hours used", "Book of credits" (last 200 lines: time, person, action, plus or minus, left after). Form "Give credits": how many, for how many days, reason.
@@ -165,6 +179,8 @@ Kind: flagged by ticket
 <a id="d16-8"></a>
 
 ### 16.8 Jobs (background work)
+
+**Frozen design:** [16.8](../../prototype/designed/16.md#s16-8) in 11 states. Build exactly that.
 
 **Who and when.** The morning briefs did not arrive and the owner looks for stuck work.
 
@@ -188,6 +204,8 @@ Kind: flagged by ticket
 
 ### 16.9 Dashboards
 
+**Frozen design:** [16.9](../../prototype/designed/16.md#s16-9) in 8 states. Build exactly that.
+
 **Who and when.** The owner checks which AI feature is slow or costs too much.
 
 **What it shows and does.** Time range at the top (today, 7 days, 30 days). Panels: Live, Per action, Per tool, Per model, Per company, Saving (caching), Quality (Arabic and English apart), Safety, Experiments, Tests, Spend. Each has two or three big numbers, a line chart, and a table that opens the runs behind a number. Spend shows today's cost against lines at $50 and $100. Free meeting hours cost has its own line.
@@ -209,6 +227,8 @@ Kind: flagged by ticket
 <a id="d16-10"></a>
 
 ### 16.10 Runs, alerts and our own companies
+
+**Frozen design:** [16.10](../../prototype/designed/16.md#s16-10) in 11 states. Build exactly that.
 
 **Who and when.** An alert says answers fail. The owner opens the alert, then one failed run.
 
@@ -232,6 +252,8 @@ Kind: flagged by ticket
 
 ### 16.11 Review, failure kinds and judge check
 
+**Frozen design:** [16.11](../../prototype/designed/16.md#s16-11) in 9 states. Build exactly that.
+
 **Who and when.** Each week a reviewer reads a few answers from our own companies and names what went wrong.
 
 **What it shows and does.** "Review": list with why it was picked, action, state. Review page: steps, words where allowed, box "What went wrong?", failure kinds as one-tap labels with pass or fail, "Better answer", "What to fix" (prompt, data, tool, model, product, nothing), "Make a test case", "Next". "Failure kinds": notes with no group yet, "Make a kind", "Join two kinds", count and check for each. "Judge check": table per check and language with how often it is right on bad and on good answers, number of labels, calibrated yes or no; "Run check", and import and export of labels.
@@ -253,6 +275,8 @@ Kind: flagged by ticket
 <a id="d16-12"></a>
 
 ### 16.12 Experiments
+
+**Frozen design:** [16.12](../../prototype/designed/16.md#s16-12) in 8 states. Build exactly that.
 
 **Who and when.** The owner tests a new prompt on a few companies.
 
@@ -276,6 +300,8 @@ Kind: flagged by ticket
 
 ### 16.13 Model swaps
 
+**Frozen design:** [16.13](../../prototype/designed/16.md#s16-13) in 9 states. Build exactly that.
+
 **Who and when.** A cheaper model is out. The owner runs a check and approves the change.
 
 **What it shows and does.** List of swaps with state. "Start swap check": class, new model. Report page: one row per test suite with quality, Arabic, cost for each credit, speed, old against new; links to the test run; "Approve"; after that "Roll back" with "6 days left".
@@ -298,6 +324,8 @@ Kind: flagged by ticket
 
 ### 16.14 Weekly report, to do list and provider bills
 
+**Frozen design:** [16.14](../../prototype/designed/16.md#s16-14) in 11 states. Build exactly that.
+
 **Who and when.** On Monday the owner reads the week's report, then closes a price review and types in last month's provider bill.
 
 **What it shows and does.** "Reports": list of weeks; a report page in ten short parts (spend, use, speed, quality, saving, reliability, experiments, tests, learning, next week), "Make again" with a reason. "To do": open and done items by kind, each with a link and "Close" with a note. "Provider bill": provider, month, total in dollars, note; shows "Ours $412 · theirs $430 · gap 4%".
@@ -319,6 +347,8 @@ Kind: flagged by ticket
 <a id="d16-15"></a>
 
 ### 16.15 Pilot companies list
+
+**Frozen design:** [16.15](../../prototype/designed/16.md#s16-15) in 7 states. Build exactly that.
 
 **Who and when.** The owner marks which companies are test companies.
 

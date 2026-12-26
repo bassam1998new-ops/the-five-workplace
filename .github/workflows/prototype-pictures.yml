@@ -1,0 +1,51 @@
+name: prototype-pictures
+
+# Takes the pictures of the frozen prototypes on GitHub's machines. Run by hand after the owner
+# hands over a new frozen version; the pictures come back as artifacts and go into the same pull request.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prototype-pictures-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pictures:
+    name: ${{ matrix.kind }} ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [screens, popups, agents, designed, android]
+        part: [0, 1, 2, 3, 4, 5]
+        include:
+          - kind: marketing
+            part: 0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Install the browser and the picture tool
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright-core@1.66.1 sharp@0.34.5
+          npx playwright-core install --with-deps chromium
+      - name: Take the pictures
+        env:
+          KIND: ${{ matrix.kind }}
+          PART: ${{ matrix.part }}
+        run: TOOLS="$RUNNER_TEMP/tools" OUT="$RUNNER_TEMP/out" node prototype/tools/capture.mjs "$KIND" "$PART" "$([ "$KIND" = marketing ] && echo 1 || echo 6)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures-${{ matrix.kind }}-${{ matrix.part }}
+          path: ${{ runner.temp }}/out
+          retention-days: 3

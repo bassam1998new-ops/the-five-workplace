@@ -10,6 +10,8 @@ Workplace on a phone before the apps are ready, and the desktop app around the w
 
 ### 11.1 Workplace in a phone browser: frame
 
+**Frozen design:** not drawn. The Android app is not the phone browser; do not copy it here.
+
 **Who and when.** Maya opens workplace.thefive.space on a phone, months before the phone apps are ready.
 
 **What it shows and does.** 390 wide. Top: logo, page name, search icon, bell, face. Bottom bar with five: Home, Chat, Office, Work, More. More opens a sheet: Calendar, Tasks, Reports, Teams, Agents, Settings, Help, "Switch platform", Day/Night, Sign out. The day bar at the bottom of the desktop becomes one slim line above the bottom bar, only when a timer runs or a meeting is on: "Weekly sync · live · Join" or "0:42:10 · Product Website · pause". The agents rail is inside More. Pop-ups become sheets from the bottom.
@@ -33,6 +35,8 @@ Kind: gap found in the review
 <a id="d11-2"></a>
 
 ### 11.2 Workplace in a phone browser: the pages
+
+**Frozen design:** not drawn. The Android app is not the phone browser; do not copy it here.
 
 **Who and when.** Daniel works from a phone on the train.
 
@@ -65,6 +69,8 @@ Kind: gap found in the review
 
 ### 11.3 Install Workplace on this device
 
+**Frozen design:** [11.3](../../prototype/designed/11.md#s11-3) in 4 states. Build exactly that.
+
 **Who and when.** Daniel has used Workplace in the browser three days. A small card offers to install it.
 
 **What it shows and does.**
@@ -91,6 +97,8 @@ Kind: flagged by ticket
 
 ### 11.4 Turn on alerts for this device
 
+**Frozen design:** [11.4](../../prototype/designed/11.md#s11-4) in 8 states. Build exactly that.
+
 **Who and when.** Right after installing, or the first time someone writes to Daniel while Workplace is closed.
 
 **What it shows and does.** Card "Hear about messages when Workplace is closed" with two examples ("Lina mentioned you", "Omar is calling"). "Turn on" opens the browser's own question. "Not now". After yes: "Alerts are on. Send me a test" . In My settings > Notifications a row "This device" with on/off and "Send a test", and a list of other devices with "Remove".
@@ -112,6 +120,8 @@ Kind: flagged by ticket
 <a id="d11-5"></a>
 
 ### 11.5 Offline page and new version message
+
+**Frozen design:** [11.5](../../prototype/designed/11.md#s11-5) in 5 states. Build exactly that.
 
 **Who and when.** Maya opens the installed app in a lift with no signal. Another day we ship a new version while Maya is working.
 
@@ -137,6 +147,8 @@ Kind: flagged by ticket (message), gap found in the review (full page)
 
 ### 11.6 Get the desktop app: download page
 
+**Frozen design:** [11.6](../../prototype/designed/11.md#s11-6) in 6 states. Build exactly that.
+
 **Who and when.** Lina wants the small window that stays on top. Lina looks for the app.
 
 **What it shows and does.** A page inside Workplace and open to signed-out people: "Workplace for your computer". It knows the computer: main button "Download for Windows" or "Download for Mac", under it the other one, version and size, "Needs Windows 10 or macOS 13 or newer" (builder fills the real numbers). Three short reasons with pictures: "Small window stays on top", "Rings when the browser is closed", "Opens with your computer". After pressing: "Your download has started. Open the file to install." with two pictures for that system, and "Didn't start? Try again."
@@ -161,6 +173,8 @@ Kind: gap found in the review
 
 ### 11.7 Tray menu, tray icon and About window
 
+**Frozen design:** [11.7](../../prototype/designed/11.md#s11-7) in 8 states. Build exactly that.
+
 **Who and when.** Omar closes the window. Workplace stays beside the clock.
 
 **What it shows and does.** Menu, in this order: "Open Workplace"; line; "Available", "Focusing", "Away" with a tick on the current one ("In a call" shows by itself and cannot be picked); line; "Mini mode"; line; timer line "Pause · Product Website 0:42" only when it runs; "Check for updates"; "About Workplace"; "Quit". Icon: normal, with a dot for unread, in a call, timer with monitoring on (see that item). First time the window closes: system message "Workplace is still open here. Press the icon to come back."
@@ -184,6 +198,8 @@ Kind: flagged by ticket
 <a id="d11-8"></a>
 
 ### 11.8 Desktop update and "update needed"
+
+**Frozen design:** [11.8](../../prototype/designed/11.md#s11-8) in 10 states. Build exactly that.
 
 **Who and when.** A new desktop version came down over night. Another day the installed version is too old to work.
 
@@ -211,6 +227,8 @@ Kind: flagged by ticket (message), gap found in the review (too old, after updat
 
 ### 11.9 Desktop sign in through the browser
 
+**Frozen design:** [11.9](../../prototype/designed/11.md#s11-9) in 6 states. Build exactly that.
+
 **Who and when.** Daniel presses "Google" in the desktop app. Google opens in the normal browser and must bring Daniel back.
 
 **What it shows and does.** In the app: "Finish signing in in your browser" with "Open the browser again" and "Cancel". In the browser, after Google: a small page "You are signed in. Go back to Workplace." with "Open Workplace" and "You can close this page."
@@ -232,6 +250,8 @@ Kind: gap found in the review
 <a id="d11-10"></a>
 
 ### 11.10 Mini window: unread, timer and quiet states
+
+**Frozen design:** [11.10](../../prototype/designed/11.md#s11-10) in 7 states. Build exactly that.
 
 **Who and when.** Omar works in another app. The small window shows the call. Omar also wants to see that 3 messages wait and that the timer runs.
 

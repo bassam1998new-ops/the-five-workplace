@@ -168,3 +168,17 @@ WP-147,Story,E9 Native phone apps,"Android app: project and automatic checks",L8
 WP-148,Story,E9 Native phone apps,"Android app: colours, text and parts",L8,1,5,"WP-147",Full detail in issue #172,Full detail in issue #172
 WP-149,Story,E9 Native phone apps,"Android app: tabs, moving between pages, sheets and offline",L8,1,5,"WP-147, WP-148",Full detail in issue #173,Full detail in issue #173
 WP-150,Story,E9 Native phone apps,"Android app: the pages, ready for their data",L8,1,8,"WP-148, WP-149",Full detail in issue #174,Full detail in issue #174
+EPIC-13,Epic,E12 Marketing site,E12 Marketing site,,,,,,
+WP-151,Story,E12 Marketing site,"Marketing site: frame, header, ""The Five"" menu, footer and shared parts",L10,1,5,,Full detail in issue #246,Full detail in issue #246
+WP-152,Story,E12 Marketing site,"Marketing site: Home, Office and the product pages",L10,1,8,WP-151,Full detail in issue #247,Full detail in issue #247
+WP-153,Story,E12 Marketing site,"Marketing site: Prices, Compare, Teams, Security, About, Help, Contact, Privacy and Terms",L10,2,5,WP-151,Full detail in issue #248,Full detail in issue #248
+WP-154,Story,E12 Marketing site,"Marketing site: sign-up, sign-in and contact forms that really work",L10,3,5,WP-151,Full detail in issue #249,Full detail in issue #249
+WP-155,Story,E12 Marketing site,"Marketing site: found by Google and by AI assistants",L10,2,3,WP-151,Full detail in issue #250,Full detail in issue #250
+WP-156,Story,E12 Marketing site,"Marketing site: films, pictures and speed",L10,3,3,WP-151,Full detail in issue #251,Full detail in issue #251
+WP-157,Story,E12 Marketing site,"Marketing site: its own address and going live",L10,3,2,WP-151 to WP-156,Full detail in issue #252,Full detail in issue #252
+WP-158,Story,E9 Native phone apps,"Native reports, meetings and room booking",L8,12,8,WP-80,Full detail in issue #253,Full detail in issue #253
+WP-159,Story,E9 Native phone apps,"Native agents: the crew, live work, reviews, schedule and toolbox",L8,14,8,WP-80,Full detail in issue #254,Full detail in issue #254
+WP-160,Story,E9 Native phone apps,"Native people, guests, teams and places",L8,14,8,WP-80,Full detail in issue #255,Full detail in issue #255
+WP-161,Story,E9 Native phone apps,"Native settings, plan, credits, safety and privacy",L8,14,8,WP-80,Full detail in issue #256,Full detail in issue #256
+WP-162,Story,E9 Native phone apps,"Native time off, attendance and pay",L8,14,5,WP-80,Full detail in issue #257,Full detail in issue #257
+WP-163,Story,E9 Native phone apps,"Native live bars and lock screen",L8,14,5,WP-80,Full detail in issue #258,Full detail in issue #258

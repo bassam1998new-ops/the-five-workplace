@@ -10,6 +10,8 @@ Deleting an account, the data agreement and the weekly question. 4 items.
 
 ### 15.1 Delete my account (phone and web page)
 
+**Frozen design:** [15.1](../../prototype/designed/15.md#s15-1) in 9 states. Build exactly that.
+
 **Who and when.** Maya leaves the company and wants the account gone. The app stores require this in the app and on a public page.
 
 **What it shows and does.**
@@ -37,6 +39,8 @@ Kind: flagged by ticket
 
 ### 15.2 Data agreement page and list of helper companies
 
+**Frozen design:** [15.2](../../prototype/designed/15.md#s15-2) in 3 states. Build exactly that.
+
 **Who and when.** Karim's lawyer asks who handles the data. Karim opens two public pages, no sign-in.
 
 **What it shows and does.**
@@ -63,6 +67,8 @@ Kind: flagged by ticket
 
 ### 15.3 Email: we are adding a helper company
 
+**Frozen design:** [15.3](../../prototype/designed/15.md#s15-3) in 2 states. Build exactly that.
+
 **Who and when.** 30 days before we start with a new AI provider, Karim gets an email.
 
 **What it shows and does.** Subject "We are adding <name> as a sub-processor on <date>". What for, which data, where. "See the full list". "Questions? Reply to this email." English and Arabic.
@@ -84,6 +90,8 @@ Kind: flagged by ticket
 <a id="d15-4"></a>
 
 ### 15.4 Weekly question: "How was Workplace this week?"
+
+**Frozen design:** [15.4](../../prototype/designed/15.md#s15-4) in 2 states. Build exactly that.
 
 **Who and when.** Our own team tests Workplace before release. Each member of a test company sees one question a week.
 

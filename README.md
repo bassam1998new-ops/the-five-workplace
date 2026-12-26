@@ -12,19 +12,30 @@ The Five Workplace is a virtual office for companies: people see each other in a
 | --- | --- |
 | Rules for anyone (human or agent) building here | [AGENTS.md](AGENTS.md) |
 | The plan: what to build and how | [docs/README.md](docs/README.md) and [docs/SPEC.md](docs/SPEC.md) |
-| The design every screen must match | [prototype/README.md](prototype/README.md) (runs offline) |
+| The frozen designs every screen must match: desktop, Android, marketing | [prototype/README.md](prototype/README.md) (runs offline) |
 | Which screens each issue must match | [docs/ISSUE-SCREENS.md](docs/ISSUE-SCREENS.md) |
 | When a story may start and when it is done | [docs/DEFINITION-OF-READY-AND-DONE.md](docs/DEFINITION-OF-READY-AND-DONE.md) |
 | The backlog | [docs/backlog.csv](docs/backlog.csv) |
 | The AI design (Dina, harness, credits, evals) | [docs/ai/README.md](docs/ai/README.md) |
 | What Workplace needs from the HR team's shared core | [docs/requests/hr-core-contract.md](docs/requests/hr-core-contract.md) |
 
+## The products and their code
+
+| Product | Code | Design |
+| --- | --- | --- |
+| Web app, desktop app, server, office engine | This repo | [Desktop](prototype/README.md) |
+| Marketing site | This repo (epic [#245](https://github.com/bassam1998new-ops/the-five-workplace/issues/245)) | [Marketing](prototype/marketing/SCREENS.md) |
+| Android app | [five-workplace-android](https://github.com/bassam1998new-ops/five-workplace-android) | [Android](prototype/android/SCREENS.md) |
+| iPhone app | [five-workplace-ios](https://github.com/bassam1998new-ops/five-workplace-ios) | [Not frozen yet](prototype/ios/README.md) |
+
+The designs online: [desktop](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) · [Android](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) · [marketing](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8). Issues of all four products are in this repo.
+
 ## How the repo is organised
 
 | Folder | What is in it |
 | --- | --- |
 | `docs/` | The plan: spec, backlog, epics, AI design, tests, requests to the HR team, access and secrets (names only) |
-| `prototype/` | The owner's prototype (V332, 19 Dec 2026), the binding design, with a picture of every screen and state |
+| `prototype/` | The owner's frozen prototypes (26 Dec 2026): desktop V358, Android and marketing, with a picture of every screen and state. iPhone comes later |
 | `.github/` | Issue templates, code owners, CI workflows (`ci.yml` with the automatic checks, `secret-scan.yml`) |
 | `scripts/quality/` | The automatic checks (`pnpm check`), their self-test and the proof comment |
 | `tooling/quality-fixtures/` | Bad and good samples that prove each check fails and passes as it should |

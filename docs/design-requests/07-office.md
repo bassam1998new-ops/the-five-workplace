@@ -10,6 +10,8 @@ Everything around the 3D scene. The scene itself stays 3D and is not drawn here.
 
 ### 7.1 Clear pictures of the office
 
+**Frozen design:** the clear pictures are in [prototype/screens/main.md](../../prototype/screens/main.md).
+
 **Who and when.** A builder opens the office pictures to copy the screen. The office is blurred behind a window, so there is nothing to copy.
 
 **What it shows and does.** Nothing new to design. Open the Main board, press "Join Office" (or tick "Don't show this again"), then take the pictures again. Day and Night, and normal day, first visit and after hours where the screen has them:
@@ -39,6 +41,8 @@ Kind: gap found in the review
 <a id="d7-2"></a>
 
 ### 7.2 Office is loading, empty, or can't open
+
+**Frozen design:** [7.2](../../prototype/designed/07.md#s7-2) in 7 states. Build exactly that.
 
 **Who and when.** Daniel presses Office in the side menu. The 3D floor needs a few seconds, or it can't open on an old laptop.
 
@@ -71,6 +75,8 @@ Kind: flagged by ticket
 
 ### 7.3 Office connection messages over the floor
 
+**Frozen design:** [7.3](../../prototype/designed/07.md#s7-3) in 7 states. Build exactly that.
+
 **Who and when.** Sara is in the office. The internet drops for ten seconds. Later Sara opens the office on a phone too.
 
 **What it shows and does.** The floor goes darker (about 40%) and one small card sits in the middle. Chat and the rest of the app still work. When the connection returns, the card goes away alone.
@@ -101,6 +107,8 @@ Kind: flagged by ticket
 <a id="d7-4"></a>
 
 ### 7.4 The office as a list
+
+**Frozen design:** [7.4](../../prototype/designed/07.md#s7-4) in 7 states. Build exactly that.
 
 **Who and when.** Sara works with the keyboard only. Daniel has a weak laptop. Both use the office as a list instead of the 3D floor.
 
@@ -134,6 +142,8 @@ Kind: flagged by ticket
 
 ### 7.5 Knock on a room: the person outside and the people inside
 
+**Frozen design:** [7.5](../../prototype/designed/07.md#s7-5) in 9 states. Build exactly that.
+
 **Who and when.** Lina and Omar are in the locked Meeting room. Daniel stands outside and wants to come in.
 
 **What it shows and does.**
@@ -166,6 +176,8 @@ Kind: flagged by ticket (inside card), gap found in the review (note, refused an
 
 ### 7.6 Who can enter this room
 
+**Frozen design:** [7.6](../../prototype/designed/07.md#s7-6) in 8 states. Build exactly that.
+
 **Who and when.** Omar makes the Finance room private. Only Hana's team and Lina may walk in without knocking.
 
 **What it shows and does.** A side sheet, opened from Settings > Office > Rooms after "Lock", and from "Who can enter" on the room card. Title "Who can enter Finance room". Search box "Add people". List of people with photo, name, role and a remove button. Fixed line at the bottom: "Owner and admins can always enter." Buttons "Cancel" and "Save". Guests can be added here; they show the "Guest" chip.
@@ -187,6 +199,8 @@ Kind: flagged by ticket
 <a id="d7-7"></a>
 
 ### 7.7 Room booking: cancel it, and when it can't be booked
+
+**Frozen design:** [7.7](../../prototype/designed/07.md#s7-7) in 9 states. Build exactly that.
 
 **Who and when.** Sara booked the Meeting room at 3:00 and no longer needs it. Daniel tries to book the same time as somebody else.
 
@@ -219,6 +233,8 @@ Kind: gap found in the review (cancel, refusals), flagged by ticket (messages)
 
 ### 7.8 Edit the floor: the decorator for the whole office
 
+**Frozen design:** [7.8](../../prototype/designed/07.md#s7-8) in 8 states. Build exactly that.
+
 **Who and when.** Omar opens "Edit the floor" from Settings to move plants and tables for everyone. The board only draws decorating your own desk.
 
 **What it shows and does.** The same decorator panel in "floor" mode. Title "Edit the floor". Search, type tabs and item tiles as drawn. Counter "42 items" (no limit of 6). Tools: undo, redo, rotate, copy, remove. Pressing a tile sticks the item to the pointer. A see-through copy shows where it will land: green when fine, red when not. Buttons "Discard" and "Save" (Save publishes for everybody).
@@ -248,6 +264,8 @@ Kind: flagged by ticket (words), gap found in the review (red and green copy, te
 
 ### 7.9 Draw rooms and areas
 
+**Frozen design:** [7.9](../../prototype/designed/07.md#s7-9) in 8 states. Build exactly that.
+
 **Who and when.** Omar needs a new Quiet room and a talking area for the Design team.
 
 **What it shows and does.** Two more tools in floor mode: "Room" and "Area". Karim drags a box on the floor; the size shows during the drag ("4 x 5 m"). Corners can be pulled later. After drawing, a side sheet opens.
@@ -273,6 +291,8 @@ Kind: flagged by ticket
 <a id="d7-10"></a>
 
 ### 7.10 Publish the floor, and change the office template
+
+**Frozen design:** [7.10](../../prototype/designed/07.md#s7-10) in 6 states. Build exactly that.
 
 **Who and when.** Omar presses Save. Later Karim picks another office template in Settings, which replaces the whole floor.
 
@@ -302,6 +322,8 @@ Kind: flagged by ticket; also decision changed a board (Settings, Office: the pi
 
 ### 7.11 Edit profile: skin tone, top, and saving problems
 
+**Frozen design:** [7.11](../../prototype/designed/07.md#s7-11) in 5 states. Build exactly that.
+
 **Who and when.** Sara sets the look of Sara's figure in the office.
 
 **What it shows and does.** In the drawn "Edit profile" window, under the character: "Skin tone" with 6 round colours, and "Top" with "Tee", "Hoodie", "Shirt". The character changes at once. "Save" and "Cancel" as drawn.
@@ -324,6 +346,8 @@ Kind: flagged by ticket; also decision changed a board (Main, "Pick an image und
 
 ### 7.12 Talking to people near you: sound states
 
+**Frozen design:** [7.12](../../prototype/designed/07.md#s7-12) in 6 states. Build exactly that.
+
 **Who and when.** Daniel walks up to Lina's desk to talk. It must be clear if Lina can hear.
 
 **What it shows and does.** In the drawn "Nearby" card add one clear line about sound: "They can hear you" when the microphone is on, "You are muted" with "Unmute" when it is off. Faces nearby light up while they speak.
@@ -345,6 +369,8 @@ Kind: flagged by ticket (one state), gap found in the review (the rest)
 <a id="d7-13"></a>
 
 ### 7.13 Guest at the office door and in calls
+
+**Frozen design:** [7.13](../../prototype/designed/07.md#s7-13) in 6 states. Build exactly that.
 
 **Who and when.** Alex, an outside guest, opens the office and later joins a huddle in the client channel.
 

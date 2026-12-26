@@ -1,0 +1,1980 @@
+{
+ "moved": {
+  "2633": 142,
+  "2626": 141,
+  "2622": 140,
+  "2621": 139,
+  "2620": 138,
+  "2619": 137,
+  "2618": 136,
+  "2617": 135,
+  "2616": 134,
+  "2615": 133,
+  "2614": 132,
+  "2613": 131,
+  "2612": 130,
+  "2611": 129,
+  "2610": 128,
+  "2609": 127,
+  "2608": 126,
+  "2607": 125,
+  "2606": 124,
+  "2605": 123,
+  "2604": 122,
+  "2603": 121,
+  "2602": 120,
+  "2601": 119,
+  "2600": 118,
+  "2599": 117,
+  "2275": 116,
+  "2274": 115,
+  "2273": 114,
+  "2272": 113,
+  "2271": 112,
+  "2270": 111,
+  "2269": 110,
+  "2268": 109,
+  "2267": 108,
+  "2266": 107,
+  "2265": 106,
+  "2264": 105,
+  "2263": 104,
+  "2262": 103,
+  "2261": 102,
+  "2260": 101,
+  "2259": 100,
+  "2258": 99,
+  "2257": 98,
+  "2191": 97,
+  "2189": 96,
+  "2188": 95,
+  "2043": 94,
+  "2042": 93,
+  "2041": 92,
+  "2040": 91,
+  "2039": 90,
+  "2038": 89,
+  "2037": 88,
+  "2036": 87,
+  "2035": 86,
+  "2034": 85,
+  "2033": 84,
+  "2032": 83,
+  "2031": 82,
+  "2030": 81,
+  "2029": 80,
+  "2028": 79,
+  "2027": 78,
+  "2026": 77,
+  "2025": 76,
+  "2024": 75,
+  "2023": 74,
+  "2022": 73,
+  "2021": 72,
+  "2020": 71,
+  "2019": 70,
+  "2018": 69,
+  "2017": 68,
+  "2016": 67,
+  "2015": 66,
+  "2014": 65,
+  "2013": 64,
+  "2012": 63,
+  "2011": 62,
+  "2010": 61,
+  "2009": 60,
+  "2008": 59,
+  "2007": 58,
+  "2006": 57,
+  "2005": 56,
+  "2004": 55,
+  "2003": 54,
+  "2002": 53,
+  "2001": 52,
+  "2000": 51,
+  "1999": 50,
+  "1998": 49,
+  "1997": 48,
+  "1996": 47,
+  "1995": 46,
+  "1994": 45,
+  "1993": 44,
+  "1992": 43,
+  "1991": 42,
+  "1990": 41,
+  "1989": 40,
+  "1988": 39,
+  "1987": 38,
+  "1986": 37,
+  "1985": 36,
+  "1984": 35,
+  "1983": 34,
+  "1982": 33,
+  "1981": 32,
+  "1980": 31,
+  "1979": 30,
+  "1978": 29,
+  "1977": 28,
+  "1976": 27,
+  "1975": 26,
+  "1974": 25,
+  "1973": 24,
+  "1972": 23,
+  "1971": 22,
+  "1970": 21,
+  "1969": 20,
+  "1968": 19,
+  "1967": 18,
+  "1966": 17,
+  "1965": 16,
+  "1964": 15,
+  "1963": 14,
+  "1962": 13,
+  "1953": 12,
+  "1952": 11,
+  "1951": 10,
+  "1950": 9,
+  "1949": 8,
+  "1948": 7,
+  "1947": 6,
+  "1946": 5,
+  "1945": 4,
+  "1944": 3,
+  "1943": 2,
+  "1942": 1
+ },
+ "stories": [
+  {
+   "number": 16,
+   "title": "[WP-4] Auth, workspace creation and SSO with HR cookie",
+   "old": 1965,
+   "designed": [
+    "1.8",
+    "1.9",
+    "1.11",
+    "2.8",
+    "2.11",
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.7",
+    "4.13",
+    "12.12"
+   ]
+  },
+  {
+   "number": 17,
+   "title": "[WP-5] Invites and join terms acceptance",
+   "old": 1966,
+   "designed": [
+    "4.8",
+    "4.9",
+    "4.10",
+    "4.11",
+    "4.12",
+    "5.1",
+    "5.2",
+    "12.14",
+    "12.15"
+   ]
+  },
+  {
+   "number": 18,
+   "title": "[WP-6] Plans, entitlements and billing link",
+   "old": 1967,
+   "designed": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "1.6",
+    "1.7",
+    "1.8",
+    "1.19",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.14",
+    "2.16",
+    "2.17"
+   ]
+  },
+  {
+   "number": 20,
+   "title": "[WP-8] Admin console, audit log and workspace export",
+   "old": 1969,
+   "designed": [
+    "2.8",
+    "4.6",
+    "4.7",
+    "12.4",
+    "12.5",
+    "12.6",
+    "12.7",
+    "12.8",
+    "12.11",
+    "12.15",
+    "15.1"
+   ]
+  },
+  {
+   "number": 22,
+   "title": "[WP-10] Invite existing company people to Workplace",
+   "old": 1971,
+   "designed": [
+    "1.13",
+    "1.15",
+    "5.1",
+    "5.7",
+    "5.9",
+    "12.1",
+    "12.9",
+    "12.14",
+    "12.15"
+   ]
+  },
+  {
+   "number": 23,
+   "title": "[WP-11] React to core.person.left",
+   "old": 1972,
+   "designed": [
+    "4.3",
+    "5.7"
+   ]
+  },
+  {
+   "number": 24,
+   "title": "[WP-12] Leave status from HR",
+   "old": 1973,
+   "designed": [
+    "12.13"
+   ]
+  },
+  {
+   "number": 25,
+   "title": "[WP-13] Approved timesheets to HR payroll",
+   "old": 1974,
+   "designed": [
+    "9.8"
+   ]
+  },
+  {
+   "number": 26,
+   "title": "[WP-23] Presence and status",
+   "old": 1975,
+   "designed": [
+    "1.17"
+   ]
+  },
+  {
+   "number": 27,
+   "title": "[WP-25] Rooms, private rooms and bookings",
+   "old": 1976,
+   "designed": [
+    "1.18",
+    "6.8",
+    "7.5",
+    "7.6",
+    "7.7",
+    "7.13"
+   ]
+  },
+  {
+   "number": 28,
+   "title": "[WP-26] Office list view for accessibility",
+   "old": 1977,
+   "designed": [
+    "1.17",
+    "7.4",
+    "7.5"
+   ]
+  },
+  {
+   "number": 33,
+   "title": "[OFF-5] WASM build embedded in the web app with JS bridge",
+   "old": 1982,
+   "designed": [
+    "1.10",
+    "7.2"
+   ]
+  },
+  {
+   "number": 34,
+   "title": "[OFF-6] Networking client: interpolation and local prediction",
+   "old": 1983,
+   "designed": [
+    "7.3"
+   ]
+  },
+  {
+   "number": 35,
+   "title": "[OFF-7] Avatar system",
+   "old": 1984,
+   "designed": [
+    "7.11"
+   ]
+  },
+  {
+   "number": 36,
+   "title": "[OFF-8] Zones, proximity and LiveKit room tokens",
+   "old": 1985,
+   "designed": [
+    "7.12"
+   ]
+  },
+  {
+   "number": 39,
+   "title": "[OFF-11] Office editor (Sims-style placement) and publish",
+   "old": 1988,
+   "designed": [
+    "7.8"
+   ]
+  },
+  {
+   "number": 40,
+   "title": "[OFF-12] Performance pass and quality tiers",
+   "old": 1989,
+   "designed": [
+    "7.2",
+    "8.4"
+   ]
+  },
+  {
+   "number": 44,
+   "title": "[WP-30] Channel model and RPCs",
+   "old": 1993,
+   "designed": [
+    "1.17",
+    "5.3",
+    "5.4",
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.9"
+   ]
+  },
+  {
+   "number": 45,
+   "title": "[WP-31] Send, edit, delete with realtime",
+   "old": 1994,
+   "designed": [
+    "1.17",
+    "6.2"
+   ]
+  },
+  {
+   "number": 47,
+   "title": "[WP-33] Files and uploads",
+   "old": 1996,
+   "designed": [
+    "6.1"
+   ]
+  },
+  {
+   "number": 48,
+   "title": "[WP-34] Notifications pipeline (in-app, web push, email)",
+   "old": 1997,
+   "designed": [
+    "1.4",
+    "1.5",
+    "1.11",
+    "1.14",
+    "6.8",
+    "6.12",
+    "8.2",
+    "8.3",
+    "10.3",
+    "10.9",
+    "12.9",
+    "12.14"
+   ]
+  },
+  {
+   "number": 49,
+   "title": "[WP-35] Search with Arabic normalisation",
+   "old": 1998,
+   "designed": [
+    "6.6",
+    "6.7"
+   ]
+  },
+  {
+   "number": 54,
+   "title": "[WP-39] Direct calls with ringing and webhook state",
+   "old": 2003,
+   "designed": [
+    "1.10",
+    "2.9",
+    "6.8",
+    "7.13",
+    "8.1",
+    "8.2",
+    "8.3"
+   ]
+  },
+  {
+   "number": 55,
+   "title": "[WP-41] Huddles and zone rooms",
+   "old": 2004,
+   "designed": [
+    "1.9",
+    "1.10",
+    "2.9",
+    "7.13",
+    "8.4",
+    "8.5",
+    "8.6",
+    "8.10"
+   ]
+  },
+  {
+   "number": 56,
+   "title": "[WP-42] Screen share",
+   "old": 2005,
+   "designed": [
+    "2.9",
+    "7.13",
+    "8.1",
+    "8.4",
+    "8.6"
+   ]
+  },
+  {
+   "number": 57,
+   "title": "[WP-43] Mini mode in browser",
+   "old": 2006,
+   "designed": [
+    "7.5",
+    "8.7",
+    "11.10"
+   ]
+  },
+  {
+   "number": 58,
+   "title": "[WP-44] Meeting notes from calls",
+   "old": 2007,
+   "designed": [
+    "6.8",
+    "8.6",
+    "8.7",
+    "8.8",
+    "8.9",
+    "10.7"
+   ]
+  },
+  {
+   "number": 59,
+   "title": "[WP-45] Recordings",
+   "old": 2008,
+   "designed": [
+    "2.8",
+    "6.8",
+    "8.6",
+    "8.10"
+   ]
+  },
+  {
+   "number": 61,
+   "title": "[WP-40] Time tracker and timesheets",
+   "old": 2010,
+   "designed": [
+    "1.10",
+    "9.7",
+    "9.8",
+    "9.9",
+    "9.10",
+    "9.11"
+   ]
+  },
+  {
+   "number": 62,
+   "title": "[WP-47] Project and task schema with state machine",
+   "old": 2011,
+   "designed": [
+    "9.1"
+   ]
+  },
+  {
+   "number": 63,
+   "title": "[WP-48] Tasks CRUD and board",
+   "old": 2012,
+   "designed": [
+    "1.17",
+    "3.2",
+    "3.4",
+    "5.3",
+    "9.1",
+    "9.2",
+    "9.3",
+    "9.7"
+   ]
+  },
+  {
+   "number": 64,
+   "title": "[WP-49] Calendar and events",
+   "old": 2013,
+   "designed": [
+    "1.9",
+    "1.17",
+    "3.2",
+    "8.5",
+    "9.4",
+    "9.5",
+    "9.6",
+    "9.7"
+   ]
+  },
+  {
+   "number": 65,
+   "title": "[WP-51] Reports",
+   "old": 2014,
+   "designed": [
+    "9.3"
+   ]
+  },
+  {
+   "number": 66,
+   "title": "[WP-52] Monitoring settings with owner confirmation",
+   "old": 2015,
+   "designed": [
+    "4.11",
+    "4.12",
+    "6.8",
+    "13.1",
+    "13.2",
+    "13.3",
+    "13.7"
+   ]
+  },
+  {
+   "number": 67,
+   "title": "[WP-53] Monitoring viewer and retention",
+   "old": 2016,
+   "designed": [
+    "13.5",
+    "13.6",
+    "13.7"
+   ]
+  },
+  {
+   "number": 68,
+   "title": "[WP-50] Model gateway with provider adapters",
+   "old": 2017,
+   "designed": [
+    "16.1",
+    "16.4"
+   ]
+  },
+  {
+   "number": 69,
+   "title": "[WP-54] Tool registry and agent loop with SSE",
+   "old": 2018,
+   "designed": [
+    "10.10"
+   ]
+  },
+  {
+   "number": 70,
+   "title": "[WP-55] Dina chat and confirmation cards",
+   "old": 2019,
+   "designed": [
+    "2.2",
+    "10.6",
+    "10.10",
+    "10.12",
+    "10.13",
+    "10.15"
+   ]
+  },
+  {
+   "number": 71,
+   "title": "[WP-56] Memory and pgvector recall",
+   "old": 2020,
+   "designed": [
+    "10.12",
+    "10.14"
+   ]
+  },
+  {
+   "number": 72,
+   "title": "[WP-57] AI eval framework and CI gate (credits moved to WP-104 #2603)",
+   "old": 2021,
+   "designed": [
+    "10.11",
+    "16.3"
+   ]
+  },
+  {
+   "number": 73,
+   "title": "[WP-58] MCP server with OAuth scopes",
+   "old": 2022,
+   "designed": [
+    "10.9",
+    "10.21",
+    "10.22",
+    "10.23",
+    "10.24",
+    "10.25",
+    "10.26",
+    "10.27",
+    "10.28"
+   ]
+  },
+  {
+   "number": 74,
+   "title": "[WP-59] Local agent runner in desktop app",
+   "old": 2023,
+   "designed": [
+    "10.24"
+   ]
+  },
+  {
+   "number": 75,
+   "title": "[WP-60] Design tokens and components v1",
+   "old": 2024,
+   "designed": [
+    "3.1",
+    "3.4"
+   ]
+  },
+  {
+   "number": 76,
+   "title": "[WP-61] Sign-in and onboarding screens",
+   "old": 2025,
+   "designed": [
+    "1.8",
+    "4.1",
+    "4.4",
+    "4.5",
+    "4.8",
+    "4.9",
+    "4.10",
+    "4.11"
+   ]
+  },
+  {
+   "number": 77,
+   "title": "[WP-62] Home screen",
+   "old": 2026,
+   "designed": [
+    "1.5",
+    "1.16",
+    "2.2",
+    "3.2",
+    "3.6",
+    "5.3",
+    "12.9",
+    "12.10",
+    "12.11",
+    "12.12",
+    "15.1"
+   ]
+  },
+  {
+   "number": 78,
+   "title": "[WP-63] Installable web app and web push",
+   "old": 2027,
+   "designed": [
+    "3.3",
+    "6.10",
+    "11.3",
+    "11.4",
+    "11.5"
+   ]
+  },
+  {
+   "number": 79,
+   "title": "[WP-70] Tauri desktop shell with tray and auto-update",
+   "old": 2028,
+   "designed": [
+    "11.6",
+    "11.7",
+    "11.8",
+    "11.9"
+   ]
+  },
+  {
+   "number": 80,
+   "title": "[WP-64] Desktop mini mode and auto-open in calls",
+   "old": 2029,
+   "designed": [
+    "11.7",
+    "11.10"
+   ]
+  },
+  {
+   "number": 81,
+   "title": "[WP-71] Desktop monitoring capture",
+   "old": 2030,
+   "designed": [
+    "11.7",
+    "13.4"
+   ]
+  },
+  {
+   "number": 82,
+   "title": "[WP-65] Arabic and accessibility pass",
+   "old": 2031,
+   "designed": [
+    "3.4",
+    "4.8"
+   ]
+  },
+  {
+   "number": 83,
+   "title": "[WP-80] iPhone and Android app architecture and generated clients",
+   "old": 2032,
+   "android": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.8",
+    "4.9",
+    "4.10",
+    "4.11",
+    "4.12",
+    "4.13",
+    "4.14",
+    "4.15",
+    "4.16",
+    "11.6",
+    "11.9",
+    "19.1",
+    "19.2",
+    "19.3",
+    "19.4",
+    "19.5",
+    "19.6",
+    "19.7",
+    "19.8",
+    "19.9"
+   ]
+  },
+  {
+   "number": 84,
+   "title": "[WP-81] Native chat",
+   "old": 2033,
+   "android": [
+    "6.1",
+    "6.2",
+    "6.6",
+    "6.7",
+    "10.49",
+    "17.2",
+    "17.8",
+    "17.9",
+    "17.13",
+    "18.6",
+    "18.7"
+   ]
+  },
+  {
+   "number": 85,
+   "title": "[WP-82] Native notifications and push",
+   "old": 2034,
+   "android": [
+    "6.8",
+    "6.9",
+    "6.10",
+    "6.11",
+    "6.12",
+    "11.4",
+    "20.1",
+    "20.2",
+    "20.3",
+    "20.4",
+    "20.5",
+    "20.6",
+    "20.7",
+    "20.8",
+    "20.9"
+   ]
+  },
+  {
+   "number": 86,
+   "title": "[WP-83] Native calls with CallKit and Telecom",
+   "old": 2035,
+   "android": [
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.4",
+    "8.5",
+    "8.6",
+    "8.7",
+    "8.8",
+    "8.9",
+    "8.10",
+    "18.18",
+    "21.1",
+    "21.2"
+   ]
+  },
+  {
+   "number": 87,
+   "title": "[WP-84] Native tasks and time tracker",
+   "old": 2036,
+   "android": [
+    "3.2",
+    "9.1",
+    "9.2",
+    "9.3",
+    "9.8",
+    "9.9",
+    "9.10",
+    "9.11",
+    "10.43",
+    "10.45",
+    "10.46",
+    "10.52",
+    "17.3",
+    "17.4",
+    "17.14",
+    "17.15",
+    "17.18",
+    "18.11",
+    "18.12",
+    "18.13",
+    "18.14",
+    "18.15",
+    "18.19",
+    "18.20",
+    "21.3"
+   ]
+  },
+  {
+   "number": 88,
+   "title": "[WP-85] Native office view and Dina",
+   "old": 2037,
+   "android": [
+    "3.6",
+    "7.2",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6",
+    "7.8",
+    "7.9",
+    "7.10",
+    "7.11",
+    "7.12",
+    "7.13",
+    "7.14",
+    "10.6",
+    "10.10",
+    "10.11",
+    "10.12",
+    "10.13",
+    "10.14",
+    "10.15",
+    "10.16",
+    "10.17",
+    "10.18",
+    "10.19",
+    "10.20",
+    "10.48",
+    "10.51",
+    "17.1",
+    "17.22",
+    "18.25"
+   ]
+  },
+  {
+   "number": 89,
+   "title": "[WP-86] Store submission and release",
+   "old": 2038,
+   "android": [
+    "11.7"
+   ]
+  },
+  {
+   "number": 90,
+   "title": "[WP-90] Pen test and launch checklist",
+   "old": 2039,
+   "designed": [
+    "15.2",
+    "15.3"
+   ]
+  },
+  {
+   "number": 91,
+   "title": "[WP-91] Pilot with 3 to 5 test workspaces",
+   "old": 2040,
+   "designed": [
+    "15.4",
+    "16.15"
+   ]
+  },
+  {
+   "number": 95,
+   "title": "[WPC-3] Workplace side of turning the app on and off (90-day window)",
+   "old": 2188,
+   "designed": [
+    "4.15",
+    "12.2",
+    "12.3",
+    "12.15"
+   ]
+  },
+  {
+   "number": 96,
+   "title": "[WPC-1] Workplace Settings: People & access and Teams & areas",
+   "old": 2189,
+   "designed": [
+    "1.2",
+    "1.6",
+    "1.7",
+    "1.11",
+    "1.13",
+    "1.14",
+    "1.15",
+    "1.17",
+    "1.18",
+    "1.19",
+    "4.13",
+    "4.16",
+    "5.1",
+    "5.3",
+    "5.5",
+    "5.6",
+    "5.7",
+    "5.8",
+    "5.9",
+    "5.10",
+    "5.11"
+   ]
+  },
+  {
+   "number": 97,
+   "title": "[WPC-2] Workplace on core: access events, five roles, works without HR",
+   "old": 2191,
+   "designed": [
+    "1.8",
+    "1.9",
+    "1.10",
+    "1.16",
+    "4.3",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "5.10",
+    "12.10",
+    "12.14"
+   ]
+  },
+  {
+   "number": 98,
+   "title": "[OFF-3-b] Office tables, ticket, lease and layout API",
+   "old": 2257,
+   "designed": [
+    "7.13"
+   ]
+  },
+  {
+   "number": 99,
+   "title": "[OFF-7-b] Saved avatar look and the \"Edit profile\" window",
+   "old": 2258,
+   "designed": [
+    "7.11"
+   ]
+  },
+  {
+   "number": 100,
+   "title": "[OFF-8-b] \"Join Office\" lobby, conversation range and nearby chat",
+   "old": 2259,
+   "designed": [
+    "7.12",
+    "8.1"
+   ]
+  },
+  {
+   "number": 102,
+   "title": "[OFF-11-b] Office editor: rooms, zones, publish and live reload",
+   "old": 2261,
+   "designed": [
+    "7.2",
+    "7.7",
+    "7.8",
+    "7.9",
+    "7.10"
+   ]
+  },
+  {
+   "number": 103,
+   "title": "[WP-34-b] Notification delivery: web push, email after 15 minutes, digest, quiet hours",
+   "old": 2262,
+   "designed": [
+    "1.4",
+    "1.5",
+    "1.11",
+    "1.14",
+    "1.16",
+    "1.19",
+    "2.16",
+    "6.9",
+    "6.10",
+    "6.11",
+    "6.12",
+    "8.2",
+    "8.3",
+    "10.9",
+    "11.4",
+    "12.15"
+   ]
+  },
+  {
+   "number": 104,
+   "title": "[WP-36-b] Send later, Remind me, and the slash command menu",
+   "old": 2263,
+   "designed": [
+    "6.5",
+    "6.8"
+   ]
+  },
+  {
+   "number": 105,
+   "title": "[WP-48-b] Projects tab: list, create, detail, stages and milestones",
+   "old": 2264,
+   "designed": [
+    "1.18",
+    "3.2",
+    "3.3",
+    "9.3"
+   ]
+  },
+  {
+   "number": 106,
+   "title": "[WP-55-b] Dina entry points and Dina settings",
+   "old": 2265,
+   "designed": [
+    "10.1",
+    "10.6",
+    "10.9",
+    "10.18"
+   ]
+  },
+  {
+   "number": 107,
+   "title": "[WP-58-b] Agent tasks, deliveries and the Agents page",
+   "old": 2266,
+   "designed": [
+    "1.18",
+    "10.9",
+    "10.23",
+    "10.26",
+    "10.28"
+   ],
+   "agents": [
+    "Chat and all"
+   ]
+  },
+  {
+   "number": 108,
+   "title": "[WP-60-b] App shell: side menu, top bar, Ctrl K, bell, account menu and day bar frame",
+   "old": 2267,
+   "designed": [
+    "1.1",
+    "2.2",
+    "3.3",
+    "3.5",
+    "4.1",
+    "4.8",
+    "5.3"
+   ]
+  },
+  {
+   "number": 109,
+   "title": "[WP-61-b] Onboarding screens: owner setup, \"Who should get Workplace?\" and employee first run",
+   "old": 2268,
+   "designed": [
+    "1.15",
+    "2.3",
+    "4.14",
+    "4.15",
+    "4.16",
+    "5.2"
+   ]
+  },
+  {
+   "number": 110,
+   "title": "[WP-62-b] Home widgets and layout: folders, office, presence, your week, needs you, getting started",
+   "old": 2269,
+   "designed": [
+    "3.6",
+    "5.3"
+   ]
+  },
+  {
+   "number": 111,
+   "title": "[WP-81-b] Native chat part B: threads, reactions, mentions, files and message actions",
+   "old": 2270,
+   "android": [
+    "6.3",
+    "6.4",
+    "6.5",
+    "17.10",
+    "17.11",
+    "17.12",
+    "18.8",
+    "18.9",
+    "18.10"
+   ]
+  },
+  {
+   "number": 112,
+   "title": "[WP-83-b] Native calls part B: ring locked phones (PushKit VoIP and FCM), picture in picture and screen share",
+   "old": 2271,
+   "android": [
+    "8.3",
+    "11.10",
+    "20.2",
+    "21.6"
+   ]
+  },
+  {
+   "number": 113,
+   "title": "[WPC-1-b] Workplace Settings: The Five tab and Plan & billing",
+   "old": 2272,
+   "designed": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.6",
+    "1.13",
+    "1.15",
+    "2.1",
+    "2.2",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17",
+    "12.1",
+    "12.2",
+    "12.3"
+   ]
+  },
+  {
+   "number": 117,
+   "title": "[WP-100] AI action catalog, model classes and gateway pipeline",
+   "old": 2599,
+   "designed": [
+    "10.6",
+    "10.10",
+    "16.1",
+    "16.2",
+    "16.4",
+    "16.6",
+    "16.13"
+   ]
+  },
+  {
+   "number": 118,
+   "title": "[WP-101] Prompt and tool registry with versions and approval",
+   "old": 2600,
+   "designed": [
+    "16.5"
+   ]
+  },
+  {
+   "number": 121,
+   "title": "[WP-104] AI credits: plan terms, grants, holds and step holds, per-person weekly meter",
+   "old": 2603,
+   "designed": [
+    "10.1",
+    "10.8",
+    "10.9",
+    "16.3",
+    "16.6",
+    "16.7"
+   ]
+  },
+  {
+   "number": 122,
+   "title": "[WP-104-b] AI credits: Ask for more, team reserve, packs, company AI key, meter screens",
+   "old": 2604,
+   "designed": [
+    "2.13",
+    "10.1",
+    "10.2",
+    "10.3",
+    "10.4",
+    "10.5",
+    "10.6",
+    "10.8",
+    "10.9",
+    "16.3"
+   ]
+  },
+  {
+   "number": 123,
+   "title": "[WP-105] AI jobs on DBOS: workflows, queues, schedules, versioning and Dina \"Working on\"",
+   "old": 2605,
+   "designed": [
+    "10.15",
+    "16.8"
+   ]
+  },
+  {
+   "number": 124,
+   "title": "[WP-106] AI traces, rollups, dashboards and alerts",
+   "old": 2606,
+   "designed": [
+    "16.1",
+    "16.9",
+    "16.10"
+   ]
+  },
+  {
+   "number": 125,
+   "title": "[WP-107] Feedback, judge sampling, review queue and eval cases from real runs",
+   "old": 2607,
+   "designed": [
+    "16.9",
+    "16.11"
+   ]
+  },
+  {
+   "number": 126,
+   "title": "[WP-108] Prompt and model experiments, shadow runs and model swap approval",
+   "old": 2608,
+   "designed": [
+    "16.9",
+    "16.12",
+    "16.13"
+   ]
+  },
+  {
+   "number": 127,
+   "title": "[WP-109] Weekly AI report, margin and invoice checks, purge",
+   "old": 2609,
+   "designed": [
+    "16.14"
+   ]
+  },
+  {
+   "number": 128,
+   "title": "[WP-110] Shared safety and language eval sets, judge calibration, nightly evals",
+   "old": 2610,
+   "designed": [
+    "16.11"
+   ]
+  },
+  {
+   "number": 129,
+   "title": "[WP-111] Catch up on a channel and summarise a thread",
+   "old": 2611,
+   "designed": [
+    "1.16",
+    "10.6",
+    "10.18"
+   ]
+  },
+  {
+   "number": 131,
+   "title": "[WP-113] Chat workflows: engine, Plan it with Dina, Collect weekly updates",
+   "old": 2613,
+   "designed": [
+    "1.18",
+    "10.9",
+    "10.16"
+   ]
+  },
+  {
+   "number": 132,
+   "title": "[WP-113-b] Chat workflows: unanswered questions, deadline check, meeting prep and follow-up, away cover",
+   "old": 2614,
+   "designed": [
+    "10.16",
+    "10.17"
+   ]
+  },
+  {
+   "number": 133,
+   "title": "[WP-114] Channel watchers (\"Watching #support for urgent asks\")",
+   "old": 2615,
+   "designed": [
+    "10.9",
+    "10.12",
+    "10.15"
+   ]
+  },
+  {
+   "number": 134,
+   "title": "[WP-115] Dina at the office front desk",
+   "old": 2616,
+   "designed": [
+    "10.6",
+    "10.19"
+   ]
+  },
+  {
+   "number": 135,
+   "title": "[WP-116] Call Dina by voice",
+   "old": 2617,
+   "designed": [
+    "10.20"
+   ]
+  },
+  {
+   "number": 136,
+   "title": "[WP-117] Ask for a report in Work",
+   "old": 2618,
+   "designed": [
+    "10.6"
+   ]
+  },
+  {
+   "number": 137,
+   "title": "[WP-118] Transcribe a voice note in chat",
+   "old": 2619,
+   "designed": [
+    "10.6",
+    "10.18"
+   ]
+  },
+  {
+   "number": 138,
+   "title": "[WP-119] Ask Dina to change a setting",
+   "old": 2620,
+   "designed": [
+    "4.6",
+    "10.6",
+    "10.12",
+    "10.13",
+    "10.18"
+   ]
+  },
+  {
+   "number": 139,
+   "title": "[WP-120] AI safety pack and security review (launch blocker)",
+   "old": 2621,
+   "designed": [
+    "16.6"
+   ]
+  },
+  {
+   "number": 141,
+   "title": "[WP-122] Langfuse (free cloud now, self-host later) for AI traces and review",
+   "old": 2626,
+   "designed": [
+    "16.11"
+   ]
+  },
+  {
+   "number": 142,
+   "title": "[WP-123] Free meeting notes hours per plan, outside credits (owner pick P1)",
+   "old": 2633,
+   "designed": [
+    "10.7",
+    "16.3",
+    "16.7"
+   ]
+  },
+  {
+   "number": 151,
+   "title": "[WP-128] Places: who keeps a place, who waits, and the way back (rules, data, API)",
+   "designed": [
+    "1.2",
+    "1.8",
+    "1.11",
+    "1.13",
+    "1.14"
+   ]
+  },
+  {
+   "number": 152,
+   "title": "[WP-129] Places, the Owner's side: warning, choosing who stays, reminders, after the move, giving places",
+   "designed": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.6",
+    "1.13",
+    "1.14",
+    "1.15",
+    "1.19"
+   ]
+  },
+  {
+   "number": 153,
+   "title": "[WP-130] \"You're waiting for a place\": the page, the warning before, links and invites, asking, and saving a copy",
+   "designed": [
+    "1.5",
+    "1.8",
+    "1.9",
+    "1.10",
+    "1.11",
+    "1.19"
+   ]
+  },
+  {
+   "number": 154,
+   "title": "[WP-131] Teammates of a waiting person, the things they were running, and the welcome back",
+   "designed": [
+    "1.7",
+    "1.16",
+    "1.17",
+    "1.18"
+   ]
+  },
+  {
+   "number": 156,
+   "title": "[WP-133] The Five's own agents: the engine that does a task (queue, blocks of work, budget, stuck, pause, credits)",
+   "agents": [
+    "Live and teamwork"
+   ]
+  },
+  {
+   "number": 157,
+   "title": "[WP-134] The Five's own agents: start a task, brief chat, recipes, reviews and results",
+   "agents": [
+    "First start",
+    "Reviews"
+   ]
+  },
+  {
+   "number": 158,
+   "title": "[WP-135] The Five's own agents: Team page (recruit, loadout, brain, behaviour, instructions, test drive)",
+   "designed": [
+    "10.22",
+    "10.26"
+   ],
+   "agents": [
+    "Agent"
+   ]
+  },
+  {
+   "number": 160,
+   "title": "[WP-137] The Five's own agents: Toolbox (skills, memories, base instructions, brains and keys)",
+   "agents": [
+    "Read and edit",
+    "Brain key"
+   ]
+  },
+  {
+   "number": 161,
+   "title": "[WP-138] The Five's own agents: plugins (connect Google, Slack, Notion and other tools, access levels, MCP links, delivery outside)",
+   "agents": [
+    "Connections",
+    "Composio",
+    "An app"
+   ]
+  },
+  {
+   "number": 163,
+   "title": "[WP-140] The Five's own agents: Office page (agent wing, control desk, Today views, Needs you, agent room)",
+   "agents": [
+    "Busy day",
+    "Live and teamwork",
+    "While they work"
+   ]
+  },
+  {
+   "number": 164,
+   "title": "[WP-141] The Five's own agents: Tasks page and Files page",
+   "agents": [
+    "Library",
+    "Scheduled"
+   ]
+  },
+  {
+   "number": 165,
+   "title": "[WP-142] The Five's own agents: Dina manages the team (splits work, picks agents, checks, agents help each other)",
+   "agents": [
+    "While they work"
+   ]
+  },
+  {
+   "number": 172,
+   "title": "[WP-148] Android app: colours, text and parts",
+   "android": [
+    "3.1",
+    "3.4",
+    "3.7",
+    "3.8",
+    "3.9",
+    "22.1",
+    "22.2",
+    "22.3"
+   ]
+  },
+  {
+   "number": 173,
+   "title": "[WP-149] Android app: tabs, moving between pages, sheets and offline",
+   "android": [
+    "3.3",
+    "3.10",
+    "11.3",
+    "11.5",
+    "11.8",
+    "17.1"
+   ]
+  },
+  {
+   "number": 174,
+   "title": "[WP-150] Android app: the pages, ready for their data",
+   "android": [
+    "17.1",
+    "17.2",
+    "17.3",
+    "17.4",
+    "17.5",
+    "17.6",
+    "17.7",
+    "17.8",
+    "17.9",
+    "17.10",
+    "17.11",
+    "17.12",
+    "17.13",
+    "17.14",
+    "17.15",
+    "17.16",
+    "17.17",
+    "17.18",
+    "17.19",
+    "17.20",
+    "17.21",
+    "17.22",
+    "17.23",
+    "17.24"
+   ]
+  },
+  {
+   "number": 246,
+   "title": "[WP-151] Marketing site: frame, header, \"The Five\" menu, footer and shared parts",
+   "marketing": [
+    "404.html",
+    "index.html"
+   ]
+  },
+  {
+   "number": 247,
+   "title": "[WP-152] Marketing site: Home, Office and the product pages",
+   "marketing": [
+    "index.html",
+    "office.html",
+    "chat.html",
+    "work.html",
+    "dina.html",
+    "agents.html",
+    "reports.html",
+    "apps.html"
+   ]
+  },
+  {
+   "number": 248,
+   "title": "[WP-153] Marketing site: Prices, Compare, Teams, Security, About, Help, Contact, Privacy and Terms",
+   "marketing": [
+    "prices.html",
+    "compare.html",
+    "teams.html",
+    "security.html",
+    "about.html",
+    "help.html",
+    "contact.html",
+    "privacy.html",
+    "terms.html"
+   ]
+  },
+  {
+   "number": 249,
+   "title": "[WP-154] Marketing site: sign-up, sign-in and contact forms that really work",
+   "marketing": [
+    "start.html",
+    "signin.html",
+    "contact.html"
+   ]
+  },
+  {
+   "number": 250,
+   "title": "[WP-155] Marketing site: found by Google and by AI assistants",
+   "marketing": [
+    "index.html",
+    "office.html",
+    "prices.html",
+    "help.html"
+   ]
+  },
+  {
+   "number": 251,
+   "title": "[WP-156] Marketing site: films, pictures and speed",
+   "marketing": [
+    "index.html",
+    "office.html",
+    "agents.html"
+   ]
+  },
+  {
+   "number": 253,
+   "title": "[WP-158] Native reports, meetings and room booking",
+   "android": [
+    "7.7",
+    "9.4",
+    "9.5",
+    "9.6",
+    "9.7",
+    "10.46",
+    "17.5",
+    "17.6",
+    "17.16",
+    "17.17",
+    "18.16",
+    "18.17",
+    "21.9"
+   ]
+  },
+  {
+   "number": 254,
+   "title": "[WP-159] Native agents: the crew, live work, reviews, schedule and toolbox",
+   "android": [
+    "10.21",
+    "10.22",
+    "10.23",
+    "10.24",
+    "10.25",
+    "10.26",
+    "10.27",
+    "10.28",
+    "10.30",
+    "10.31",
+    "10.32",
+    "10.33",
+    "10.34",
+    "10.35",
+    "10.36",
+    "10.37",
+    "10.38",
+    "10.39",
+    "10.40",
+    "10.41",
+    "10.42",
+    "10.44",
+    "17.7",
+    "17.19",
+    "17.20",
+    "17.21",
+    "18.1",
+    "18.2",
+    "18.3",
+    "18.4",
+    "18.5",
+    "21.4"
+   ]
+  },
+  {
+   "number": 255,
+   "title": "[WP-160] Native people, guests, teams and places",
+   "android": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "1.6",
+    "1.7",
+    "1.8",
+    "1.9",
+    "1.10",
+    "1.11",
+    "1.13",
+    "1.14",
+    "1.15",
+    "1.16",
+    "1.17",
+    "1.18",
+    "1.19",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "5.6",
+    "5.7",
+    "5.8",
+    "5.9",
+    "5.10",
+    "5.11",
+    "10.47",
+    "12.1",
+    "12.2",
+    "12.3",
+    "12.4",
+    "12.5",
+    "12.9",
+    "12.13",
+    "12.14",
+    "18.24"
+   ]
+  },
+  {
+   "number": 256,
+   "title": "[WP-161] Native settings, plan, credits, safety and privacy",
+   "android": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17",
+    "3.5",
+    "10.1",
+    "10.2",
+    "10.3",
+    "10.4",
+    "10.5",
+    "10.7",
+    "10.8",
+    "10.9",
+    "10.50",
+    "12.6",
+    "12.7",
+    "12.8",
+    "12.10",
+    "12.11",
+    "12.12",
+    "12.15",
+    "13.1",
+    "13.2",
+    "13.3",
+    "13.4",
+    "13.5",
+    "13.6",
+    "13.7",
+    "15.1",
+    "15.2",
+    "15.3",
+    "15.4",
+    "17.23",
+    "17.24",
+    "18.21",
+    "18.22",
+    "18.23"
+   ]
+  },
+  {
+   "number": 257,
+   "title": "[WP-162] Native time off, attendance and pay",
+   "android": [
+    "14.1",
+    "14.2",
+    "14.3",
+    "20.7"
+   ]
+  },
+  {
+   "number": 258,
+   "title": "[WP-163] Native live bars and lock screen",
+   "android": [
+    "21.1",
+    "21.2",
+    "21.3",
+    "21.4",
+    "21.5",
+    "21.6",
+    "21.7",
+    "21.8",
+    "21.9",
+    "21.10",
+    "21.11",
+    "21.12"
+   ]
+  }
+ ],
+ "requests14": {
+  "14.1": [
+   "11.7",
+   "19.1"
+  ],
+  "14.2": [
+   "4.4",
+   "4.5",
+   "19.2",
+   "19.3",
+   "19.4"
+  ],
+  "14.3": [
+   "4.1",
+   "4.3",
+   "19.5"
+  ],
+  "14.4": [
+   "11.8"
+  ],
+  "14.5": [
+   "17.1"
+  ],
+  "14.6": [
+   "3.6",
+   "17.1"
+  ],
+  "14.7": [
+   "17.2"
+  ],
+  "14.8": [
+   "17.8",
+   "17.9"
+  ],
+  "14.9": [
+   "6.2",
+   "17.8"
+  ],
+  "14.10": [
+   "17.10"
+  ],
+  "14.11": [
+   "6.1",
+   "6.5",
+   "18.6",
+   "18.7",
+   "18.9"
+  ],
+  "14.12": [
+   "17.12"
+  ],
+  "14.13": [
+   "6.3",
+   "18.8"
+  ],
+  "14.14": [
+   "6.6",
+   "17.13"
+  ],
+  "14.15": [
+   "6.7",
+   "17.11"
+  ],
+  "14.16": [
+   "11.6",
+   "19.7"
+  ],
+  "14.17": [
+   "6.9",
+   "20.1",
+   "20.2",
+   "20.3",
+   "20.4",
+   "20.5",
+   "20.6",
+   "20.7",
+   "20.8",
+   "20.9"
+  ],
+  "14.18": [
+   "6.8"
+  ],
+  "14.19": [
+   "6.10",
+   "6.12"
+  ],
+  "14.20": [
+   "8.2",
+   "8.3",
+   "21.1"
+  ],
+  "14.21": [
+   "8.4",
+   "8.6"
+  ],
+  "14.22": [
+   "8.1"
+  ],
+  "14.23": [
+   "8.3",
+   "11.10",
+   "21.6"
+  ],
+  "14.24": [
+   "5.6"
+  ],
+  "14.25": [
+   "17.4",
+   "17.15"
+  ],
+  "14.26": [
+   "17.3"
+  ],
+  "14.27": [
+   "17.14"
+  ],
+  "14.28": [
+   "18.11"
+  ],
+  "14.29": [
+   "9.5",
+   "17.5"
+  ],
+  "14.30": [
+   "9.8",
+   "17.18",
+   "18.14"
+  ],
+  "14.31": [
+   "9.9"
+  ],
+  "14.32": [
+   "7.2",
+   "7.14"
+  ],
+  "14.33": [
+   "7.4"
+  ],
+  "14.34": [
+   "17.22",
+   "18.25"
+  ],
+  "14.35": [
+   "17.23"
+  ],
+  "14.36": []
+ },
+ "notDrawn": {
+  "7.1": "the clear pictures are in [prototype/screens/main.md](../../prototype/screens/main.md).",
+  "1.12": "Android [1.8](../../prototype/android/pages/01.md#s1-8) and [1.11](../../prototype/android/pages/01.md#s1-11). iPhone: not frozen yet.",
+  "3.7": "not drawn yet. The frozen prototype is English first; build right to left by the rules in SPEC.md and wait for these pictures.",
+  "3.8": "not written yet: the owner approves the word list.",
+  "10.29": "not drawn yet.",
+  "10.30": "partly: approving, sending back and credits are in [Agents, its own screens](../../prototype/agents-more.md) (Reviews, Agent, Live and teamwork). The \"Send\" card and the plan card are not drawn yet.",
+  "10.31": "in [Agents, its own screens](../../prototype/agents-more.md) (An app, Connections).",
+  "10.32": "in [Agents, its own screens](../../prototype/agents-more.md) (Connections: link, trust, sign in, none found). The other answers in the list below are not drawn yet.",
+  "11.1": "not drawn. The Android app is not the phone browser; do not copy it here.",
+  "11.2": "not drawn. The Android app is not the phone browser; do not copy it here."
+ }
+}

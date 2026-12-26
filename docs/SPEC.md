@@ -10,7 +10,7 @@ This is the build spec for a full rebuild of The Five Workplace from the Nov 202
 
 **Locked by owner (11 Dec 2026):** full rebuild; the old Workplace and HR's old Teams chat are deleted completely in Sprint 1 (section 28). From the old code only the Blender office scene (as a source for the new 3D office) and the meeting rules module (`meeting-machine.ts` with its test) are carried into the new structure; the interview LiveKit setup in `ops/livekit` is HR's and stays.
 
-**Hard rule (owner, 15 Dec 2026): build the prototype as it is.** The owner's prototype (the 15-board design canvas, version V332 of 19 Dec 2026, copied into this repo at `prototype/`, with every screen and state pictured in `prototype/SCREENS.md`) is the binding design for every Workplace screen. Agents wire each screen exactly as the prototype shows it: same layout, parts, words, states and flows. No redesign, no "improved" or simplified version, no different UI. The prototype covers the UI only. The backend, the engine and the rest of this plan stay as written. The office scene itself looks like SoWork (2.5D moving to 3D, Blender assets, on the Bevy engine and Rust office server, ADR-11 and section 7a), not like the prototype's flat office drawing; the prototype's office board sets the UI around the scene (panels, controls, menus). Where a screen's UI in this spec or an issue differs from the prototype, the prototype wins, except for points the owner has decided in the table below (for example Settings company tabs, Q25). Where the prototype and a decision clash and the owner has not settled it yet, the agent stops and asks the owner; it does not pick a design itself.
+**Hard rule (owner, 15 and 26 Dec 2026): build the prototypes as they are.** The desktop (V358), Android and marketing prototypes are frozen since 26 Dec 2026 and live complete in this repo at `prototype/`, every screen and state with its picture (`prototype/README.md`). They are the binding design for every Workplace screen; iPhone follows when the owner freezes it. Agents wire each screen exactly as its prototype shows it, every control with its real work behind it: same layout, parts, words, states and flows. No redesign, no "improved" or simplified version, no different UI. The prototype covers the UI only. The backend, the engine and the rest of this plan stay as written. The office scene itself looks like SoWork (2.5D moving to 3D, Blender assets, on the Bevy engine and Rust office server, ADR-11 and section 7a), not like the prototype's flat office drawing; the prototype's office board sets the UI around the scene (panels, controls, menus). Where a screen's UI in this spec or an issue differs from the prototype, the prototype wins, except for points the owner has decided in the table below (for example Settings company tabs, Q25). Where the prototype and a decision clash and the owner has not settled it yet, the agent stops and asks the owner; it does not pick a design itself.
 
 **Screens missing from the prototype (owner, 15 Dec 2026).** When a feature in this plan has no screen in the prototype (for example monitoring, section 7b), the missing screens never block the work. The agent builds the full feature first (data, RPCs, API, jobs, clients, tests), wires it behind its feature flag with plain placeholder screens, and the last step of that story is: receive the screens from the owner, then build them exactly as given. The story stays open until that step is done. This applies to every such gap; agents do not ask the owner to design screens earlier and do not design them themselves.
 
@@ -282,7 +282,8 @@ assets/office/{src,dist}/          # Blender sources (Git LFS) and built glb and
 supabase/migrations/2026xxxx_wp_*.sql   # schemas workplace and workplace_api only; runner in scripts/wp/migrate (WP-126)
 tests/wp/{unit,integration,rls,e2e}/
 docs/{SPEC.md,adr/,runbooks/,prd/,rfc/} # this plan (moved here from the the-five-hr repo on 21 Dec 2026)
-prototype/                         # the owner's prototype, the binding design (V332)
+prototype/                         # the owner's frozen prototypes, the binding design: project/ (desktop V358), android/, marketing/, ios/ (later)
+app/(site)/ components/site/       # marketing site (lane L10)
 ops/wp-media/                      # LiveKit, egress, Redis, coturn, nginx configs for the new box
 ops/langfuse/                      # Langfuse setup notes: cloud now, self-host later (WP-122; Assumed name)
 .github/workflows/                 # ci.yml (automatic checks), secret scan, deploy (WP-125)
@@ -1958,6 +1959,8 @@ Workplace is sold globally, so the rules follow the strictest common ground (GDP
 
 ## 22. Clients: web, desktop, phones, mini mode
 
+**Frozen designs (owner, 26 Dec 2026):** desktop and web app `prototype/project/`, Android app `prototype/android/`, marketing site `prototype/marketing/`. The iPhone design is not frozen yet. Each client is built from its own prototype, never from another one.
+
 | Client | Technology | Ships | Notes |
 | --- | --- | --- | --- |
 | Web | Next.js 16 / React 19 (same app as HR), the Bevy office engine as WebAssembly for the office (ADR-11) | Pilot | Full product |
@@ -2087,6 +2090,7 @@ Hiring risks R3 and R11 become "agent capability" risks: Rust game-engine work (
 | L6b AI features | Dina features built on the engine: morning brief, chat workflows, channel watchers, front desk, voice, reports, voice notes, settings, game, MCP server, agents page, local runner (WP-112 to WP-119, WP-113-b, WP-121, WP-58, WP-58-b, WP-59) | \_\_\_\_\_\_ | L6a engine stories they name |
 | L7 Desktop and web app shell | design system, app shell, installable web app, Tauri desktop, mini mode window, monitoring capture | \_\_\_\_\_\_ | L1 |
 | L8 Native phones | iPhone and Android apps | \_\_\_\_\_\_ | stable `/v1` API (after Sprint 8) |
+| L10 Marketing site | the public site: pages, forms, search engines and AI assistants, films, its address | \_\_\_\_\_\_ | L7 design tokens; L1 for the forms |
 | QA and release (shared) | test plans, E2E, load tests, release checklist | \_\_\_\_\_\_ | all |
 | L0 Platform core | core schema (company products, people, product roles, events, audit), HR people migration, shared event worker, product switcher; serves HR, Workplace and future products | \_\_\_\_\_\_ | none (starts first, with L1) |
 | L9 Office engine and 3D art | office rendering engine, Rust office server, Blender asset pipeline and asset library, office editor; replaces the office parts of L2 once Q17 is decided (L2 keeps rooms, bookings and presence rules) | \_\_\_\_\_\_ | L0 people and tickets, L4 LiveKit tokens |
@@ -2095,7 +2099,7 @@ Hiring risks R3 and R11 become "agent capability" risks: Rust game-engine work (
 
 Bassam runs more than one builder agent at once. GitHub holds the order, so agents do not need to talk to each other:
 
-- **Lane labels** (`wp:lane-L0` to `wp:lane-L9`, `wp:lane-QA`, and `wp:lane-L6a` / `wp:lane-L6b` for the two AI tracks). One agent per lane label. AI stories keep `wp:lane-L6` too.
+- **Lane labels** (`wp:lane-L0` to `wp:lane-L10`, `wp:lane-QA`, and `wp:lane-L6a` / `wp:lane-L6b` for the two AI tracks). One agent per lane label. AI stories keep `wp:lane-L6` too.
 - **Blocked-by links.** Every story lists the stories it needs as GitHub "blocked by" links (taken from its "Depends on" section). A story is not started while one of its Workplace blockers is open.
 - **`wp:parallel-ready`.** The story has no open Workplace blocker: an agent can start it now, next to others. A story that waits for HR only keeps the label, together with its gate label. The agent that closes a story adds the label to the stories this leaves without an open blocker.
 - **Gate labels.** `wp:gate-core-ready`: the story needs items from the HR team's shared core ([#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247)); build against the contract and close the story only when those items are ticked. `wp:gate-billing-ready`: needs Workplace plans and billing (WP-6 and [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) D2) before it can be finished. `wp:gate-pilot-ready`: must be done before the pilot (launch blockers).
@@ -2223,6 +2227,8 @@ The full backlog is the file **workplace-backlog.csv** in the project files (fol
 | E9 Native phone apps | L8 | 7 | 60 | 8 to 16 |
 | E10 Launch and removal | shared, L1 | 5 | 19 | 1, 8 to 10 |
 | **Total** |  | **88** | **495** |  |
+
+**Added 26 Dec 2026 with the frozen prototypes:** epic E12 Marketing site ([#245](https://github.com/bassam1998new-ops/the-five-workplace/issues/245), lane L10), 7 stories, 31 points, Sprints 1 to 3 (WP-151 to WP-157, [#246](https://github.com/bassam1998new-ops/the-five-workplace/issues/246) to [#252](https://github.com/bassam1998new-ops/the-five-workplace/issues/252)); and 6 stories in E9 for the Android screens no story covered (WP-158 to WP-163, [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) to [#258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258), 42 points). Which frozen screens each story builds: `docs/ISSUE-SCREENS.md`.
 
 **Added 11 Dec with ADR-10:** E0 Platform core (lane L0), 6 stories, 42 points, Sprints 1 to 4 and 13 (core schema, core RPCs, HR move to core in one migration, shared event worker, product switcher, company merge tool). The total above includes them; WP-10, WP-7 and WP-11 were reshaped to use the core. Also added 11 Dec with ADR-11: E11 Office engine (lane L9), 15 stories, 91 points, Sprints 1 to 10; E3 now keeps only presence, rooms and bookings, and the office list view (3 stories, 11 points). Totals above include both.
 

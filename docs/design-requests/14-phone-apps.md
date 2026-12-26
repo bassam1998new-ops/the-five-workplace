@@ -2,9 +2,7 @@
 
 [All design requests](README.md)
 
-No board is a phone screen today, so every page is new. 36 items.
-
-Since 24 Dec 2026 each app has its own prototype from the owner. Where its layout differs from "Drawn this way for now" below, the prototype wins; the words and states listed here still apply ([phone-apps.md](../phone-apps.md)).
+Android is drawn and frozen (owner, 26 Dec 2026): every item below links to its Android screens. iPhone is not frozen yet. Where the frozen layout differs from "Drawn this way for now" below, the prototype wins; the words and states listed here still apply ([phone-apps.md](../phone-apps.md)).
 
 No board is a phone screen. Draw each one once at 390 x 844 (iPhone) and mark what differs on Android (412 x 915).
 
@@ -13,11 +11,13 @@ True for every phone screen below, so it is not repeated:
 - iPhone: title large at the top and small when you scroll, back by swiping from the edge, sheets with a small grab bar, buttons at least 44 high, home line kept free.
 - Android: system back gesture or button works everywhere, short messages at the bottom, buttons at least 48 high, system bars in the page colour.
 - Every screen in Day and Night, English and Arabic, normal and very large text, and with: loading (grey shapes), problem ("Try again"), offline line "You are offline. Changes sync when you are back.".
-- No price, plan, "Upgrade" or link to buy anywhere in the apps. Where the desktop offers an upgrade, the phone says "Ask your company owner".
+- Paying inside the apps is an open owner decision ([phone plan](../phone-apps.md#one-open-point-paying-inside-the-phone-apps)). The older rule: no price, plan, "Upgrade" or link to buy anywhere in the apps. Where the desktop offers an upgrade, the phone says "Ask your company owner".
 
 <a id="d14-1"></a>
 
 ### 14.1 Phone: app icon and opening screen
+
+**Frozen design:** Android [11.7](../../prototype/android/pages/11.md#s11-7), [19.1](../../prototype/android/pages/19.md#s19-1). iPhone: not frozen yet.
 
 **Who and when.** Daniel looks for Workplace among 60 apps and opens it.
 
@@ -42,6 +42,8 @@ Kind: gap found in the review
 <a id="d14-2"></a>
 
 ### 14.2 Phone: sign in, code and forgot password
+
+**Frozen design:** Android [4.4](../../prototype/android/pages/04.md#s4-4), [4.5](../../prototype/android/pages/04.md#s4-5), [19.2](../../prototype/android/pages/19.md#s19-2), [19.3](../../prototype/android/pages/19.md#s19-3), [19.4](../../prototype/android/pages/19.md#s19-4). iPhone: not frozen yet.
 
 **Who and when.** Sara opens the app for the first time.
 
@@ -70,6 +72,8 @@ Kind: flagged by ticket
 
 ### 14.3 Phone: choose company, no access
 
+**Frozen design:** Android [4.1](../../prototype/android/pages/04.md#s4-1), [4.3](../../prototype/android/pages/04.md#s4-3), [19.5](../../prototype/android/pages/19.md#s19-5). iPhone: not frozen yet.
+
 **Who and when.** Daniel is in two companies.
 
 **What it shows and does.** "Choose company": rows with logo, name, role. The choice is kept. Later it is changed in the You tab. One company: this screen is skipped.
@@ -92,6 +96,8 @@ Kind: flagged by ticket
 
 ### 14.4 Phone: update needed
 
+**Frozen design:** Android [11.8](../../prototype/android/pages/11.md#s11-8). iPhone: not frozen yet.
+
 **Who and when.** Maya has an app from last year.
 
 **What it shows and does.** "Please update Workplace. This version no longer works." Button "Open the App Store" or "Open Google Play".
@@ -113,6 +119,8 @@ Kind: flagged by ticket
 <a id="d14-5"></a>
 
 ### 14.5 Phone: main frame and menu
+
+**Frozen design:** Android [17.1](../../prototype/android/pages/17.md#s17-1). iPhone: not frozen yet.
 
 **Who and when.** Daniel moves between Chat, Work and Office with one thumb.
 
@@ -140,6 +148,8 @@ Kind: flagged by ticket
 
 ### 14.6 Phone: Home
 
+**Frozen design:** Android [3.6](../../prototype/android/pages/03.md#s3-6), [17.1](../../prototype/android/pages/17.md#s17-1). iPhone: not frozen yet.
+
 **Who and when.** Daniel opens the app at 8:55.
 
 **What it shows and does.** "Good morning, Daniel" and date. "Needs you" cards you can swipe. Desk card with steps, "Done", "Start timer". "Next" list. "Today" list with meetings ("Join" or "Walk over") . "In the office" row of faces with count. Notes button.
@@ -161,6 +171,8 @@ Kind: gap found in the review. The phone menu has "Home" (#83 line 105) but no p
 <a id="d14-7"></a>
 
 ### 14.7 Phone: chat list
+
+**Frozen design:** Android [17.2](../../prototype/android/pages/17.md#s17-2). iPhone: not frozen yet.
 
 **Who and when.** Lina checks what is new.
 
@@ -186,6 +198,8 @@ Kind: flagged by ticket
 
 ### 14.8 Phone: conversation
 
+**Frozen design:** Android [17.8](../../prototype/android/pages/17.md#s17-8), [17.9](../../prototype/android/pages/17.md#s17-9). iPhone: not frozen yet.
+
 **Who and when.** Daniel answers in #general on the bus.
 
 **What it shows and does.** Top: back, name, members count (opens details), call button. Messages with day lines, name, time, "· Edited", "Message deleted". "New messages" line and a round "down" button with a number. "Lina is typing". Composer "Message #general" with plus, emoji, microphone, send.
@@ -210,6 +224,8 @@ Kind: flagged by ticket
 
 ### 14.9 Phone: message actions, edit and delete
 
+**Frozen design:** Android [6.2](../../prototype/android/pages/06.md#s6-2), [17.8](../../prototype/android/pages/17.md#s17-8). iPhone: not frozen yet.
+
 **Who and when.** Sara holds a message.
 
 **What it shows and does.** Sheet: six quick emoji and "more"; "Reply in thread", "Quote in reply", "Copy text", "Copy link", "Turn into task", "Remind me", "Save as decision", "Pin to chat", "Mark unread from here"; own message: "Edit message", "Delete message". Edit: the composer turns to "Edit message" with a tick and a cross. Delete: "Delete this message?" "It is removed for everyone in this chat." "Keep it" / "Delete". Remind me: "In 1 hour", "Tomorrow", "Monday", "Pick a time".
@@ -232,6 +248,8 @@ Kind: flagged by ticket
 
 ### 14.10 Phone: thread
 
+**Frozen design:** Android [17.10](../../prototype/android/pages/17.md#s17-10). iPhone: not frozen yet.
+
 **Who and when.** Omar answers under Lina's message.
 
 **What it shows and does.** "Thread" with chat name under it, first message, "3 replies", replies, composer "Reply". Follow or unfollow in the top corner.
@@ -253,6 +271,8 @@ Kind: flagged by ticket
 <a id="d14-11"></a>
 
 ### 14.11 Phone: write with more: people, files, poll, send later
+
+**Frozen design:** Android [6.1](../../prototype/android/pages/06.md#s6-1), [6.5](../../prototype/android/pages/06.md#s6-5), [18.6](../../prototype/android/pages/18.md#s18-6), [18.7](../../prototype/android/pages/18.md#s18-7), [18.9](../../prototype/android/pages/18.md#s18-9). iPhone: not frozen yet.
 
 **Who and when.** Lina adds a photo, names Daniel and schedules the message.
 
@@ -278,6 +298,8 @@ Kind: flagged by ticket
 
 ### 14.12 Phone: photo and file viewer
 
+**Frozen design:** Android [17.12](../../prototype/android/pages/17.md#s17-12). iPhone: not frozen yet.
+
 **Who and when.** Daniel opens a photo from the chat.
 
 **What it shows and does.** Full screen photo, who and when, swipe to the next, pinch to zoom, "Share", "Save", "Show in chat". Files: name, size, "Open", "Share".
@@ -299,6 +321,8 @@ Kind: flagged by ticket
 <a id="d14-13"></a>
 
 ### 14.13 Phone: new chat and new channel
+
+**Frozen design:** Android [6.3](../../prototype/android/pages/06.md#s6-3), [18.8](../../prototype/android/pages/18.md#s18-8). iPhone: not frozen yet.
 
 **Who and when.** Maya starts a group with Omar and Lina.
 
@@ -322,6 +346,8 @@ Kind: flagged by ticket
 
 ### 14.14 Phone: search
 
+**Frozen design:** Android [6.6](../../prototype/android/pages/06.md#s6-6), [17.13](../../prototype/android/pages/17.md#s17-13). iPhone: not frozen yet.
+
 **Who and when.** Sara looks for "العقد".
 
 **What it shows and does.** Search field with recent searches, chips "Messages", "People", "Chats", "From", "Has file", "Date". Results with the word marked. Press opens the chat at that message.
@@ -344,6 +370,8 @@ Kind: flagged by ticket
 
 ### 14.15 Phone: conversation details
 
+**Frozen design:** Android [6.7](../../prototype/android/pages/06.md#s6-7), [17.11](../../prototype/android/pages/17.md#s17-11). iPhone: not frozen yet.
+
 **Who and when.** Daniel wants quiet from #random.
 
 **What it shows and does.** Name, purpose, "Your notifications" ("All", "Mentions", "Muted"), "Pinned", "Files", "Decisions", members with status and "Message". "Leave channel". Renaming, archiving and removing people are not here: "Change this on a computer."
@@ -365,6 +393,8 @@ Kind: flagged by ticket
 <a id="d14-16"></a>
 
 ### 14.16 Phone: allow alerts
+
+**Frozen design:** Android [11.6](../../prototype/android/pages/11.md#s11-6), [19.7](../../prototype/android/pages/19.md#s19-7). iPhone: not frozen yet.
 
 **Who and when.** Right after the first sign-in.
 
@@ -390,6 +420,8 @@ Kind: flagged by ticket
 
 ### 14.17 Phone: how alerts look
 
+**Frozen design:** Android [6.9](../../prototype/android/pages/06.md#s6-9), [20.1](../../prototype/android/pages/20.md#s20-1), [20.2](../../prototype/android/pages/20.md#s20-2), [20.3](../../prototype/android/pages/20.md#s20-3), [20.4](../../prototype/android/pages/20.md#s20-4), [20.5](../../prototype/android/pages/20.md#s20-5), [20.6](../../prototype/android/pages/20.md#s20-6), [20.7](../../prototype/android/pages/20.md#s20-7), [20.8](../../prototype/android/pages/20.md#s20-8), [20.9](../../prototype/android/pages/20.md#s20-9). iPhone: not frozen yet.
+
 **Who and when.** Daniel's phone lies on the table, locked.
 
 **What it shows and does.** Drawings of: message ("Lina in #general" and text), ten messages as one ("10 new messages"), task ("Lina gave you a task"), Dina waiting for a yes, missed call, monitoring turned on, hidden text ("New message from Lina" with no words).
@@ -414,6 +446,8 @@ Kind: flagged by ticket
 
 ### 14.18 Phone: notifications list
 
+**Frozen design:** Android [6.8](../../prototype/android/pages/06.md#s6-8). iPhone: not frozen yet.
+
 **Who and when.** Lina presses the bell.
 
 **What it shows and does.** "Notifications", "Mark all read", "Needs action" / "All". Rows with face, words, time, button when there is something to do. Pull to refresh. Pressing opens the right chat, task or event.
@@ -435,6 +469,8 @@ Kind: flagged by ticket
 <a id="d14-19"></a>
 
 ### 14.19 Phone: my notifications settings
+
+**Frozen design:** Android [6.10](../../prototype/android/pages/06.md#s6-10), [6.12](../../prototype/android/pages/06.md#s6-12). iPhone: not frozen yet.
 
 **Who and when.** Omar wants no alerts at night.
 
@@ -458,6 +494,8 @@ Kind: flagged by ticket
 
 ### 14.20 Phone: calling and being called, app open
 
+**Frozen design:** Android [8.2](../../prototype/android/pages/08.md#s8-2), [8.3](../../prototype/android/pages/08.md#s8-3), [21.1](../../prototype/android/pages/21.md#s21-1). iPhone: not frozen yet.
+
 **Who and when.** Lina calls Daniel while Daniel reads chat.
 
 **What it shows and does.** Outgoing: big face, "Calling Daniel…", mute, speaker, "Cancel". Incoming: card from the top over any screen, "Lina is calling you…", "Decline", "Answer".
@@ -479,6 +517,8 @@ Kind: flagged by ticket
 <a id="d14-21"></a>
 
 ### 14.21 Phone: in a call
+
+**Frozen design:** Android [8.4](../../prototype/android/pages/08.md#s8-4), [8.6](../../prototype/android/pages/08.md#s8-6). iPhone: not frozen yet.
 
 **Who and when.** Four people in "Weekly sync"; Omar is on a phone.
 
@@ -504,6 +544,8 @@ Kind: flagged by ticket
 
 ### 14.22 Phone: microphone and camera not allowed
 
+**Frozen design:** Android [8.1](../../prototype/android/pages/08.md#s8-1). iPhone: not frozen yet.
+
 **Who and when.** Maya pressed "Don't allow" last week and now answers a call.
 
 **What it shows and does.** "Workplace can't use your microphone. People will not hear you." "Open settings", "Join muted". Same for camera: "Join with camera off". First time, before the phone's own question: one line saying why.
@@ -525,6 +567,8 @@ Kind: flagged by ticket
 <a id="d14-23"></a>
 
 ### 14.23 Phone: ringing when locked (Android), small picture, share screen
+
+**Frozen design:** Android [8.3](../../prototype/android/pages/08.md#s8-3), [11.10](../../prototype/android/pages/11.md#s11-10), [21.6](../../prototype/android/pages/21.md#s21-6). iPhone: not frozen yet.
 
 **Who and when.** Daniel's phone is locked. Lina calls.
 
@@ -552,6 +596,8 @@ Kind: flagged by ticket
 
 ### 14.24 Phone: people and person card
 
+**Frozen design:** Android [5.6](../../prototype/android/pages/05.md#s5-6). iPhone: not frozen yet.
+
 **Who and when.** Daniel wants to call Omar and has no chat with Omar yet.
 
 **What it shows and does.** List with search, "In now" first, status dot and word, team. Card: photo, name, role, team, local time, status text, "Message", "Call", "Wave", "Walk to Meeting room".
@@ -573,6 +619,8 @@ Kind: gap found in the review. #86 line 13 starts a call "from a person", but no
 <a id="d14-25"></a>
 
 ### 14.25 Phone: projects and one project
+
+**Frozen design:** Android [17.4](../../prototype/android/pages/17.md#s17-4), [17.15](../../prototype/android/pages/17.md#s17-15). iPhone: not frozen yet.
 
 **Who and when.** Lina checks "Product Website".
 
@@ -596,6 +644,8 @@ Kind: flagged by ticket
 
 ### 14.26 Phone: my tasks
 
+**Frozen design:** Android [17.3](../../prototype/android/pages/17.md#s17-3). iPhone: not frozen yet.
+
 **Who and when.** Daniel on Monday morning.
 
 **What it shows and does.** Groups "Overdue", "Due today", "This week", "Later". Row: round tick, title, project, due, "High", "Waiting on …". Swipe: "Done" and "Start timer". Round "New task" button.
@@ -617,6 +667,8 @@ Kind: flagged by ticket
 <a id="d14-27"></a>
 
 ### 14.27 Phone: task
+
+**Frozen design:** Android [17.14](../../prototype/android/pages/17.md#s17-14). iPhone: not frozen yet.
 
 **Who and when.** Daniel opens "Homepage copy".
 
@@ -640,6 +692,8 @@ Kind: flagged by ticket
 
 ### 14.28 Phone: new and edit task
 
+**Frozen design:** Android [18.11](../../prototype/android/pages/18.md#s18-11). iPhone: not frozen yet.
+
 **Who and when.** Lina adds a task after a call.
 
 **What it shows and does.** Sheet: "What needs doing?", then small buttons for project, person, due, priority; "Create task", "Cancel". Editing uses the same sheet with "Save".
@@ -662,6 +716,8 @@ Kind: flagged by ticket
 
 ### 14.29 Phone: calendar
 
+**Frozen design:** Android [9.5](../../prototype/android/pages/09.md#s9-5), [17.5](../../prototype/android/pages/17.md#s17-5). iPhone: not frozen yet.
+
 **Who and when.** Omar looks at tomorrow.
 
 **What it shows and does.** "Day" / "Week". Strip of days, list of events and tasks due, "Now" line. Event page: time, room, people and answers, "Coming", "Maybe", "Not coming", "Join". No new event: "Add events on a computer."
@@ -683,6 +739,8 @@ Kind: flagged by ticket
 <a id="d14-30"></a>
 
 ### 14.30 Phone: time, timer and my timesheet
+
+**Frozen design:** Android [9.8](../../prototype/android/pages/09.md#s9-8), [17.18](../../prototype/android/pages/17.md#s17-18), [18.14](../../prototype/android/pages/18.md#s18-14). iPhone: not frozen yet.
 
 **Who and when.** Daniel starts the timer on site.
 
@@ -708,6 +766,8 @@ Kind: flagged by ticket
 
 ### 14.31 Phone: review timesheets
 
+**Frozen design:** Android [9.9](../../prototype/android/pages/09.md#s9-9). iPhone: not frozen yet.
+
 **Who and when.** Lina approves on Friday evening.
 
 **What it shows and does.** "To review · 4", rows; open one: days with bars, entries, "Approve", "Send back" with a reason field.
@@ -729,6 +789,8 @@ Kind: flagged by ticket
 <a id="d14-32"></a>
 
 ### 14.32 Phone: office
+
+**Frozen design:** Android [7.2](../../prototype/android/pages/07.md#s7-2), [7.14](../../prototype/android/pages/07.md#s7-14). iPhone: not frozen yet.
 
 **Who and when.** Maya wants to sit in the Lounge from home.
 
@@ -752,13 +814,15 @@ Kind: flagged by ticket
 
 ### 14.33 Phone: office as a list
 
+**Frozen design:** Android [7.4](../../prototype/android/pages/07.md#s7-4). iPhone: not frozen yet.
+
 **Who and when.** A screen reader user, or an old phone.
 
 **What it shows and does.** Rooms with counts, people under each with status words, same buttons as above. "You are at your desk." on top.
 
 **States to draw.** Empty rooms folded, someone comes in (row slides in and is read out), locked room.
 
-**Match.** [`main-main`](../../prototype/screens/main/main-main--normal.jpg) People and Rooms panel; [`agents-office-people`](../../prototype/screens/agents/agents-office-people--normal.jpg) for row shape.
+**Match.** [`main-main`](../../prototype/screens/main/main-main--normal.jpg) People and Rooms panel;  for row shape.
 
 **Waiting for it.** Sprint 14. [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) [#28](https://github.com/bassam1998new-ops/the-five-workplace/issues/28)
 
@@ -773,6 +837,8 @@ Kind: flagged by ticket
 <a id="d14-34"></a>
 
 ### 14.34 Phone: Dina
+
+**Frozen design:** Android [17.22](../../prototype/android/pages/17.md#s17-22), [18.25](../../prototype/android/pages/18.md#s18-25). iPhone: not frozen yet.
 
 **Who and when.** Daniel asks "What is due today?" and then "Move the design review to 3".
 
@@ -796,6 +862,8 @@ Kind: flagged by ticket
 
 ### 14.35 Phone: You and settings
 
+**Frozen design:** Android [17.23](../../prototype/android/pages/17.md#s17-23). iPhone: not frozen yet.
+
 **Who and when.** Sara sets the status to Away and changes the language.
 
 **What it shows and does.** Photo, name, role, company with "Switch company". Status "Available / Focus / Away" with text. Rows: "Profile", "My notifications", "Camera and sound", "Language", "Night look", "Teams and people", "Company settings" (opens read only: name, people, teams, with "Change this on a computer."), "Help", "Terms", "Privacy", "Delete account", "Sign out", version number.
@@ -817,6 +885,8 @@ Kind: gap found in the review. SPEC line 1975 says "Admin settings: read only" o
 <a id="d14-36"></a>
 
 ### 14.36 Phone: pictures for the App Store and Google Play
+
+**Frozen design:** not drawn yet.
 
 **Who and when.** Someone finds the app in the store.
 

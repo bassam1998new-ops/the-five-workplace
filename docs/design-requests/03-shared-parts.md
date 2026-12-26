@@ -10,6 +10,8 @@ Loading, errors, links that lead nowhere, the help menu, language and Arabic. 8 
 
 ### 3.1 Parts and states sheet
 
+**Frozen design:** [3.1](../../prototype/designed/03.md#s3-1) in 6 states. Build exactly that.
+
 **Who and when.** A builder needs a table, a window and a form field that match, with every state. The Language board shows colours, type and the hero card, but not the everyday parts.
 
 **What it shows and does.** A second page of the Language board. Each part in normal, hover, keyboard focus, pressed, off, working and wrong: buttons (main, second, quiet, danger), round icon button, field, long text field, choose list, tick box, switch, pill choice, tabs, menu, window, side sheet, hover hint, message with time bar, person face with status dot, table, empty state, loading shapes, small error with "Try again", progress line. Day and Night, English and Arabic side by side.
@@ -32,6 +34,8 @@ Kind: gap found in the review
 
 ### 3.2 Someone changed this while you were editing
 
+**Frozen design:** [3.2](../../prototype/designed/03.md#s3-2) in 6 states. Build exactly that.
+
 **Who and when.** Lina and Omar edit the same project. Omar saves first. Lina presses "Save".
 
 **What it shows and does.** A small window: "Omar changed this a minute ago." It lists the lines that differ: "Due date: 28 Nov, now 2 Dec". Buttons "Keep mine" and "Use Omar's". For a single small change (task status, sticky note) no window: the newest version shows with the message "Updated with Omar's change" and "Undo".
@@ -53,6 +57,8 @@ Kind: gap found in the review
 <a id="d3-3"></a>
 
 ### 3.3 Link that leads nowhere, and Workplace is down
+
+**Frozen design:** [3.3](../../prototype/designed/03.md#s3-3) in 4 states. Build exactly that.
 
 **Who and when.** Daniel opens an old link to a project that Lina deleted. On another day our servers are down for ten minutes.
 
@@ -79,6 +85,8 @@ Kind: gap found in the review
 
 ### 3.4 Keyboard, large text and calm motion
 
+**Frozen design:** [3.4](../../prototype/designed/03.md#s3-4) in 4 states. Build exactly that.
+
 **Who and when.** Maya uses only the keyboard and has text at 200%.
 
 **What it shows and does.** Four pictures: (1) Home with the keyboard focus ring on a task card and a "Skip to content" button at the top left; (2) Board view with a card picked up by keyboard and the hint "Arrows to move, Space to drop, Esc to cancel"; (3) Home and Settings at 200% text, showing how the top bar and side menu fold; (4) reduced motion: which movements become a simple fade.
@@ -102,6 +110,8 @@ Kind: gap found in the review
 <a id="d3-5"></a>
 
 ### 3.5 Help menu with a way to reach us
+
+**Frozen design:** [3.5](../../prototype/designed/03.md#s3-5) in 9 states. Build exactly that.
 
 **Who and when.** Daniel cannot hear anyone in a call and presses "Help".
 
@@ -128,6 +138,8 @@ Kind: gap found in the review
 
 ### 3.6 Home blocks: loading, problem and layout not saved
 
+**Frozen design:** [3.6](../../prototype/designed/03.md#s3-6) in 3 states. Build exactly that.
+
 **Who and when.** Karim opens Home on slow hotel wifi. The office block comes late and the week block fails.
 
 **What it shows and does.** One picture of Home where each block has its own state: folders loading (grey folder shapes), office loading, "Your week" failed ("Couldn't load your week" with "Try again"), Needs you failed, pinboard fine. A second picture in "Custom" mode where saving fails: "Layout not saved. Try again." A third for the first ten seconds of a brand-new note: "Saving…", "Saved", "Not saved · we keep trying".
@@ -151,6 +163,8 @@ Kind: gap found in the review
 <a id="d3-7"></a>
 
 ### 3.7 Approved Arabic pictures, mirrored
+
+**Frozen design:** not drawn yet. The frozen prototype is English first; build right to left by the rules in SPEC.md and wait for these pictures.
 
 **Who and when.** Builders must match "the board in Arabic", but no Arabic board exists. Without a picture, each builder guesses. Approve these first, in this order.
 
@@ -183,6 +197,8 @@ Kind: flagged by ticket
 <a id="d3-8"></a>
 
 ### 3.8 Arabic word list to approve
+
+**Frozen design:** not written yet: the owner approves the word list.
 
 **Who and when.** Sara sees "مهمة" on one page and "عمل" on another for the same thing.
 

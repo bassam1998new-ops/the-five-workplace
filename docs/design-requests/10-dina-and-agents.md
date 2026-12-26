@@ -12,6 +12,8 @@ What Dina shows when things go right, wrong or run out. 32 items.
 
 ### 10.1 My week (the person's weekly Dina meter)
 
+**Frozen design:** [10.1](../../prototype/designed/10.md#s10-1) in 9 states. Build exactly that.
+
 **Who and when.** Daniel opens Settings > Me > Dina to see how much Dina is left this week.
 
 **What it shows and does.** Inside the card "My credits", above the month bar: a bar with "{used} of {weekly} credits this week" (Daniel: "22 of 37 credits this week") and the line "Resets Monday 00:00". When an admin gave extra: "+20 extra this week". When packs paid for part of the week: "8 from packs". The month bar stays, but its end number changes to 150. The button "Show company credits" stays. At 80% and above a second button "Ask for more" shows and opens the "Ask for more" window. The same small weekly bar also opens from the out-of-credits message on any Dina screen.
@@ -33,6 +35,8 @@ Kind: flagged by ticket; also decision changed a board (Settings, "My credits": 
 <a id="d10-2"></a>
 
 ### 10.2 Ask for more (window) and what happens to my request
+
+**Frozen design:** [10.2](../../prototype/designed/10.md#s10-2) in 11 states. Build exactly that.
 
 **Who and when.** On Thursday Daniel has used all 37 credits and still needs Dina, so Daniel presses "Ask for more".
 
@@ -56,6 +60,8 @@ Kind: flagged by ticket (declined, expired, less than asked, switched off and ow
 
 ### 10.3 Credit requests inbox (owner and admins)
 
+**Frozen design:** [10.3](../../prototype/designed/10.md#s10-3) in 9 states. Build exactly that.
+
 **Who and when.** Omar gets the notice "Daniel asks for 20 Dina credits" and opens it.
 
 **What it shows and does.** Settings > Company > Dina & AI > new tab "Credits", first card "Requests" with a count. Each row: face, "Daniel Okafor", "Asked for 20 credits", the reason in quotes, "2 h ago", and "Used 37 of 37 this week". Buttons: "Give credits" and "Decline". "Give credits" opens a small window: number (filled with 20), "Take them from": "Team reserve · 45 left" or "Packs · 640 left", line "Daniel can use them until Monday 00:00", buttons "Cancel" and "Give 20 credits". A source with too little is greyed with "Only {n} left"; the number can be lowered to fit. "Decline" asks once: "Decline Daniel's request? Daniel will get a notice." with "Keep" and "Decline". Below: "Answered this week" list: person, given or declined, how many, from where, by whom.
@@ -77,6 +83,8 @@ Kind: flagged by ticket (nothing to give from, already answered: gap found in th
 <a id="d10-4"></a>
 
 ### 10.4 Who gets how much (equal or custom shares, team reserve, packs rule)
+
+**Frozen design:** [10.4](../../prototype/designed/10.md#s10-4) in 10 states. Build exactly that.
 
 **Who and when.** Omar wants Lina to have fewer credits and Daniel more, and to keep some for later.
 
@@ -100,6 +108,8 @@ Kind: flagged by ticket (pack end dates, new person with 0, going back to equal:
 
 ### 10.5 Company AI key
 
+**Frozen design:** [10.5](../../prototype/designed/10.md#s10-5) in 11 states. Build exactly that.
+
 **Who and when.** Karim already pays for a separate OpenAI account and wants Dina to use it, so runs cost no credits.
 
 **What it shows and does.** Card "Your own AI key" in the "Credits" tab. Text: "Dina runs on your key. No Workplace credits are used. You pay your AI provider." Button "Add a key" opens a window. Step 1: pick a provider (logo and name). Step 2: paste the key in a hidden field, "We keep it locked away. You will only see the last 4 letters." Step 3: "Which model for which job": one drop-down per job, in plain words (Quick answers, Harder answers, Hardest answers, Search, Speech to text, Voice call). A job with no choice says "Runs on Workplace AI". Button "Test and save". Saved row: logo, provider, "Ends in 7KQ4", chip "Working", "Checked today 04:00", buttons "Test", "Change models", "Replace key", "Remove". Owner only: switch "Use credits when our key fails" with "On: Dina keeps working and uses credits. Off: Dina stops until the key works."
@@ -121,6 +131,8 @@ Kind: flagged by ticket (failing, replace, remove check: gap found in the review
 <a id="d10-6"></a>
 
 ### 10.6 Out of credits, and Dina not available (one message, every Dina place)
+
+**Frozen design:** [10.6](../../prototype/designed/10.md#s10-6) in 15 states. Build exactly that.
 
 **Who and when.** Daniel asks Dina a question on Thursday and the week is used up. Another day the whole service is paused.
 
@@ -157,6 +169,8 @@ Kind: gap found in the review; also decision changed a board (Dina, Chat, Home a
 
 ### 10.7 Meeting notes hours line
 
+**Frozen design:** [10.7](../../prototype/designed/10.md#s10-7) in 9 states. Build exactly that.
+
 **Who and when.** Karim checks how many free meeting-note hours Northwind has left. Lina starts a meeting when they are finished.
 
 **What it shows and does.** One line with a bar, apart from credits, in Settings > Billing > Usage and in Settings > Meetings > Notes. Team: "Meeting notes: 1 of 2 free hours used this month · renews 1 January". Pro of 5, Business of 15. Free: "Meeting notes: 3 of 5 free meetings used". Small text: "After that, 50 credits for each meeting hour. Free hours are for the whole company." Settings > Meetings > Notes: the switch "AI meeting notes" works on every plan. In a call: when the free part ends, a small line to the host: "Free notes are used up. Notes now cost 50 credits an hour." with "Keep notes" and "Stop notes".
@@ -181,6 +195,8 @@ Kind: flagged by ticket; also decision changed a board (Settings, Meetings: "Com
 
 ### 10.8 Settings for alerts on AI use
 
+**Frozen design:** [10.8](../../prototype/designed/10.md#s10-8) in 3 states. Build exactly that.
+
 **Who and when.** Karim wants an email if the company burns credits too fast in one day.
 
 **What it shows and does.** Card "Tell me about AI use" in the "Credits" tab, owner only. "Email me when one day uses more than" with a number in percent (starts at 20, from 5 to 100) and "of the month's credits". Example line under it: "For Northwind that is 900 credits in one day." Saves with "Saved".
@@ -202,6 +218,8 @@ Kind: flagged by ticket
 <a id="d10-9"></a>
 
 ### 10.9 AI notices in the bell, on the phone, and by email
+
+**Frozen design:** [10.9](../../prototype/designed/10.md#s10-9) in 6 states. Build exactly that.
 
 **Who and when.** Different people get told about credits, watchers, agents and cards while they are elsewhere.
 
@@ -242,6 +260,8 @@ Kind: gap found in the review
 
 ### 10.10 Dina's answer: writing, stopped, failed
 
+**Frozen design:** [10.10](../../prototype/designed/10.md#s10-10) in 8 states. Build exactly that.
+
 **Who and when.** Daniel asks a long question. Daniel wants to stop it, or something breaks half way.
 
 **What it shows and does.** While Dina writes, the Send button becomes a round "Stop" button. Above the answer, the steps she takes ("Reading #design-crit", "Checking your tasks") as small lines that tick off; the Chat board has this list, the Dina page only has three dots. After Stop: the text so far stays, with "You stopped Dina here." and "Ask again". Stopped by the size limit: the text so far stays, with "Dina stopped early. This is what she found so far." and "Go on". Failed: "Something went wrong. Try again." with "Try again"; no credits are taken, small line "No credits used". Connection lost while writing: the dots stay with "Reconnecting…", then the answer goes on or fails. Refused: Dina's normal answer text, no special card. Something she may not read: "I can't see that. Ask someone who is in that chat."
@@ -264,6 +284,8 @@ Kind: gap found in the review (the error text is flagged by #70)
 
 ### 10.11 This question will use a lot (warning before a big question)
 
+**Frozen design:** [10.11](../../prototype/designed/10.md#s10-11) in 3 states. Build exactly that.
+
 **Who and when.** Karim picks "Deep" and attaches a long thread. It may use many credits.
 
 **What it shows and does.** A line slides in under the Dina text box: "This may use about 12 credits. You have 15 left this week." Buttons "Ask anyway" and "Make it shorter" (goes back to the text). For a call with Dina or a long voice note the same line shows the price per minute.
@@ -285,6 +307,8 @@ Kind: flagged by ticket
 <a id="d10-12"></a>
 
 ### 10.12 Dina's cards that are not drawn (Watch, Remember, Change a task, Change a setting)
+
+**Frozen design:** [10.12](../../prototype/designed/10.md#s10-12) in 10 states. Build exactly that.
 
 **Who and when.** Daniel says "Tell me if anything urgent comes in #support". Dina shows a card and nothing happens until Daniel presses it.
 
@@ -313,6 +337,8 @@ Kind: flagged by ticket
 <a id="d10-13"></a>
 
 ### 10.13 When a Dina card can not be done
+
+**Frozen design:** [10.13](../../prototype/designed/10.md#s10-13) in 9 states. Build exactly that.
 
 **Who and when.** Daniel leaves a "Book the Board room at 3" card open. When Daniel presses "Book", Sara already has the room.
 
@@ -345,6 +371,8 @@ Kind: gap found in the review (the expired line is flagged by #70)
 
 ### 10.14 What Dina remembers
 
+**Frozen design:** [10.14](../../prototype/designed/10.md#s10-14) in 5 states. Build exactly that.
+
 **Who and when.** Daniel told Dina "Remember that I prefer short answers". Daniel wants to see and delete what she keeps.
 
 **What it shows and does.** New card in Settings > Me > Dina, under "My history". Title "What Dina remembers", line "Only you can see this. Say 'remember that…' to Dina to add something." Rows: the fact, small line "You told Dina · 12 Dec", button "Forget". Foot: "Forget everything". "Forget" removes the row, toast "Dina forgot it". "Forget everything" asks: "Forget all 6 things? This can't be undone." with "Keep them" and "Forget everything".
@@ -366,6 +394,8 @@ Kind: flagged by ticket
 <a id="d10-15"></a>
 
 ### 10.15 Overview: jobs that wait, fail or end, and a way to stop a watch
+
+**Frozen design:** [10.15](../../prototype/designed/10.md#s10-15) in 3 states. Build exactly that.
 
 **Who and when.** Daniel opens Dina > Overview. One job waits for an answer, one failed, and Daniel no longer needs the #support watch.
 
@@ -395,6 +425,8 @@ Kind: gap found in the review (the waiting and failed words are flagged by #123)
 <a id="d10-16"></a>
 
 ### 10.16 Workflow paused by the system, and people who may not turn one on
+
+**Frozen design:** [10.16](../../prototype/designed/10.md#s10-16) in 9 states. Build exactly that.
 
 **Who and when.** Lina set up "Weekly update" in #general, then left the company. Omar opens the chat's "Automations" tab and sees it paused.
 
@@ -427,6 +459,8 @@ Kind: flagged by ticket (failed run, not allowed, out of credits: gap found in t
 
 ### 10.17 Workflow cards in the Dina chat: add a point, roll-up, away list
 
+**Frozen design:** [10.17](../../prototype/designed/10.md#s10-17) in 8 states. Build exactly that.
+
 **Who and when.** Lina's meeting is tomorrow and Dina asks Daniel for an agenda point. Later Lina gets the deadline answers in one card. Daniel comes back from leave to a list.
 
 **What it shows and does.**
@@ -455,6 +489,8 @@ Kind: flagged by ticket
 
 ### 10.18 Small Dina tools: working and failed (Polish, Shorter, Transcribe, thread summary, ask to change a setting)
 
+**Frozen design:** [10.18](../../prototype/designed/10.md#s10-18) in 11 states. Build exactly that.
+
 **Who and when.** Sara presses "Transcribe" on a noisy voice note, and it does not work.
 
 **What it shows and does.** Each small tool needs a working look and a failed look in its own place:
@@ -482,6 +518,8 @@ Kind: flagged by ticket (no speech, part of the chats failed, nothing to change:
 
 ### 10.19 Front desk: answers Dina must keep short
 
+**Frozen design:** [10.19](../../prototype/designed/10.md#s10-19) in 4 states. Build exactly that.
+
 **Who and when.** Sara asks at the front desk "Where is Omar?" and Omar is in a private room. Alex, a guest, asks about someone from another project.
 
 **What it shows and does.** Dina's normal bubble with: "Omar is in a private room." and one button "Message Omar" (no room name, no walk). For Alex: "I can only answer about people you work with." with no buttons. For someone who is not in the office today: "Omar is not in the office now." with "Message Omar". Booking lost to someone else: the row turns to "Taken" and Dina adds "Someone was faster. Pick another time."
@@ -503,6 +541,8 @@ Kind: flagged by ticket (not in the office, booking lost: gap found in the revie
 <a id="d10-20"></a>
 
 ### 10.20 Call Dina: before, can't start, and how a call ends
+
+**Frozen design:** [10.20](../../prototype/designed/10.md#s10-20) in 14 states. Build exactly that.
 
 **Who and when.** Karim presses the microphone "Call Dina" on Home. Daniel tries on a Free company. Another day the credits end in the middle of the call.
 
@@ -540,6 +580,8 @@ Kind: flagged by ticket (first-time price card, starting, one minute left, quiet
 
 ### 10.21 Let this agent in? (page after signing in from Claude, ChatGPT or a tool on my computer)
 
+**Frozen design:** [10.21](../../prototype/designed/10.md#s10-21) in 10 states. Build exactly that.
+
 **Who and when.** Daniel pressed "Connect" inside Claude. The browser opens Workplace and asks to allow the agent "Echo".
 
 **What it shows and does.** A single page with the company logo and the Claude logo joined by a line. Title "Connect Echo to Northwind?". Line "Claude is asking. Echo will act for you, Daniel." Two lists in the words of the wizard: "Can see" ("See the projects you share with it", "Read channels it is added to", "See who is around") and "Can do" ("Post drafts for your review", and any extra one in warning colour: "Publish as you without asking"). Foot line "Private chats are never shared with agents." (with HR on: "HR records, pay and private chats are never shared with agents."). Small line: "Signed in as daniel@northwind… · Not you?". Buttons "Allow" and "Cancel". Second version of the page for "Your office in Claude or ChatGPT" (no agent name): title "Use Northwind in Claude?", a company picker when the person has two companies, line "Claude can read what you can read. It asks before it changes anything."
@@ -561,6 +603,8 @@ Kind: flagged by ticket (waiting for an admin, wrong person, old link, and the n
 <a id="d10-22"></a>
 
 ### 10.22 Agents list for the owner and admins, with approve and remove
+
+**Frozen design:** [10.22](../../prototype/designed/10.md#s10-22) in 10 states. Build exactly that.
 
 **Who and when.** Omar must approve Daniel's agent Echo. Later Omar removes an agent that posts too much.
 
@@ -585,6 +629,8 @@ Kind: flagged by ticket (what it did, asks for more, too fast: gap found in the 
 <a id="d10-23"></a>
 
 ### 10.23 Connect an agent: what can go wrong, and waiting for approval
+
+**Frozen design:** [10.23](../../prototype/designed/10.md#s10-23) in 8 states. Build exactly that.
 
 **Who and when.** Daniel finishes the wizard, presses "Check connection", and nothing answers. Or Echo is connected but Omar has not approved yet.
 
@@ -616,6 +662,8 @@ Kind: gap found in the review (the words "Waiting for approval" are flagged by #
 
 ### 10.24 Connect an agent that runs on my computer (OpenCode, Hermes)
 
+**Frozen design:** [10.24](../../prototype/designed/10.md#s10-24) in 5 states. Build exactly that.
+
 **Who and when.** Daniel picks "OpenCode" in the wizard.
 
 **What it shows and does.** Same four steps. The last step changes: 1 "Open opencode.json in your project." 2 "Add this to the file." with a short block that holds only the link, no key. 3 "Restart OpenCode. Your browser opens. Sign in and press Allow." Hermes the same with its own file. "Check connection" as for other agents. On the agent rows: "Runs on your computer · Bolt", chip "Working" or "Not seen since 14:20", line "It works when your computer is on and OpenCode is open." No "Wake" button.
@@ -640,6 +688,8 @@ Kind: decision changed a board (Main: block with "Authorization: Bearer …" bec
 
 ### 10.25 Share a channel or a project with an agent
 
+**Frozen design:** [10.25](../../prototype/designed/10.md#s10-25) in 7 states. Build exactly that.
+
 **Who and when.** Daniel wants Echo to read #launch-squad and the project "Product website".
 
 **What it shows and does.** Two doors to the same small window. From the agent's page: "What Echo can read", list of shared channels and projects, each with "Stop sharing", and "Share something". From a chat: chat details > People > "Add an agent". From a project: people list > "Add an agent". The window: search, channels and projects Daniel is in, tick boxes, line "Echo reads new and old messages here. Everyone in the chat sees that Echo was added.", buttons "Cancel" and "Share". In the chat a small line: "Daniel added Echo, an agent". In the people list: section "Agents" with "Echo · Daniel's agent" and a remove button for Daniel and admins.
@@ -661,6 +711,8 @@ Kind: gap found in the review
 <a id="d10-26"></a>
 
 ### 10.26 My agent's page: change what it may do, pause, remove
+
+**Frozen design:** [10.26](../../prototype/designed/10.md#s10-26) in 8 states. Build exactly that.
 
 **Who and when.** Daniel wants Echo to stop messaging people, then later wants to remove Echo.
 
@@ -686,6 +738,8 @@ Kind: gap found in the review
 
 ### 10.27 Agent asks for one more yes
 
+**Frozen design:** [10.27](../../prototype/designed/10.md#s10-27) in 8 states. Build exactly that.
+
 **Who and when.** Echo, working in Claude, tries to move Daniel's task. Workplace wants Daniel's own yes first.
 
 **What it shows and does.** A page opened from Claude, and the same card in Workplace's bell. Title "Echo wants to change a task". Card: "Send the invoice · Due Fri 25 Dec → Mon 28 Dec". Buttons "Yes, do it" and "No". Second kind, for a permission it does not have: "Echo wants to message people directly. Allow this from now on?" with "Allow" and "No".
@@ -708,6 +762,8 @@ Kind: gap found in the review
 
 ### 10.28 Agent posts and drafts in chat
 
+**Frozen design:** [10.28](../../prototype/designed/10.md#s10-28) in 10 states. Build exactly that.
+
 **Who and when.** Echo posts in #launch-squad. Everyone should see whose agent it is. When Echo may not post by itself, Daniel gets the draft first.
 
 **What it shows and does.** Message head: agent face, "Echo", chip "Agent", small "for Daniel". Pressing the name shows a small card: whose agent, what it can do, "Message Daniel", and for admins "Pause". Draft waiting: a card in the agent's own chat, on the rail and in "Needs you": "Echo wants to post in #launch-squad", the full text, buttons "Post it", "Ask for changes", "Don't post". "Ask for changes" opens a text field. After "Post it": "Posted in #launch-squad · Echo wrote it, Daniel approved". After "Don't post": "Not posted. Echo was told." with an optional reason.
@@ -729,6 +785,8 @@ Kind: gap found in the review (the owner's name is flagged by #73)
 <a id="d10-29"></a>
 
 ### 10.29 Agents pages for people who can't change them, and the states the board leaves out
+
+**Frozen design:** not drawn yet.
 
 **Who and when.** Daniel is a member and opens Agents. Daniel can give tasks and read everything, but only Karim and Omar can change the team. Lina leads a team and can change only the agent that Lina recruited.
 
@@ -763,6 +821,8 @@ Kind: gap found while writing the tickets (23 Dec)
 
 ### 10.30 A yes before something leaves the company, Dina's plan, and credits
 
+**Frozen design:** partly: approving, sending back and credits are in [Agents, its own screens](../../prototype/agents-more.md) (Reviews, Agent, Live and teamwork). The "Send" card and the plan card are not drawn yet.
+
 **Who and when.** Nova finished a post and wants to put it in Slack. Or Maya gave Dina one big piece of work, and Dina made a plan with four parts.
 
 **What it shows and does.** Three things the board does not have:
@@ -796,6 +856,8 @@ Kind: gap found while writing the tickets (23 Dec); also decision changed a boar
 
 ### 10.31 My own account for an agent's tool
 
+**Frozen design:** in [Agents, its own screens](../../prototype/agents-more.md) (An app, Connections).
+
 **Who and when.** Omar connected Google for the company. Lina gives Nova a task that needs Google. Nova may only use Lina's own Google account, and Lina has not signed in yet.
 
 **What it shows and does.** A "Fix" card for Lina: "Nova needs your Google account for this task." Line: "Nova sees only what you can see, and you can end this at any time." Button "Connect my Google". Then Google's own sign-in page, then back: "Connected. Nova goes on." On the Plugins shelf each tool gets a second line: "Your account: lina@example.com" or "Not connected yet", with "Connect" or "Sign out".
@@ -817,6 +879,8 @@ Kind: gap found while writing the tickets (23 Dec)
 <a id="d10-32"></a>
 
 ### 10.32 Adding a tool by its link: what can go wrong
+
+**Frozen design:** in [Agents, its own screens](../../prototype/agents-more.md) (Connections: link, trust, sign in, none found). The other answers in the list below are not drawn yet.
 
 **Who and when.** Omar pastes the link of the company's own tool into "Paste an MCP server link".
 

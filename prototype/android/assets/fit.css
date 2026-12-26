@@ -1,0 +1,28 @@
+/* Android sizes: one place for the shared parts. Buttons 40, chips 32, rows 56 and 64, side margin 16, app bar 64, bottom bar 64. */
+body{font-size:14px;line-height:20px;font-stretch:96%}
+.bt b{font-size:20px;line-height:24px;font-weight:500}.bt small{line-height:16px}
+.bar{padding:44px 4px 0}.bar .bt{padding:0 8px}
+.head{padding:0 16px 12px}.head h1{font-size:24px;line-height:30px;font-weight:550;font-stretch:100%;letter-spacing:0}.head p{margin-top:2px}
+.head.sm h1{display:none}.head.sm:not(:has(p)){padding:0;height:4px}.page:has(.head.sm) .bar .fade{opacity:1;transform:none}
+.ib{width:40px;height:40px;border-radius:20px;margin:4px;position:relative}.ib::after{content:'';position:absolute;inset:-4px}.ib.on{border-radius:12px}
+.btn{height:40px;border-radius:20px;padding:0 16px;font-weight:550}.btn .ic{font-size:18px}.btn.sm{height:32px;padding:0 12px;font-size:13px}.btn.big{height:48px;border-radius:24px;font-size:14px}
+.chip{border-width:1px;border-radius:8px;font-weight:500}.chip.on{border-radius:16px}
+.seg button{height:36px;font-weight:500}.switch{width:48px;height:28px}.switch b{width:20px;height:20px}.switch.on b{transform:translateX(20px)}.switch .ic{font-size:14px}
+.li{min-height:56px;padding:8px 16px;gap:16px}.lt b{line-height:20px}.lt small{line-height:16px}.li.un b{font-weight:650}
+.grp{margin:0 16px 16px;gap:2px}.grp .li{padding:8px 16px;border-radius:4px}.grp>:first-child,.grp>:first-child .li{border-radius:16px 16px 4px 4px}.grp>:last-child,.grp>:last-child .li{border-radius:4px 4px 16px 16px}.grp>:only-child,.grp>:only-child .li{border-radius:16px}
+h3.st{padding:16px 16px 6px;font-weight:550;color:var(--q)}
+.fld{border-radius:14px;padding:0 16px;min-height:52px}.fld input{height:52px}.fld.gtf,.fld.gtf input{min-height:48px;height:48px}
+#nav{height:86px;padding:0 6px 22px}#nav button{gap:2px;font-weight:500}#nav .nb{width:56px;height:30px}#nav .on{font-weight:600}
+.fab{height:52px;border-radius:16px;bottom:100px;padding:0 18px 0 16px}
+.sheet,.dialog{border-radius:28px}.sheet{border-radius:28px 28px 0 0}.sheet .foot{padding:12px 16px 0}
+.menu button{height:44px;font-weight:450}.tabs button{height:44px}
+.bar .acc .face{--z:32px!important}.crd{height:32px;padding:0 10px}
+/* toolbox */
+.ax-sb{padding:12px 16px 0}.ax-pg{padding-top:4px}.ax-pg>.grp:first-child{margin-top:8px}.ax-sb .ib{margin:0 -4px 0 0}.ax-as{border-radius:16px;padding:12px;gap:10px 12px}.ax-as .btn{height:36px}
+.li.dim .lt{opacity:.55}h3.st .num{margin-left:0}.ax-se{border-radius:24px}.li>.lt:first-child{padding:4px 0}
+.bar>.bt:first-child{padding-left:12px!important}.page:not([class*="t-"])>.fab{bottom:36px}.page:not([class*="t-"]):has(>.fab)>.body{padding-bottom:110px}.li.dim .lt{opacity:.7}
+.t-work .bar{height:108px;padding:44px 4px 0}.t-work .bt .fade{font-size:20px;font-weight:500;font-variation-settings:'ROND' 60}
+.grp:has(.tile) .li>.ic:first-child{margin:0 8px}
+/* pages from the shared set: a short title sits in the top bar */
+.p-web:has(.bar .sh):has(.x-hd1 h1) .bar .fade{opacity:1;transform:none}.p-web:has(.bar .sh) .x-hd1 h1{display:none}.p-web:has(.bar .sh) .x-hd1:not(:has(>:not(h1))){display:none}
+.p-web .bar{height:108px;padding:44px 4px 0}

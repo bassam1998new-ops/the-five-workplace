@@ -134,6 +134,15 @@
    "w": 1440,
    "x": 10640,
    "y": 1500
+  },
+  "Console.dc.html": {
+   "expand": "fill",
+   "h": 900,
+   "is_interactive": true,
+   "title": "Workplace \u00b7 AI console (The Five team only)",
+   "w": 1440,
+   "x": 9120,
+   "y": 2520
   }
  },
  "createdOnFiles": {
@@ -184,7 +193,9 @@
   "Employee.dc.html",
   "Teams.dc.html",
   "Settings.dc.html",
-  "Hub.dc.html"
+  "Hub.dc.html",
+  "Agents.dc.html",
+  "Console.dc.html"
  ],
  "pages": [],
  "title": "The Five Workplace"
