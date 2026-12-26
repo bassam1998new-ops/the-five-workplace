@@ -19,6 +19,59 @@ defaults:
     working-directory: engine
 
 jobs:
+  prepare-protocol:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pinned Rust
+        run: rustup toolchain install
+      - name: Format protocol and update only its dependency graph
+        run: |
+          cargo fmt -p office-protocol
+          cargo tree -p office-protocol --depth 1
+      - name: Generate canonical bytes on the Linux runner
+        env:
+          CARGO_PROFILE_DEV_OPT_LEVEL: "0"
+          CARGO_PROFILE_DEV_DEBUG: "0"
+        run: |
+          WRITE_OFFICE_FIXTURES=1 cargo test -p office-protocol --test golden --locked --quiet
+          cargo clippy -p office-protocol --all-targets --locked --message-format=short -- -D warnings
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: protocol-draft
+          path: |
+            engine/Cargo.lock
+            engine/crates/office-protocol/src
+            engine/crates/office-protocol/tests
+          retention-days: 1
+          if-no-files-found: error
+
+  engine-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pinned Rust
+        run: rustup toolchain install
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: nextest@0.9.154
+      - name: Check the shared wire format and protocol
+        run: cargo nextest run -p office-protocol --locked
+      - name: Prove reordered input fields break the wire fixtures
+        run: |
+          source=crates/office-protocol/src/msg.rs
+          cp "$source" "$RUNNER_TEMP/msg.rs"
+          trap 'cp "$RUNNER_TEMP/msg.rs" "$source"' EXIT
+          sed -i -e 's/^        seq: u32,$/        dir: Dir8,/;t' -e 's/^        dir: Dir8,$/        seq: u32,/' "$source"
+          if cargo test -p office-protocol --test golden --locked client_messages > wire.log 2>&1; then
+            echo "::error::Reordering Input fields should fail compatibility"
+            exit 1
+          fi
+          grep -F 'input wire format changed' wire.log
+
   engine-layers:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -213,7 +266,15 @@ jobs:
           retention-days: 14
 
   engine-results:
-    needs: [engine-layers, engine-clippy-wasm, engine-feature-guard, engine-build-server, engine-build-wasm]
+    needs:
+      [
+        engine-test,
+        engine-layers,
+        engine-clippy-wasm,
+        engine-feature-guard,
+        engine-build-server,
+        engine-build-wasm,
+      ]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 2
@@ -226,5 +287,5 @@ jobs:
         env:
           JOBS: ${{ toJSON(needs) }}
         run: |
-          jq -e 'length == 5 and all(.[]; .result == "success")' <<< "$JOBS"
+          jq -e 'length == 6 and all(.[]; .result == "success")' <<< "$JOBS"
           echo 'passed=true' >> "$GITHUB_OUTPUT"
