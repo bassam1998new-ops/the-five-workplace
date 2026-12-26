@@ -1,0 +1,68 @@
+{
+  "schema": "wp.office-manifest/1",
+  "name": "Movement tests",
+  "grid": {
+    "cell_cm": 50,
+    "cols": 16,
+    "rows": 14
+  },
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Floor 1",
+      "label": "Main office"
+    }
+  ],
+  "walls": [
+    {
+      "id": "w1",
+      "floor": "f1",
+      "from": [8, 0],
+      "to": [8, 14],
+      "kind": "solid",
+      "asset": "kit_wall_plain_v1"
+    }
+  ],
+  "doors": [
+    {
+      "id": "d1",
+      "floor": "f1",
+      "at": [8, 5],
+      "axis": "y",
+      "width_cells": 2,
+      "room": null,
+      "asset": "kit_door_single_v1"
+    }
+  ],
+  "rooms": [],
+  "zones": [],
+  "objects": [
+    {
+      "id": "o1",
+      "floor": "f1",
+      "asset": "kit_tech_desk_v1",
+      "at": [10, 8],
+      "size": [3, 2],
+      "rot": 90,
+      "blocks": true,
+      "sit": false
+    }
+  ],
+  "desks": [
+    {
+      "id": "53c9118e-6054-42ad-a5ab-000000000101",
+      "floor": "f1",
+      "room": null,
+      "n": 1,
+      "at": [12, 9],
+      "facing": "W",
+      "person_id": null
+    }
+  ],
+  "spawns": [
+    {
+      "floor": "f1",
+      "at": [2, 2]
+    }
+  ]
+}
