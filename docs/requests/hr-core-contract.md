@@ -5,7 +5,7 @@
 | From | Workplace team (product line The Five Workplace) |
 | To | HR team (owner of schema `core` and `lib/core`, HR v5 plan section 8 "S1.8 Shared core") |
 | Tracking issue | [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) |
-| Status | Open, 16 Dec 2026. Items H1 to H5 added 21 Dec 2026 for the own repo: sent to the HR team on bassam1998new-ops/the-five-hr#2247 |
+| Status | Open. Every state below was read again in HR's code on 26 Dec 2026 (the-five-hr `staging` at `b6917586a0`). The live databases were not looked at. **A6 and A7 block Workplace sign-up, roles and access.** Items H1 to H5 added 21 Dec 2026 for the own repo: sent to the HR team on bassam1998new-ops/the-five-hr#2247 |
 | Repos | Workplace: `bassam1998new-ops/the-five-workplace` (own repo since 21 Dec 2026, owner decision Q32). HR and the shared core: `bassam1998new-ops/the-five-hr` |
 | Read against | the-five-hr `staging` at `a8d623f3`, migration `supabase/migrations/20261215112136_hr_v5_core_schema.sql` and `lib/core/public.ts` |
 
@@ -28,30 +28,32 @@ So the Workplace team does **not** build the core. It uses it. This page says ex
 
 ## Status at a glance
 
-| # | What Workplace needs | HR issue | State on staging (16 Dec) | Needed by |
+| # | What Workplace needs | HR issue | State in HR's `staging` branch (26 Dec) | Needed by |
 | --- | --- | --- | --- | --- |
 | A1 | Core tables and columns, frozen as listed | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) | Delivered | WP Sprint 1 |
-| A2 | Workplace roles in the table `core.product_roles`, read through `core.role_rank` | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216), migration 20261216150700 | Delivered | WP Sprint 1 |
-| A3 | Core functions Workplace calls, with error codes | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) | Delivered | WP Sprint 1 |
-| A4 | `lib/core` exports Workplace imports | [#2218](https://github.com/bassam1998new-ops/the-five-hr/issues/2218) | Part delivered: 8 exports missing | WP Sprint 2 |
-| A5 | Read rules (RLS) safe for Workplace guests and members | none | Not planned: today every active member, guests too, reads every core table | WP Sprint 3 |
-| B1 | One sign-in cookie on `.thefive.space` | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) | Open | WP Sprint 2 |
-| B2 | Company choice (`tf_org` cookie, `core.current_org()`) on every host | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219), [#2304](https://github.com/bassam1998new-ops/the-five-hr/pull/2304) | Merged 16 Dec; proof below still open | WP Sprint 2 |
-| B3 | Sign-up with `p_product => 'workplace'` | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) | Delivered (function); see B3 notes | WP Sprint 2 |
-| C1 | Invites for any app, not only HR | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) (HR only) | Open, HR-only today | WP Sprint 2 |
-| D1 | Turn an app off and the 90-day purge | none | Not planned: columns exist, no function and no job | WP Sprint 3 |
-| D2 | Workplace plan versions with a people limit | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) item 3 (HR only) | Open, HR-only today | WP Sprint 3 |
-| D5 | Too many people for the plan: who keeps a place, who waits, and the way back | none | Not planned (added 23 Dec) | WP Sprint 4 |
-| E1 | Event payloads and JSON Schemas for `core.*` events | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) (events written) | Events written, no schemas | WP Sprint 3 |
-| E2 | Event delivery worker over `core.event_deliveries` | none | Not planned (old Workplace CORE-5 replaced by [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221), which only writes events) | WP Sprint 4 |
-| F1 | `hr_api.leave_today` view and `hr.leave.*` events | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) | Open | WP Sprint 6 |
-| F2 | HR imports approved Workplace timesheets for payroll | none | Not planned | WP Sprint 6 |
+| A2 | Workplace roles in the table `core.product_roles`, read through `core.role_rank` | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216), migration 20261216150700 | Delivered 16 Dec, **removed 22 Dec**: the five Workplace roles are gone, see A6 | WP Sprint 1 |
+| A3 | Core functions Workplace calls, with error codes | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) | Delivered 16 Dec, **changed 24 Dec**: signed-in users can no longer call the functions that change data, and `core.create_company` is gone, see A7 | WP Sprint 1 |
+| A4 | `lib/core` exports Workplace imports | [#2218](https://github.com/bassam1998new-ops/the-five-hr/issues/2218) | Part delivered: the package does not exist yet (H1), and `lib/core/public.ts` now exports fewer functions than on 16 Dec | WP Sprint 2 |
+| A5 | Read rules (RLS) safe for Workplace guests and members | none | Delivered 16 Dec ([#2284](https://github.com/bassam1998new-ops/the-five-hr/pull/2284)); the view `core.people_public` was removed 22 Dec, see A6 | WP Sprint 3 |
+| **A6** | **Put Workplace back in the core** | none | **Open, blocks sign-up, roles and access (new, 26 Dec)** | WP Sprint 1 |
+| **A7** | **Let Workplace call the functions that change data** | none | **Open, blocks sign-up, invites and access (new, 26 Dec)** | WP Sprint 1 |
+| B1 | One sign-in cookie on `.thefive.space` | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) | Code delivered 16 Dec (`AUTH_COOKIE_DOMAIN`); the proof below is still open | WP Sprint 2 |
+| B2 | Company choice (`tf_org` cookie, `core.current_org()`) on every host | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219), [#2304](https://github.com/bassam1998new-ops/the-five-hr/pull/2304) | Delivered 16 Dec; the proof below is still open | WP Sprint 2 |
+| B3 | Sign-up with `p_product => 'workplace'` | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) | Delivered 16 Dec ([#2281](https://github.com/bassam1998new-ops/the-five-hr/pull/2281)), **stopped 22 Dec**: sign-up now refuses `workplace`, see A6 | WP Sprint 2 |
+| C1 | Invites for any app, not only HR | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) (HR only) | Delivered 16 Dec for any app in the list; Workplace is not in the list now (A6), and signed-in users cannot call it (A7) | WP Sprint 2 |
+| D1 | Turn an app off and the 90-day purge | none | Delivered 16 Dec ([#2296](https://github.com/bassam1998new-ops/the-five-hr/pull/2296)); works for Workplace after A6 and A7 | WP Sprint 3 |
+| D2 | Workplace plan versions with a people limit | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) item 3 (HR only) | Open. HR's two questions of 16 Dec are answered in D2 below | WP Sprint 3 |
+| D5 | Too many people for the plan: who keeps a place, who waits, and the way back | none | Open, no answer yet (added 23 Dec) | WP Sprint 4 |
+| E1 | Event payloads and JSON Schemas for `core.*` events | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) (events written) | Schemas delivered 16 Dec; three are missing, see E1 | WP Sprint 3 |
+| E2 | Event delivery worker over `core.event_deliveries` | none | Delivered 16 Dec ([#2299](https://github.com/bassam1998new-ops/the-five-hr/pull/2299)) | WP Sprint 4 |
+| F1 | `hr_api.leave_today` view and `hr.leave.*` events | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) | Delivered 16 Dec; the events are still there, the view `hr_api.leave_today` was **removed 22 Dec**, see A6 | WP Sprint 6 |
+| F2 | HR imports approved Workplace timesheets for payroll | none | Owner said yes on 16 Dec (only when a company uses HR and Workplace together). Not built | WP Sprint 6 |
 | G1 | Merge two companies (`core.merge_orgs`) | none | Not planned; after general availability | WP Sprint 13 |
-| H1 | Publish `@thefive/core-client` by git tag | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 1 |
-| H2 | Migration order rule and `core.contract_version()` | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 1 |
-| H3 | Database role for Workplace's migration runner, limited to Workplace schemas, and those schemas | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247; schemas added 25 Dec | WP Sprint 1 |
-| H4 | Delete the old Workplace and old Teams chat in the HR repo (WP-92, WP-93) | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 1 |
-| H5 | Workplace runs its own event consumers from its own repo | none | Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 | WP Sprint 4 |
+| H1 | Publish `@thefive/core-client` by git tag | none | Open: no package and no tag in the HR repo | WP Sprint 1 |
+| H2 | Migration order rule and `core.contract_version()` | none | Open: `core.contract_version()` does not exist | WP Sprint 1 |
+| H3 | Database role for Workplace's migration runner, limited to Workplace schemas, and those schemas | none | Open: the role and the three schemas do not exist | WP Sprint 1 |
+| H4 | Delete the old Workplace and old Teams chat in the HR repo (WP-92, WP-93) | none | Done: 22 Dec on `staging` ([#2699](https://github.com/bassam1998new-ops/the-five-hr/pull/2699)), 23 Dec on `main` ([#2765](https://github.com/bassam1998new-ops/the-five-hr/pull/2765)). The clean-up went too far, see A6 | WP Sprint 1 |
+| H5 | Workplace runs its own event consumers from its own repo | none | Part delivered: the functions exist with other names for their inputs, see H5 | WP Sprint 4 |
 
 ## A. Data and functions
 
@@ -84,7 +86,7 @@ On staging (migration `20261216150700_hr_v5_one_product_list.sql`) the roles are
 
 ### A3. Core functions Workplace calls
 
-All are `security definer`, `search_path = ''`, granted to `authenticated` and `service_role`, as on staging. Workplace relies on these signatures, return types and error codes.
+All are `security definer`, `search_path = ''`, granted to `authenticated` and `service_role`. Since 24 Dec that is no longer true for the functions that change data (A7). Workplace relies on these signatures, return types and error codes.
 
 | Function (staging signature) | Workplace use | Error codes Workplace maps to HTTP |
 | --- | --- | --- |
@@ -93,7 +95,7 @@ All are `security definer`, `search_path = ''`, granted to `authenticated` and `
 | `core.my_person(p_org uuid) returns uuid` | Who is calling | none |
 | `core.is_owner(p_org uuid) returns boolean` | Owner-only actions | none |
 | `core.is_app_admin(p_org uuid, p_product text) returns boolean` | Admin-only actions | none |
-| `core.create_company(p_name text, p_account_type public.account_type, p_product text) returns uuid` | Workplace sign-up | `CORE_INVALID_COMPANY_NAME` 422 |
+| `core.provision_company(p_user uuid, p_name text, p_account_type public.account_type, p_product text, p_slug_base text, p_trial_ends_at timestamptz) returns table(out_org_id uuid, out_person_id uuid)`, server key only (in place of `core.create_company`, removed 24 Dec) | Workplace sign-up | `CORE_INVALID_COMPANY_NAME` 422 |
 | `core.add_person(p_org, p_full_name, p_email, p_department_id, p_group_ids, p_product, p_role, p_kind, ...)` | Add people and guests from Workplace | `CORE_SEAT_LIMIT` 409, `CORE_INVALID_ROLE` 422, `CORE_INVALID_KIND` 422, `authority_denied` 403 |
 | `core.update_person(p_person_id uuid, p_patch jsonb, p_expected_revision int)` | Profile and admin edits | `CORE_REVISION_CONFLICT` 409, `CORE_PERSON_NOT_FOUND` 404, `CORE_PERSON_LEFT` 409 |
 | `core.set_department(p_person_id, p_group_id)`, `core.set_group_members(p_group_id, p_person_ids, p_lead_ids)` | Teams screen, Team leads | `CORE_GROUP_NOT_FOUND` 404, `CORE_CROSS_ORG_GROUP_MEMBER` 422 |
@@ -132,7 +134,7 @@ Errors are typed classes in `lib/core/public-client.ts` (`CoreSeatLimitError`, `
 
 ### A5. Read rules that are safe for Workplace guests and members
 
-Today every core table has one read policy: `core.is_active_member(org_id)`. Workplace guests are active members of `core.people` (`kind = 'guest'`), so a guest from outside the company can read every person's email and phone, every access rule, every invite row, every event payload and the audit log. Members can also read access rules and the audit log, which SPEC.md section 11 (permissions table) gives only to the Owner and app admins.
+Delivered 16 Dec, except what A6 asks back. Before that, every core table had one read policy: `core.is_active_member(org_id)`. Workplace guests are active members of `core.people` (`kind = 'guest'`), so a guest from outside the company can read every person's email and phone, every access rule, every invite row, every event payload and the audit log. Members can also read access rules and the audit log, which SPEC.md section 11 (permissions table) gives only to the Owner and app admins.
 
 Requested read rules:
 
@@ -148,6 +150,37 @@ Requested read rules:
 | `core.audit_log` | Owner only | none | none |
 
 **Delivered when:** pgTAP tests on staging run as a Workplace guest, a Workplace member, a Workplace admin and the Owner and prove each cell above.
+
+### A6. Put Workplace back in the core (added 26 Dec 2026)
+
+HR's migration `20261222125218_close_workplace_team_chat.sql` deletes the old office and the old Teams chat, as item H4 asks. It also deletes parts that belong to the **new** Workplace. HR's `main` has the same file.
+
+| What the migration removed | Why Workplace needs it | What we ask |
+| --- | --- | --- |
+| The row `workplace` in `core.products`, and its five rows in `core.product_roles` | Without them no company can have Workplace and nobody can hold a role in it | Add both back, with the ranks of A2 |
+| `workplace` as an allowed app in `core.provision_company` (it now answers `CORE_INVALID_PRODUCT` for everything except `hr`) | Sign-up from Workplace (B3) | Accept `workplace` again, with the result B3 describes |
+| The view `core.people_public` | Guests see names without email or phone (A5) | Add it back |
+| The part of the read rule on `core.org_products` that let a guest see the `workplace` row of their own company | A guest's app must know that Workplace is on (A5) | Add it back |
+| The view `hr_api.leave_today`, its function and the schema `hr_api` | "On leave until" in Workplace (F1) | Add them back |
+
+A new migration that adds these is enough. The old office and the old chat stay deleted.
+
+**Delivered when:** the test of A2 passes again on staging, `core.provision_company` makes a company with `p_product => 'workplace'` as in B3, and `hr_api.leave_today` answers for a Workplace member.
+
+### A7. Let Workplace call the functions that change data (added 26 Dec 2026)
+
+HR's migration `20261224020613_member_core_access_one_writer.sql` takes the right to call these functions away from signed-in users: `accept_invite`, `add_access_rule`, `add_person`, `apply_access`, `archive_group`, `create_group`, `create_invite`, `grant_access`, `mark_person_left`, `remove_access`, `remove_access_rule`, `remove_manual_access`, `rename_group`, `revoke_invite`, `set_department`, `set_group_members`, `turn_off_product`, `turn_on_product`, `update_company` and `update_person`. It also deletes `core.create_company`, because any signed-in account could make companies with it. Only the server key can call them now.
+
+A3 promised them to signed-in users, and Workplace is built on that: the function sees who is calling, checks that person's rights and writes their name in the audit log. With the server key that person is unknown to the function.
+
+**What we ask:** one of these two, HR chooses.
+
+1. Give `authenticated` the right back for the functions above. Each one checks the caller's rights itself.
+2. Keep them closed, and give the server a safe way to say who is acting: an input `p_actor` with the person's id, checked for rights and written in the audit log the same way.
+
+For sign-up, `core.provision_company(p_user, ...)` called by our server is fine. It replaces `core.create_company` in A3 and B3.
+
+**Delivered when:** the persona test of A3 passes on staging in the way HR chose.
 
 ## B. Sign-in, company choice and sign-up
 
@@ -177,7 +210,7 @@ Requested read rules:
 
 ### B3. Sign-up from Workplace
 
-`core.create_company(p_name, p_account_type, p_product => 'workplace')` must: create `public.orgs`, the founder's `core.people` row (`user_id = auth.uid()`), set `owner_person_id`, set `core.org_products` `workplace` to `free` and `hr` to `off`, give the founder one manual grant with Workplace role `owner`, run `core.apply_access`, and write `core.company.created`. It must not create any HR row (`employees`, HR settings) when `p_product = 'workplace'`.
+`core.provision_company(p_user, p_name, p_account_type, p_product => 'workplace')` must: create `public.orgs`, the founder's `core.people` row (`user_id = p_user`), set `owner_person_id`, set `core.org_products` `workplace` to `free` and `hr` to `off`, give the founder one manual grant with Workplace role `owner`, run `core.apply_access`, and write `core.company.created`. It must not create any HR row (`employees`, HR settings) when `p_product = 'workplace'`.
 
 **Delivered when:** a pgTAP test calls it with `p_product => 'workplace'` and asserts the rows above and zero `public.employees` rows for the new company.
 
@@ -204,7 +237,7 @@ Access itself still comes only from `core.product_access`. Accepting an invite d
 
 ### D1. Turn an app off, and the 90-day purge (owner decision Q27)
 
-The columns `off_at` and `purge_after` exist on staging. The function and the job do not.
+Delivered 16 Dec. The daily job is the database schedule `core-product-purge-daily`, which calls `core.product_purge_sweep()`; it is not a row in `public.jobs` as the table below says. It finds an app's own delete function by its name, `<product>.purge_org(uuid)`, so nobody adds a line for Workplace.
 
 | Part | Contract |
 | --- | --- |
@@ -218,15 +251,29 @@ The columns `off_at` and `purge_after` exist on staging. The function and the jo
 
 ### D2. Workplace plans and the people limit
 
-> The plan names and numbers in this item are old and will be replaced. On 23 Dec 2026 the owner decided that The Five changes plans and limits itself from its admin dashboard, so they are never fixed in code. See [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18).
+**Answers to HR's two questions of 16 Dec:**
+
+1. **Prices and limits.** The plans of 11 Dec (Starter 30, Pro 100, Business 250) are gone. The starting values are now:
+
+   | Plan | People | Price a month, paid monthly | Price a month, paid yearly |
+   | --- | --- | --- | --- |
+   | Free | 20 | 0 | 0 |
+   | Team | 50 | 179 USD | 149 USD |
+   | Pro | 150 | 599 USD | 499 USD |
+   | Business | more than 150, agreed with each company | agreed with each company | agreed with each company |
+
+   One price for the whole company, not for each person. Egypt pays the same price, shown in EGP. Dina credits and meeting notes for each plan are in [ai/03-AI-CREDITS-AND-LIMITS.md](../ai/03-AI-CREDITS-AND-LIMITS.md). The Five changes plan names, limits and prices itself from its admin dashboard (owner, 23 Dec 2026), so none of them may be fixed in code or in a database check. See [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18).
+2. **Where they are stored.** In the same table: a `product` column on `public.saas_plan_versions` (owner decision Q4: one billing engine; SPEC.md, "Workplace subscription"). So the check that allows only `free`, `growth`, `scale` and `enterprise` as `plan_id` has to go for Workplace, and a company needs one subscription for each app.
 
 `core.apply_access` reads the limit from `public.saas_plan_versions.entitlements->>'max_employees'` and falls back to 10 for `free`. Workplace needs:
 
-- `public.saas_plan_versions` rows for product `workplace`: Free (10 people), Starter (30), Pro (100), Business (250) (owner decision Q6), each with `entitlements.max_employees` set. Guests never count (already true on staging).
+- `public.saas_plan_versions` rows for product `workplace` with the starting values above, each with `entitlements.max_employees` set. Guests never count (already true on staging).
+- No fallback of 10 in the code: without a plan row the limit is unknown, and that is an error, not 10.
+- The name in `CORE_SEAT_LIMIT` is the plan of the app that is full, not the company's HR plan.
 - The billing engine writes `core.org_products` for `workplace` in the same transaction as a Workplace subscription change, the same way [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) item 3 does for `hr`.
 - When a plan change lowers the limit below the number of people who hold Workplace, the rules of D5 apply: some keep a place, the others wait, and no one is removed.
 
-**Delivered when:** a test company on Workplace Free with 10 people refuses an eleventh grant with `CORE_SEAT_LIMIT:workplace:free:10:11`, and moving it to Starter lets the grant through.
+**Delivered when:** a test company on Workplace Free that is full refuses one more grant with `CORE_SEAT_LIMIT:workplace:free:<limit>:<limit + 1>` (20 and 21 with the starting values), and moving it to Team lets the grant through.
 
 ### D5. Too many people for the plan: who keeps a place (added 23 Dec 2026)
 
@@ -267,7 +314,7 @@ Events (E1 rules, in the same transaction). No payload says why the plan changes
 
 ### E1. Event payloads and schemas
 
-Workplace consumes these `core.*` events, as written on staging. The HR team publishes a JSON Schema for each, at `lib/core/events/schemas/<type>.v<version>.json`, and a CI check that every `insert into core.events` matches its schema.
+Workplace consumes these `core.*` events, as written on staging. The HR team publishes a JSON Schema for each, at `lib/core/events/schemas/<type>.v<version>.json`, and a CI check that every `insert into core.events` matches its schema. On 26 Dec the schemas are there, except for `core.person.updated`, `core.group.members_set` and `core.department.set`.
 
 | Event | Payload Workplace reads |
 | --- | --- |
@@ -287,7 +334,7 @@ Workplace consumes these `core.*` events, as written on staging. The HR team pub
 
 ### E2. Event delivery worker
 
-`core.event_deliveries` exists but nothing fills or runs it. Workplace must remove a person's sessions and agents within 1 minute of `core.access.revoked` or `core.person.left` (SPEC.md section 11), so it needs a shared worker.
+Delivered 16 Dec: HR's runner is the route `/api/cron/core-events`. Its list of consumers has no Workplace names yet; H5 says how Workplace takes its own. Workplace must remove a person's sessions and agents within 1 minute of `core.access.revoked` or `core.person.left` (SPEC.md section 11), so it needs a shared worker.
 
 | Part | Contract |
 | --- | --- |
@@ -303,6 +350,8 @@ Workplace consumes these `core.*` events, as written on staging. The HR team pub
 ## F. HR data Workplace shows, and Workplace data HR uses
 
 ### F1. Who is on leave
+
+Delivered 16 Dec. The two events are still there; the view was removed on 22 Dec and has to come back (A6).
 
 From [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221): view `hr_api.leave_today (org_id uuid, person_id uuid, on_leave_until date)`, `security_invoker = true`, no other columns, readable by any active member of the company with Workplace access even without HR access; and events `hr.leave.approved` and `hr.leave.cancelled` with payload `{personId, startsOn, endsOn}` written in the same transaction as the change. Workplace shows "On leave until" and marks calls as unavailable. When HR is off for the company, the view returns no rows.
 
@@ -371,7 +420,7 @@ The HR repo publishes one small package that Workplace installs. It is free: no 
 
 ### H4. Delete the old Workplace and old Teams chat in the HR repo
 
-The old Workplace and the old Teams chat live in the the-five-hr repo, and the owner decided on 18 Dec 2026 that they are deleted in Sprint 1, not disabled. Workplace no longer edits that repo, so this work is a request: the steps are exactly SPEC.md section 28 (WP-92 for code, ops and docs; WP-93 for the database objects and buckets). The Workplace team writes the list and checks the result; the change is merged in the HR repo. Nothing from the old code is copied into the Workplace repo.
+The old Workplace and the old Teams chat live in the the-five-hr repo, and the owner decided on 18 Dec 2026 that they are deleted in Sprint 1, not disabled. Workplace no longer edits that repo, so this work is a request: the steps are exactly SPEC.md section 28 (WP-92 for code, ops and docs; WP-93 for the database objects and buckets). **Done** on 22 and 23 Dec, with one mistake: see A6. The Workplace team writes the list and checks the result; the change is merged in the HR repo. Nothing from the old code is copied into the Workplace repo.
 
 **Delivered when:** the HR repo's `staging` has none of the paths in SPEC.md section 28 step 1, the drop migration has run on staging and production, the two buckets are gone, and HR's check-in E2E tests pass.
 
@@ -385,6 +434,8 @@ E2's runner cannot import handler code from another repo. So:
 | Claim | `core.claim_event_deliveries(p_consumer text, p_limit int) returns setof core.event_deliveries`: takes up to `p_limit` `pending` rows of that consumer with `for update skip locked` and marks them `running` with a 5-minute lease; callable only by `service_role` and only for consumer names that start with `workplace.` when called with Workplace's key |
 | Finish | `core.complete_event_delivery(p_id uuid, p_error text default null)`: `done` when `p_error` is null; otherwise the same retry and `dead` rules as E2 |
 | Runner | runs in the Workplace repo (the AI worker or a Workplace cron route), every 10 seconds, with the same speed target as E2 |
+
+**What exists since 16 Dec:** `core.claim_event_deliveries(p_consumers text[], p_limit integer)`, `core.complete_event_delivery(p_event_id uuid, p_consumer text)` and `core.fail_event_delivery(p_event_id uuid, p_consumer text, p_error text)`. That shape is fine for Workplace and takes the place of the two functions in the table. Still needed: the fan-out for `workplace.access` and `workplace.leave`, and the rule that Workplace's key can claim only names that start with `workplace.`.
 
 **Delivered when:** a test claims a Workplace delivery, finishes it, and a second claim gets nothing; a failing delivery ends `dead` after the last retry.
 
