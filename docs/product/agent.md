@@ -1,0 +1,250 @@
+<!-- Written by `pnpm wp:product` from features.json. Do not edit this page. -->
+# AI agents
+
+A team of AI workers that people lead like colleagues. Back to the [product map](README.md).
+
+<a id="agent-1"></a>
+
+## AGENT-1 Meet the AI team
+
+**For:** Owner, admins. **Why:** Start with the right agents in a few minutes.
+
+**How it must work**
+
+1. The owner picks jobs, and Workplace suggests a team for them. "Look around first" is always possible.
+2. Nothing starts working before the owner says so.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- Computer: [Agents · Welcome](../../prototype/screens/agents.md#agents-welcome) (2) · [Hire an agent](../../prototype/screens/main.md#main-agent) (2) · [First start](../../prototype/agents-more.md#first-start) (4)
+- Android: [10.39 A new agent](../../prototype/android/pages/10.md#s10-39) (9)
+- Marketing site: [Agents](../../prototype/marketing/SCREENS.md) (2)
+
+**Stories:** [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-132 #155](https://github.com/bassam1998new-ops/the-five-workplace/issues/155) · [WP-134 #157](https://github.com/bassam1998new-ops/the-five-workplace/issues/157) · [WP-138 #161](https://github.com/bassam1998new-ops/the-five-workplace/issues/161) · [WP-152 #247](https://github.com/bassam1998new-ops/the-five-workplace/issues/247) · [WP-156 #251](https://github.com/bassam1998new-ops/the-five-workplace/issues/251)
+
+**Phone stories:** [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
+
+<a id="agent-2"></a>
+
+## AGENT-2 Give a task to an agent
+
+**For:** Members and up. **Why:** Hand work over as clearly as to a colleague.
+
+**How it must work**
+
+1. The agent asks what it needs to know before it starts, and shows its plan.
+2. A ready recipe can start common work.
+3. Dina can split big work and choose the agents. The person sees who does what.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- Computer: [Agents · Start a task](../../prototype/screens/agents.md#agents-start) (2)
+- Android: [18.3 Give a task to an agent](../../prototype/android/pages/18.md#s18-3) (5) · [18.4 Answer an agent](../../prototype/android/pages/18.md#s18-4) (4)
+
+**Stories:** [WP-54 #69](https://github.com/bassam1998new-ops/the-five-workplace/issues/69) · [WP-134 #157](https://github.com/bassam1998new-ops/the-five-workplace/issues/157) · [WP-142 #165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165)
+
+**Phone stories:** [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
+
+<a id="agent-3"></a>
+
+## AGENT-3 Watch the work live
+
+**For:** Members and up. **Why:** See what each agent does, and step in at any time.
+
+**How it must work**
+
+1. Each agent shows what it does now, what is next and what it costs.
+2. A person can answer, pause, take the work back or send new directions while it runs.
+3. A step that fails says what failed and what can be done.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- Computer: [Agents · Office](../../prototype/screens/agents.md#agents-office) (8) · [Agents · Agent room](../../prototype/screens/agents.md#agents-room) (2) · [Live and teamwork](../../prototype/agents-more.md#live-and-teamwork) (11) · [While they work](../../prototype/agents-more.md#while-they-work) (16) · [Busy day](../../prototype/agents-more.md#busy-day) (7)
+- Android: [10.30 The agents’ office](../../prototype/android/pages/10.md#s10-30) (13) · [10.32 Live work](../../prototype/android/pages/10.md#s10-32) (8) · [10.33 Look in while it works](../../prototype/android/pages/10.md#s10-33) (8) · [10.34 When a step fails](../../prototype/android/pages/10.md#s10-34) (5) · [17.7 Agents](../../prototype/android/pages/17.md#s17-7) (7) · [17.20 Watch an agent work](../../prototype/android/pages/17.md#s17-20) (8) · [18.5 Take work back from an agent](../../prototype/android/pages/18.md#s18-5) (3) · [21.4 An agent at work](../../prototype/android/pages/21.md#s21-4) (7)
+
+**Stories:** [WP-133 #156](https://github.com/bassam1998new-ops/the-five-workplace/issues/156) · [WP-140 #163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163) · [WP-142 #165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165)
+
+**Phone stories:** [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) · [WP-163 #258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258)
+
+<a id="agent-4"></a>
+
+## AGENT-4 Check and approve
+
+**For:** The person who gave the task. **Why:** Nothing counts as done until a person agrees.
+
+**How it must work**
+
+1. Finished work waits in Needs you: approve it, or send it back with a reason.
+2. Anything that leaves the company asks a person first, and shows the exact text or file and who will see it.
+3. Every yes leaves a one-line record.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- Computer: [Reviews](../../prototype/agents-more.md#reviews) (6)
+- Android: [10.37 Reviews](../../prototype/android/pages/10.md#s10-37) (8) · [17.21 Check finished work](../../prototype/android/pages/17.md#s17-21) (8) · [18.1 Approve an agent’s work](../../prototype/android/pages/18.md#s18-1) (5) · [18.2 Send work back](../../prototype/android/pages/18.md#s18-2) (4)
+- Request 10.30 is not drawn, or only partly: [what waits](../design-requests/10-dina-and-agents.md#d10-30)
+
+**Stories:** [WP-134 #157](https://github.com/bassam1998new-ops/the-five-workplace/issues/157) · [WP-139 #162](https://github.com/bassam1998new-ops/the-five-workplace/issues/162) · [WP-140 #163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163)
+
+**Phone stories:** [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
+
+<a id="agent-5"></a>
+
+## AGENT-5 Tasks, schedule and library
+
+**For:** Members and up. **Why:** Find everything agents did, do and will do.
+
+**How it must work**
+
+1. One list of all agent work, with filters. Repeating work shows its next run and can be paused.
+2. Files that agents made are kept with the task they came from.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- Computer: [Agents · Tasks](../../prototype/screens/agents.md#agents-tasks) (6) · [Agents · Files](../../prototype/screens/agents.md#agents-files) (6) · [Scheduled](../../prototype/agents-more.md#scheduled) (7) · [Library](../../prototype/agents-more.md#library) (10)
+- Android: [10.35 Scheduled](../../prototype/android/pages/10.md#s10-35) (11) · [10.36 Library](../../prototype/android/pages/10.md#s10-36) (11)
+
+**Stories:** [WP-141 #164](https://github.com/bassam1998new-ops/the-five-workplace/issues/164)
+
+**Phone stories:** [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
+
+<a id="agent-6"></a>
+
+## AGENT-6 The agents' team page
+
+**For:** Everyone looks; owner and admins change. **Why:** Shape each agent: its job, tools, brain and manners.
+
+**How it must work**
+
+1. Each agent has a role, instructions, tools, a brain and a budget.
+2. A test drive shows how it answers before the change goes live.
+3. People who may not change it see the same page, calm and without buttons.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- Computer: [Agents · Team](../../prototype/screens/agents.md#agents-team) (6) · [Agent](../../prototype/agents-more.md#agent) (9)
+- Android: [10.38 Team and one agent](../../prototype/android/pages/10.md#s10-38) (17) · [17.19 An agent](../../prototype/android/pages/17.md#s17-19) (8)
+- Request 10.29 is not drawn, or only partly: [what waits](../design-requests/10-dina-and-agents.md#d10-29)
+
+**Stories:** [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-135 #158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158)
+
+**Phone stories:** [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
+
+<a id="agent-7"></a>
+
+## AGENT-7 Levels and kudos
+
+**For:** Everyone. **Why:** Good work is seen.
+
+**How it must work**
+
+1. Every number comes from real work: approved tasks, checks that passed and kudos from people. None is made up.
+2. A higher level opens more freedom. "Ask for big things" and "Just do it" open only at their level.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- No drawing of its own. A new look is never chosen by the builder.
+
+**Stories:** [WP-136 #159](https://github.com/bassam1998new-ops/the-five-workplace/issues/159)
+
+<a id="agent-8"></a>
+
+## AGENT-8 Toolbox: skills, memory and brains
+
+**For:** Owner, admins. **Why:** Give agents what they need to know.
+
+**How it must work**
+
+1. Skills, memories and base instructions can be read and edited in plain words.
+2. A company can connect its own AI key. The key is never shown again.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- Computer: [Agents · Toolbox](../../prototype/screens/agents.md#agents-toolbox) (6) · [Read and edit](../../prototype/agents-more.md#read-and-edit) (4) · [Brain key](../../prototype/agents-more.md#brain-key) (7)
+- Android: [10.40 Toolbox](../../prototype/android/pages/10.md#s10-40) (14) · [10.42 Your own brain](../../prototype/android/pages/10.md#s10-42) (6)
+
+**Stories:** [WP-58 #73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73) · [WP-59 #74](https://github.com/bassam1998new-ops/the-five-workplace/issues/74) · [WP-137 #160](https://github.com/bassam1998new-ops/the-five-workplace/issues/160) · [WP-138 #161](https://github.com/bassam1998new-ops/the-five-workplace/issues/161)
+
+**Phone stories:** [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
+
+<a id="agent-9"></a>
+
+## AGENT-9 Connect other tools
+
+**For:** Owner, admins; each person for their own account. **Why:** Let agents work in Google, Slack, Notion and more.
+
+**How it must work**
+
+1. Before connecting, the page shows what the tool can read, draft, change and send.
+2. Anything that sends asks a person.
+3. A personal account sees only what that person can see. It can be ended at any time.
+4. A tool that does not connect says why.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- Computer: [Connections](../../prototype/screens/settings.md#settings-connections) (6) · [Connections](../../prototype/agents-more.md#connections) (9) · [Composio](../../prototype/agents-more.md#composio) (11) · [An app](../../prototype/agents-more.md#an-app) (10)
+- Android: [10.41 Connect an app](../../prototype/android/pages/10.md#s10-41) (14)
+- Request 10.32 is not drawn, or only partly: [what waits](../design-requests/10-dina-and-agents.md#d10-32)
+
+**Stories:** [WP-58 #73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73) · [WP-138 #161](https://github.com/bassam1998new-ops/the-five-workplace/issues/161)
+
+**Phone stories:** [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
+
+<a id="agent-10"></a>
+
+## AGENT-10 Rules for agents
+
+**For:** Owner, admins. **Why:** Say what agents may do alone.
+
+**How it must work**
+
+1. Each rule is one sentence: when this happens, do that. Words can be clicked and changed.
+2. Before a rule is kept, "Try it" shows what it would have done on the last three tasks.
+3. One rule cannot be switched off: before anything is sent, a person is asked.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- Computer: [Agents · Rules](../../prototype/screens/agents.md#agents-rules) (6)
+
+**Stories:** [WP-139 #162](https://github.com/bassam1998new-ops/the-five-workplace/issues/162)
+
+<a id="agent-11"></a>
+
+## AGENT-11 Bring your own agent
+
+**For:** Members and up; an admin approves. **Why:** Claude, ChatGPT or a tool on my computer works here as my agent.
+
+**How it must work**
+
+1. The page shows what the agent can see and do, before anyone presses Allow.
+2. It never can do more than its person.
+3. If the company asks for approval, the agent waits until an admin says yes.
+4. It may ask for one more yes for one step. Pause and remove work at once.
+5. Its messages always carry the chip "Agent" and the name of its person.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- Computer: [10.21 Let this agent in?](../../prototype/designed/10.md#s10-21) (10) · [10.22 Agents list for the owner and admins](../../prototype/designed/10.md#s10-22) (10) · [10.23 Connect an agent: what can go wrong](../../prototype/designed/10.md#s10-23) (8) · [10.24 Connect an agent on my computer](../../prototype/designed/10.md#s10-24) (5) · [10.25 Share a channel or a project with an agent](../../prototype/designed/10.md#s10-25) (7) · [10.26 My agent's page](../../prototype/designed/10.md#s10-26) (8) · [10.27 Agent asks for one more yes](../../prototype/designed/10.md#s10-27) (8) · [10.28 Agent posts and drafts in chat](../../prototype/designed/10.md#s10-28) (10)
+- Android: [10.21 Let this agent in?](../../prototype/android/pages/10.md#s10-21) (10) · [10.22 Agents list for the owner and admins](../../prototype/android/pages/10.md#s10-22) (12) · [10.23 Connect an agent: what can go wrong](../../prototype/android/pages/10.md#s10-23) (8) · [10.24 Connect an agent on my computer](../../prototype/android/pages/10.md#s10-24) (5) · [10.25 Share a channel or a project with an agent](../../prototype/android/pages/10.md#s10-25) (11) · [10.26 My agent's page](../../prototype/android/pages/10.md#s10-26) (8) · [10.27 Agent asks for one more yes](../../prototype/android/pages/10.md#s10-27) (8) · [10.28 Agent posts and drafts in chat](../../prototype/android/pages/10.md#s10-28) (14)
+
+**Stories:** [WP-58 #73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73) · [WP-59 #74](https://github.com/bassam1998new-ops/the-five-workplace/issues/74) · [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-135 #158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158)
+
+<a id="agent-12"></a>
+
+## AGENT-12 Agents in chat
+
+**For:** Members and up. **Why:** Talk to agents where the team talks.
+
+**How it must work**
+
+1. Each agent has its own chat. All agents share one, so people can follow along.
+2. The list of steps stays in the agent's own chat and never fills a team channel.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- Computer: [Agent channel](../../prototype/screens/chat.md#chat-agent-nova) (2) · [Chat and all](../../prototype/agents-more.md#chat-and-all) (4)
+- Android: [10.31 Crew, the chat of all agents](../../prototype/android/pages/10.md#s10-31) (8)
+
+**Stories:** [WP-54 #69](https://github.com/bassam1998new-ops/the-five-workplace/issues/69) · [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107)
+
+**Phone stories:** [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)

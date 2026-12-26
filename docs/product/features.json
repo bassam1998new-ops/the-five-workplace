@@ -1,0 +1,3352 @@
+{
+ "areas": [
+  {
+   "code": "START",
+   "name": "Getting in",
+   "goal": "From the first click to a working day, with nothing typed twice."
+  },
+  {
+   "code": "HOME",
+   "name": "Home and the shell",
+   "goal": "One calm place to start the day, and the same frame around every page."
+  },
+  {
+   "code": "OFFICE",
+   "name": "The office",
+   "goal": "A place to be together: see who is in, walk over and talk."
+  },
+  {
+   "code": "CHAT",
+   "name": "Chat",
+   "goal": "Fast conversation that turns into decisions and work."
+  },
+  {
+   "code": "CALL",
+   "name": "Calls and meetings",
+   "goal": "Talk face to face in one press, and leave with notes."
+  },
+  {
+   "code": "WORK",
+   "name": "Work",
+   "goal": "Projects, tasks, calendar and time that always agree with each other."
+  },
+  {
+   "code": "DINA",
+   "name": "Dina",
+   "goal": "An assistant that knows the work and always asks before changing something."
+  },
+  {
+   "code": "AGENT",
+   "name": "AI agents",
+   "goal": "A team of AI workers that people lead like colleagues."
+  },
+  {
+   "code": "PEOPLE",
+   "name": "People, teams and guests",
+   "goal": "The right people, with the right access, in one list for all apps."
+  },
+  {
+   "code": "PLAN",
+   "name": "Plans and billing",
+   "goal": "Simple prices, clear sums and no surprise."
+  },
+  {
+   "code": "PLACE",
+   "name": "Places",
+   "goal": "When a company has more people than its plan allows, nobody is lost."
+  },
+  {
+   "code": "ALERT",
+   "name": "Alerts and Needs you",
+   "goal": "Hear what matters, once, in the right place."
+  },
+  {
+   "code": "SAFE",
+   "name": "Security, data and monitoring",
+   "goal": "The company and each person stay in control."
+  },
+  {
+   "code": "SUITE",
+   "name": "Together with The Five HR",
+   "goal": "Two apps that feel like one to the people who work in them."
+  },
+  {
+   "code": "DEVICE",
+   "name": "Phones and computers",
+   "goal": "The same Workplace, made for the device in hand."
+  },
+  {
+   "code": "OPS",
+   "name": "The Five console",
+   "goal": "Our own team runs the AI and the launch safely."
+  },
+  {
+   "code": "SITE",
+   "name": "Marketing site and legal",
+   "goal": "A visitor understands Workplace in a minute and starts for free."
+  }
+ ],
+ "features": [
+  {
+   "id": "START-1",
+   "area": "START",
+   "name": "Sign in",
+   "who": "Everyone",
+   "goal": "Get back to work with one account for every The Five app.",
+   "rules": [
+    "One account opens every The Five app. Moving between apps never asks for a second sign-in.",
+    "Google, company sign-in, password, or a code by email. All of them end on the page the person wanted.",
+    "After being signed out, the page says why in calm words, and the email is already filled in.",
+    "Too many tries: the button waits and shows the time left. It never says whether an email exists.",
+    "The 2-step page is one page for all apps. A lost phone has a way back in."
+   ],
+   "stories": [
+    16,
+    20,
+    76,
+    138,
+    249
+   ],
+   "journeys": [
+    "J-01"
+   ],
+   "everyday": [
+    "auth-signin",
+    "auth-google",
+    "auth-sso",
+    "auth-forgot",
+    "auth-sent",
+    "auth-reset"
+   ],
+   "designed": [
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7"
+   ],
+   "agents": [],
+   "android": [
+    "19.1",
+    "19.2",
+    "19.4",
+    "22.3"
+   ],
+   "marketing": [
+    "signin.html"
+   ]
+  },
+  {
+   "id": "START-2",
+   "area": "START",
+   "name": "Sign up and set up a company",
+   "who": "A new owner",
+   "goal": "A company that is ready to use, in a few short steps.",
+   "rules": [
+    "Sign-up asks: a company or a freelancer. A freelancer gets the same steps with \"your clients\" in place of \"your team\".",
+    "The plan step opens with Free chosen and asks for no card.",
+    "The owner chooses who gets Workplace: everyone, departments or groups, picked people, or later. A live line shows how many people that is.",
+    "People can come from Google, Microsoft, Slack, a file or The Five HR. Nobody is invited until the owner says so.",
+    "What is typed once is used everywhere. No step asks for it again.",
+    "A step left halfway opens at the same place next time."
+   ],
+   "stories": [
+    16,
+    18,
+    76,
+    95,
+    96,
+    109,
+    249
+   ],
+   "journeys": [
+    "J-03",
+    "J-04"
+   ],
+   "everyday": [
+    "auth-signup",
+    "auth-code",
+    "onboarding-owner"
+   ],
+   "designed": [
+    "2.3",
+    "4.14",
+    "4.15",
+    "4.16"
+   ],
+   "agents": [],
+   "android": [
+    "19.8",
+    "19.9"
+   ],
+   "marketing": [
+    "start.html"
+   ]
+  },
+  {
+   "id": "START-3",
+   "area": "START",
+   "name": "Join a company by invite",
+   "who": "An invited person",
+   "goal": "From the email to their desk without help.",
+   "rules": [
+    "The invite shows who invited, which company, role and team.",
+    "A person who already has an account signs in on the same page and joins. Signed in with another email: the page says so and helps.",
+    "Used, cancelled, old or broken links each have their own words and one next step.",
+    "The company's own rules are read and accepted before entering. A new version of the rules asks again.",
+    "Joining works without a camera or a microphone."
+   ],
+   "stories": [
+    17,
+    66,
+    76,
+    109
+   ],
+   "journeys": [
+    "J-05"
+   ],
+   "everyday": [
+    "auth-invite",
+    "auth-invite-expired",
+    "onboarding-employee",
+    "onboarding-employee-nocam"
+   ],
+   "designed": [
+    "4.9",
+    "4.10",
+    "4.11",
+    "4.12"
+   ],
+   "agents": [],
+   "android": [
+    "19.3",
+    "19.6",
+    "19.7"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "START-4",
+   "area": "START",
+   "name": "Ask to join with a company email",
+   "who": "A colleague without an invite",
+   "goal": "Find the team without starting a second company.",
+   "rules": [
+    "A known company email shows that the company is already on Workplace, before a new company is made.",
+    "The person asks, and an admin says yes. Nobody walks in alone.",
+    "A no is told kindly, with what to do next."
+   ],
+   "stories": [
+    16,
+    96
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "4.13"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "START-5",
+   "area": "START",
+   "name": "More than one company",
+   "who": "People in several companies",
+   "goal": "Choose the company and always know which one is open.",
+   "rules": [
+    "After sign-in, a person with more than one company chooses. With one company this page is skipped.",
+    "Each row says the role, and whether the person has Workplace there.",
+    "A second company starts empty, with its own people, office and plan. The page says so before it is made.",
+    "Without access, the page says who to ask and never shows the company's content."
+   ],
+   "stories": [
+    16,
+    23,
+    76,
+    97,
+    108
+   ],
+   "journeys": [
+    "J-02"
+   ],
+   "everyday": [],
+   "designed": [
+    "4.1",
+    "4.2",
+    "4.3"
+   ],
+   "agents": [],
+   "android": [
+    "19.5",
+    "18.24"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "HOME-1",
+   "area": "HOME",
+   "name": "The shell",
+   "who": "Everyone",
+   "goal": "The same menu, top bar and day bar on every page.",
+   "rules": [
+    "Side menu, top bar and day bar are the same parts, in the same place, on every page.",
+    "The menu shows only what the person's role may open.",
+    "The app switcher lists the company's The Five apps and opens them without a new sign-in.",
+    "Help has the tour, the shortcuts and a way to reach us. A link that leads nowhere never says that a private thing exists.",
+    "The day bar holds the timer, notes and the next meeting once, for every page. No page has a second copy."
+   ],
+   "stories": [
+    78,
+    105,
+    108
+   ],
+   "journeys": [],
+   "everyday": [
+    "main-help",
+    "main-switcher",
+    "chat-switcher",
+    "main-invite"
+   ],
+   "designed": [
+    "3.3",
+    "3.5"
+   ],
+   "agents": [],
+   "android": [
+    "3.8"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "HOME-2",
+   "area": "HOME",
+   "name": "Home: my day",
+   "who": "Everyone",
+   "goal": "See what matters today and start on it.",
+   "rules": [
+    "The desk holds one task to focus on, with Done and Start timer. The other open tasks wait in a pile beside it.",
+    "Folders, office, presence, week and Needs you are blocks. People move, add and hide them, and the layout is kept.",
+    "Each block loads and fails alone. One broken block never empties the page.",
+    "A brand-new company sees a useful first day, not empty boxes and no made-up people.",
+    "After hours, Home says that the day is over. Everyone shows as offline."
+   ],
+   "stories": [
+    26,
+    77,
+    95,
+    110
+   ],
+   "journeys": [],
+   "everyday": [
+    "home-main",
+    "home-desk",
+    "home-week",
+    "home-folder",
+    "home-new-company",
+    "home-after-hours",
+    "settings-me-desk"
+   ],
+   "designed": [
+    "3.6"
+   ],
+   "agents": [],
+   "android": [
+    "17.1",
+    "10.48"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "HOME-3",
+   "area": "HOME",
+   "name": "Notes and pinboard",
+   "who": "Everyone",
+   "goal": "Write a thought down on any page and find it again.",
+   "rules": [
+    "A note opens from every page and saves by itself. It says \"Saving\", \"Saved\" or \"Not saved\".",
+    "Notes, pins and the desk are private to the person.",
+    "A pinned note can become a task in one press."
+   ],
+   "stories": [
+    77
+   ],
+   "journeys": [],
+   "everyday": [
+    "home-pinboard",
+    "home-notes"
+   ],
+   "designed": [],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "HOME-4",
+   "area": "HOME",
+   "name": "The tour",
+   "who": "A new person",
+   "goal": "Learn the place by using it.",
+   "rules": [
+    "Dina shows the real page, one short step at a time. It can be closed at any step and started again from Help."
+   ],
+   "stories": [
+    77
+   ],
+   "journeys": [],
+   "everyday": [
+    "home-tour"
+   ],
+   "designed": [],
+   "agents": [],
+   "android": [
+    "3.10"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "HOME-5",
+   "area": "HOME",
+   "name": "Offline and saving",
+   "who": "Everyone",
+   "goal": "Never lose work, and always know what is saved.",
+   "rules": [
+    "Offline, the page says so and keeps what the person writes. It sends when the connection is back.",
+    "When two people change the same thing, the person sees what differs and chooses. Nothing is overwritten in silence.",
+    "A new version waits while somebody is in a call or writing."
+   ],
+   "stories": [
+    34,
+    45,
+    63,
+    64,
+    77,
+    78,
+    105
+   ],
+   "journeys": [],
+   "everyday": [
+    "home-offline"
+   ],
+   "designed": [
+    "3.2",
+    "11.5"
+   ],
+   "agents": [],
+   "android": [
+    "21.7",
+    "21.8"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "HOME-6",
+   "area": "HOME",
+   "name": "Shared parts, language and access",
+   "who": "Everyone",
+   "goal": "One look, Day and Night, English and Arabic, with or without a mouse.",
+   "rules": [
+    "Every page is built from the same parts, with the same colours, sizes and motion.",
+    "Day, Night, English and Arabic (right to left) are complete on every screen.",
+    "Language and numbers change at once, with Undo, also before sign-in.",
+    "Everything works by keyboard and screen reader, and at 200% text. With calm motion on, movement becomes a simple fade."
+   ],
+   "stories": [
+    17,
+    63,
+    75,
+    76,
+    82,
+    108
+   ],
+   "journeys": [
+    "J-19"
+   ],
+   "everyday": [
+    "language-main"
+   ],
+   "designed": [
+    "3.1",
+    "3.4",
+    "4.8"
+   ],
+   "agents": [],
+   "android": [
+    "3.7",
+    "3.9",
+    "22.1",
+    "22.2"
+   ],
+   "marketing": [],
+   "requests": [
+    "3.7",
+    "3.8"
+   ]
+  },
+  {
+   "id": "OFFICE-1",
+   "area": "OFFICE",
+   "name": "Walk the office",
+   "who": "Everyone",
+   "goal": "See the team and be near them.",
+   "rules": [
+    "Click to walk, drag to look. Everybody sees everybody move, live.",
+    "Before walking in, a window checks microphone and camera. It can be skipped next time.",
+    "While the office loads, is empty or cannot open, the menu, chat and the people panel still work.",
+    "When the connection drops, the floor dims and one card says so. It goes away by itself.",
+    "The server decides where people stand. A person can never enter a room they may not enter."
+   ],
+   "stories": [
+    27,
+    31,
+    32,
+    33,
+    34,
+    36,
+    37,
+    40,
+    98,
+    100,
+    102,
+    247,
+    250,
+    251
+   ],
+   "journeys": [
+    "J-11"
+   ],
+   "everyday": [
+    "main-main",
+    "main-join",
+    "main-options",
+    "settings-office"
+   ],
+   "designed": [
+    "7.2",
+    "7.3"
+   ],
+   "agents": [],
+   "android": [
+    "7.14"
+   ],
+   "marketing": [
+    "office.html"
+   ]
+  },
+  {
+   "id": "OFFICE-2",
+   "area": "OFFICE",
+   "name": "Talk to people nearby",
+   "who": "Everyone",
+   "goal": "Speak by walking up to someone.",
+   "rules": [
+    "Sound follows distance. The person chooses how far they hear: Close, Normal or Far.",
+    "One clear line says whether others can hear you.",
+    "Nearby chat reaches only the people who stand near."
+   ],
+   "stories": [
+    36,
+    55,
+    100
+   ],
+   "journeys": [
+    "J-11"
+   ],
+   "everyday": [],
+   "designed": [
+    "7.12"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "OFFICE-3",
+   "area": "OFFICE",
+   "name": "Rooms: enter, lock, knock and book",
+   "who": "Everyone",
+   "goal": "Meet in a room, and be left alone in one.",
+   "rules": [
+    "A room shows who is in, how many places it has and the next booking.",
+    "A locked room has a knock with a short note. The people inside answer, and one answer is enough.",
+    "Who may enter a room is a list. The owner and admins can always enter.",
+    "Two bookings never overlap. The booker, the owner and admins can cancel, and everybody invited hears it."
+   ],
+   "stories": [
+    27,
+    28,
+    57,
+    102
+   ],
+   "journeys": [],
+   "everyday": [
+    "main-meeting"
+   ],
+   "designed": [
+    "7.5",
+    "7.6",
+    "7.7"
+   ],
+   "agents": [],
+   "android": [
+    "17.17",
+    "18.16",
+    "21.9",
+    "21.12"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "OFFICE-4",
+   "area": "OFFICE",
+   "name": "My status and my look",
+   "who": "Everyone",
+   "goal": "Show if I can be disturbed, and look like me.",
+   "rules": [
+    "Available, Focus and Away are set by the person. \"In a call\" sets itself.",
+    "In Focus, alerts wait. Leaving Focus shows what came in.",
+    "Picture, skin tone, top and colour change at once on the character, and are saved together."
+   ],
+   "stories": [
+    26,
+    35,
+    99
+   ],
+   "journeys": [],
+   "everyday": [
+    "chat-account",
+    "main-profile",
+    "settings-me"
+   ],
+   "designed": [
+    "7.11"
+   ],
+   "agents": [],
+   "android": [
+    "18.21",
+    "21.11"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "OFFICE-5",
+   "area": "OFFICE",
+   "name": "The office as a list",
+   "who": "People who do not use the map",
+   "goal": "Do everything the map does, without the map.",
+   "rules": [
+    "The list has the same people, rooms and actions as the floor: walk over, call, message, wave, go in, knock.",
+    "It is the first thing the Tab key reaches on the Office page."
+   ],
+   "stories": [
+    28
+   ],
+   "journeys": [
+    "J-12"
+   ],
+   "everyday": [],
+   "designed": [
+    "7.4"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "OFFICE-6",
+   "area": "OFFICE",
+   "name": "Arrange the office",
+   "who": "Owner, admins; team leads in their own area",
+   "goal": "Make the floor fit the company.",
+   "rules": [
+    "Items, rooms and areas are placed on the real floor. Green shows where it fits, red where it does not.",
+    "Undo and redo work until Save. Save publishes for everybody, without a reload.",
+    "If a wall lands where someone stands, they move to the nearest free place.",
+    "Changing the template asks first and says what will move."
+   ],
+   "stories": [
+    38,
+    39,
+    101,
+    102
+   ],
+   "journeys": [],
+   "everyday": [
+    "main-decorate"
+   ],
+   "designed": [
+    "7.8",
+    "7.9",
+    "7.10"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "CHAT-1",
+   "area": "CHAT",
+   "name": "Channels, spaces and direct chats",
+   "who": "Everyone",
+   "goal": "The right people in one place.",
+   "rules": [
+    "Public spaces can be found, read and joined by all members. Private ones are never shown to anyone outside them, not even their name.",
+    "Each chat has its own alerts: all, mentions or muted.",
+    "Who may rename, close or remove people follows the roles table.",
+    "A closed space can still be read and searched. Nobody can write in it."
+   ],
+   "stories": [
+    44,
+    104,
+    247
+   ],
+   "journeys": [
+    "J-13"
+   ],
+   "everyday": [
+    "chat-main",
+    "settings-chat"
+   ],
+   "designed": [
+    "6.3",
+    "6.4"
+   ],
+   "agents": [],
+   "android": [
+    "10.49",
+    "17.2",
+    "17.8",
+    "17.9",
+    "17.11",
+    "18.8"
+   ],
+   "marketing": [
+    "chat.html"
+   ]
+  },
+  {
+   "id": "CHAT-2",
+   "area": "CHAT",
+   "name": "Send, edit and delete",
+   "who": "Everyone",
+   "goal": "Messages that arrive once, in order, and never get lost.",
+   "rules": [
+    "A message shows at once. A small clock goes away when it has arrived.",
+    "If it fails, the row says \"Not sent\" with Try again and Delete. The text is never lost.",
+    "Editing and deleting are for the writer. Leads and admins may delete as the roles table says. Delete has Undo.",
+    "A chat with someone who left stays readable, without a writing box.",
+    "Messages are kept as long as the company setting says. The chat tells people so."
+   ],
+   "stories": [
+    44,
+    45
+   ],
+   "journeys": [
+    "J-13"
+   ],
+   "everyday": [],
+   "designed": [
+    "6.2"
+   ],
+   "agents": [],
+   "android": [
+    "18.10"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "CHAT-3",
+   "area": "CHAT",
+   "name": "Threads, reactions, polls and decisions",
+   "who": "Everyone",
+   "goal": "Keep side talk aside and keep what was decided.",
+   "rules": [
+    "A thread opens beside the chat and keeps its own unread mark.",
+    "Any message can become a task, a reminder, a pin or a decision.",
+    "In a poll each person has one vote and sees the result live.",
+    "A decision keeps who made it, when, and the message it came from."
+   ],
+   "stories": [
+    46,
+    50,
+    104
+   ],
+   "journeys": [
+    "J-13"
+   ],
+   "everyday": [
+    "chat-design-crit"
+   ],
+   "designed": [],
+   "agents": [],
+   "android": [
+    "17.10",
+    "18.9"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "CHAT-4",
+   "area": "CHAT",
+   "name": "Write with more",
+   "who": "Everyone",
+   "goal": "Say it well and at the right time.",
+   "rules": [
+    "Send later, remind me, voice notes and the slash menu live in the writing box.",
+    "A planned message that could not go says why, and offers Send now, Copy text and Delete."
+   ],
+   "stories": [
+    104
+   ],
+   "journeys": [],
+   "everyday": [
+    "chat-writing"
+   ],
+   "designed": [
+    "6.5"
+   ],
+   "agents": [],
+   "android": [
+    "18.6"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "CHAT-5",
+   "area": "CHAT",
+   "name": "Files",
+   "who": "Everyone",
+   "goal": "Share a file and see it without leaving the chat.",
+   "rules": [
+    "Drop, paste or pick. Each file shows its progress and can be stopped.",
+    "Every file is checked before others can open it. A harmful file is blocked and says why.",
+    "Pictures and PDFs open in Workplace, with the name of who sent them.",
+    "Size and number limits are said in plain words, before anything is lost."
+   ],
+   "stories": [
+    47
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "6.1"
+   ],
+   "agents": [],
+   "android": [
+    "17.12",
+    "18.7"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "CHAT-6",
+   "area": "CHAT",
+   "name": "Search",
+   "who": "Everyone",
+   "goal": "Find any person, message, file or task in seconds.",
+   "rules": [
+    "One search from every page (Ctrl K). Results come in groups.",
+    "It finds only what the person may open.",
+    "Filters for who, where, files and dates. The found word is marked.",
+    "Arabic is found with and without its small marks. Nothing found: one press asks Dina.",
+    "Inside one chat, a thin bar steps through the matches."
+   ],
+   "stories": [
+    49,
+    106,
+    108
+   ],
+   "journeys": [],
+   "everyday": [
+    "main-search",
+    "chat-find"
+   ],
+   "designed": [
+    "6.6",
+    "6.7"
+   ],
+   "agents": [],
+   "android": [
+    "17.13"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "CALL-1",
+   "area": "CALL",
+   "name": "Call a person",
+   "who": "Everyone",
+   "goal": "Ring, answer, and know what happened.",
+   "rules": [
+    "Calling shows on every page of Workplace, on the computer and on the phone, and stops everywhere when one answers.",
+    "A call that was not answered ends with clear words and next steps. The other person finds it in the bell and in the chat.",
+    "If the browser blocks the microphone or camera, a card shows how to turn it on. Going on without it is always possible."
+   ],
+   "stories": [
+    48,
+    54,
+    56,
+    100,
+    103
+   ],
+   "journeys": [
+    "J-14"
+   ],
+   "everyday": [],
+   "designed": [
+    "8.1",
+    "8.2",
+    "8.3"
+   ],
+   "agents": [],
+   "android": [
+    "18.18",
+    "21.1"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "CALL-2",
+   "area": "CALL",
+   "name": "Meetings and huddles",
+   "who": "Everyone",
+   "goal": "Meet in the office, in a chat or from a link.",
+   "rules": [
+    "A huddle starts in a chat. Everybody in the chat sees that it runs and can join.",
+    "A meeting link shows who is inside, and checks camera and microphone first. People from outside come as guests.",
+    "Who speaks is marked. Many people are shown in pages, and speakers move to the first page.",
+    "The host can leave, or end it for everyone after one question.",
+    "A full call never just fails. The next person is told, and comes in when there is room."
+   ],
+   "stories": [
+    18,
+    40,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    64
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "2.9",
+    "8.4",
+    "8.5",
+    "8.6"
+   ],
+   "agents": [],
+   "android": [
+    "17.16",
+    "21.2"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "CALL-3",
+   "area": "CALL",
+   "name": "Share my screen",
+   "who": "Everyone",
+   "goal": "Show it instead of explaining it.",
+   "rules": [
+    "The shared screen is the big picture, and faces move to a strip.",
+    "The person who shares always sees that they share, and one press stops it."
+   ],
+   "stories": [
+    56,
+    100
+   ],
+   "journeys": [],
+   "everyday": [
+    "settings-me-camera"
+   ],
+   "designed": [],
+   "agents": [],
+   "android": [
+    "21.6"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "CALL-4",
+   "area": "CALL",
+   "name": "Mini window",
+   "who": "Everyone",
+   "goal": "Stay in the call, or near the team, while working somewhere else.",
+   "rules": [
+    "In a call: faces, mute and leave. At the desk: who is near.",
+    "It is the same call. Closing the small window never ends it."
+   ],
+   "stories": [
+    57,
+    80
+   ],
+   "journeys": [],
+   "everyday": [
+    "mini-call",
+    "mini-desk"
+   ],
+   "designed": [
+    "11.10"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "CALL-5",
+   "area": "CALL",
+   "name": "Meeting notes",
+   "who": "People in the meeting",
+   "goal": "Nobody has to write things down.",
+   "rules": [
+    "Everybody in the meeting sees that Dina takes notes. The host can stop them.",
+    "Notes, decisions and tasks go to the people who were in the meeting, and only to them.",
+    "Every decision links to the place where it was said.",
+    "Notes have free hours in the plan, counted for the whole company. After that they use credits, and the line says so first."
+   ],
+   "stories": [
+    57,
+    58,
+    142
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "8.7",
+    "8.8",
+    "8.9",
+    "10.7"
+   ],
+   "agents": [],
+   "android": [
+    "21.5"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "CALL-6",
+   "area": "CALL",
+   "name": "Recordings",
+   "who": "Hosts, admins",
+   "goal": "Watch it later.",
+   "rules": [
+    "Everybody sees that a recording runs. Who may start one follows the roles table and the plan.",
+    "The recording comes to the meeting's chat. For a room call it comes to the bell.",
+    "Deleting removes it for everyone, after one question. It is kept as long as the company setting says."
+   ],
+   "stories": [
+    55,
+    59
+   ],
+   "journeys": [],
+   "everyday": [
+    "settings-meetings"
+   ],
+   "designed": [
+    "8.10"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "WORK-1",
+   "area": "WORK",
+   "name": "Projects",
+   "who": "Everyone",
+   "goal": "See where each project stands and who leads it.",
+   "rules": [
+    "A project has stages, milestones, people, a lead and a due date. Progress is the share of its tasks that are done, and it is the same number everywhere.",
+    "Tiles, list and table show the same projects.",
+    "A finished project is read only and can be opened again.",
+    "Members see the projects they are in. The owner sees all."
+   ],
+   "stories": [
+    62,
+    63,
+    105,
+    247
+   ],
+   "journeys": [
+    "J-15"
+   ],
+   "everyday": [
+    "work-projects",
+    "work-new-project",
+    "work-as-karim",
+    "work-as-yousef"
+   ],
+   "designed": [],
+   "agents": [],
+   "android": [
+    "10.45",
+    "17.4",
+    "17.15",
+    "18.19"
+   ],
+   "marketing": [
+    "work.html"
+   ]
+  },
+  {
+   "id": "WORK-2",
+   "area": "WORK",
+   "name": "Tasks",
+   "who": "Everyone",
+   "goal": "Always know the next thing, who does it and by when.",
+   "rules": [
+    "Board, list, tiles and focus are views of the same tasks.",
+    "States follow one path. With a reviewer, \"Mark done\" becomes \"Send for review\", and only the reviewer finishes it.",
+    "A move that is not allowed springs back and says why.",
+    "A blocked task says what it waits for, and tells the person when it is free.",
+    "Everything can be undone. Deleting asks only when other tasks wait on it."
+   ],
+   "stories": [
+    62,
+    63,
+    65,
+    105,
+    108
+   ],
+   "journeys": [
+    "J-15"
+   ],
+   "everyday": [
+    "work-tasks",
+    "work-new-task",
+    "main-tasks"
+   ],
+   "designed": [
+    "9.1",
+    "9.2",
+    "9.3"
+   ],
+   "agents": [],
+   "android": [
+    "17.3",
+    "17.14",
+    "18.11",
+    "18.12",
+    "18.13",
+    "18.20"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "WORK-3",
+   "area": "WORK",
+   "name": "Calendar and events",
+   "who": "Everyone",
+   "goal": "One calendar for meetings, rooms, due dates and days off.",
+   "rules": [
+    "An event can book its room. A clash is shown before saving.",
+    "People answer yes, maybe or no, and the maker sees the answers.",
+    "Times are shown in each person's own time zone.",
+    "An outside calendar is only read, never changed. Others see \"busy\", not the title.",
+    "A reminder comes before a meeting, with one press to join."
+   ],
+   "stories": [
+    61,
+    63,
+    64
+   ],
+   "journeys": [],
+   "everyday": [
+    "work-calendar",
+    "work-new-event",
+    "main-calendar",
+    "settings-me-cal"
+   ],
+   "designed": [
+    "9.4",
+    "9.5",
+    "9.6",
+    "9.7"
+   ],
+   "agents": [],
+   "android": [
+    "10.46",
+    "17.5",
+    "18.17"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "WORK-4",
+   "area": "WORK",
+   "name": "Task timer and timesheets",
+   "who": "Everyone; leads and admins approve",
+   "goal": "Know where the time went, and send it for approval.",
+   "rules": [
+    "The timer measures work on a task. It is not attendance.",
+    "One timer runs per person. Starting a second one stops the first. It shows in the day bar on every page.",
+    "A timer that was forgotten stops itself, and asks the person to fix the time.",
+    "The person checks the week and sends it. The approver says yes, or sends it back with a reason.",
+    "Entries typed by hand are marked. Approved hours are locked and go to The Five HR when the company has it."
+   ],
+   "stories": [
+    25,
+    61
+   ],
+   "journeys": [
+    "J-16"
+   ],
+   "everyday": [
+    "work-time"
+   ],
+   "designed": [
+    "9.8",
+    "9.9",
+    "9.10",
+    "9.11"
+   ],
+   "agents": [],
+   "android": [
+    "10.43",
+    "10.52",
+    "17.18",
+    "18.14",
+    "18.15",
+    "21.3"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "WORK-5",
+   "area": "WORK",
+   "name": "Reports",
+   "who": "Owner, admins, leads; each person for their own",
+   "goal": "Answer a question about the team with real numbers.",
+   "rules": [
+    "Ready reports, and a short builder for one's own.",
+    "A report shows only what its reader may see.",
+    "Every number opens the work behind it.",
+    "In the first week the page says when reports fill in. It never shows made-up numbers.",
+    "People can ask Dina for a report in plain words."
+   ],
+   "stories": [
+    65,
+    136,
+    247
+   ],
+   "journeys": [
+    "J-31"
+   ],
+   "everyday": [
+    "work-reports"
+   ],
+   "designed": [],
+   "agents": [],
+   "android": [
+    "17.6"
+   ],
+   "marketing": [
+    "reports.html"
+   ]
+  },
+  {
+   "id": "WORK-6",
+   "area": "WORK",
+   "name": "Workflows",
+   "who": "People who may turn them on",
+   "goal": "Let routine work run by itself.",
+   "rules": [
+    "Each workflow shows what it will do before it is turned on.",
+    "It runs in the name of the person who turned it on. If that person leaves, it stops and says so.",
+    "A workflow never does more than its person may do."
+   ],
+   "stories": [
+    106,
+    131,
+    132
+   ],
+   "journeys": [
+    "J-26"
+   ],
+   "everyday": [
+    "work-workflows"
+   ],
+   "designed": [
+    "10.16",
+    "10.17"
+   ],
+   "agents": [],
+   "android": [
+    "10.44"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "DINA-1",
+   "area": "DINA",
+   "name": "Ask Dina",
+   "who": "Everyone but guests",
+   "goal": "Get an answer from the company's own work.",
+   "rules": [
+    "Dina reads only what the person asking may read.",
+    "She shows what she is reading, and says where an answer comes from.",
+    "The person can stop her. What she wrote so far stays.",
+    "When Dina is not available, the same calm card shows everywhere and the typed text is kept."
+   ],
+   "stories": [
+    69,
+    70,
+    72,
+    88,
+    106,
+    117,
+    119,
+    122,
+    129,
+    134,
+    136,
+    137,
+    138,
+    247
+   ],
+   "journeys": [
+    "J-23",
+    "J-28"
+   ],
+   "everyday": [
+    "dina-main",
+    "dina-search",
+    "main-dina"
+   ],
+   "designed": [
+    "10.6",
+    "10.10",
+    "10.11"
+   ],
+   "agents": [],
+   "android": [
+    "10.51",
+    "17.22",
+    "18.25"
+   ],
+   "marketing": [
+    "dina.html"
+   ]
+  },
+  {
+   "id": "DINA-2",
+   "area": "DINA",
+   "name": "Dina's cards: ask before doing",
+   "who": "Everyone but guests",
+   "goal": "Let Dina do the work while the person stays in charge.",
+   "rules": [
+    "Dina changes nothing before the person presses the button on her card.",
+    "The card shows exactly what will happen: which task, room, message or setting.",
+    "She can do only what the person may do.",
+    "An old card, or one that cannot be done any more, says why and offers one next step."
+   ],
+   "stories": [
+    70,
+    71,
+    133,
+    138
+   ],
+   "journeys": [
+    "J-23"
+   ],
+   "everyday": [],
+   "designed": [
+    "10.12",
+    "10.13"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "DINA-3",
+   "area": "DINA",
+   "name": "Dina in every page",
+   "who": "Everyone but guests",
+   "goal": "Small help where the person already is.",
+   "rules": [
+    "Polish, shorten, write a voice note down and sum up a thread, each in its own place.",
+    "Each has a working look and a failed look. The original text is never replaced before the person says yes.",
+    "Catch up tells what changed since the person was last there."
+   ],
+   "stories": [
+    106,
+    129,
+    130,
+    137,
+    138
+   ],
+   "journeys": [
+    "J-24",
+    "J-25"
+   ],
+   "everyday": [],
+   "designed": [
+    "10.18"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "DINA-4",
+   "area": "DINA",
+   "name": "What Dina works on",
+   "who": "Everyone but guests",
+   "goal": "See Dina's running jobs and stop any of them.",
+   "rules": [
+    "Running, waiting, failed and finished jobs are in one list.",
+    "Everything that watches or repeats has an end date and a Stop."
+   ],
+   "stories": [
+    70,
+    123,
+    133
+   ],
+   "journeys": [],
+   "everyday": [
+    "dina-overview"
+   ],
+   "designed": [
+    "10.15"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "DINA-5",
+   "area": "DINA",
+   "name": "What Dina remembers",
+   "who": "Everyone but guests; only for themselves",
+   "goal": "Dina learns, and forgets when told.",
+   "rules": [
+    "Only the person sees what Dina remembers about them.",
+    "Each fact shows where it came from and can be forgotten.",
+    "Forgetting everything asks once and cannot be undone."
+   ],
+   "stories": [
+    71,
+    106
+   ],
+   "journeys": [],
+   "everyday": [
+    "settings-me-dina"
+   ],
+   "designed": [
+    "10.14"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "DINA-6",
+   "area": "DINA",
+   "name": "Front desk",
+   "who": "Everyone",
+   "goal": "Find people and rooms by asking.",
+   "rules": [
+    "Dina at the desk says where someone is, but never which private room.",
+    "Guests hear only about people they work with."
+   ],
+   "stories": [
+    134
+   ],
+   "journeys": [
+    "J-29"
+   ],
+   "everyday": [],
+   "designed": [
+    "10.19"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "DINA-7",
+   "area": "DINA",
+   "name": "Talk to Dina",
+   "who": "Everyone but guests",
+   "goal": "Ask by voice.",
+   "rules": [
+    "The price per minute and the time left are shown before the call.",
+    "The call says when it listens, speaks and ends. The person can end it at any time."
+   ],
+   "stories": [
+    135
+   ],
+   "journeys": [
+    "J-30"
+   ],
+   "everyday": [],
+   "designed": [
+    "10.20"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "DINA-8",
+   "area": "DINA",
+   "name": "AI credits",
+   "who": "Everyone sees their own; owner and admins manage",
+   "goal": "Fair AI use with no surprise bill.",
+   "rules": [
+    "Each person has a weekly share. The bar shows used, left and when it starts again.",
+    "Monthly credits go first, then packs.",
+    "Who has none left can ask for more. An admin gives or declines, and the person hears it.",
+    "A company may use its own AI key. Then no credits are used. A saved key is never shown again.",
+    "The owner chooses when to be told about high use."
+   ],
+   "stories": [
+    18,
+    48,
+    72,
+    73,
+    103,
+    106,
+    107,
+    121,
+    122,
+    131,
+    133
+   ],
+   "journeys": [
+    "J-27"
+   ],
+   "everyday": [
+    "settings-usage"
+   ],
+   "designed": [
+    "10.1",
+    "10.2",
+    "10.3",
+    "10.4",
+    "10.5",
+    "10.8",
+    "10.9"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "DINA-9",
+   "area": "DINA",
+   "name": "Rules for Dina",
+   "who": "Owner, admins",
+   "goal": "Decide what Dina may do in this company.",
+   "rules": [
+    "Each ability has a switch. Off means off for everybody, in every place.",
+    "A change works at once and is written in the audit log."
+   ],
+   "stories": [
+    106
+   ],
+   "journeys": [],
+   "everyday": [
+    "settings-dina-rules"
+   ],
+   "designed": [],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "DINA-10",
+   "area": "DINA",
+   "name": "Play a round with Dina",
+   "who": "Everyone in a room",
+   "goal": "A short game to break the ice.",
+   "rules": [
+    "Not drawn yet. Nobody designs it. The story builds what is behind it, and waits for the drawing."
+   ],
+   "stories": [
+    140
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "AGENT-1",
+   "area": "AGENT",
+   "name": "Meet the AI team",
+   "who": "Owner, admins",
+   "goal": "Start with the right agents in a few minutes.",
+   "rules": [
+    "The owner picks jobs, and Workplace suggests a team for them. \"Look around first\" is always possible.",
+    "Nothing starts working before the owner says so."
+   ],
+   "stories": [
+    107,
+    155,
+    157,
+    161,
+    247,
+    251
+   ],
+   "journeys": [],
+   "everyday": [
+    "agents-welcome",
+    "main-agent"
+   ],
+   "designed": [],
+   "agents": [
+    "First start"
+   ],
+   "android": [
+    "10.39"
+   ],
+   "marketing": [
+    "agents.html"
+   ]
+  },
+  {
+   "id": "AGENT-2",
+   "area": "AGENT",
+   "name": "Give a task to an agent",
+   "who": "Members and up",
+   "goal": "Hand work over as clearly as to a colleague.",
+   "rules": [
+    "The agent asks what it needs to know before it starts, and shows its plan.",
+    "A ready recipe can start common work.",
+    "Dina can split big work and choose the agents. The person sees who does what."
+   ],
+   "stories": [
+    69,
+    157,
+    165
+   ],
+   "journeys": [],
+   "everyday": [
+    "agents-start"
+   ],
+   "designed": [],
+   "agents": [],
+   "android": [
+    "18.3",
+    "18.4"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "AGENT-3",
+   "area": "AGENT",
+   "name": "Watch the work live",
+   "who": "Members and up",
+   "goal": "See what each agent does, and step in at any time.",
+   "rules": [
+    "Each agent shows what it does now, what is next and what it costs.",
+    "A person can answer, pause, take the work back or send new directions while it runs.",
+    "A step that fails says what failed and what can be done."
+   ],
+   "stories": [
+    156,
+    163,
+    165
+   ],
+   "journeys": [],
+   "everyday": [
+    "agents-office",
+    "agents-room"
+   ],
+   "designed": [],
+   "agents": [
+    "Live and teamwork",
+    "While they work",
+    "Busy day"
+   ],
+   "android": [
+    "10.30",
+    "10.32",
+    "10.33",
+    "10.34",
+    "17.7",
+    "17.20",
+    "18.5",
+    "21.4"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "AGENT-4",
+   "area": "AGENT",
+   "name": "Check and approve",
+   "who": "The person who gave the task",
+   "goal": "Nothing counts as done until a person agrees.",
+   "rules": [
+    "Finished work waits in Needs you: approve it, or send it back with a reason.",
+    "Anything that leaves the company asks a person first, and shows the exact text or file and who will see it.",
+    "Every yes leaves a one-line record."
+   ],
+   "stories": [
+    157,
+    162,
+    163
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [],
+   "agents": [
+    "Reviews"
+   ],
+   "android": [
+    "10.37",
+    "17.21",
+    "18.1",
+    "18.2"
+   ],
+   "marketing": [],
+   "requests": [
+    "10.30"
+   ]
+  },
+  {
+   "id": "AGENT-5",
+   "area": "AGENT",
+   "name": "Tasks, schedule and library",
+   "who": "Members and up",
+   "goal": "Find everything agents did, do and will do.",
+   "rules": [
+    "One list of all agent work, with filters. Repeating work shows its next run and can be paused.",
+    "Files that agents made are kept with the task they came from."
+   ],
+   "stories": [
+    164
+   ],
+   "journeys": [],
+   "everyday": [
+    "agents-tasks",
+    "agents-files"
+   ],
+   "designed": [],
+   "agents": [
+    "Scheduled",
+    "Library"
+   ],
+   "android": [
+    "10.35",
+    "10.36"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "AGENT-6",
+   "area": "AGENT",
+   "name": "The agents' team page",
+   "who": "Everyone looks; owner and admins change",
+   "goal": "Shape each agent: its job, tools, brain and manners.",
+   "rules": [
+    "Each agent has a role, instructions, tools, a brain and a budget.",
+    "A test drive shows how it answers before the change goes live.",
+    "People who may not change it see the same page, calm and without buttons."
+   ],
+   "stories": [
+    107,
+    158
+   ],
+   "journeys": [],
+   "everyday": [
+    "agents-team"
+   ],
+   "designed": [],
+   "agents": [
+    "Agent"
+   ],
+   "android": [
+    "10.38",
+    "17.19"
+   ],
+   "marketing": [],
+   "requests": [
+    "10.29"
+   ]
+  },
+  {
+   "id": "AGENT-7",
+   "area": "AGENT",
+   "name": "Levels and kudos",
+   "who": "Everyone",
+   "goal": "Good work is seen.",
+   "rules": [
+    "Every number comes from real work: approved tasks, checks that passed and kudos from people. None is made up.",
+    "A higher level opens more freedom. \"Ask for big things\" and \"Just do it\" open only at their level."
+   ],
+   "stories": [
+    159
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "AGENT-8",
+   "area": "AGENT",
+   "name": "Toolbox: skills, memory and brains",
+   "who": "Owner, admins",
+   "goal": "Give agents what they need to know.",
+   "rules": [
+    "Skills, memories and base instructions can be read and edited in plain words.",
+    "A company can connect its own AI key. The key is never shown again."
+   ],
+   "stories": [
+    73,
+    74,
+    160,
+    161
+   ],
+   "journeys": [],
+   "everyday": [
+    "agents-toolbox"
+   ],
+   "designed": [],
+   "agents": [
+    "Read and edit",
+    "Brain key"
+   ],
+   "android": [
+    "10.40",
+    "10.42"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "AGENT-9",
+   "area": "AGENT",
+   "name": "Connect other tools",
+   "who": "Owner, admins; each person for their own account",
+   "goal": "Let agents work in Google, Slack, Notion and more.",
+   "rules": [
+    "Before connecting, the page shows what the tool can read, draft, change and send.",
+    "Anything that sends asks a person.",
+    "A personal account sees only what that person can see. It can be ended at any time.",
+    "A tool that does not connect says why."
+   ],
+   "stories": [
+    73,
+    161
+   ],
+   "journeys": [],
+   "everyday": [
+    "settings-connections"
+   ],
+   "designed": [],
+   "agents": [
+    "Connections",
+    "Composio",
+    "An app"
+   ],
+   "android": [
+    "10.41"
+   ],
+   "marketing": [],
+   "requests": [
+    "10.32"
+   ]
+  },
+  {
+   "id": "AGENT-10",
+   "area": "AGENT",
+   "name": "Rules for agents",
+   "who": "Owner, admins",
+   "goal": "Say what agents may do alone.",
+   "rules": [
+    "Each rule is one sentence: when this happens, do that. Words can be clicked and changed.",
+    "Before a rule is kept, \"Try it\" shows what it would have done on the last three tasks.",
+    "One rule cannot be switched off: before anything is sent, a person is asked."
+   ],
+   "stories": [
+    162
+   ],
+   "journeys": [],
+   "everyday": [
+    "agents-rules"
+   ],
+   "designed": [],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "AGENT-11",
+   "area": "AGENT",
+   "name": "Bring your own agent",
+   "who": "Members and up; an admin approves",
+   "goal": "Claude, ChatGPT or a tool on my computer works here as my agent.",
+   "rules": [
+    "The page shows what the agent can see and do, before anyone presses Allow.",
+    "It never can do more than its person.",
+    "If the company asks for approval, the agent waits until an admin says yes.",
+    "It may ask for one more yes for one step. Pause and remove work at once.",
+    "Its messages always carry the chip \"Agent\" and the name of its person."
+   ],
+   "stories": [
+    73,
+    74,
+    107,
+    158
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "10.21",
+    "10.22",
+    "10.23",
+    "10.24",
+    "10.25",
+    "10.26",
+    "10.27",
+    "10.28"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "AGENT-12",
+   "area": "AGENT",
+   "name": "Agents in chat",
+   "who": "Members and up",
+   "goal": "Talk to agents where the team talks.",
+   "rules": [
+    "Each agent has its own chat. All agents share one, so people can follow along.",
+    "The list of steps stays in the agent's own chat and never fills a team channel."
+   ],
+   "stories": [
+    69,
+    107
+   ],
+   "journeys": [],
+   "everyday": [
+    "chat-agent-nova"
+   ],
+   "designed": [],
+   "agents": [
+    "Chat and all"
+   ],
+   "android": [
+    "10.31"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "PEOPLE-1",
+   "area": "PEOPLE",
+   "name": "Members and roles",
+   "who": "Owner, admins",
+   "goal": "Know who is in and what each may do.",
+   "rules": [
+    "Five roles: Owner, Admin, Team lead, Member, Guest. The roles table in the spec decides every button.",
+    "Each person shows why they have Workplace: a rule, or added by hand.",
+    "\"View as\" shows the settings exactly as another role sees them. It changes nothing.",
+    "What a person may not do is hidden or locked in the page, and refused by the server."
+   ],
+   "stories": [
+    96,
+    97
+   ],
+   "journeys": [
+    "J-08",
+    "J-10"
+   ],
+   "everyday": [
+    "settings-people",
+    "settings-as-admin",
+    "settings-as-lead",
+    "settings-as-member"
+   ],
+   "designed": [
+    "5.6",
+    "5.10"
+   ],
+   "agents": [],
+   "android": [
+    "17.24"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "PEOPLE-2",
+   "area": "PEOPLE",
+   "name": "Invite and add people",
+   "who": "Owner, admins",
+   "goal": "Bring people in without typing them twice.",
+   "rules": [
+    "People who are already in the company are picked from the list. They are never invited as strangers.",
+    "A rule (everyone, or a department) also covers people who join later.",
+    "Waiting invites can be sent again or cancelled.",
+    "People can ask for access. The person who decides gets it in the bell and answers with one press."
+   ],
+   "stories": [
+    22,
+    48,
+    77,
+    95,
+    96,
+    113
+   ],
+   "journeys": [
+    "J-05"
+   ],
+   "everyday": [
+    "employee-access"
+   ],
+   "designed": [
+    "5.9",
+    "12.2",
+    "12.9"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "PEOPLE-3",
+   "area": "PEOPLE",
+   "name": "Remove, leave and hand over",
+   "who": "Owner, admins; each person for themselves",
+   "goal": "A clean goodbye with nothing left behind.",
+   "rules": [
+    "Removing someone from Workplace is not the same as leaving the company. The window says which one it is.",
+    "Open tasks get a new person in the same window.",
+    "Access ends within a minute. Messages, files and tasks stay with the team.",
+    "The owner cannot leave before giving the company to someone."
+   ],
+   "stories": [
+    22,
+    23,
+    77,
+    96,
+    97
+   ],
+   "journeys": [
+    "J-07",
+    "J-18"
+   ],
+   "everyday": [],
+   "designed": [
+    "5.7",
+    "5.8",
+    "12.10"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "PEOPLE-4",
+   "area": "PEOPLE",
+   "name": "Teams",
+   "who": "Owner, admins; leads for their own team",
+   "goal": "Teams with a lead, a channel and a place on the floor.",
+   "rules": [
+    "A lead runs their own team, its channels and its projects. Nothing else.",
+    "Closing a team keeps its people, and its channel becomes read only."
+   ],
+   "stories": [
+    24,
+    96,
+    248
+   ],
+   "journeys": [
+    "J-08"
+   ],
+   "everyday": [
+    "teams-main",
+    "settings-teams"
+   ],
+   "designed": [
+    "5.11"
+   ],
+   "agents": [],
+   "android": [
+    "10.47"
+   ],
+   "marketing": [
+    "teams.html"
+   ]
+  },
+  {
+   "id": "PEOPLE-5",
+   "area": "PEOPLE",
+   "name": "Guests",
+   "who": "Anyone may invite to their own places",
+   "goal": "Work with someone from outside, safely.",
+   "rules": [
+    "A guest opens only the channels, projects and rooms they were invited to, until an end date.",
+    "A guest never sees people, reports, agents, Dina or settings outside those places.",
+    "Everybody sees the chip \"Guest\". A channel with a guest says so.",
+    "Access can be made longer or ended at once."
+   ],
+   "stories": [
+    17,
+    22,
+    27,
+    44,
+    54,
+    55,
+    56,
+    63,
+    77,
+    96,
+    97,
+    98,
+    108,
+    109,
+    110
+   ],
+   "journeys": [
+    "J-09"
+   ],
+   "everyday": [],
+   "designed": [
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "7.13"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "PLAN-1",
+   "area": "PLAN",
+   "name": "Choose a plan",
+   "who": "Owner",
+   "goal": "See what each plan gives and what it costs.",
+   "rules": [
+    "One price for the whole company, not for each person. Free is always a real choice.",
+    "Every price, limit and plan name comes from the plan settings. None is written in the code.",
+    "Business has no price. It opens a short form.",
+    "Moving from another tool can give free months, after a person checks the bill.",
+    "Egypt has its own price, shown only to companies there."
+   ],
+   "stories": [
+    18,
+    70,
+    77,
+    108,
+    113,
+    248,
+    250
+   ],
+   "journeys": [],
+   "everyday": [
+    "settings-plans"
+   ],
+   "designed": [
+    "2.1",
+    "2.2",
+    "2.4",
+    "2.17"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": [
+    "prices.html"
+   ]
+  },
+  {
+   "id": "PLAN-2",
+   "area": "PLAN",
+   "name": "Change or cancel a plan",
+   "who": "Owner",
+   "goal": "Move up now, move down later, cancel calmly.",
+   "rules": [
+    "Moving up: pay only the difference, and it works at once.",
+    "Moving down or cancelling starts at the next bill. The window lists what changes.",
+    "Nothing is deleted when a plan gets smaller.",
+    "If too many people have a place, the owner chooses who keeps one before the change."
+   ],
+   "stories": [
+    18,
+    113,
+    152
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "2.5",
+    "2.6",
+    "2.7",
+    "1.3"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "PLAN-3",
+   "area": "PLAN",
+   "name": "Grow from Free",
+   "who": "Owner; others can ask",
+   "goal": "Offer more at the moment it helps.",
+   "rules": [
+    "The offer comes only when a limit is really met: a full call, no places left, or credits used up.",
+    "The person who meets the limit is not blamed and sees no price. The owner gets the question.",
+    "\"Not now\" is respected.",
+    "After paying, the thing that was stopped goes on by itself, and the team hears the good news once."
+   ],
+   "stories": [
+    16,
+    18,
+    20,
+    54,
+    59,
+    113,
+    122,
+    152
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "2.8",
+    "18.1",
+    "18.2",
+    "18.3",
+    "18.4",
+    "18.5"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "PLAN-4",
+   "area": "PLAN",
+   "name": "Pay, cards and bills",
+   "who": "Owner and billing people",
+   "goal": "Pay safely and find every bill.",
+   "rules": [
+    "Card details go to the payment company. Workplace never sees them.",
+    "A refused card says what to do next, and nothing stops the same day.",
+    "Every bill can be opened, downloaded and sent, in English and Arabic.",
+    "Emails and bell rows go only to the owner and the billing people."
+   ],
+   "stories": [
+    18,
+    103,
+    108,
+    113,
+    152
+   ],
+   "journeys": [],
+   "everyday": [
+    "settings-billing",
+    "settings-payments"
+   ],
+   "designed": [
+    "1.1",
+    "2.10",
+    "2.15",
+    "2.16"
+   ],
+   "agents": [],
+   "android": [
+    "10.50",
+    "20.8"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "PLAN-5",
+   "area": "PLAN",
+   "name": "Billing people",
+   "who": "Owner",
+   "goal": "Let finance pay without giving them the company.",
+   "rules": [
+    "A billing person can pay, change the card, and buy credits or a product. Only the owner changes or cancels a plan.",
+    "They do not need a place in Workplace, and see only billing."
+   ],
+   "stories": [
+    16,
+    18,
+    113
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "2.11",
+    "2.12"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "PLAN-6",
+   "area": "PLAN",
+   "name": "Credit packs and the bundle",
+   "who": "Owner and billing people",
+   "goal": "Buy more AI, or several apps together.",
+   "rules": [
+    "Packs are used only after the monthly credits. An unused pack can be given back within the time the page says.",
+    "The bundle shows the saving in clear sums. Leaving it with one app keeps the others."
+   ],
+   "stories": [
+    18,
+    113,
+    122
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "2.13",
+    "2.14"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "PLACE-1",
+   "area": "PLACE",
+   "name": "Choose who keeps a place",
+   "who": "Owner; admins help",
+   "goal": "A fair choice, made in time.",
+   "rules": [
+    "Workplace fills in a first suggestion. The owner can change it at any time.",
+    "Reminders come early. If nobody chooses, the suggestion is used, and the page says so.",
+    "Nothing of the waiting people is deleted."
+   ],
+   "stories": [
+    18,
+    48,
+    96,
+    103,
+    113,
+    151,
+    152
+   ],
+   "journeys": [
+    "J-06"
+   ],
+   "everyday": [],
+   "designed": [
+    "1.2",
+    "1.4",
+    "1.6"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "PLACE-2",
+   "area": "PLACE",
+   "name": "Waiting for a place",
+   "who": "The person who waits",
+   "goal": "Know what happens and how to come back.",
+   "rules": [
+    "The person is warned before, in private.",
+    "The page never talks about money or blames anyone. It says what is safe, and lets the person ask for a place.",
+    "It never shows company content, only that something waits.",
+    "A running call is not cut, and an unfinished message is kept.",
+    "With a new place, the person lands where they wanted to go, with a short catch-up."
+   ],
+   "stories": [
+    16,
+    18,
+    33,
+    48,
+    54,
+    55,
+    61,
+    64,
+    76,
+    77,
+    96,
+    97,
+    103,
+    129,
+    151,
+    153,
+    154
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "1.5",
+    "1.8",
+    "1.9",
+    "1.10",
+    "1.11",
+    "1.16"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "PLACE-3",
+   "area": "PLACE",
+   "name": "Give a place",
+   "who": "Owner, admins",
+   "goal": "Answer every request in one press.",
+   "rules": [
+    "One list shows who has a place, who waits and who asked.",
+    "An invite, a rule or HR that would add too many people is stopped with a clear choice, or the person waits. Nobody is dropped in silence."
+   ],
+   "stories": [
+    22,
+    48,
+    96,
+    103,
+    109,
+    113,
+    151,
+    152
+   ],
+   "journeys": [
+    "J-06"
+   ],
+   "everyday": [],
+   "designed": [
+    "1.13",
+    "1.14",
+    "1.15"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "PLACE-4",
+   "area": "PLACE",
+   "name": "The team around a waiting person",
+   "who": "Everyone",
+   "goal": "Work goes on, and the person is still part of the team.",
+   "rules": [
+    "One quiet chip, \"Waiting for a place\", in every place where the name shows.",
+    "What the person ran gets a stand-in, and comes back to them later.",
+    "Emails about places all have one look and one button."
+   ],
+   "stories": [
+    18,
+    26,
+    27,
+    28,
+    44,
+    45,
+    63,
+    64,
+    96,
+    103,
+    105,
+    107,
+    131,
+    152,
+    153,
+    154
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "1.7",
+    "1.17",
+    "1.18",
+    "1.19"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "ALERT-1",
+   "area": "ALERT",
+   "name": "Live alerts",
+   "who": "Everyone",
+   "goal": "See it when it happens and answer from the alert.",
+   "rules": [
+    "Each kind of alert has one look, one main button and one place it opens.",
+    "An alert arrives, waits, and goes to the bell by itself. Three show at most, and the rest become a number.",
+    "In Focus, in a call and after hours, alerts wait. Only the drawn exceptions come through.",
+    "If someone else already answered, the alert says so and closes."
+   ],
+   "stories": [
+    27,
+    45,
+    48,
+    54,
+    63,
+    103,
+    107,
+    108,
+    163
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "17.1",
+    "17.2",
+    "17.3",
+    "17.4",
+    "17.5",
+    "17.6"
+   ],
+   "agents": [],
+   "android": [
+    "20.1",
+    "20.2",
+    "20.3",
+    "20.4",
+    "20.5",
+    "20.6",
+    "20.9"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "ALERT-2",
+   "area": "ALERT",
+   "name": "Needs you",
+   "who": "Everyone",
+   "goal": "One list of everything that waits for me.",
+   "rules": [
+    "Only things that need an answer are here. News goes to the bell.",
+    "An empty list says that all is done."
+   ],
+   "stories": [
+    110
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "17.7"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "ALERT-3",
+   "area": "ALERT",
+   "name": "The bell",
+   "who": "Everyone",
+   "goal": "Find again what I missed.",
+   "rules": [
+    "Each row has the reason, the time and one button.",
+    "Many of the same kind become one row with a number.",
+    "Reading the chat clears its rows."
+   ],
+   "stories": [
+    17,
+    22,
+    27,
+    48,
+    54,
+    58,
+    59,
+    66,
+    97,
+    104,
+    108
+   ],
+   "journeys": [],
+   "everyday": [
+    "main-bell",
+    "chat-bell"
+   ],
+   "designed": [
+    "6.8",
+    "12.14"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "ALERT-4",
+   "area": "ALERT",
+   "name": "Alerts outside Workplace",
+   "who": "Everyone",
+   "goal": "Reach me when I am away, and only then.",
+   "rules": [
+    "Computer, phone and email follow the person's own table of what reaches them and where.",
+    "Email for messages goes out only when the person did not read them in time.",
+    "A company may hide message text in every alert.",
+    "Quiet hours are kept on every device."
+   ],
+   "stories": [
+    44,
+    48,
+    78,
+    103
+   ],
+   "journeys": [],
+   "everyday": [
+    "settings-me-notif",
+    "chat-prefs"
+   ],
+   "designed": [
+    "6.9",
+    "6.10",
+    "6.11",
+    "6.12",
+    "11.4"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "SAFE-1",
+   "area": "SAFE",
+   "name": "Security settings",
+   "who": "Owner, admins",
+   "goal": "Protect the company without an expert.",
+   "rules": [
+    "Two-step sign-in can be asked of admins or of everyone. The page says who still has to set it up.",
+    "Support can look in only when the owner allows it, for a limited time, and never at messages. Everybody in charge sees it."
+   ],
+   "stories": [
+    20,
+    248
+   ],
+   "journeys": [],
+   "everyday": [
+    "settings-security"
+   ],
+   "designed": [
+    "12.8"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": [
+    "security.html"
+   ]
+  },
+  {
+   "id": "SAFE-2",
+   "area": "SAFE",
+   "name": "Audit log",
+   "who": "Owner, admins",
+   "goal": "See who changed what.",
+   "rules": [
+    "Every change to people, roles, plans, security and monitoring is written in plain words.",
+    "Nobody can change or delete a line."
+   ],
+   "stories": [
+    20
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "12.6"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "SAFE-3",
+   "area": "SAFE",
+   "name": "Company and personal data",
+   "who": "Owner for the company; each person for their own",
+   "goal": "Take the data out, or leave for good.",
+   "rules": [
+    "The company export never holds private messages.",
+    "Each person can download their own data.",
+    "Deleting an account says what is lost and what stays with the team, and asks for a typed word."
+   ],
+   "stories": [
+    20,
+    77
+   ],
+   "journeys": [],
+   "everyday": [
+    "employee-data"
+   ],
+   "designed": [
+    "12.7",
+    "12.11",
+    "15.1"
+   ],
+   "agents": [],
+   "android": [
+    "18.23"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "SAFE-4",
+   "area": "SAFE",
+   "name": "Give the company to someone else",
+   "who": "Owner",
+   "goal": "The company always has an owner.",
+   "rules": [
+    "The new owner must accept. Until then nothing changes.",
+    "A backup owner can ask to take over, and the owner has time to say no."
+   ],
+   "stories": [
+    20
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "12.4",
+    "12.5"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "SAFE-5",
+   "area": "SAFE",
+   "name": "My account",
+   "who": "Everyone",
+   "goal": "Change my own things in one place.",
+   "rules": [
+    "Name, picture, password, 2-step, devices and preferences are the person's own.",
+    "Emails about accounts all have one look and one button."
+   ],
+   "stories": [
+    16,
+    17,
+    20,
+    22,
+    26,
+    77,
+    95,
+    103
+   ],
+   "journeys": [],
+   "everyday": [
+    "settings-me-prefs"
+   ],
+   "designed": [
+    "12.12",
+    "12.15"
+   ],
+   "agents": [],
+   "android": [
+    "17.23",
+    "18.22"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "SAFE-6",
+   "area": "SAFE",
+   "name": "Who sees what",
+   "who": "Everyone",
+   "goal": "Trust, because it is shown.",
+   "rules": [
+    "The page shows what teammates, managers, Dina and HR can see, for the person's own data.",
+    "Camera, microphone and location show if they are allowed, and why they are needed.",
+    "These pages always say the truth, also when monitoring is on."
+   ],
+   "stories": [
+    66,
+    67
+   ],
+   "journeys": [],
+   "everyday": [
+    "employee-who-sees",
+    "employee-permissions",
+    "settings-me-privacy"
+   ],
+   "designed": [
+    "13.7"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "SAFE-7",
+   "area": "SAFE",
+   "name": "Monitoring",
+   "who": "Owner turns it on",
+   "goal": "Only in the open, and only while the task timer runs.",
+   "rules": [
+    "Off from the start. The owner types a sentence to turn it on, and the whole company is told at once.",
+    "Everybody accepts the notice before working, and always sees a mark while it is on.",
+    "Pictures are taken only while the person's own timer runs. Guests are never monitored.",
+    "Each person sees their own pictures, may delete them, and sees who looked at them."
+   ],
+   "stories": [
+    66,
+    67,
+    81
+   ],
+   "journeys": [
+    "J-21"
+   ],
+   "everyday": [],
+   "designed": [
+    "13.1",
+    "13.2",
+    "13.3",
+    "13.4",
+    "13.5",
+    "13.6"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "SUITE-1",
+   "area": "SUITE",
+   "name": "The Five apps",
+   "who": "Owner",
+   "goal": "Turn an app on for the same company.",
+   "rules": [
+    "A new app starts with the people and company that are already there. Nothing is typed again.",
+    "Only the person who turned it on has it first. They choose who else gets it.",
+    "Turning an app off stops access at once. Its data is kept for a set time and comes back if it is turned on again."
+   ],
+   "stories": [
+    22,
+    95,
+    113,
+    247
+   ],
+   "journeys": [
+    "J-22"
+   ],
+   "everyday": [
+    "settings-five",
+    "settings-overview"
+   ],
+   "designed": [
+    "12.1",
+    "12.3",
+    "18.6",
+    "18.7",
+    "18.11"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": [
+    "apps.html"
+   ]
+  },
+  {
+   "id": "SUITE-2",
+   "area": "SUITE",
+   "name": "Come from The Five HR",
+   "who": "A company that has HR",
+   "goal": "Workplace opens with the people already in it.",
+   "rules": [
+    "People from HR are matched, not copied. It works even if HR is still empty.",
+    "The page says what HR shares, and what it never shares."
+   ],
+   "stories": [
+    22,
+    95,
+    97
+   ],
+   "journeys": [],
+   "everyday": [
+    "onboarding-from-hr",
+    "onboarding-from-hr-empty",
+    "onboarding-from-hr-existing",
+    "settings-hr-data"
+   ],
+   "designed": [],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "SUITE-3",
+   "area": "SUITE",
+   "name": "The working day",
+   "who": "Employees of a company with HR",
+   "goal": "Check in once, in either app.",
+   "rules": [
+    "Check in is attendance. The task timer is something else, and the two are never mixed.",
+    "Checked in here or on HR: both apps show the same.",
+    "Forgetting to check out, being late, and HR not answering each have clear words.",
+    "Without The Five HR these parts are not there at all."
+   ],
+   "stories": [
+    24,
+    25,
+    97,
+    257
+   ],
+   "journeys": [],
+   "everyday": [
+    "employee-attendance"
+   ],
+   "designed": [
+    "18.8"
+   ],
+   "agents": [],
+   "android": [
+    "14.2",
+    "21.10"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "SUITE-4",
+   "area": "SUITE",
+   "name": "Time off",
+   "who": "Employees and their managers",
+   "goal": "Ask, answer and plan around it.",
+   "rules": [
+    "A request can be answered here or in HR. It is the same request.",
+    "The team sees who is away and until when, never why.",
+    "Tasks due in those days are shown, so that they can be moved."
+   ],
+   "stories": [
+    24,
+    97,
+    257
+   ],
+   "journeys": [
+    "J-17"
+   ],
+   "everyday": [
+    "employee-time-off",
+    "main-hr-leave",
+    "work-as-maya",
+    "work-maya-back"
+   ],
+   "designed": [
+    "12.13",
+    "18.9"
+   ],
+   "agents": [],
+   "android": [
+    "14.1",
+    "20.7"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "SUITE-5",
+   "area": "SUITE",
+   "name": "People and pay from HR",
+   "who": "Employees",
+   "goal": "Changes in HR arrive by themselves.",
+   "rules": [
+    "Hired, moved, left or a new title in HR: Workplace follows. HR owns these facts, and Workplace never changes them.",
+    "Payslips are seen only by their owner."
+   ],
+   "stories": [
+    23,
+    24,
+    97,
+    257
+   ],
+   "journeys": [
+    "J-18"
+   ],
+   "everyday": [
+    "employee-pay",
+    "teams-hr-hire",
+    "teams-hr-move",
+    "teams-hr-leaver"
+   ],
+   "designed": [
+    "18.10"
+   ],
+   "agents": [],
+   "android": [
+    "14.3"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "DEVICE-1",
+   "area": "DEVICE",
+   "name": "Workplace in a phone browser",
+   "who": "Everyone",
+   "goal": "Works on a phone without installing.",
+   "rules": [
+    "Every page fits a small screen in one column, with the same parts and words.",
+    "Installing is offered once, at a good moment, and \"Not now\" is respected."
+   ],
+   "stories": [
+    78
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "11.3"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": [],
+   "requests": [
+    "11.1",
+    "11.2"
+   ]
+  },
+  {
+   "id": "DEVICE-2",
+   "area": "DEVICE",
+   "name": "Computer app",
+   "who": "Everyone",
+   "goal": "Workplace in its own window.",
+   "rules": [
+    "Sign-in goes through the browser and comes back by itself.",
+    "The tray shows status and timer. Updates wait for a good moment.",
+    "A version that is too old says so and helps to update."
+   ],
+   "stories": [
+    79,
+    80,
+    81
+   ],
+   "journeys": [],
+   "everyday": [
+    "app-main"
+   ],
+   "designed": [
+    "11.6",
+    "11.7",
+    "11.8",
+    "11.9"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "DEVICE-3",
+   "area": "DEVICE",
+   "name": "Phone apps",
+   "who": "Everyone",
+   "goal": "Every feature in the hand, made for each phone.",
+   "rules": [
+    "Android and iPhone each have their own design. One is never turned into the other.",
+    "The app opens with what it already has, also without a connection, and sends later what was done.",
+    "What is done on the phone shows on the computer.",
+    "Paying inside the phone apps waits for the owner. The screens are built as drawn, and no payment is connected."
+   ],
+   "stories": [
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    111,
+    112,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "OPS-1",
+   "area": "OPS",
+   "name": "Console home and actions",
+   "who": "The Five team",
+   "goal": "See the health of all AI at a glance.",
+   "rules": [
+    "Only the platform team can open it. It never shows a customer's messages.",
+    "Every AI feature has one switch and one page."
+   ],
+   "stories": [
+    68,
+    117,
+    124
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "16.1",
+    "16.2"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "OPS-2",
+   "area": "OPS",
+   "name": "Prices, plans and credits",
+   "who": "The Five team",
+   "goal": "Change a price or limit without a release.",
+   "rules": [
+    "A change has a start date, a reason and a history. Customers' screens follow by themselves.",
+    "The page of one company shows every credit that came and went."
+   ],
+   "stories": [
+    72,
+    121,
+    122,
+    142
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "16.3",
+    "16.7"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "OPS-3",
+   "area": "OPS",
+   "name": "Models, prompts and tools",
+   "who": "The Five team",
+   "goal": "Change the brain without breaking the answers.",
+   "rules": [
+    "A model or prompt goes live only after its tests pass and a person says yes. One press goes back.",
+    "Keys are written once and never shown again."
+   ],
+   "stories": [
+    68,
+    117,
+    118,
+    126
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "16.4",
+    "16.5",
+    "16.12",
+    "16.13"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "OPS-4",
+   "area": "OPS",
+   "name": "Switches and launch",
+   "who": "The Five team",
+   "goal": "Stop anything at once, and start with care.",
+   "rules": [
+    "Each switch says what people will see when it is off, and asks for a reason."
+   ],
+   "stories": [
+    91,
+    117,
+    121,
+    139
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "16.6",
+    "16.15"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "OPS-5",
+   "area": "OPS",
+   "name": "Jobs, runs and quality",
+   "who": "The Five team",
+   "goal": "Find a problem before a customer does.",
+   "rules": [
+    "Every AI run can be followed: what it cost, how long it took and why it failed.",
+    "Bad answers become test cases, so that they do not come back."
+   ],
+   "stories": [
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    141
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "16.8",
+    "16.9",
+    "16.10",
+    "16.11",
+    "16.14"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "SITE-1",
+   "area": "SITE",
+   "name": "The site",
+   "who": "Visitors",
+   "goal": "Show the real product, honestly.",
+   "rules": [
+    "Header, \"The Five\" menu and footer are the same on every page.",
+    "Every claim is true of the product. Prices come from the same place as in the app.",
+    "Pages are fast, and are easy to find by search and by AI assistants."
+   ],
+   "stories": [
+    246,
+    247,
+    248,
+    250,
+    251,
+    252
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [],
+   "agents": [],
+   "android": [],
+   "marketing": [
+    "index.html",
+    "about.html",
+    "help.html",
+    "404.html"
+   ]
+  },
+  {
+   "id": "SITE-2",
+   "area": "SITE",
+   "name": "Compare and contact",
+   "who": "Visitors",
+   "goal": "Decide, or ask us.",
+   "rules": [
+    "The comparison is fair and says what others do better.",
+    "A sent form says when we answer, and we really get it."
+   ],
+   "stories": [
+    248,
+    249
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [],
+   "agents": [],
+   "android": [],
+   "marketing": [
+    "compare.html",
+    "contact.html"
+   ]
+  },
+  {
+   "id": "SITE-3",
+   "area": "SITE",
+   "name": "Legal pages",
+   "who": "Visitors, owners",
+   "goal": "Clear terms and a list of who helps us.",
+   "rules": [
+    "Privacy, terms and the data agreement each have a date and a version.",
+    "Owners hear about a new helper company before it starts."
+   ],
+   "stories": [
+    90,
+    248
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "15.2",
+    "15.3"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": [
+    "privacy.html",
+    "terms.html"
+   ]
+  },
+  {
+   "id": "SITE-4",
+   "area": "SITE",
+   "name": "Ask how it was",
+   "who": "Everyone, once a week during the pilot",
+   "goal": "Learn what to fix first.",
+   "rules": [
+    "One short question that can be closed."
+   ],
+   "stories": [
+    91
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [
+    "15.4"
+   ],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  }
+ ],
+ "foundations": {
+  "Data and platform": [
+   13,
+   14,
+   19,
+   21,
+   30,
+   52,
+   53,
+   94,
+   145,
+   146
+  ],
+  "Checks and tests": [
+   15,
+   41,
+   51,
+   60,
+   90,
+   114,
+   115,
+   116
+  ],
+  "Office engine": [
+   29,
+   42,
+   43
+  ],
+  "AI behind the screens": [
+   120
+  ],
+  "Removing the old Workplace": [
+   92,
+   93
+  ]
+ },
+ "prototypeOnly": {
+  "work-reset-data": "Puts the sample data back. Never in the product.",
+  "home-hr-reset": "Puts the sample HR events back. Never in the product."
+ }
+}
