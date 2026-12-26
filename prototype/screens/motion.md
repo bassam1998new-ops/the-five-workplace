@@ -1,36 +1,20 @@
 # Motion · short clips
 
-Pictures cannot show motion. These short clips (animated WebP, about 3 to 5 seconds) show the key moves; the running prototype is the full reference ([run it offline](../README.md#run-it-offline)). Build the same timing and easing: rise, pop, glide, count up. Back to the [screen catalogue](../SCREENS.md).
+Pictures cannot show motion. These short clips (animated WebP, about 3 to 5 seconds) show the key moves; taken from V332; the running prototype is the full reference and wins where they differ ([run it offline](../README.md#run-it-offline)). Build the same timing and easing: rise, pop, glide, count up. Back to the [screen catalogue](../SCREENS.md).
 
 <a id="home-arrive"></a>
 
 ## Home: arriving
 
-Cards rise in one after another and the numbers count up. Screen: [`home-main`](home.md#home-main). Issues: [#2026](https://github.com/bassam1998new-ops/the-five-hr/issues/2026), [#2269](https://github.com/bassam1998new-ops/the-five-hr/issues/2269).
+Cards rise in one after another and the numbers count up. Screen: [`home-main`](home.md#home-main). Issues: [#77](https://github.com/bassam1998new-ops/the-five-workplace/issues/77), [#110](https://github.com/bassam1998new-ops/the-five-workplace/issues/110).
 
 ![Home: arriving](motion/home-arrive.webp)
-
-<a id="agents-busy-day"></a>
-
-## Agents: switching to a busy day
-
-The counts roll up, agents walk to their desks and the "Loaded" message rises. Screen: [`agents-office`](agents.md#agents-office). Issues: [#2266](https://github.com/bassam1998new-ops/the-five-hr/issues/2266).
-
-![Agents: switching to a busy day](motion/agents-busy-day.webp)
-
-<a id="agents-today-views"></a>
-
-## Agents: Today views
-
-The sliding pill moves between Flow, People, Timeline and Focus; the content cross-fades. Screen: [`agents-office`](agents.md#agents-office). Issues: [#2266](https://github.com/bassam1998new-ops/the-five-hr/issues/2266).
-
-![Agents: Today views](motion/agents-today-views.webp)
 
 <a id="chat-send"></a>
 
 ## Chat: sending a message
 
-The new message rises into the list and the box clears. Screen: [`chat-main`](chat.md#chat-main). Issues: [#1994](https://github.com/bassam1998new-ops/the-five-hr/issues/1994), [#2033](https://github.com/bassam1998new-ops/the-five-hr/issues/2033).
+The new message rises into the list and the box clears. Screen: [`chat-main`](chat.md#chat-main). Issues: [#45](https://github.com/bassam1998new-ops/the-five-workplace/issues/45), [#84](https://github.com/bassam1998new-ops/the-five-workplace/issues/84).
 
 ![Chat: sending a message](motion/chat-send.webp)
 
@@ -38,7 +22,7 @@ The new message rises into the list and the box clears. Screen: [`chat-main`](ch
 
 ## Chat: opening chat details
 
-The details window opens with a soft pop. Screen: [`chat-main`](chat.md#chat-main). Issues: [#1993](https://github.com/bassam1998new-ops/the-five-hr/issues/1993).
+The details window opens with a soft pop. Screen: [`chat-main`](chat.md#chat-main). Issues: [#44](https://github.com/bassam1998new-ops/the-five-workplace/issues/44).
 
 ![Chat: opening chat details](motion/chat-details.webp)
 
@@ -46,7 +30,7 @@ The details window opens with a soft pop. Screen: [`chat-main`](chat.md#chat-mai
 
 ## Work: marking a task done
 
-The tick fills, the card leaves and an Undo message slides up. Screen: [`work-tasks`](work.md#work-tasks). Issues: [#2012](https://github.com/bassam1998new-ops/the-five-hr/issues/2012), [#2036](https://github.com/bassam1998new-ops/the-five-hr/issues/2036).
+The tick fills, the card leaves and an Undo message slides up. Screen: [`work-tasks`](work.md#work-tasks). Issues: [#63](https://github.com/bassam1998new-ops/the-five-workplace/issues/63), [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87).
 
 ![Work: marking a task done](motion/work-task-done.webp)
 
@@ -54,7 +38,7 @@ The tick fills, the card leaves and an Undo message slides up. Screen: [`work-ta
 
 ## Work: opening a task
 
-The task panel glides in from the right. Screen: [`work-tasks`](work.md#work-tasks). Issues: [#2012](https://github.com/bassam1998new-ops/the-five-hr/issues/2012).
+The task panel glides in from the right. Screen: [`work-tasks`](work.md#work-tasks). Issues: [#63](https://github.com/bassam1998new-ops/the-five-workplace/issues/63).
 
 ![Work: opening a task](motion/work-task-open.webp)
 
@@ -62,7 +46,7 @@ The task panel glides in from the right. Screen: [`work-tasks`](work.md#work-tas
 
 ## Home: starting the timer
 
-The timer in the bottom rail starts and the play button turns to pause. Screen: [`home-main`](home.md#home-main). Issues: [#2010](https://github.com/bassam1998new-ops/the-five-hr/issues/2010), [#2269](https://github.com/bassam1998new-ops/the-five-hr/issues/2269).
+The timer in the bottom rail starts and the play button turns to pause. Screen: [`home-main`](home.md#home-main). Issues: [#61](https://github.com/bassam1998new-ops/the-five-workplace/issues/61), [#110](https://github.com/bassam1998new-ops/the-five-workplace/issues/110).
 
 ![Home: starting the timer](motion/home-timer.webp)
 
@@ -70,7 +54,7 @@ The timer in the bottom rail starts and the play button turns to pause. Screen: 
 
 ## Shell: Ctrl K search
 
-The search window drops in and the results stagger in. Screen: [`main-search`](main.md#main-search). Issues: [#2267](https://github.com/bassam1998new-ops/the-five-hr/issues/2267), [#1998](https://github.com/bassam1998new-ops/the-five-hr/issues/1998).
+The search window drops in and the results stagger in. Screen: [`main-search`](main.md#main-search). Issues: [#108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108), [#49](https://github.com/bassam1998new-ops/the-five-workplace/issues/49).
 
 ![Shell: Ctrl K search](motion/shell-search.webp)
 
@@ -78,7 +62,7 @@ The search window drops in and the results stagger in. Screen: [`main-search`](m
 
 ## Shell: notifications
 
-The bell panel opens and the items rise in. Screen: [`main-bell`](main.md#main-bell). Issues: [#2267](https://github.com/bassam1998new-ops/the-five-hr/issues/2267), [#1997](https://github.com/bassam1998new-ops/the-five-hr/issues/1997).
+The bell panel opens and the items rise in. Screen: [`main-bell`](main.md#main-bell). Issues: [#108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108), [#48](https://github.com/bassam1998new-ops/the-five-workplace/issues/48).
 
 ![Shell: notifications](motion/shell-bell.webp)
 
@@ -86,7 +70,7 @@ The bell panel opens and the items rise in. Screen: [`main-bell`](main.md#main-b
 
 ## Office: walking over to a meeting
 
-The lobby asks you to step in, then your avatar walks to the meeting room and the call joins. Screen: [`main-main`](main.md#main-main). Issues: [#1985](https://github.com/bassam1998new-ops/the-five-hr/issues/1985), [#2004](https://github.com/bassam1998new-ops/the-five-hr/issues/2004).
+The lobby asks you to step in, then your avatar walks to the meeting room and the call joins. Screen: [`main-main`](main.md#main-main). Issues: [#36](https://github.com/bassam1998new-ops/the-five-workplace/issues/36), [#55](https://github.com/bassam1998new-ops/the-five-workplace/issues/55).
 
 ![Office: walking over to a meeting](motion/office-walk.webp)
 
@@ -94,7 +78,7 @@ The lobby asks you to step in, then your avatar walks to the meeting room and th
 
 ## Shell: Day to Night
 
-The whole app fades to the dark theme. Screen: [`home-main`](home.md#home-main). Issues: [#2267](https://github.com/bassam1998new-ops/the-five-hr/issues/2267), [#2031](https://github.com/bassam1998new-ops/the-five-hr/issues/2031).
+The whole app fades to the dark theme. Screen: [`home-main`](home.md#home-main). Issues: [#108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108), [#82](https://github.com/bassam1998new-ops/the-five-workplace/issues/82).
 
 ![Shell: Day to Night](motion/night-switch.webp)
 
