@@ -4,6 +4,8 @@
 import { parseArgs } from "node:util";
 import { commentOnIssue, type GitHubContext } from "../quality/lib/github.ts";
 import { say, shout } from "../quality/lib/output.ts";
+import { designFailures } from "./lib/design-table.ts";
+import { frozenScreens, frozenStories } from "./lib/frozen-design.ts";
 
 const STORY_LABELS = ["workplace-v2", "wp:type-story"];
 const REVIEW_LABEL = "needs-review";
@@ -214,6 +216,26 @@ async function ciFailures(
   return failures;
 }
 
+/** A story with frozen screens links its side-by-side table, and every state in it says "same". */
+async function sideBySideFailures(context: GitHubContext, issue: number, line: string): Promise<string[]> {
+  const stories = frozenStories();
+  if ((stories.get(issue)?.screens.size ?? 0) === 0) return [];
+  const ids = idsAfter(line, `${repositoryUrl(context)}/issues/${String(issue)}#issuecomment-(\\d+)`);
+  if (ids.length === 0) {
+    return ["`Side-by-side check` links no comment of this issue, and the story has frozen screens."];
+  }
+  const tables: string[] = [];
+  for (const id of ids) {
+    const comment = (await request(context, `/issues/comments/${id}`)) as Comment | null;
+    const isHere = comment?.issue_url.endsWith(`/repos/${context.repository}/issues/${String(issue)}`);
+    if (comment === null || isHere !== true || !TRUSTED.includes(comment.author_association)) {
+      return [`Comment ${id} is not a side-by-side table on this issue.`];
+    }
+    tables.push(comment.body);
+  }
+  return designFailures(issue, tables.join("\n"), frozenScreens(), stories);
+}
+
 async function proofFailures(context: GitHubContext, issue: number): Promise<string[]> {
   const proof = await latestProof(context, issue);
   if (proof === null) {
@@ -229,6 +251,7 @@ async function proofFailures(context: GitHubContext, issue: number): Promise<str
   }
   const line = fields.get("Automatic checks");
   if (line !== undefined) failures.push(...(await ciFailures(context, issue, line, merges)));
+  failures.push(...(await sideBySideFailures(context, issue, fields.get("Side-by-side check") ?? "")));
   return failures;
 }
 

@@ -13,6 +13,8 @@ After creating the issue, add its lane label (wp:lane-L0 to wp:lane-L10, wp:lane
 
 **Epic, lane, sprint, estimate:** <!-- for example: E4 Communication · L3 · WP Sprint 2 · 5 points (8 or less; split a 13) -->
 
+**Feature:** <!-- its id and link in docs/product/README.md, for example CHAT-2; add this issue to that feature in docs/product/features.json, then pnpm wp:product -->
+
 ## Goal
 <!-- What a person can do when this is done, in one or two sentences. -->
 
@@ -72,7 +74,7 @@ After creating the issue, add its lane label (wp:lane-L0 to wp:lane-L10, wp:lane
 - RLS tests: `<exact command>` → <summary line>
 - Journeys run on the beta: J-<nn> as <seed person> → pass
 - Screenshots beside the prototype board (English and Arabic, Day and Night): <links>, board <file name>
-- Side-by-side check before the push: <issue comment link>, states <empty/loading/error/filled> → match
+- Side-by-side check before the push: <issue comment link with the table of `pnpm wp:design-states <issue>`, every state "same">
 - First-day screens on a brand new test company: <company, screens> (or "none in this story")
 - Built from the prototype's own parts; nothing extra; nothing from the old Workplace, old Teams chat or HR reused
 - New migrations touch only schemas workplace / workplace_api and start with -- requires-core-contract: <N> (or no migration)

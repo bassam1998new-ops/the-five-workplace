@@ -59,10 +59,23 @@ function makeWorld() {
     notOnMain: [LEFT_BEHIND] as string[],
     down: "",
     reviewLabel: true,
+    screens: [] as string[],
+    table: {
+      body: "| home-main:normal | same | same |\n| home-main:night | same |",
+      issue_url: `https://api.github.com/repos/${REPO}/issues/7`,
+      author_association: "OWNER",
+    },
   };
 }
 
 let world = makeWorld();
+
+vi.mock("../../../scripts/wp/lib/frozen-design", () => ({
+  frozenScreens: () =>
+    new Map([["home-main", { key: "home-main", title: "Home", states: ["normal", "night"], page: "" }]]),
+  frozenStories: () => new Map([[7, { title: "[WP-9] Home", screens: new Set(world.screens) }]]),
+}));
+
 let writes: string[] = [];
 let printed: string[] = [];
 let posted = "";
@@ -73,6 +86,7 @@ function read(path: string): object | undefined {
   if (path.startsWith("/actions/runs/")) return world.runs[path.slice("/actions/runs/".length)];
   if (path.startsWith("/issues/7/comments")) return world.comments;
   if (path === "/issues/comments/900") return world.checks;
+  if (path === "/issues/comments/901") return world.table;
   if (path === "/issues/7") return world.issue;
   return path === "/labels/needs-review" && world.reviewLabel ? { name: "needs-review" } : undefined;
 }
@@ -277,6 +291,46 @@ describe("the automatic checks line", () => {
 
     expect(await outcome()).toEqual(reopened("Run 502 did not run on a commit of `main`."));
   });
+});
+
+describe("a story with frozen screens", () => {
+  const linkTable = (): void => {
+    prove((proof) =>
+      proof
+        .replace("Screenshots, side-by-side check,", "Screenshots,")
+        .replace("- Owner note", `- Side-by-side check: ${WEB}/issues/7#issuecomment-901\n- Owner note`),
+    );
+  };
+  beforeEach(() => {
+    world.screens = ["home-main"];
+  });
+
+  it("stays closed when its table says same for every state", async () => {
+    linkTable();
+
+    expect(await outcome()).toEqual(untouched(0));
+  });
+
+  it('is reopened when the side-by-side check is only "none"', async () => {
+    expect(await outcome()).toEqual(reopened("links no comment of this issue"));
+  });
+
+  it("is reopened when a state is not in the table", async () => {
+    linkTable();
+    world.table.body = "| home-main:normal | same | same |";
+
+    expect(await outcome()).toEqual(reopened('home-main: not "same" yet in night.'));
+  });
+
+  it.each([{ author_association: "NONE" }, { issue_url: "https://api.github.com/repos/other/app/issues/7" }])(
+    "does not take a table with %j",
+    async (change) => {
+      linkTable();
+      Object.assign(world.table, change);
+
+      expect(await outcome()).toEqual(reopened("Comment 901 is not a side-by-side table on this issue."));
+    },
+  );
 });
 
 describe("issues the check leaves alone", () => {

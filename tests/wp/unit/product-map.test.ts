@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { designFailures, emptyTable } from "../../../scripts/wp/lib/design-table";
 import { type FrozenScreen, frozenScreens, frozenStories } from "../../../scripts/wp/lib/frozen-design";
 import { type Feature, mapProblems, type ProductMap } from "../../../scripts/wp/lib/product-map";
 
@@ -62,6 +63,39 @@ describe("the product map", () => {
     const second = { ...SEND, id: "CHAT-9", designed: [], android: [] };
 
     expect(problems({}, second)).toEqual(['"chat-main" belongs to more than one feature: CHAT-2, CHAT-9.']);
+  });
+});
+
+describe("the side-by-side table", () => {
+  const FULL =
+    "| `chat-main:normal` | same | Same |\n| chat-main:night | same |\n| desktop 6.2:failed | same | same |";
+  const failures = (text: string): string[] => designFailures(45, text, SCREENS, STORIES);
+
+  it("passes when every state says same", () => {
+    expect(failures(FULL)).toEqual([]);
+  });
+
+  it.each([
+    ["a state is missing", FULL.replace(/.*night.*\n/u, "")],
+    ["a state differs", FULL.replace("night | same", "night | the button is higher")],
+    ["one of two looks is empty", FULL.replace("night | same |", "night | same | |")],
+  ])("fails when %s", (_, text) => {
+    expect(failures(text)).toEqual(['chat-main: not "same" yet in night.']);
+  });
+
+  it("takes a screen that another story builds, only when that story has it", () => {
+    const rest = "| desktop 6.2:failed | same |";
+
+    expect(failures(`| chat-main | built in #44 |\n${rest}`)).toEqual([]);
+    expect(failures(`| chat-main | built in #45 |\n${rest}`)).toHaveLength(1);
+    expect(failures(`| chat-main | built in #99 |\n${rest}`)).toHaveLength(1);
+  });
+
+  it("is printed with a row for each state, and does not pass while it is empty", () => {
+    const empty = emptyTable(45, SCREENS, STORIES);
+
+    expect(empty.split("\n")).toHaveLength(5);
+    expect(failures(empty)).toHaveLength(2);
   });
 });
 

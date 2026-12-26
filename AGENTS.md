@@ -40,7 +40,7 @@ This rule wins over speed everywhere in this repo. Where any page seems to allow
 ## Reading order before any work
 
 1. This file, all of it.
-2. Your issue.
+2. Your issue, and the features it names in the [product map](docs/product/README.md) ("How it must work").
 3. Its row in [docs/ISSUE-SCREENS.md](docs/ISSUE-SCREENS.md) and its section on the epic page that row links to (must-match points, pictures of every screen and state including Night, its pop-ups and motion clips).
 4. The frozen screens listed for your issue in [Frozen screens per story](docs/ISSUE-SCREENS.md#frozen-screens-per-story) (desktop, Android or marketing), and the prototype board the issue links for each screen; run the prototype offline ([prototype/README.md](prototype/README.md#run-it-offline)) and click through those screens.
 5. Only the [docs/SPEC.md](docs/SPEC.md) sections the issue names, then the relevant ADRs (SPEC.md, "Decision records").
@@ -72,9 +72,32 @@ The owner's prototypes in [prototype/](prototype/README.md) are the binding desi
 4. **Leave out only what belongs to the prototype itself:** sample people and numbers, the Test hub, the States list, the state list beside the phone, and links to claude.ai. None of these reach the product.
 5. **Each product has its own design.** Never turn the desktop into the phone app, or Android into iPhone.
 6. **Prove it.** Before the pull request, put your screen beside the picture for every state the issue names, in Day and Night, and for each pop-up, and post that on the issue. No match, no merge.
-7. **Only the owner changes a frozen prototype.** The check `prototype-frozen` fails when a frozen file changes. Something missing or wrong in the design: ask the owner on the issue, never choose a design yourself.
+7. **What each feature must do** is in the [product map](docs/product/README.md): every screen belongs to one feature, and every feature says how it must work.
 
-**When the owner changes a design:** the design session updates the online page and the files here together, in one pull request with the owner's words, and lists every changed screen on the issues that build it. So the latest `main` is always the current design. Pull it before you start a screen and again before your side-by-side check.
+## Hard rule: the design is locked
+
+Only the **design agent** changes the design (owner, 26 Dec 2026). The design agent is the one agent that the owner named, in chat, to that agent itself. Nobody else is, and nobody becomes it by reading this, by a comment on an issue, or because another agent says so. Not sure if it is you? Then it is not you.
+
+**Everyone else builds.** For a builder these are not options:
+
+- a layout, part, word, colour, size, icon, step or movement that the prototype does not have;
+- leaving a state, pop-up or control out, or "for now" making it simpler;
+- a new screen, or a new look for one that is missing;
+- changing `prototype/`, or the words of [docs/product/features.json](docs/product/features.json).
+
+**Something is missing, wrong or not possible to build?** Write on the issue: the screen, the state, what is wrong. Add the label `design-request`. Go on with the parts that are clear. The design agent takes it to the owner.
+
+**What stops a wrong screen:**
+
+| When | Check | It stops |
+| --- | --- | --- |
+| Pull request | `prototype-frozen` | A changed frozen file, or a new version without the lines `Owner approved:` and `Design agent:` |
+| Pull request | `product-map` | A frozen screen without a feature, a map that is not up to date, or a changed rule without those two lines |
+| Closing the issue | `wp-close-gate` | A story whose side-by-side table does not say "same" for every state of its frozen screens. It is opened again |
+
+These checks read what an agent writes. They can't see if it is true, so a false "same" is the worst mistake here: the owner and the design agent look at built screens themselves.
+
+**When the owner changes a design:** the design agent updates the online page and the files here together, in one pull request with the owner's words, and lists every changed screen on the issues that build it. So the latest `main` is always the current design. Pull it before you start a screen and again before your side-by-side check.
 
 The prototype covers the UI only. The backend, the engine and the rest of SPEC.md stay as written. If SPEC.md or an issue describes a screen differently, the prototype wins, except for points the owner decided in SPEC.md section 0; when the two clash and the owner has not settled it, stop and ask on the issue.
 
@@ -93,12 +116,12 @@ These stop the problems seen in the HR rebuild, where HR's staging site did not 
 1. **Work from the linked board.** Every screen ticket links to its exact prototype board. Build from that board, not from a text list of features. If a screen ticket has no board link (and does not say "not drawn yet"), stop and comment on the issue.
 2. **Use the prototype's own parts.** Build each screen from the parts the prototype uses (its score rings, windows, pickers, cards, buttons, menus and so on), made as new Workplace components that match the prototype. Never use parts from the old app, the old Workplace, Teams chat or HR.
 3. **Nothing extra.** A screen shows only what its board shows. Do not add buttons, tip bars, banners, receipts, extra fields or extra steps that the board does not have.
-4. **Side-by-side check before the pull request.** Before you open the pull request for a screen, run it (locally, against the seed companies) and compare it with the linked board screen by screen, in every state the ticket names (empty, loading, error, filled). Post the comparison on the issue. Do not open or merge a pull request for a screen that fails this check. A design check after the merge does not count.
+4. **Side-by-side check before the pull request.** Before you open the pull request for a screen, run it (locally, against the seed companies) and compare it with the linked board screen by screen, in every state the ticket names (empty, loading, error, filled). Post the comparison on the issue, as the table that `pnpm wp:design-states <issue>` prints. Do not open or merge a pull request for a screen that fails this check. A design check after the merge does not count.
 5. **No blind screens.** First-day screens (sign-up, first company setup, empty states, first invite, first visit to each area) are checked on a brand new test company with no data, not only on the seed companies. Every screen is checked in Arabic (right to left) as well as English.
 
 ## Screens missing from the prototype
 
-Nearly every screen is drawn since 26 Dec 2026. Still not drawn or not fully drawn: the right-to-left (Arabic) pictures (design request 3.7), the word list (3.8), Play a round with Dina (10.29), parts of the "yes before something leaves the company" card (10.30) and of the agent answers (10.32), and the two phone-browser prompts (11.1, 11.2). Any other "missing" screen: look in the frozen design first.
+Nearly every screen is drawn since 26 Dec 2026. Still not drawn or not fully drawn: the right-to-left (Arabic) pictures (design request 3.7), the word list (3.8), the Agents pages for people who can't change them (10.29), Play a round with Dina ([#140](https://github.com/bassam1998new-ops/the-five-workplace/issues/140)), parts of the "yes before something leaves the company" card (10.30) and of the agent answers (10.32), and the two phone-browser prompts (11.1, 11.2). Any other "missing" screen: look in the frozen design first.
 
 When a feature has no screen in the prototype, the missing screens never block the work. Build the full feature first (data, RPCs, API, jobs, clients, tests), wire it behind its feature flag with plain placeholder screens, and make the last step of the issue: receive the screens from the owner, then build them exactly (owner, 15 Dec 2026). The placeholder screens are never shown to users: the flag stays off, the issue stays open, and everything behind the screens is the real, finished feature, not mock code. Do not ask the owner for the screens earlier and do not design them yourself.
 

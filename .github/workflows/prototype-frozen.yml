@@ -36,6 +36,7 @@ jobs:
           BODY: ${{ github.event.pull_request.body }}
         run: |
           if git diff --quiet HEAD^1 HEAD -- prototype/FROZEN.json prototype/FROZEN.sha256; then exit 0; fi
-          if grep -qE '^Owner approved: .{10,}' <<< "$BODY"; then exit 0; fi
-          echo "The frozen list changed. The pull request text needs a line 'Owner approved: <date and the owner's own words>'."
+          if grep -qE '^Owner approved: .{10,}' <<< "$BODY" && grep -qE '^Design agent: .{3,}' <<< "$BODY"; then exit 0; fi
+          echo "The frozen list changed. Only the design agent the owner named does that (AGENTS.md, 'the design is locked')."
+          echo "The pull request text needs the lines 'Owner approved: <date and the owner's own words>' and 'Design agent: <session name>'."
           exit 1

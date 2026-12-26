@@ -80,10 +80,10 @@ Other files: `canvas.json` (board positions and titles), `support.js` (the viewe
 
 ## Changing the design
 
-Only the owner changes a design. A new frozen version comes in one pull request:
+Only the design agent that the owner named in chat changes a design, and only when the owner asked for that change ([the rule](../AGENTS.md#hard-rule-the-design-is-locked)). A new frozen version comes in one pull request:
 
 1. Replace the files of that prototype.
 2. Write the new version and date in this page and in [FROZEN.json](FROZEN.json), then run `node prototype/check-frozen.mjs --update`.
 3. Run the `prototype-pictures` workflow by hand and put its pictures in.
-4. Update the lists: `node prototype/tools/build-docs.mjs`.
-5. Put a line `Owner approved: <date and the owner's own words>` in the pull request text. The check looks for it.
+4. Update the lists: `node prototype/tools/build-docs.mjs`. Put new screens in their feature in `docs/product/features.json` and run `pnpm wp:product`.
+5. Put the lines `Owner approved: <date and the owner's own words>` and `Design agent: <session name>` in the pull request text. The check looks for them.

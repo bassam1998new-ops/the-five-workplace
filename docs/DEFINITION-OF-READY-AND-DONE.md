@@ -44,6 +44,7 @@ A story may be taken only when every box is true. The issue template [story.md](
 ## Definition of Done (before the builder closes the issue)
 
 - [ ] Before the pull request, the running screen (locally, with the seed companies) and the linked prototype board were compared screen by screen, in every state the issue names, and they match. The comparison is posted on the issue. A screen that fails it is not merged; a check after the merge does not count.
+- [ ] The screen follows "How it must work" of its feature in the [product map](product/README.md).
 - [ ] Every control on the screen does its real work, with real data, in every state the frozen prototype shows. A control that looks right and does nothing is not done.
 - [ ] Every screen is built from the prototype's own parts (its score rings, windows, pickers and so on), made as new Workplace components. No part comes from the old app, the old Workplace, the old Teams chat or HR.
 - [ ] Everything is built new. No code, component, screen, route or table of the old Workplace or the old Teams chat is reused, built on or linked to.
@@ -69,7 +70,7 @@ A story may be taken only when every box is true. The issue template [story.md](
 
 The builder posts exactly this comment on the issue, filled in, after its last pull request for the issue is merged, and then closes the issue as completed. Test counts, coverage and check results are not typed by hand: the builder links the "Automatic checks" comment that CI posted on the issue for the last merge.
 
-The close check (`wp-close-gate`) reads this comment at every close as completed and reopens the story, labelled `needs-review`, when a line is missing, empty or still a placeholder, a criterion is unticked, `Pull requests` names no merge commit, a merge commit is not on `main`, or `Automatic checks` does not link CI's comment for one of those merges with a green run.
+The close check (`wp-close-gate`) reads this comment at every close as completed and reopens the story, labelled `needs-review`, when a line is missing, empty or still a placeholder, a criterion is unticked, `Pull requests` names no merge commit, a merge commit is not on `main`, `Automatic checks` does not link CI's comment for one of those merges with a green run, or the story has frozen screens and the linked side-by-side table does not say "same" for every state.
 
 ```markdown
 ### Proof of done
@@ -79,7 +80,7 @@ The close check (`wp-close-gate`) reads this comment at every close as completed
 - RLS tests: <link to the database tests in the "Automatic checks" comment, once WP-3 adds them; until then `<exact command>` → <summary line>>
 - Journeys run on the beta: J-<nn> as <seed person>, J-<nn> as <seed person> → pass
 - Screenshots: <links to the images posted on this issue>, prototype board <file name>
-- Side-by-side check before the push: <issue comment link>, boards <file names>, states <empty/loading/error/filled>, English and Arabic → match
+- Side-by-side check before the push: <issue comment link with the table of `pnpm wp:design-states <nn>`, every state "same">, English and Arabic → match
 - First-day screens on a brand new test company: <company name, screens checked> (or "none in this story")
 - Acceptance criteria:
   - [x] <criterion 1> → <where the proof is>
