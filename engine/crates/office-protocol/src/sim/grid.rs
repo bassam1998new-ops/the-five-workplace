@@ -85,12 +85,17 @@ impl CollisionGrid {
         }
         let doors = &manifest.doors;
         for wall in manifest.walls.iter().filter(|w| w.floor == floor) {
-            for (from,to) in wall.solids(doors){
-                let [x,y]=from.map(cm);
-                let [right,bottom]=to.map(cm);
-                let pad_x=if x==right {WALL_HALF_CM}else{0};
-                let pad_y=if y==bottom {WALL_HALF_CM}else{0};
-                grid.insert(Rect{x:x-pad_x,y:y-pad_y,right:right+pad_x,bottom:bottom+pad_y});
+            for (from, to) in wall.solids(doors) {
+                let [x, y] = from.map(cm);
+                let [right, bottom] = to.map(cm);
+                let pad_x = if x == right { WALL_HALF_CM } else { 0 };
+                let pad_y = if y == bottom { WALL_HALF_CM } else { 0 };
+                grid.insert(Rect {
+                    x: x - pad_x,
+                    y: y - pad_y,
+                    right: right + pad_x,
+                    bottom: bottom + pad_y,
+                });
             }
         }
         grid

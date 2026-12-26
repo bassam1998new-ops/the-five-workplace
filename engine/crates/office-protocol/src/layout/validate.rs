@@ -82,17 +82,25 @@ impl Wall {
     /// Solid grid-line intervals in increasing order. Physics and rendering share
     /// this subtraction so merged openings never leave an invisible barrier.
     #[must_use]
-    pub fn solids(&self,doors:&[Door])->Vec<([u16;2],[u16;2])>{
-        let Some(axis)=self.axis() else {return Vec::new()};
-        let point=|value| {let mut at=self.from; at[axis]=value;at};
-        let mut cursor=self.from[axis].min(self.to[axis]);
-        let end=self.from[axis].max(self.to[axis]);
-        let mut gaps:Vec<_>=doors.iter().filter_map(|d|self.opening(d)).collect();
+    pub fn solids(&self, doors: &[Door]) -> Vec<([u16; 2], [u16; 2])> {
+        let Some(axis) = self.axis() else {
+            return Vec::new();
+        };
+        let point = |value| {
+            let mut at = self.from;
+            at[axis] = value;
+            at
+        };
+        let mut cursor = self.from[axis].min(self.to[axis]);
+        let end = self.from[axis].max(self.to[axis]);
+        let mut gaps: Vec<_> = doors.iter().filter_map(|d| self.opening(d)).collect();
         gaps.sort_unstable();
-        let mut result=Vec::new();
-        for (start,stop) in gaps.into_iter().chain([(end,end)]) {
-            if start>cursor {result.push((point(cursor),point(start)));}
-            cursor=cursor.max(stop);
+        let mut result = Vec::new();
+        for (start, stop) in gaps.into_iter().chain([(end, end)]) {
+            if start > cursor {
+                result.push((point(cursor), point(start)));
+            }
+            cursor = cursor.max(stop);
         }
         result
     }

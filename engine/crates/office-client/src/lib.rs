@@ -8,11 +8,11 @@ compile_error!(
 
 mod config;
 pub mod layout;
-pub use config::{ClientConfig,Theme};
 use bevy::DefaultPlugins;
 use bevy::MinimalPlugins;
 use bevy::app::{App, Plugin};
 use bevy::camera::ClearColor;
+pub use config::{ClientConfig, Theme};
 
 /// What the office adds on top of the engine plugins that run it.
 pub struct OfficeClientPlugin;

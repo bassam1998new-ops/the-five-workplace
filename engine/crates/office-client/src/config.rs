@@ -13,27 +13,27 @@ pub enum Theme {
 impl Theme {
     /// V362 Main board, --stage.
     #[must_use]
-    pub fn stage(self)->Color {
+    pub fn stage(self) -> Color {
         match self {
-            Self::Day=>Color::srgb_u8(0xe8,0xe6,0xe0),
-            Self::Night=>Color::srgb_u8(0x12,0x12,0x12),
+            Self::Day => Color::srgb_u8(0xe8, 0xe6, 0xe0),
+            Self::Night => Color::srgb_u8(0x12, 0x12, 0x12),
         }
     }
 }
 
 /// One office viewport. The manifest is validated before adding the layout plugin.
-#[derive(Resource,Clone,Default)]
+#[derive(Resource, Clone, Default)]
 pub struct ClientConfig {
     /// An existing browser canvas, or a new native window.
     pub canvas_selector: Option<String>,
     /// Root directory or same-origin URL for versioned kit assets.
-    pub asset_base:String,
+    pub asset_base: String,
     /// JSON supplied by the office API.
-    pub manifest_json:String,
+    pub manifest_json: String,
     /// Selected level.
-    pub floor:String,
+    pub floor: String,
     /// Day or Night.
-    pub theme:Theme,
+    pub theme: Theme,
     /// Limit pixel density and omit shadow maps.
-    pub phone_default:bool,
+    pub phone_default: bool,
 }
