@@ -49,6 +49,8 @@
       S.evx = null; back(); if (id && pageTop()?.name === 'event') pageTop().p.id = id; snack(x.id ? 'Event saved' : `${v.t}, ${dl(v.d)} ${hm(v.s)}`, 'Undo', () => { un(); if (x.id && pageTop()?.name === 'event') pageTop().p.id = x.id; sync(); }); sync(); }, 700); };
   on.evdrop = () => { S.evx = null; closeOver(); setTimeout(back, 60); };
   const bk = back; back = function () { const x = S.evx; if (x && pageTop()?.name === 'evedit' && !$('#over .ov') && !(typeof IME !== 'undefined' && IME.open)) { if (x.st !== 'save' && !same(x) && (!x.id || evt(x.id))) { dialog(() => `<h2>Leave without saving?</h2><div style="height:14px"></div><div class="row">${btn('Leave', 'evdrop', 'text sm')}${btn('Keep editing', 'back', 'cta sm')}</div>`); return true; } S.evx = null; } return bk(); };
+  // the last word on back: put the keyboard away, then go back. Else a save leaves an empty page behind
+  const bk1 = back; back = function () { if (typeof IME !== 'undefined' && IME.open) IME.hide(); return bk1(); };
 
   // ---- delete a task
   const WAIT = { t7: ['t4'] }, waits = (id) => (WAIT[id] || []).map(task).filter((t) => t && !t.st && t.wait);

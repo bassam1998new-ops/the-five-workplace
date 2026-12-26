@@ -100,6 +100,8 @@ function gone(o, fast) {
   else if (o.kind === 'sheet') { play($('.scrim', e), [{}, { opacity: 0 }], 240); play($('.sheet', e), [{}, { transform: 'translateY(105%)' }], 260, 'cubic-bezier(.3,0,.8,.3)').then(kill); }
   else play(e, [{}, { opacity: 0 }], 140).then(kill);
 }
+// the phone's own back swipe closes the keyboard first; a button or a save always closes the page (see meet.js)
+function sysBack() { if (typeof IME !== 'undefined' && IME.open) { IME.hide(); return true; } return back(); }
 function back() { if (typeof IME !== 'undefined' && IME.open) { IME.hide(); return true; } if (R.shadeOpen()) { on.shade('0'); return true; } if (S.pick) { S.pick = null; sync(); return true; } const o = top_(); if (!o) { if (S.sel) { S.sel = null; sync(); return true; } if (S.gate) return false; if (tab !== 'now') { goTab('now'); return true; } return false; } if (o.name === 'call') { on.callmin(); return true; } if (S.ps) PSX.clear(); stack.pop(); gone(o); sync(); return true; }
 function popAll(fast) { while (stack.length) gone(stack.pop(), fast); }
 function closeOver() { while (top_() && top_().kind !== 'page') gone(stack.pop()); sync(); }
@@ -163,14 +165,14 @@ addEventListener('touchmove', (e) => { if (G && G.own && G.own !== 'none' && e.c
 addEventListener('contextmenu', (e) => { if (e.target.closest('#phone')) e.preventDefault(); });
 addEventListener('dragstart', (e) => e.preventDefault());
 addEventListener('click', (e) => { if (performance.now() < noClick) { noClick = 0; e.preventDefault(); e.stopPropagation(); return; } noClick = 0; const a = e.target.closest('[data-a]'); if (a && !a.disabled) act(a.dataset.a, a, e); }, true);
-addEventListener('keydown', (e) => { if (e.key === 'Escape') back(); if (e.key === 'Enter' && e.target.dataset?.enter) { e.preventDefault(); act(e.target.dataset.enter, e.target, e); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') sysBack(); if (e.key === 'Enter' && e.target.dataset?.enter) { e.preventDefault(); act(e.target.dataset.enter, e.target, e); } });
 addEventListener('input', (e) => { if (e.target.dataset?.in) act(e.target.dataset.in, e.target, e); });
 
 // predictive back: the page shrinks under the finger and shows where back goes
 DR.back = {
   start(g) { const o = top_(); g.side = g.t.closest('[data-edge]').dataset.edge; g.o = o; const ar = $('#backarrow'); ar.className = g.side; ar.innerHTML = ic('arrow_back'); ar.style.top = g.y - 28 + 'px'; g.root = !o && tab === 'now' && !S.sel && !S.gate; g.el = S.locked || R.shadeOpen() ? null : !o ? (g.root ? $('#win') : null) : o.kind === 'page' ? o.el : o.kind === 'sheet' ? $('.sheet', o.el) : null; if (g.root) $('#launcher').classList.add('peek'); if (g.el) g.el.classList.add('bk'); },
   move(g) { const q = clamp(Math.abs(g.dx) / 150, 0, 1), e = 1 - (1 - q) * (1 - q), ar = $('#backarrow'); g.q = q; ar.style.setProperty('--q', e); ar.classList.toggle('go', q > .42); if (g.el) { const s = 1 - .1 * e, x = (g.side === 'l' ? 1 : -1) * 14 * e, y = clamp(g.dy * .08, -20, 20) * e; g.el.style.transform = `translate(${x}px,${y}px) scale(${s})`; g.el.style.borderRadius = 32 * e + 'px'; } },
-  end(g, c) { const ar = $('#backarrow'); ar.className = ''; const ok = !c && (g.q > .42 || Math.abs(g.v) > .5); if (g.el) { const el = g.el, t = el.style.transform; el.classList.remove('bk'); el.style.transform = ''; el.style.borderRadius = ''; if (ok && g.root) { on.home(null, null, t); return; } if (ok && g.o) { if (g.o.name === 'call') { on.callmin(); return; } stack.pop(); const o = g.o; o.off?.(); if (o.kind === 'page') { el.style.pointerEvents = 'none'; play(el, [{ transform: t, opacity: 1, borderRadius: '32px' }, { transform: t + ` translateX(${g.side === 'l' ? 90 : -90}px) scale(.9)`, opacity: 0, borderRadius: '32px' }], 220).then(() => el.remove()); } else gone(o); sync(); return; } play(el, [{ transform: t }, { transform: 'none' }], 300, SPR()); $('#launcher').classList.remove('peek'); } else if (ok) { if (!back()) $('#launcher').classList.remove('peek'); } }
+  end(g, c) { const ar = $('#backarrow'); ar.className = ''; const ok = !c && (g.q > .42 || Math.abs(g.v) > .5); if (g.el) { const el = g.el, t = el.style.transform; el.classList.remove('bk'); el.style.transform = ''; el.style.borderRadius = ''; if (ok && g.root) { on.home(null, null, t); return; } if (ok && g.o) { if (g.o.name === 'call') { on.callmin(); return; } stack.pop(); const o = g.o; o.off?.(); if (o.kind === 'page') { el.style.pointerEvents = 'none'; play(el, [{ transform: t, opacity: 1, borderRadius: '32px' }, { transform: t + ` translateX(${g.side === 'l' ? 90 : -90}px) scale(.9)`, opacity: 0, borderRadius: '32px' }], 220).then(() => el.remove()); } else gone(o); sync(); return; } play(el, [{ transform: t }, { transform: 'none' }], 300, SPR()); $('#launcher').classList.remove('peek'); } else if (ok) { if (!sysBack()) $('#launcher').classList.remove('peek'); } }
 };
 DR.row = { // swipe a list row
   start(g) { g.f = $('.swf', g.del); g.acts = g.del.dataset.sw.split('|'); g.f.style.transition = 'none'; },

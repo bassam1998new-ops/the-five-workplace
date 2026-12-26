@@ -347,3 +347,7 @@ New files: `assets/daily.js` (parts and pages) and `assets/daily.css` (styles, p
 - Task page: project colour and picture, then Due, Who and Priority in one row.
 - New task: any day from a month, High, and projects by their picture.
 - List beside the phone: 10.52 shows all of these states.
+
+## 26 Dec, third frozen version: saving with the keyboard open, and the channel count
+- Saving an event left an empty page. Buttons and saves now put the keyboard away and close the page. The phone's back swipe still closes only the keyboard first. Unsaved text still asks before leaving.
+- A new channel counts you and the people you picked: "1 person", "3 people". It no longer always says 25 people.
