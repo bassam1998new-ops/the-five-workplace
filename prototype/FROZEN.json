@@ -2,7 +2,7 @@
  "rule": "Only the owner changes a frozen prototype. See AGENTS.md.",
  "versions": {
   "desktop": {
-   "version": "V358",
+   "version": "V362",
    "frozen": "2026-12-26",
    "folder": "project"
   },

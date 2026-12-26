@@ -59,7 +59,7 @@ The owner's prototypes in [prototype/](prototype/README.md) are the binding desi
 
 | Product | Frozen design | Every screen with its picture |
 | --- | --- | --- |
-| Desktop and web app | [prototype/project/](prototype/project/) (V358) | [SCREENS.md](prototype/SCREENS.md), [DESIGNED.md](prototype/DESIGNED.md), [agents-more.md](prototype/agents-more.md) |
+| Desktop and web app | [prototype/project/](prototype/project/) (V362) | [SCREENS.md](prototype/SCREENS.md), [DESIGNED.md](prototype/DESIGNED.md), [agents-more.md](prototype/agents-more.md) |
 | Android app | [prototype/android/](prototype/android/) | [android/SCREENS.md](prototype/android/SCREENS.md) |
 | Marketing site | [prototype/marketing/](prototype/marketing/) | [marketing/SCREENS.md](prototype/marketing/SCREENS.md) |
 | iPhone app | [prototype/ios/](prototype/ios/README.md): **not frozen yet**, no iPhone screen is closed as matching | |

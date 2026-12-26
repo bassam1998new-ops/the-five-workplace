@@ -1,6 +1,6 @@
 # Desktop: the everyday screens
 
-Every everyday screen of the frozen desktop prototype (V358) in every state, at 1440 × 900. A built screen looks like its pictures and behaves like its board. Long pages have more than one picture, top to bottom.
+Every everyday screen of the frozen desktop prototype (V362) in every state, at 1440 × 900. A built screen looks like its pictures and behaves like its board. Long pages have more than one picture, top to bottom.
 
 More desktop screens: [DESIGNED.md](DESIGNED.md) (flows, problems, rare cases) and [agents-more.md](agents-more.md) (the Agents board's own screens).
 
