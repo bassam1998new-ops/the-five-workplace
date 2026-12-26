@@ -4,6 +4,7 @@
 
 pub mod close;
 mod codec;
+pub mod layout;
 mod msg;
 
 pub use close::{KickCode, RejectCode};

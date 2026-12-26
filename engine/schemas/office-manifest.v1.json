@@ -1,0 +1,437 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workplace office manifest v1",
+  "description": "Validate cross-references, floor-specific limits and geometry with OfficeManifest::validate after structural validation.",
+  "$ref": "#/$defs/OfficeManifest",
+  "$defs": {
+    "Grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cell_cm": {
+          "const": 50
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 400
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 400
+        }
+      },
+      "required": ["cell_cm", "cols", "rows"]
+    },
+    "Floor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "name", "label"]
+    },
+    "Wall": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "floor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 400
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 400
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset": {
+          "type": "string",
+          "pattern": "^kit_[a-z]+_[a-z0-9_]+_v[0-9]+$"
+        }
+      },
+      "required": ["id", "floor", "from", "to", "kind", "asset"]
+    },
+    "Door": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "floor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 400
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "axis": {
+          "enum": ["x", "y"]
+        },
+        "width_cells": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        },
+        "room": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "asset": {
+          "type": "string",
+          "pattern": "^kit_[a-z]+_[a-z0-9_]+_v[0-9]+$"
+        }
+      },
+      "required": ["id", "floor", "at", "axis", "width_cells", "asset"]
+    },
+    "Room": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "floor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": ["meeting", "focus", "open", "lounge", "private"]
+        },
+        "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 399
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 1
+        },
+        "seats": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "bookable": {
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "floor", "name", "kind", "colour", "cells", "seats", "bookable"]
+    },
+    "Zone": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "room": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 399
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 1
+        }
+      },
+      "required": ["id", "name", "cells"]
+    },
+    "Object": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "floor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset": {
+          "type": "string",
+          "pattern": "^kit_[a-z]+_[a-z0-9_]+_v[0-9]+$"
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 399
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 400
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "rot": {
+          "enum": [0, 90, 180, 270]
+        },
+        "blocks": {
+          "type": "boolean"
+        },
+        "sit": {
+          "type": "boolean"
+        }
+      },
+      "required": ["id", "floor", "asset", "at", "size", "rot", "blocks", "sit"]
+    },
+    "Desk": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "floor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "room": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 399
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "facing": {
+          "enum": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+        },
+        "person_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": ["id", "floor", "n", "at", "facing"]
+    },
+    "Spawn": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "floor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 399
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": ["floor", "at"]
+    },
+    "OfficeManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "wp.office-manifest/1"
+        },
+        "name": {
+          "type": "string"
+        },
+        "grid": {
+          "$ref": "#/$defs/Grid"
+        },
+        "floors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Floor"
+          },
+          "minItems": 1
+        },
+        "walls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Wall"
+          },
+          "minItems": 0
+        },
+        "doors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Door"
+          },
+          "minItems": 0
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Room"
+          },
+          "minItems": 0
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Zone"
+          },
+          "minItems": 0
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Object"
+          },
+          "minItems": 0
+        },
+        "desks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Desk"
+          },
+          "minItems": 0
+        },
+        "spawns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Spawn"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schema",
+        "name",
+        "grid",
+        "floors",
+        "walls",
+        "doors",
+        "rooms",
+        "zones",
+        "objects",
+        "desks",
+        "spawns"
+      ]
+    }
+  }
+}

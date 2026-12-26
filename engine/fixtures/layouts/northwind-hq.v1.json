@@ -1,0 +1,151 @@
+{
+  "schema": "wp.office-manifest/1",
+  "name": "Northwind HQ",
+  "grid": {
+    "cell_cm": 50,
+    "cols": 96,
+    "rows": 64
+  },
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Floor 1",
+      "label": "Main office"
+    }
+  ],
+  "walls": [
+    {
+      "id": "w1",
+      "floor": "f1",
+      "from": [60, 4],
+      "to": [79, 4],
+      "kind": "solid",
+      "asset": "kit_wall_plain_v1"
+    },
+    {
+      "id": "w2",
+      "floor": "f1",
+      "from": [79, 4],
+      "to": [79, 20],
+      "kind": "solid",
+      "asset": "kit_wall_plain_v1"
+    },
+    {
+      "id": "w3",
+      "floor": "f1",
+      "from": [79, 20],
+      "to": [60, 20],
+      "kind": "solid",
+      "asset": "kit_wall_plain_v1"
+    },
+    {
+      "id": "w4",
+      "floor": "f1",
+      "from": [60, 20],
+      "to": [60, 4],
+      "kind": "solid",
+      "asset": "kit_wall_plain_v1"
+    }
+  ],
+  "doors": [
+    {
+      "id": "d1",
+      "floor": "f1",
+      "at": [68, 20],
+      "axis": "x",
+      "width_cells": 2,
+      "room": "53c9118e-6054-42ad-a5ab-000000000001",
+      "asset": "kit_door_single_v1"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "53c9118e-6054-42ad-a5ab-000000000001",
+      "floor": "f1",
+      "name": "Board room",
+      "kind": "private",
+      "colour": "#8E7FE0",
+      "cells": [[60, 4, 78, 19]],
+      "seats": 8,
+      "bookable": true
+    }
+  ],
+  "zones": [
+    {
+      "id": "53c9118e-6054-42ad-a5ab-000000000002",
+      "name": "Design",
+      "room": null,
+      "cells": [[4, 4, 28, 20]]
+    },
+    {
+      "id": "53c9118e-6054-42ad-a5ab-000000000003",
+      "name": "Engineering",
+      "room": null,
+      "cells": [[32, 4, 56, 20]]
+    },
+    {
+      "id": "53c9118e-6054-42ad-a5ab-000000000004",
+      "name": "Lounge",
+      "room": null,
+      "cells": [[6, 28, 36, 48]]
+    }
+  ],
+  "objects": [
+    {
+      "id": "o1",
+      "floor": "f1",
+      "asset": "kit_tech_desk_v1",
+      "at": [10, 8],
+      "size": [3, 2],
+      "rot": 0,
+      "blocks": true,
+      "sit": false
+    },
+    {
+      "id": "o2",
+      "floor": "f1",
+      "asset": "kit_tech_desk_v1",
+      "at": [36, 8],
+      "size": [3, 2],
+      "rot": 0,
+      "blocks": true,
+      "sit": false
+    },
+    {
+      "id": "seat1",
+      "floor": "f1",
+      "asset": "kit_seating_chair_v1",
+      "at": [15, 33],
+      "size": [1, 1],
+      "rot": 180,
+      "blocks": true,
+      "sit": true
+    }
+  ],
+  "desks": [
+    {
+      "id": "53c9118e-6054-42ad-a5ab-000000000101",
+      "floor": "f1",
+      "room": null,
+      "n": 1,
+      "at": [11, 10],
+      "facing": "N",
+      "person_id": null
+    },
+    {
+      "id": "53c9118e-6054-42ad-a5ab-000000000102",
+      "floor": "f1",
+      "room": null,
+      "n": 2,
+      "at": [37, 10],
+      "facing": "N",
+      "person_id": null
+    }
+  ],
+  "spawns": [
+    {
+      "floor": "f1",
+      "at": [48, 60]
+    }
+  ]
+}

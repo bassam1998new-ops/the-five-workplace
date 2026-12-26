@@ -1,0 +1,49 @@
+{
+  "schema": "wp.office-manifest/1",
+  "name": "Starter office",
+  "grid": {
+    "cell_cm": 50,
+    "cols": 20,
+    "rows": 16
+  },
+  "floors": [
+    {
+      "id": "f1",
+      "name": "Floor 1",
+      "label": "Main office"
+    }
+  ],
+  "walls": [],
+  "doors": [],
+  "rooms": [],
+  "zones": [],
+  "objects": [
+    {
+      "id": "o1",
+      "floor": "f1",
+      "asset": "kit_tech_desk_v1",
+      "at": [5, 5],
+      "size": [3, 2],
+      "rot": 0,
+      "blocks": true,
+      "sit": false
+    }
+  ],
+  "desks": [
+    {
+      "id": "53c9118e-6054-42ad-a5ab-000000000101",
+      "floor": "f1",
+      "room": null,
+      "n": 1,
+      "at": [6, 7],
+      "facing": "N",
+      "person_id": null
+    }
+  ],
+  "spawns": [
+    {
+      "floor": "f1",
+      "at": [10, 13]
+    }
+  ]
+}

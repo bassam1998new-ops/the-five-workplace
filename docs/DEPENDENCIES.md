@@ -68,6 +68,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `vitest` | The unit and integration test runner (SPEC.md section 1) |
 | npm | `yaml` | Reads the OpenAPI file in the route and breaking-change checks |
 | npm | `zod` | Validates API bodies and messages, at the version HR uses (SPEC.md section 1) |
+| crates | `jsonschema` | Checks the office fixture documents against their schema in native tests without external resolvers |
 | crates | `postcard` | Encodes one compact office message per WebSocket frame without heapless queues |
 | crates | `axum` | The office server's HTTP and, later, WebSocket framework (SPEC.md section 7a) |
 | crates | `bevy` | The office engine: the renderer and its ECS (SPEC.md section 7a, ADR-11; engine/BEVY_VERSION.md) |

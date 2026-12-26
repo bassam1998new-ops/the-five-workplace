@@ -13,6 +13,7 @@ publish = false
 # Exact pins only; a dependency is added by the story that needs it (docs/DEPENDENCIES.md).
 # Bevy and Rust change only in the quarterly upgrade story (BEVY_VERSION.md).
 [workspace.dependencies]
+jsonschema = { version = "=0.66.1", default-features = false }
 postcard = { version = "=1.2.0", default-features = false, features = ["alloc"] }
 bevy = { version = "=0.20.1", default-features = false }
 office-client = { path = "crates/office-client", version = "=0.1.0", default-features = false }
