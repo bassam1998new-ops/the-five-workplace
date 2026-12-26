@@ -145,7 +145,8 @@ const kinds = {
       await page.evaluate(([id, state]) => { WEB.show(id, state, { fresh: 1 }); }, [s.id, st]);
       await page.waitForTimeout(700);
       // A busy machine can still be sliding the page in: wait for every movement that has an end.
-      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().endTime === Infinity), null, { timeout: 8000 });
+      // People in the office and in calls never stand still: after 8 seconds take the picture as it is.
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().endTime === Infinity), null, { timeout: 8000 }).catch(() => {});
       await save(`android/screens/${s.id}--${st}.webp`, await page.screenshot({ clip: await page.evaluate(() => { const { x, y, width, height } = document.querySelector('#phone').getBoundingClientRect(); return { x, y, width, height }; }), animations: 'allow', timeout: 90000 }), 68);
       report.push({ id: s.id, state: st, errors: page.errors });
     };
