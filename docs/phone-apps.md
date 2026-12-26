@@ -48,7 +48,7 @@ The first four stories of each app need nothing from the server, so they start n
 
 | Step | iPhone | Android | Waits for |
 |---|---|---|---|
-| Project and automatic checks | [#167](https://github.com/bassam1998new-ops/the-five-workplace/issues/167) | [#171](https://github.com/bassam1998new-ops/the-five-workplace/issues/171) | The two repos |
+| Project and automatic checks | [#167](https://github.com/bassam1998new-ops/the-five-workplace/issues/167) | [#171](https://github.com/bassam1998new-ops/the-five-workplace/issues/171) | Nothing |
 | Colours, text and parts | [#168](https://github.com/bassam1998new-ops/the-five-workplace/issues/168) | [#172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172) | The step above |
 | Tabs, moving between pages, sheets, offline | [#169](https://github.com/bassam1998new-ops/the-five-workplace/issues/169) | [#173](https://github.com/bassam1998new-ops/the-five-workplace/issues/173) | The step above |
 | The pages, ready for their data | [#170](https://github.com/bassam1998new-ops/the-five-workplace/issues/170) | [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) | The step above |
@@ -80,6 +80,6 @@ The first four stories of each app need nothing from the server, so they start n
 
 ## What only the owner can give
 
-- The two phone repos, or a yes to create them, and whether they are public. GitHub's Mac machines are free only for public repos.
 - Apple and Google Play developer accounts and signing, before [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) and [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89).
+- The decision on paying inside the phone apps (see the open point on this page).
 - "The iPhone design is final", before any iPhone screen is closed.

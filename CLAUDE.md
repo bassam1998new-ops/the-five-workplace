@@ -14,6 +14,8 @@ Reading order:
 
 **Hard rule:** the desktop, Android and marketing prototypes are frozen (owner, 26 Dec 2026). Build and wire them exactly the same; never change a file of theirs (AGENTS.md, "Hard rule: build the prototype as it is").
 
+**Phone apps:** their issues and designs are here, their code is in `five-workplace-android` and `five-workplace-ios` (AGENTS.md, "Where everything lives").
+
 This repo is public: never commit a secret, key, token, `.env` value, real customer data or personal email.
 
 Quality first, no shortcuts (AGENTS.md, "Hard rule: quality first, no shortcuts"). Work in pull requests that you merge to `main` yourself when every automatic check is green; `main` is the only long-lived branch; never force-push `main` (AGENTS.md, "Parallel builder agents"). Fix a failing test or red check on the spot in its own pull request, never by weakening it (AGENTS.md, "Failing tests and red checks"). No AI-slop comments (AGENTS.md, "No AI-slop comments").

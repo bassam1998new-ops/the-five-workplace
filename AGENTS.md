@@ -11,6 +11,19 @@ The owner is Bassam (GitHub `bassam1998new-ops`). He runs several builder agents
 - Status: building. The app root and the automatic checks are in place (see "Automatic checks" below); the setup stories add the deploy, the migrations runner and the core client ([docs/setup-stories.md](docs/setup-stories.md)).
 - This repo is **public** (owner, 21 Dec 2026). Read "Public repo rules" before your first commit.
 
+## Where everything lives
+
+One plan, three code repos. The plan, every issue and every design are in this repo, also for the phone apps. A phone story is an issue here, and its pull request goes to the phone's own repo (owner, 26 Dec 2026).
+
+| Product | Code | Design |
+| --- | --- | --- |
+| Web app, desktop app, server, office engine | This repo | [Desktop](prototype/README.md) |
+| Marketing site | This repo (epic [#245](https://github.com/bassam1998new-ops/the-five-workplace/issues/245)) | [Marketing](prototype/marketing/SCREENS.md) |
+| Android app | [five-workplace-android](https://github.com/bassam1998new-ops/five-workplace-android) | [Android](prototype/android/SCREENS.md) |
+| iPhone app | [five-workplace-ios](https://github.com/bassam1998new-ops/five-workplace-ios) | [Not frozen yet](prototype/ios/README.md) |
+
+**First five minutes:** read this file, open your issue, open the pictures under "Frozen design" in it, then run the prototype and click through the same screen: `node prototype/serve.mjs`.
+
 ## Hard rule: quality first, no shortcuts
 
 The owner's rule for this repo (22 Dec 2026, his words: "dont use faster approach - use highest quialty output no tech dept right arch stack approach thats here rule and agents md in workplace rule as well"):
@@ -47,6 +60,8 @@ The owner's prototypes in [prototype/](prototype/README.md) are the binding desi
 | Marketing site | [prototype/marketing/](prototype/marketing/) | [marketing/SCREENS.md](prototype/marketing/SCREENS.md) |
 | iPhone app | [prototype/ios/](prototype/ios/README.md): **not frozen yet**, no iPhone screen is closed as matching | |
 
+**Look at them online** (for people, no install): [desktop](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) · [Android](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) · [marketing](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8). claude.ai may turn away an automated browser, so agents use the files in this repo. They are what everyone builds from: they are complete, they run offline, and every state has a link and a picture. If an online page and this repo ever differ, stop and ask on the issue.
+
 1. **Exactly the same.** Same layout, parts, words, colours, sizes, states, movement and flows. No redesign, no "improved" or simplified version, no different UI.
 2. **Wire everything.** Every button, menu, field, shortcut and link does in the product what it does in the prototype, with real data behind it. A control that looks right and does nothing is not done.
 3. **Every state counts.** First day, loading, empty, problem, offline, not allowed, busy, Day and Night: all states drawn for your screen are part of the story, and so are its pop-ups.
@@ -54,6 +69,8 @@ The owner's prototypes in [prototype/](prototype/README.md) are the binding desi
 5. **Each product has its own design.** Never turn the desktop into the phone app, or Android into iPhone.
 6. **Prove it.** Before the pull request, put your screen beside the picture for every state the issue names, in Day and Night, and for each pop-up, and post that on the issue. No match, no merge.
 7. **Only the owner changes a frozen prototype.** The check `prototype-frozen` fails when a frozen file changes. Something missing or wrong in the design: ask the owner on the issue, never choose a design yourself.
+
+**When the owner changes a design:** the design session updates the online page and the files here together, in one pull request with the owner's words, and lists every changed screen on the issues that build it. So the latest `main` is always the current design. Pull it before you start a screen and again before your side-by-side check.
 
 The prototype covers the UI only. The backend, the engine and the rest of SPEC.md stay as written. If SPEC.md or an issue describes a screen differently, the prototype wins, except for points the owner decided in SPEC.md section 0; when the two clash and the owner has not settled it, stop and ask on the issue.
 

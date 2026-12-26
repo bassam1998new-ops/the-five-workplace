@@ -1,21 +1,19 @@
 # The frozen prototypes (binding design)
 
-| Product | Open it | Every screen with its picture | State |
-| --- | --- | --- | --- |
-| Desktop and web app | [project/](project/) | [SCREENS.md](SCREENS.md), [DESIGNED.md](DESIGNED.md), [agents-more.md](agents-more.md) | **Frozen** 26 Dec 2026, V358 |
-| Android app | [android/index.html](android/index.html) | [android/SCREENS.md](android/SCREENS.md) | **Frozen** 26 Dec 2026 |
-| Marketing site | [marketing/index.html](marketing/index.html) | [marketing/SCREENS.md](marketing/SCREENS.md) | **Frozen** 26 Dec 2026, except the film at the top of the Office page |
-| iPhone app | [ios/](ios/README.md) | | Not frozen yet |
+| Product | Online | Files | Every screen with its picture | State |
+| --- | --- | --- | --- | --- |
+| Desktop and web app | [open](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) | [project/](project/) | [SCREENS.md](SCREENS.md), [DESIGNED.md](DESIGNED.md), [agents-more.md](agents-more.md) | **Frozen** 26 Dec 2026, V358 |
+| Android app | [open](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) | [android/index.html](android/index.html) | [android/SCREENS.md](android/SCREENS.md) | **Frozen** 26 Dec 2026 |
+| Marketing site | [open](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8) | [marketing/index.html](marketing/index.html) | [marketing/SCREENS.md](marketing/SCREENS.md) | **Frozen** 26 Dec 2026, except the film at the top of the Office page |
+| iPhone app | | [ios/](ios/README.md) | | Not frozen yet |
 
 **Hard rule (owner, 15 and 26 Dec 2026): build and wire each prototype exactly the same.** The full rule, with its two exceptions, is in [AGENTS.md](../AGENTS.md#hard-rule-build-the-prototype-as-it-is). [FROZEN.json](FROZEN.json) holds the fingerprint of every frozen file; the check `prototype-frozen` fails when one changes.
 
-## Screens missing from the prototype
-
-When a feature has no screen in the prototype (for example monitoring, SPEC.md section 7b), the missing screens never block the work. Build the full feature first (data, RPCs, API, jobs, clients, tests), wire it behind its feature flag with plain placeholder screens, and make the last step of the issue: receive the screens from the owner, then build them exactly. The issue stays open until that step is done. Do not ask the owner for the screens earlier and do not design them yourself.
+When a feature has no screen here: [AGENTS.md, "Screens missing from the prototype"](../AGENTS.md#screens-missing-from-the-prototype).
 
 ## Start here (builders)
 
-1. Find your issue in [../ISSUE-SCREENS.md](../docs/ISSUE-SCREENS.md). It lists the exact screens and states your issue must match.
+1. Find your issue in [docs/ISSUE-SCREENS.md](../docs/ISSUE-SCREENS.md). It lists the exact screens and states your issue must match.
 2. Open your epic page (your issue's row links to it) and read your story's section: the must-match points, the pictures of every screen and state, the pop-ups it opens and its motion clips.
 3. Run the prototype offline (below), open the same screen with its deep link, and click through it. The pictures show the look; the running board shows the behaviour, motion and flows. Both are binding.
 4. Your pull request shows your screen beside the matching picture from [screens/](SCREENS.md), in every state the issue lists.
@@ -41,15 +39,15 @@ Every main board shows the same company in these states. Build each screen in ev
 | Normal day | Open any screen | The seeded company mid-morning: people in, projects, chat and tasks filled |
 | First visit | `project/Home.dc.html#new-company`, then any board | A new company with nothing set up: Dina's welcome on Home, then each board's first-visit tip and empty states (the Agents board opens its team setup) |
 | After hours | `project/Home.dc.html#after-hours`, then any board | Friday evening, everyone gone home: idle and quiet states |
-| Busy day | Agents board, "Busy day" switch | A full day for the agents: 18 things need you, 11 working |
+| Busy day | `project/Agents.dc.html#go-busy-office` | A full day for the agents: 18 things need you, 11 working |
 | Night | The moon button in the top bar (Mini mode has no Night look) | Every state above in the dark theme; it is saved, so it stays on as you move between boards |
 
 Each board also covers loading, error and offline states inside the screens (for example `project/Home.dc.html#offline`).
 
 ## Pop-ups and motion
 
-- **Pop-ups and messages:** every window, menu, side panel and message that a click opens is pictured on its screen's page in [SCREENS.md](SCREENS.md) (the "Pop-ups" column), and on the epic pages under each story. Pop-ups from the top bar, side menu and right rail are on [screens/shell.md](screens/shell.md); they are the same on every board.
-- **Motion:** pictures cannot show movement. [screens/motion.md](screens/motion.md) has short clips of the key moves (arriving on Home, a busy day, Today views, sending a message, opening a task, the timer, search, notifications, walking over to a meeting, Day to Night). For every other move, run the prototype: the timing and easing there are binding.
+- **Pop-ups and messages:** the windows, menus, side panels and messages that a click opens are pictured on their screen's page in [SCREENS.md](SCREENS.md) (the "Pop-ups" column), and on the epic pages under each story. Pop-ups from the top bar, side menu and right rail are on [screens/shell.md](screens/shell.md); they are the same on every board.
+- **Motion:** pictures cannot show movement. [screens/motion.md](screens/motion.md) has short clips of the key moves (arriving on Home, sending a message, opening a task, the timer, search, notifications, walking over to a meeting, Day to Night). For every other move, run the prototype: the timing and easing there are binding.
 
 ## Deep links
 

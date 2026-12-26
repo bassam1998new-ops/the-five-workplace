@@ -19,6 +19,17 @@ The Five Workplace is a virtual office for companies: people see each other in a
 | The AI design (Dina, harness, credits, evals) | [docs/ai/README.md](docs/ai/README.md) |
 | What Workplace needs from the HR team's shared core | [docs/requests/hr-core-contract.md](docs/requests/hr-core-contract.md) |
 
+## The products and their code
+
+| Product | Code | Design |
+| --- | --- | --- |
+| Web app, desktop app, server, office engine | This repo | [Desktop](prototype/README.md) |
+| Marketing site | This repo (epic [#245](https://github.com/bassam1998new-ops/the-five-workplace/issues/245)) | [Marketing](prototype/marketing/SCREENS.md) |
+| Android app | [five-workplace-android](https://github.com/bassam1998new-ops/five-workplace-android) | [Android](prototype/android/SCREENS.md) |
+| iPhone app | [five-workplace-ios](https://github.com/bassam1998new-ops/five-workplace-ios) | [Not frozen yet](prototype/ios/README.md) |
+
+The designs online: [desktop](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) · [Android](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) · [marketing](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8). Issues of all four products are in this repo.
+
 ## How the repo is organised
 
 | Folder | What is in it |
