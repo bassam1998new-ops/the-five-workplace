@@ -107,26 +107,10 @@ Two known exceptions. The office scene itself looks like SoWork (2.5D moving to 
 
 ## Hard rule: someone else checks
 
-An agent that checks its own work checks what it meant to build. So the agent that wrote the code never gives the last word on it (owner, 27 Dec 2026).
-
-**Two sizes of proof.** Small work stays quick, and a finished part gets the big check:
-
-| Work | Proof |
-| --- | --- |
-| A hot fix or a small issue that is not a story | The automatic checks, and a run of the thing you fixed |
-| A story | The automatic checks and its "Proof of done" |
-| A finished part of the product: an epic (Chat, Office, Marketing site) | The whole part on the beta, recorded, beside the prototype, and repeated by another agent: ["Proof of a finished part"](docs/DEFINITION-OF-READY-AND-DONE.md#proof-of-a-finished-part-an-epic) |
-
-**Closing an epic.** All its stories closed is not enough. Its builder posts the proof, a second agent that wrote none of its code repeats it and posts `PASS`, `PASS WITH NOTES` or `FAIL`, and the owner says yes. Without all three it stays open. No automatic check guards this yet, so nobody closes an epic "because everything in it is done".
-
-**Reviewers on pull requests.** The owner will turn on automatic reviewers here, as in The Five HR. Only he turns them on. Until then you merge when every automatic check is green. From the day a reviewer answers on pull requests in this repo:
-
-1. Read the whole review. Fix each real problem at its cause, or answer it with proof (a run, a test, a line of code). Never close a finding without an answer.
-2. Do not merge while a Critical, High or Medium finding is open.
-3. A review counts for the exact commit it read. New code after it needs a new look from the same reviewer.
-4. A reviewer reads code; it does not use the app. Its yes never replaces the proof of a finished part.
-
-**When the owner corrects you, or a mistake happens twice,** make it impossible instead of writing one more sentence. Try in this order: a better structure, a type, a lint rule whose message names the fix, a test, and words in this file last. Show that the new check fails on the real mistake ([correct](.claude/skills/pstack/skills/correct/SKILL.md)).
+- **Small work stays quick.** A fix needs green checks. A story needs green checks and its "Proof of done".
+- **A big part (`wp:type-epic`) or a risky task (`needs-recording`) also needs a video of it working on the beta and a second agent who tries it again.** A big part also needs the owner's yes. GitHub reopens it when one is missing and says which.
+- **You are never stuck.** Cannot do a step? Write it under `Not possible` with the reason, ask the owner, and take the next story. Never fake a proof. [How to do it, step by step](docs/DEFINITION-OF-READY-AND-DONE.md#recorded-proof-a-big-part-or-a-risky-task).
+- **Reviewers, once the owner turns them on:** fix or answer every finding before you merge. When the owner corrects you, make the mistake [impossible](.claude/skills/pstack/skills/correct/SKILL.md), not just written down.
 
 ## Hard rule: a whole new product, built new
 
