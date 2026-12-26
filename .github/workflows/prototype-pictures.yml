@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [screens, popups, designed, android]
+        kind: [screens, popups, agents, designed, android]
         part: [0, 1, 2, 3, 4, 5]
         include:
           - kind: marketing

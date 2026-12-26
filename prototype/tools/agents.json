@@ -1,0 +1,187 @@
+[
+ {
+  "group": "First start",
+  "states": [
+   "start",
+   "start-helpers",
+   "start-job",
+   "start-working"
+  ]
+ },
+ {
+  "group": "Read and edit",
+  "states": [
+   "paper-skill",
+   "paper-facts",
+   "paper-rules",
+   "paper-file"
+  ]
+ },
+ {
+  "group": "Live and teamwork",
+  "states": [
+   "live",
+   "live-tests",
+   "live-hand-over",
+   "live-go",
+   "live-add",
+   "live-technical",
+   "code-preview",
+   "code-point",
+   "code-changes",
+   "code-files",
+   "code-tests"
+  ]
+ },
+ {
+  "group": "Busy day",
+  "states": [
+   "busy-office",
+   "busy-group",
+   "busy-queue",
+   "busy-together",
+   "busy-today",
+   "busy-board",
+   "busy-team"
+  ]
+ },
+ {
+  "group": "While they work",
+  "states": [
+   "work-office",
+   "work-handed",
+   "look-in",
+   "look-in-posts",
+   "look-in-table",
+   "look-in-email",
+   "look-in-line",
+   "look-in-answer",
+   "look-in-paused",
+   "look-in-ready",
+   "work-moment",
+   "work-landed",
+   "work-back",
+   "work-finished",
+   "work-today",
+   "work-chat"
+  ]
+ },
+ {
+  "group": "Scheduled",
+  "states": [
+   "schedule",
+   "schedule-week",
+   "schedule-problem",
+   "schedule-failed",
+   "schedule-new",
+   "schedule-trigger",
+   "schedule-empty"
+  ]
+ },
+ {
+  "group": "Library",
+  "states": [
+   "library",
+   "library-project",
+   "library-list",
+   "library-pick",
+   "library-none",
+   "library-empty",
+   "item",
+   "item-changed",
+   "item-sheet",
+   "item-locked"
+  ]
+ },
+ {
+  "group": "Reviews",
+  "states": [
+   "reviews",
+   "review-in",
+   "review-changes",
+   "review-waiting",
+   "hand-in",
+   "reviews-empty"
+  ]
+ },
+ {
+  "group": "Connections",
+  "states": [
+   "connections",
+   "connections-find",
+   "connections-actions",
+   "connections-first",
+   "connections-stopped",
+   "connector-link",
+   "connector-trust",
+   "connector-sign-in",
+   "connector-none"
+  ]
+ },
+ {
+  "group": "Composio",
+  "states": [
+   "composio-start",
+   "composio-key",
+   "composio-checking",
+   "composio-ready",
+   "composio-wrong",
+   "composio-too-little",
+   "composio-stopped",
+   "composio-busy",
+   "composio-down",
+   "composio-manage",
+   "composio-off"
+  ]
+ },
+ {
+  "group": "An app",
+  "states": [
+   "app-start",
+   "app-waiting",
+   "app-ready",
+   "app-closed",
+   "app-refused",
+   "app-ended",
+   "app-down",
+   "app-ask",
+   "app-asked",
+   "app-gate"
+  ]
+ },
+ {
+  "group": "Brain key",
+  "states": [
+   "key-start",
+   "key-checking",
+   "key-ready",
+   "key-wrong",
+   "key-empty",
+   "key-manage",
+   "key-remove"
+  ]
+ },
+ {
+  "group": "Agent",
+  "states": [
+   "agent-limits",
+   "agent-checks",
+   "agent-access",
+   "agent-instructions",
+   "agent-try",
+   "run",
+   "run-live",
+   "run-technical",
+   "run-failed"
+  ]
+ },
+ {
+  "group": "Chat and all",
+  "states": [
+   "chat-commands",
+   "chat-mentions",
+   "offline",
+   "stopped"
+  ]
+ }
+]

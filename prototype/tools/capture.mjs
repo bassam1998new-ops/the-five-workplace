@@ -1,5 +1,5 @@
 // Takes the pictures of every prototype screen and state.
-//   node prototype/tools/capture.mjs <screens|popups|designed|android|marketing> [part] [parts] [id filter]
+//   node prototype/tools/capture.mjs <screens|popups|agents|designed|android|marketing> [part] [parts] [id filter]
 // Needs playwright-core, sharp and a Chromium: TOOLS is the folder that holds node_modules, CHROME the browser (optional).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -144,6 +144,18 @@ const kinds = {
         report.push({ id: s.id, state: st, errors: page.errors });
       }
     } catch (e) { report.push({ id: s.id, state: '*', errors: [`failed: ${e.message.split('\n')[0]}`] }); }
+    await context.close();
+  }),
+
+  // The Agents board's own screens: Agents.dc.html#go-<name>.
+  agents: () => pool(share(list('agents').flatMap((g) => g.states).filter((k) => wanted.test(k))), async (k) => {
+    const context = await browser.newContext({ viewport: WIDE });
+    const page = await open(context, true);
+    try {
+      await board(page, `Agents.dc.html#go-${k}`, 4200);
+      await save(`screens/agents-more/${k}.webp`, await page.screenshot(), 78);
+      report.push({ id: 'agents', state: k, errors: page.errors });
+    } catch (e) { report.push({ id: 'agents', state: k, errors: [`failed: ${e.message.split('\n')[0]}`] }); }
     await context.close();
   }),
 
