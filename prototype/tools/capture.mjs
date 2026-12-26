@@ -15,6 +15,7 @@ const OUT = path.resolve(process.env.OUT || P) + '/';
 const list = (name) => JSON.parse(fs.readFileSync(`${P}tools/${name}.json`, 'utf8'));
 const [kind, part = '0', parts = '1', filter = '.'] = process.argv.slice(2);
 const wanted = new RegExp(filter);
+const only = process.env.ONLY && new Set(process.env.ONLY.split(',')); // Android: just these states, such as 9.8--run,9.8--sent
 const WORKERS = Number(process.env.WORKERS) || 4;
 const WIDE = { width: 1440, height: 900 };
 const { server, url } = await serve();
@@ -127,7 +128,8 @@ const kinds = {
     await context.close();
   }),
 
-  android: () => pool(share(list('android').filter((s) => wanted.test(s.id))), async (s) => {
+  android: () => pool(share(list('android').filter((s) => wanted.test(s.id) && (!only || s.states.some(([st]) => only.has(`${s.id}--${st}`))))), async (s) => {
+    const states = s.states.filter(([st]) => !only || only.has(`${s.id}--${st}`));
     const context = await browser.newContext({ viewport: { width: 412, height: 945 } });
     let page;
     const take = async (st, fresh) => {
@@ -142,10 +144,12 @@ const kinds = {
       page.errors = [];
       await page.evaluate(([id, state]) => { WEB.show(id, state, { fresh: 1 }); }, [s.id, st]);
       await page.waitForTimeout(700);
+      // A busy machine can still be sliding the page in: wait for every movement that has an end.
+      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().endTime === Infinity), null, { timeout: 8000 });
       await save(`android/screens/${s.id}--${st}.webp`, await page.screenshot({ clip: await page.evaluate(() => { const { x, y, width, height } = document.querySelector('#phone').getBoundingClientRect(); return { x, y, width, height }; }), animations: 'allow', timeout: 90000 }), 68);
       report.push({ id: s.id, state: st, errors: page.errors });
     };
-    for (const [st] of s.states) await take(st, st === s.states[0][0]).catch(() => take(st, true)).catch((e) => report.push({ id: s.id, state: st, errors: [`failed: ${e.message.split('\n')[0]}`] }));
+    for (const [st] of states) await take(st, st === states[0][0]).catch(() => take(st, true)).catch((e) => report.push({ id: s.id, state: st, errors: [`failed: ${e.message.split('\n')[0]}`] }));
     await context.close();
   }),
 
