@@ -12,6 +12,10 @@ native = ["bevy/multi_threaded"]
 webgpu = ["bevy/webgpu"]
 webgl2 = ["bevy/webgl2"]
 
+[dependencies]
+office-protocol.workspace = true
+serde_json.workspace = true
+
 [dependencies.bevy]
 workspace = true
 features = [
