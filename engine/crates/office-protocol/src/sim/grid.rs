@@ -85,33 +85,17 @@ impl CollisionGrid {
         }
         let doors = &manifest.doors;
         for wall in manifest.walls.iter().filter(|w| w.floor == floor) {
-            let Some(i) = wall.axis() else { continue };
-            let fixed = cm(wall.from[1 - i]);
-            let mut cursor = wall.from[i].min(wall.to[i]);
-            let end = wall.from[i].max(wall.to[i]);
-            let mut gaps: Vec<_> = doors.iter().filter_map(|d| wall.opening(d)).collect();
-            gaps.sort_unstable();
-            for (start, stop) in gaps.into_iter().chain([(end, end)]) {
-                if start > cursor {
-                    let lo = fixed - WALL_HALF_CM;
-                    let hi = fixed + WALL_HALF_CM;
-                    grid.insert(if i == 0 {
-                        Rect {
-                            x: cm(cursor),
-                            right: cm(start),
-                            y: lo,
-                            bottom: hi,
-                        }
-                    } else {
-                        Rect {
-                            y: cm(cursor),
-                            bottom: cm(start),
-                            x: lo,
-                            right: hi,
-                        }
-                    });
-                }
-                cursor = cursor.max(stop);
+            for (from, to) in wall.solids(doors) {
+                let [x, y] = from.map(cm);
+                let [right, bottom] = to.map(cm);
+                let pad_x = if x == right { WALL_HALF_CM } else { 0 };
+                let pad_y = if y == bottom { WALL_HALF_CM } else { 0 };
+                grid.insert(Rect {
+                    x: x - pad_x,
+                    y: y - pad_y,
+                    right: right + pad_x,
+                    bottom: bottom + pad_y,
+                });
             }
         }
         grid

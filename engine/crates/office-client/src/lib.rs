@@ -6,11 +6,13 @@ compile_error!(
      a build draws with one of them, so build each browser bundle on its own with --no-default-features"
 );
 
+mod config;
+pub mod layout;
 use bevy::DefaultPlugins;
 use bevy::MinimalPlugins;
 use bevy::app::{App, Plugin};
 use bevy::camera::ClearColor;
-use bevy::color::Color;
+pub use config::{ClientConfig, Theme};
 
 /// What the office adds on top of the engine plugins that run it.
 pub struct OfficeClientPlugin;
@@ -18,7 +20,7 @@ pub struct OfficeClientPlugin;
 impl Plugin for OfficeClientPlugin {
     fn build(&self, app: &mut App) {
         // The Day colour behind the office on the prototype's office board (Main, `--stage`).
-        app.insert_resource(ClearColor(Color::srgb_u8(0xE8, 0xE6, 0xE0)));
+        app.insert_resource(ClearColor(Theme::Day.stage()));
     }
 }
 

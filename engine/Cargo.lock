@@ -4303,6 +4303,8 @@ name = "office-client"
 version = "0.1.0"
 dependencies = [
  "bevy",
+ "office-protocol",
+ "serde_json",
 ]
 
 [[package]]
