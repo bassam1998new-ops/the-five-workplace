@@ -8,7 +8,7 @@ labels: ["workplace-v2", "wp:type-story"]
 <!--
 Rules: docs/DEFINITION-OF-READY-AND-DONE.md · AGENTS.md · docs/testing/test-companies.md · docs/testing/journeys.md · docs/requests/hr-core-contract.md
 This repo is public: never paste a secret, key, token, .env value, real customer data or personal email here.
-After creating the issue, add its lane label (wp:lane-L0 to wp:lane-L9, wp:lane-L6a, wp:lane-L6b, wp:lane-QA), its sprint milestone, any gate label (wp:gate-core-ready, wp:gate-billing-ready, wp:gate-pilot-ready) and its GitHub "blocked by" links.
+After creating the issue, add its lane label (wp:lane-L0 to wp:lane-L10, wp:lane-L6a, wp:lane-L6b, wp:lane-QA), its sprint milestone, any gate label (wp:gate-core-ready, wp:gate-billing-ready, wp:gate-pilot-ready) and its GitHub "blocked by" links.
 -->
 
 **Epic, lane, sprint, estimate:** <!-- for example: E4 Communication · L3 · WP Sprint 2 · 5 points (8 or less; split a 13) -->
@@ -36,7 +36,7 @@ After creating the issue, add its lane label (wp:lane-L0 to wp:lane-L9, wp:lane-
 <!-- Events written and consumed, with payload fields and JSON Schema file. -->
 
 ## Screens
-<!-- Prototype board file, screen id in docs/ISSUE-SCREENS.md, states to build (first visit, normal day, after hours, busy day where it applies, each in Day and Night, plus loading and error), pop-ups it opens. Or: "screens arrive last from the owner" (AGENTS.md, "Screens missing from the prototype"). -->
+<!-- Frozen screens this story builds exactly the same (desktop, Android or marketing), with their ids in docs/ISSUE-SCREENS.md; after adding them, put the issue in prototype/tools/issue-links.json. Prototype board file, states to build (first visit, normal day, after hours, busy day where it applies, each in Day and Night, plus loading and error), pop-ups it opens. Or: "screens arrive last from the owner" (AGENTS.md, "Screens missing from the prototype"). -->
 
 ## Steps
 1.

@@ -1,0 +1,102 @@
+[
+ {
+  "file": "index.html",
+  "title": "Home",
+  "browser_title": "The Five Workplace: virtual office for teams and AI agents"
+ },
+ {
+  "file": "office.html",
+  "title": "Office",
+  "browser_title": "Virtual office with rooms and calls | The Five Workplace"
+ },
+ {
+  "file": "chat.html",
+  "title": "Chat",
+  "browser_title": "Team chat that turns messages into tasks | The Five Workplace"
+ },
+ {
+  "file": "work.html",
+  "title": "Work",
+  "browser_title": "Projects, calendar and timesheets | The Five Workplace"
+ },
+ {
+  "file": "dina.html",
+  "title": "Dina",
+  "browser_title": "Dina, the AI assistant for your team | The Five Workplace"
+ },
+ {
+  "file": "agents.html",
+  "title": "Agents",
+  "browser_title": "AI agents for your team: Claude, ChatGPT, Gemini | The Five Workplace"
+ },
+ {
+  "file": "reports.html",
+  "title": "Reports",
+  "browser_title": "Team reports in plain words | The Five Workplace"
+ },
+ {
+  "file": "apps.html",
+  "title": "Phone apps",
+  "browser_title": "Virtual office app for iPhone and Android | The Five Workplace"
+ },
+ {
+  "file": "prices.html",
+  "title": "Prices",
+  "browser_title": "Prices: one price for the whole company | The Five Workplace"
+ },
+ {
+  "file": "compare.html",
+  "title": "Compare",
+  "browser_title": "The Five Workplace, Gather and SoWork compared"
+ },
+ {
+  "file": "teams.html",
+  "title": "Teams",
+  "browser_title": "Virtual office for agencies, product and support teams | The Five Workplace"
+ },
+ {
+  "file": "security.html",
+  "title": "Security",
+  "browser_title": "Security, roles and access | The Five Workplace"
+ },
+ {
+  "file": "about.html",
+  "title": "About",
+  "browser_title": "About The Five"
+ },
+ {
+  "file": "help.html",
+  "title": "Help",
+  "browser_title": "Help and answers | The Five Workplace"
+ },
+ {
+  "file": "contact.html",
+  "title": "Contact",
+  "browser_title": "Contact us | The Five Workplace"
+ },
+ {
+  "file": "start.html",
+  "title": "Open an office (sign-up)",
+  "browser_title": "Open your office free | The Five Workplace"
+ },
+ {
+  "file": "signin.html",
+  "title": "Sign in",
+  "browser_title": "Sign in | The Five Workplace"
+ },
+ {
+  "file": "privacy.html",
+  "title": "Privacy",
+  "browser_title": "Privacy | The Five Workplace"
+ },
+ {
+  "file": "terms.html",
+  "title": "Terms",
+  "browser_title": "Terms | The Five Workplace"
+ },
+ {
+  "file": "404.html",
+  "title": "Page not found",
+  "browser_title": "Page not found | The Five Workplace"
+ }
+]

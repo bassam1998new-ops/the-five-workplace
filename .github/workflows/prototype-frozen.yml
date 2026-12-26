@@ -1,0 +1,41 @@
+name: prototype-frozen
+
+# The desktop, Android and marketing prototypes are frozen (owner, 26 Dec 2026). This check fails
+# when a frozen file changed, or when a new frozen version comes without the owner's words.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened]
+    paths: ["prototype/**", ".github/workflows/prototype-frozen.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prototype-frozen-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  frozen:
+    name: prototype-frozen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: Frozen files are unchanged
+        run: node prototype/check-frozen.mjs
+      - name: A new version carries the owner's words
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if git diff --quiet HEAD^1 HEAD -- prototype/FROZEN.json; then exit 0; fi
+          if grep -qE '^Owner approved: .{10,}' <<< "$BODY"; then exit 0; fi
+          echo "FROZEN.json changed. The pull request text needs a line 'Owner approved: <date and the owner's own words>'."
+          exit 1

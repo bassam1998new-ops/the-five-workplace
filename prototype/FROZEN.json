@@ -1,0 +1,25 @@
+{
+ "rule": "Only the owner changes a frozen prototype. See AGENTS.md.",
+ "versions": {
+  "desktop": {
+   "version": "V358",
+   "frozen": "2026-12-26",
+   "folder": "project"
+  },
+  "android": {
+   "version": "26 Dec 2026",
+   "frozen": "2026-12-26",
+   "folder": "android"
+  },
+  "marketing": {
+   "version": "26 Dec 2026",
+   "frozen": "2026-12-26",
+   "folder": "marketing",
+   "openPoint": "The film at the top of the Office page is replaced later by the owner."
+  },
+  "iphone": {
+   "frozen": null,
+   "folder": "ios"
+  }
+ }
+}

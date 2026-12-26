@@ -83,14 +83,10 @@ const kinds = {
         await page.goto(`${url}project/canvas.json`);
         await page.evaluate(() => localStorage.setItem('wp-x', JSON.stringify({ ...JSON.parse(localStorage.getItem('wp-x') || '{}'), xNight: true })));
       }
-      await board(page, s.url, 3500);
+      await board(page, day === 'busy-day' ? 'Agents.dc.html#go-busy-office' : s.url, 3500);
       if (night && !(await page.evaluate(() => !!document.querySelector('.t-night')))) page.errors.push('night not applied');
-      if (day === 'busy-day') await page.click('text=Busy day', { timeout: 8000 }).catch(() => page.errors.push('no Busy day switch'));
-      if (s.do?.view) {
-        await page.click(`.jvseg button >> text=${s.do.view}`, { timeout: 8000 }).catch(() => page.errors.push(`no view ${s.do.view}`));
-        await page.waitForTimeout(1000);
-        await page.evaluate(() => document.querySelector('.jrn')?.scrollIntoView());
-      }
+      // The office opens behind a "Join Office" window; its own picture is main-join.
+      if (s.board === 'Main' && s.id !== 'main-join') await page.click('text=Join Office', { timeout: 6000 }).catch(() => page.errors.push('no Join Office'));
       await page.waitForTimeout(1200);
       const name = `screens/${s.board.toLowerCase()}/${s.id}--${st}`;
       await keep(`${name}.jpg`);
@@ -115,35 +111,41 @@ const kinds = {
   designed: () => pool(share(list('designed').filter((s) => wanted.test(s.id))), async (s) => {
     const context = await browser.newContext({ viewport: WIDE });
     const page = await open(context, true);
-    try {
-      await board(page, `${s.board}.dc.html#x-${s.id}:${s.states[0][0]}`, 3500);
-      for (const [st] of s.states) {
+    // A state that moves on to another board is taken from its own link.
+    for (const [st] of s.states) {
+      const link = `x-${s.id}:${st}`;
+      const take = async (fresh) => {
         page.errors = [];
-        const shown = await page.evaluate(([b, link]) => window.__xsO[b](link) !== false, [s.board, `x-${s.id}:${st}`]);
+        if (fresh) await board(page, `${s.board}.dc.html#${link}`, 3500);
+        else if (!(await page.evaluate(([b, l]) => window.__xsO[b](l) !== false, [s.board, link]))) throw new Error('did not open');
         await page.waitForTimeout(900);
         await save(`screens/designed/${s.id}--${st}.webp`, await page.screenshot(), 66);
-        report.push({ id: s.id, state: st, errors: shown ? page.errors : ['did not open', ...page.errors] });
-      }
-    } catch (e) { report.push({ id: s.id, state: '*', errors: [`failed: ${e.message.split('\n')[0]}`] }); }
+        report.push({ id: s.id, state: st, errors: page.errors });
+      };
+      await take(st === s.states[0][0]).catch(() => take(true)).catch((e) => report.push({ id: s.id, state: st, errors: [`failed: ${e.message.split('\n')[0]}`] }));
+    }
     await context.close();
   }),
 
   android: () => pool(share(list('android').filter((s) => wanted.test(s.id))), async (s) => {
     const context = await browser.newContext({ viewport: { width: 412, height: 945 } });
-    const page = await open(context);
-    try {
-      await page.goto(`${url}android/index.html`);
-      await page.waitForFunction(() => window.READY, null, { timeout: 30000 });
-      await page.addStyleTag({ content: '#states{display:none!important}' });
-      await page.evaluate(() => document.fonts.ready);
-      for (const [st] of s.states) {
-        page.errors = [];
-        await page.evaluate(([id, state]) => { WEB.show(id, state, { fresh: 1 }); }, [s.id, st]);
-        await page.waitForTimeout(700);
-        await save(`android/screens/${s.id}--${st}.webp`, await page.locator('#phone').screenshot({ animations: 'allow' }), 68);
-        report.push({ id: s.id, state: st, errors: page.errors });
+    let page;
+    const take = async (st, fresh) => {
+      if (fresh) {
+        await page?.close();
+        page = await open(context);
+        await page.goto(`${url}android/index.html`);
+        await page.waitForFunction(() => window.READY, null, { timeout: 60000 });
+        await page.addStyleTag({ content: '#states{display:none!important}' });
+        await page.evaluate(() => document.fonts.ready);
       }
-    } catch (e) { report.push({ id: s.id, state: '*', errors: [`failed: ${e.message.split('\n')[0]}`] }); }
+      page.errors = [];
+      await page.evaluate(([id, state]) => { WEB.show(id, state, { fresh: 1 }); }, [s.id, st]);
+      await page.waitForTimeout(700);
+      await save(`android/screens/${s.id}--${st}.webp`, await page.locator('#phone').screenshot({ animations: 'allow' }), 68);
+      report.push({ id: s.id, state: st, errors: page.errors });
+    };
+    for (const [st] of s.states) await take(st, st === s.states[0][0]).catch(() => take(st, true)).catch((e) => report.push({ id: s.id, state: st, errors: [`failed: ${e.message.split('\n')[0]}`] }));
     await context.close();
   }),
 
