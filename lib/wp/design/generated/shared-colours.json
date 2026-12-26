@@ -1,0 +1,12 @@
+{
+  "about": "Generated from lib/wp/design/tokens.json by \"pnpm wp:tokens\". Do not edit.",
+  "colours": {
+    "butter": "#F6D06A",
+    "lime": "#D5E39C",
+    "sky": "#C3D9F1",
+    "lilac": "#D3CDF6",
+    "peach": "#F5CBB6",
+    "cloud": "#E6E5DF",
+    "mint": "#CBE9D3"
+  }
+}

@@ -24,6 +24,8 @@ One plan, three code repos. The plan, every issue and every design are in this r
 
 **First five minutes:** read this file, open your issue, open the pictures under "Frozen design" in it, then run the prototype and click through the same screen: `node prototype/serve.mjs`.
 
+**Skills.** Four short step lists for the work that comes back every day, in [.claude/skills/](.claude/skills/). Any agent can read them as plain files: [start a story](.claude/skills/start-story/SKILL.md), [compare a screen with its design](.claude/skills/compare-screen/SKILL.md), [land a pull request](.claude/skills/land-pull-request/SKILL.md), [change a frozen design](.claude/skills/change-frozen-design/SKILL.md). This file sets the rules; a skill only puts them in order.
+
 ## Hard rule: quality first, no shortcuts
 
 The owner's rule for this repo (22 Dec 2026, his words: "dont use faster approach - use highest quialty output no tech dept right arch stack approach thats here rule and agents md in workplace rule as well"):

@@ -1,5 +1,5 @@
-# Names the owner of each area. There is no review gate: work is pushed straight to main
-# (owner, 21 Dec 2026: one branch, beta, no users).
+# Names the owner of each area. There is no review gate: a builder merges their own pull request
+# to main when every check on it is green (owner, 22 Dec 2026).
 * @bassam1998new-ops
 
 # The plan, the binding design, database migrations, CI and repo rules.
