@@ -13,6 +13,12 @@ uuid.workspace = true
 
 [target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
 jsonschema.workspace = true
+proptest.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test.workspace = true
+
+[dev-dependencies]
 serde_json.workspace = true
 
 [lints]

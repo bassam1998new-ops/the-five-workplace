@@ -59,3 +59,11 @@ CI reports raw and Brotli bytes for both the web library and the development exe
 ## Dependencies
 
 Versions are exact and written once, in `[workspace.dependencies]`. A story adds only what its code uses, with a row in [docs/DEPENDENCIES.md](../docs/DEPENDENCIES.md).
+
+## Office protocol v1
+
+Use one binary WebSocket frame per message. Read the hello version before decoding the remaining fields. Send the rejection from `version_rejection` and close with 4001 on a mismatch. Clients must also check the welcome version. Input uses integer centimetres, with positive x east and positive y south.
+
+Validate a manifest before publishing it. Use `schemas/office-manifest.v1.json` for document shape, then `OfficeManifest::validate` for dimensions, references and placement. A wall runs between grid-line points. Objects start at the minimum occupied cell after rotation. Build one immutable collision grid per floor and layout revision, shared by all its players. An unknown or invalid floor rejects all movement.
+
+Run the GitHub engine checks after changing this crate. Native tests and Chrome compare the same 500 positions in `tests/golden/motion.bin` (signed little-endian x then y, 32 bits each). The reference advances each axis one centimetre at a time against the test room. Wire fixtures are separate. To regenerate them intentionally after a version change, run `WRITE_OFFICE_FIXTURES=1 cargo test -p office-protocol --test golden --locked` on an isolated GitHub runner and review every binary difference.
