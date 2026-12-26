@@ -26,6 +26,8 @@ One plan, three code repos. The plan, every issue and every design are in this r
 
 **Skills.** Four short step lists for the work that comes back every day, in [.claude/skills/](.claude/skills/). Any agent can read them as plain files: [start a story](.claude/skills/start-story/SKILL.md), [compare a screen with its design](.claude/skills/compare-screen/SKILL.md), [land a pull request](.claude/skills/land-pull-request/SKILL.md), [change a frozen design](.claude/skills/change-frozen-design/SKILL.md). This file sets the rules; a skill only puts them in order.
 
+**How we engineer: [pstack](.claude/skills/pstack/SKILL.md).** Lauren Tan's skills for structure, types, lint rules, tests and proof (owner, 27 Dec 2026: "we will follow her skills"). Open its page before you design a module, fix a bug, refactor or check someone's work, and read the skill it names. Where it differs from this file, this file wins.
+
 ## Hard rule: quality first, no shortcuts
 
 The owner's rule for this repo (22 Dec 2026, his words: "dont use faster approach - use highest quialty output no tech dept right arch stack approach thats here rule and agents md in workplace rule as well"):
@@ -103,6 +105,29 @@ The prototype covers the UI only. The backend, the engine and the rest of SPEC.m
 
 Two known exceptions. The office scene itself looks like SoWork (2.5D moving to 3D, Blender assets, on the Bevy engine and Rust office server; SPEC.md ADR-11 and section 7a), not like the drawn office in the prototypes; they set the UI around the scene (panels, controls, menus) and where things stand. And the film at the top of the marketing Office page will be replaced by the owner.
 
+## Hard rule: someone else checks
+
+An agent that checks its own work checks what it meant to build. So the agent that wrote the code never gives the last word on it (owner, 27 Dec 2026).
+
+**Two sizes of proof.** Small work stays quick, and a finished part gets the big check:
+
+| Work | Proof |
+| --- | --- |
+| A hot fix or a small issue that is not a story | The automatic checks, and a run of the thing you fixed |
+| A story | The automatic checks and its "Proof of done" |
+| A finished part of the product: an epic (Chat, Office, Marketing site) | The whole part on the beta, recorded, beside the prototype, and repeated by another agent: ["Proof of a finished part"](docs/DEFINITION-OF-READY-AND-DONE.md#proof-of-a-finished-part-an-epic) |
+
+**Closing an epic.** All its stories closed is not enough. Its builder posts the proof, a second agent that wrote none of its code repeats it and posts `PASS`, `PASS WITH NOTES` or `FAIL`, and the owner says yes. Without all three it stays open. No automatic check guards this yet, so nobody closes an epic "because everything in it is done".
+
+**Reviewers on pull requests.** The owner will turn on automatic reviewers here, as in The Five HR. Only he turns them on. Until then you merge when every automatic check is green. From the day a reviewer answers on pull requests in this repo:
+
+1. Read the whole review. Fix each real problem at its cause, or answer it with proof (a run, a test, a line of code). Never close a finding without an answer.
+2. Do not merge while a Critical, High or Medium finding is open.
+3. A review counts for the exact commit it read. New code after it needs a new look from the same reviewer.
+4. A reviewer reads code; it does not use the app. Its yes never replaces the proof of a finished part.
+
+**When the owner corrects you, or a mistake happens twice,** make it impossible instead of writing one more sentence. Try in this order: a better structure, a type, a lint rule whose message names the fix, a test, and words in this file last. Show that the new check fails on the real mistake ([correct](.claude/skills/pstack/skills/correct/SKILL.md)).
+
 ## Hard rule: a whole new product, built new
 
 Workplace is a whole new product (owner, 18 Dec 2026). Nothing in it replaces or extends an old screen. Build everything new. Never reuse, build on, import from or link to the old Workplace or the old HR Teams chat: not their code, components, screens, routes or tables. The old Workplace and the old Teams chat are deleted in Sprint 1 by WP-92 and WP-93 (owner, 18 Dec 2026: delete, not disable). Delete them fully: code, screens, routes and tables. Do not switch them off and leave them in the code, and do not move any of their parts into the new Workplace.
@@ -142,7 +167,7 @@ GitHub holds the order of work, so agents never need to coordinate by chat (SPEC
 5. **Claim before you start.** Assign the issue to yourself and comment `Claimed by <agent name>, lane <lane>, starting <date and time UTC>`. If you cannot assign, the comment alone is the claim. If the issue is already assigned or claimed by someone else, leave it and pick the next one.
 6. **One issue at a time.** Finish or release your issue before you claim another. Never mix two issues in one pull request.
 7. **Release when blocked.** If you get stuck (a blocker you missed, a missing shared-core item, a missing secret, a design clash), do not build a workaround ("Hard rule: quality first"). Merge only a part that is finished and whose checks are green (an unfinished screen stays behind its feature flag), comment what blocks you and what you finished, unassign yourself, comment `Released by <agent name>`, and pick another issue.
-8. **Pull requests, merged to `main` by you** (owner, 22 Dec 2026, his words: "we work in prs but merge it directly to main"). For each issue, make one branch from the latest `main` (for example `wp-12-health-route`), open a pull request to `main`, and merge it yourself when every check on it is green. There is no human review or approval step, and no branch rules, rulesets or required checks. `main` is the only long-lived branch: no `staging`, no release branches. Delete your branch after the merge.
+8. **Pull requests, merged to `main` by you** (owner, 22 Dec 2026, his words: "we work in prs but merge it directly to main"). For each issue, make one branch from the latest `main` (for example `wp-12-health-route`), open a pull request to `main`, and merge it yourself when every check on it is green. There is no human review or approval step, and no branch rules, rulesets or required checks; when the owner turns on automatic reviewers, "Hard rule: someone else checks" applies too. `main` is the only long-lived branch: no `staging`, no release branches. Delete your branch after the merge.
 9. **Small pull requests.** Each pull request does one thing for one issue and stays under about 400 changed lines (generated files and lock files not counted), inside your lane's folders. Split larger work into several pull requests; split a story that is too big into several issues through the owner.
 10. **Titles and messages.** The pull request title starts with the backlog key and ends with the issue number, for example `WP-12: Add the health route (#13)`. The body links the issue as `(#13)` and says what the issue's "Proof to attach" needs. Merge with squash, so each pull request lands on `main` as one commit with that title. Add a short body to commits when the why is not obvious.
 11. **Checks before every push.** `pnpm install` installs the git hooks (lefthook): before a commit they format and check the staged files, and before a push they run the checks your change touches (types, lint and related tests on the changed files, unused code, stubs, comments, dependencies). The Rust checks run only on GitHub (owner, 25 Dec 2026), where a failure blocks the merge: open a draft pull request to run them. Never skip a hook with `--no-verify`. Run `pnpm check` for the full set when you want it; CI runs the full set on every pull request anyway (see "Automatic checks").
@@ -262,7 +287,7 @@ This repo is public: anyone can read every file, commit, issue, comment and CI l
 
 ## Pull requests and merging
 
-- One pull request per issue (or several small ones), merged by its builder to `main` with squash when every check is green (rules 8 to 14 above). No human review or approval step.
+- One pull request per issue (or several small ones), merged by its builder to `main` with squash when every check is green (rules 8 to 14 above). No human review or approval step. Automatic reviewers, once the owner turns them on: see "Hard rule: someone else checks".
 - Every pull request title, and so every commit on `main`, names its backlog key and issue: `WP-31: Send, edit, delete with realtime (#46)`.
 - No change waits for an approval. Changes to schema, RLS, auth, monitoring, payments, deletions or the AI tool set are listed on an `Owner note:` line in the pull request body and in the "Proof of done" comment, so the owner can read them on `main`.
 

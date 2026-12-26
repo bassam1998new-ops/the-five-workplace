@@ -9,7 +9,7 @@ Why this exists: Workplace is built by AI agents. An agent saying "done" proves 
 | Word | Meaning |
 | --- | --- |
 | Builder | The agent (or person) that writes the code for a story |
-| Checker | Optional: the owner, or an orchestrator agent the owner names, that re-runs a closed story's proof and reopens it if it fails. Never the builder of the same story |
+| Checker | For a finished part (an epic) always: a second agent that wrote none of its code. For a single story optional: the owner, or an orchestrator agent the owner names, that re-runs a closed story's proof and reopens it if it fails. Never the builder of the same story |
 | Seed companies | The fake test companies W1 to W4 in [testing/test-companies.md](testing/test-companies.md), loaded in the shared staging database (which the beta uses) and in every local database |
 | Journey | A numbered step-by-step check for one role, in [testing/journeys.md](testing/journeys.md) (for example J-07) |
 | Proof | The evidence in the "Proof of done" comment format below |
@@ -87,6 +87,49 @@ The close check (`wp-close-gate`) reads this comment at every close as completed
   - [x] <criterion 2> → <where the proof is>
 - Not done or changed from the issue: <none, or each item and why>
 - Owner note: <schema, RLS, auth, monitoring, payments, deletions or AI tool set changes in these pull requests, or "none">
+```
+
+## Proof of a finished part (an epic)
+
+An epic is a part of the product that a person can use from start to end, for example Chat. It closes only with this proof (owner, 27 Dec 2026: "the agent must submit his work on staging and test it and recored it aganist our prorotype and proves they matches functionaly and design"). It is asked once per epic, never for a hot fix or a single story.
+
+**1. The builder** does this on the beta (workplace.thefive.space) with the seed companies, on one commit of `main`. If the beta or the seed companies do not work, the epic waits: a run on your own machine does not count.
+
+- **Every journey of the part**, from [testing/journeys.md](testing/journeys.md), as every role that uses it. A part without a journey gets one first.
+- **A recording of each journey**: one video from the first click to the result, that the owner can open from a link. Seed people only, because this repo is public. No cuts that hide a step.
+- **Beside the prototype**: every screen and state the part uses, the real picture next to the frozen one, in Day and Night.
+- **Real work, not only the look**: after each action that changes something, reload the page and look again, and look as a second person who should see it. Then look as a person who must not see it.
+- **What goes wrong**: at least the empty, not allowed and failed states, made to happen for real.
+
+**2. A second agent**, which wrote none of the epic's code, does the same journeys again from the text and does not reuse the builder's recording. It tries to break them, and reports only what it saw happen.
+
+**3. The owner** looks at the recordings and says yes in chat. An agent never says yes for him.
+
+A `FAIL` goes back to the builder as an issue in the same epic. After a fix, the journeys that touch it are done again.
+
+```markdown
+### Proof of a finished part
+- Epic: E<nn> <name>, beta commit <sha>
+- Journeys:
+
+| Journey | Role and seed person | Recording | Data still there after reload | Seen by a second person | Hidden from others |
+| --- | --- | --- | --- | --- | --- |
+| J-<nn> | <role>, <person> | <link> | yes | yes, as <person> | yes, as <person> |
+
+- Beside the prototype: <link to the pictures>; states that are not the same: <none, or each one>
+- Made to fail: <state and how>
+- Not done: <none, or each item and why>
+- Builder: <agent name>
+```
+
+```markdown
+### Second check
+- Verdict: PASS | PASS WITH NOTES | FAIL
+- Checker: <agent name>, wrote none of this epic's code
+- Beta commit: <sha>
+- Journeys done again: J-<nn> as <seed person> → <what happened>
+- Tried to break: <what> → <what happened>
+- Problems: <none, or each one with its recording and issue>
 ```
 
 ## Re-check after closing (optional, the checker)
