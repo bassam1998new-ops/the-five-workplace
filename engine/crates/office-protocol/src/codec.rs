@@ -22,15 +22,23 @@ pub enum CodecError {
 }
 
 fn bounded(n: usize, limit: usize) -> Result<(), CodecError> {
-    if n > limit { Err(CodecError::TooLarge) } else { Ok(()) }
+    if n > limit {
+        Err(CodecError::TooLarge)
+    } else {
+        Ok(())
+    }
 }
 
 fn decode<'a, T: serde::Deserialize<'a>>(bytes: &'a [u8], limit: usize, last: u32) -> Result<T, CodecError> {
     bounded(bytes.len(), limit)?;
     let (tag, _) = take_from_bytes::<u32>(bytes).map_err(|_| CodecError::Malformed)?;
-    if tag > last { return Err(CodecError::UnknownVariant); }
+    if tag > last {
+        return Err(CodecError::UnknownVariant);
+    }
     let (msg, tail) = take_from_bytes(bytes).map_err(|_| CodecError::Malformed)?;
-    if !tail.is_empty() { return Err(CodecError::TrailingBytes); }
+    if !tail.is_empty() {
+        return Err(CodecError::TrailingBytes);
+    }
     Ok(msg)
 }
 
@@ -49,7 +57,9 @@ fn check_text(text: &str) -> Result<(), CodecError> {
 
 fn check_client(msg: &ClientMsg) -> Result<(), CodecError> {
     match msg {
-        ClientMsg::Hello { build, ticket, .. } if build.len() > 40 || ticket.len() > 2048 => Err(CodecError::Malformed),
+        ClientMsg::Hello { build, ticket, .. } if build.len() > 40 || ticket.len() > 2048 => {
+            Err(CodecError::Malformed)
+        }
         ClientMsg::Input { dt_ms, .. } if !(1..=100).contains(dt_ms) => Err(CodecError::Malformed),
         ClientMsg::SayNearby { text } => check_text(text),
         _ => Ok(()),
@@ -59,7 +69,9 @@ fn check_client(msg: &ClientMsg) -> Result<(), CodecError> {
 fn check_server(msg: &ServerMsg) -> Result<(), CodecError> {
     let limit = usize::from(MAX_ROOM_PLAYERS);
     match msg {
-        ServerMsg::Welcome { players, positions, .. } => {
+        ServerMsg::Welcome {
+            players, positions, ..
+        } => {
             bounded(players.len(), limit)?;
             bounded(positions.len(), limit)
         }
@@ -115,7 +127,9 @@ pub fn decode_server(bytes: &[u8]) -> Result<ServerMsg, CodecError> {
 pub fn peek_hello_protocol(bytes: &[u8]) -> Result<u16, CodecError> {
     bounded(bytes.len(), MAX_CLIENT_FRAME)?;
     let rest = bytes.strip_prefix(&[0]).ok_or(CodecError::Malformed)?;
-    take_from_bytes::<u16>(rest).map(|(version, _)| version).map_err(|_| CodecError::Malformed)
+    take_from_bytes::<u16>(rest)
+        .map(|(version, _)| version)
+        .map_err(|_| CodecError::Malformed)
 }
 
 #[cfg(test)]
@@ -129,19 +143,40 @@ mod tests {
         assert_eq!(decode_client(&[8]), Err(CodecError::UnknownVariant));
         assert_eq!(decode_server(&[11]), Err(CodecError::UnknownVariant));
         assert_eq!(decode_client(&[0]), Err(CodecError::Malformed));
-        assert_eq!(decode_client(&vec![7; MAX_CLIENT_FRAME + 1]), Err(CodecError::TooLarge));
-        assert_eq!(decode_server(&vec![0; MAX_SERVER_FRAME + 1]), Err(CodecError::TooLarge));
+        assert_eq!(
+            decode_client(&vec![7; MAX_CLIENT_FRAME + 1]),
+            Err(CodecError::TooLarge)
+        );
+        assert_eq!(
+            decode_server(&vec![0; MAX_SERVER_FRAME + 1]),
+            Err(CodecError::TooLarge)
+        );
     }
 
     #[test]
     fn reject_impossible_inputs_even_from_untrusted_encoders() -> Result<(), postcard::Error> {
         for dt_ms in [0, 101, 255] {
-            let msg = ClientMsg::Input { seq: 1, dir: Dir8::E, sprint: true, dt_ms };
+            let msg = ClientMsg::Input {
+                seq: 1,
+                dir: Dir8::E,
+                sprint: true,
+                dt_ms,
+            };
             assert_eq!(decode_client(&to_allocvec(&msg)?), Err(CodecError::Malformed));
             assert_eq!(encode_client(&msg), Err(CodecError::Malformed));
         }
-        assert!(encode_client(&ClientMsg::SayNearby { text: "أ".repeat(200) }).is_ok());
-        assert!(encode_client(&ClientMsg::SayNearby { text: "أ".repeat(201) }).is_err());
+        assert!(
+            encode_client(&ClientMsg::SayNearby {
+                text: "أ".repeat(200)
+            })
+            .is_ok()
+        );
+        assert!(
+            encode_client(&ClientMsg::SayNearby {
+                text: "أ".repeat(201)
+            })
+            .is_err()
+        );
         Ok(())
     }
 }
