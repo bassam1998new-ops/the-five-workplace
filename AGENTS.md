@@ -45,6 +45,8 @@ This rule wins over speed everywhere in this repo. Where any page seems to allow
 6. [docs/DEFINITION-OF-READY-AND-DONE.md](docs/DEFINITION-OF-READY-AND-DONE.md).
 7. If the story deploys, signs, sends or calls an outside service: [docs/ACCESS-AND-SECRETS.md](docs/ACCESS-AND-SECRETS.md).
 
+The main agent, which gives work to others, begins and ends every working day with the two lists in [docs/LESSONS.md](docs/LESSONS.md): it checks `main`, the stories, the labels and the project board before anything new starts. When something goes wrong that a rule did not prevent, add a short lesson there in the same pull request as the fix.
+
 ## Hard rule: beta
 
 The Five is in beta and nobody uses the app (owner, 11 Dec 2026). Delete, destroy and correct freely, and take the right decision without guards. Never keep old code "so nothing breaks", never add migration, export or data-protection steps for old data, and never add redirects, sync periods, dual-running, staged rollouts or gradual phase-outs. If a step's only purpose is protecting old code, old data or current users, delete the step. This rule applies to every Workplace decision.
