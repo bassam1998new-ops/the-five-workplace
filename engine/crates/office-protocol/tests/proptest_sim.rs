@@ -1,7 +1,11 @@
 //! Replay each generated sequence from the same starting point.
 #![cfg(not(target_arch = "wasm32"))]
 
-use office_protocol::{Dir8, Pos, layout::OfficeManifest, sim::{CollisionGrid, step}};
+use office_protocol::{
+    Dir8, Pos,
+    layout::OfficeManifest,
+    sim::{CollisionGrid, step},
+};
 use proptest::prelude::*;
 use std::sync::OnceLock;
 
