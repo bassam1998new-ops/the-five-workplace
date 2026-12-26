@@ -24,8 +24,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [screens, designed, android]
+        kind: [screens, popups, agents, designed, android]
         part: [0, 1, 2, 3, 4, 5]
+        include:
+          - kind: marketing
+            part: 0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,8 +46,7 @@ jobs:
         env:
           KIND: ${{ matrix.kind }}
           PART: ${{ matrix.part }}
-          ONLY: ${{ matrix.kind == 'screens' && '^(main|agents-office)' || matrix.kind == 'designed' && '^(4\.1|4\.7|4\.8|4\.13|4\.16|9\.6|10\.7|10\.18|11\.3|11\.4|12\.4|12\.5|12\.8|12\.10|13\.3|13\.4|13\.5|15\.1)$' || '^(2\.8|7\.3|7\.6|7\.8|7\.9|7\.10|7\.11|7\.12|7\.13|7\.14|8\.1|8\.4|8\.5|8\.9)$' }}
-        run: TOOLS="$RUNNER_TEMP/tools" OUT="$RUNNER_TEMP/out" node prototype/tools/capture.mjs "$KIND" "$PART" "$([ "$KIND" = marketing ] && echo 1 || echo 6)" "$ONLY"
+        run: TOOLS="$RUNNER_TEMP/tools" OUT="$RUNNER_TEMP/out" node prototype/tools/capture.mjs "$KIND" "$PART" "$([ "$KIND" = marketing ] && echo 1 || echo 6)"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pictures-${{ matrix.kind }}-${{ matrix.part }}
