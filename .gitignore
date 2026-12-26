@@ -62,3 +62,8 @@ clients/kotlin/workplace-api/*
 .swiftpm/
 # A copy of openapi/workplace.v1.yaml, made before a build
 clients/swift/WorkplaceAPI/Sources/WorkplaceAPI/openapi.yaml
+
+# Built from the item scripts, not committed (assets/office/KIT.md)
+assets/office/src/**/*.blend
+assets/office/src/**/*.blend1
+assets/office/src/**/*.glb
