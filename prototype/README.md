@@ -7,7 +7,7 @@
 | Marketing site | [open](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8) | [marketing/index.html](marketing/index.html) | [marketing/SCREENS.md](marketing/SCREENS.md) | **Frozen** 26 Dec 2026, except the film at the top of the Office page |
 | iPhone app | | [ios/](ios/README.md) | | Not frozen yet |
 
-**Hard rule (owner, 15 and 26 Dec 2026): build and wire each prototype exactly the same.** The full rule, with its two exceptions, is in [AGENTS.md](../AGENTS.md#hard-rule-build-the-prototype-as-it-is). [FROZEN.json](FROZEN.json) holds the fingerprint of every frozen file; the check `prototype-frozen` fails when one changes.
+**Hard rule (owner, 15 and 26 Dec 2026): build and wire each prototype exactly the same.** The full rule, with its two exceptions, is in [AGENTS.md](../AGENTS.md#hard-rule-build-the-prototype-as-it-is). [FROZEN.sha256](FROZEN.sha256) holds the fingerprint of every frozen file; the check `prototype-frozen` fails when one changes.
 
 When a feature has no screen here: [AGENTS.md, "Screens missing from the prototype"](../AGENTS.md#screens-missing-from-the-prototype).
 

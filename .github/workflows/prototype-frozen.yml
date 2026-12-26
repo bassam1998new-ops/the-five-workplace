@@ -35,7 +35,7 @@ jobs:
         env:
           BODY: ${{ github.event.pull_request.body }}
         run: |
-          if git diff --quiet HEAD^1 HEAD -- prototype/FROZEN.json; then exit 0; fi
+          if git diff --quiet HEAD^1 HEAD -- prototype/FROZEN.json prototype/FROZEN.sha256; then exit 0; fi
           if grep -qE '^Owner approved: .{10,}' <<< "$BODY"; then exit 0; fi
-          echo "FROZEN.json changed. The pull request text needs a line 'Owner approved: <date and the owner's own words>'."
+          echo "The frozen list changed. The pull request text needs a line 'Owner approved: <date and the owner's own words>'."
           exit 1
