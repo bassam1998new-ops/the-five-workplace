@@ -31,6 +31,25 @@ jobs:
           tool: nextest@0.9.154
       - name: Check the shared wire format and protocol
         run: cargo nextest run -p office-protocol --locked
+      - name: Read pinned wasm-bindgen version
+        id: bindgen
+        run: |
+          version=$(sed -n '/^name = "wasm-bindgen"$/{n;s/^version = "\(.*\)"$/\1/p}' Cargo.lock)
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: wasm-bindgen@${{ steps.bindgen.outputs.version }}
+      - name: Replay the same movement fixtures in headless Chrome
+        env:
+          CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
+          WASM_BINDGEN_TEST_ONLY_WEB: "1"
+        run: |
+          export CHROMEDRIVER="$(command -v chromedriver)"
+          test -n "$CHROMEDRIVER"
+          command -v wasm-bindgen-test-runner
+          cargo test -p office-protocol --target wasm32-unknown-unknown --locked | tee browser-tests.log
+          grep -F 'identical_500_steps' browser-tests.log
       - name: Prove reordered input fields break the wire fixtures
         run: |
           source=crates/office-protocol/src/msg.rs

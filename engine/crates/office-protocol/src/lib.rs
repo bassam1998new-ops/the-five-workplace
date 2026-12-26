@@ -6,6 +6,7 @@ pub mod close;
 mod codec;
 pub mod layout;
 mod msg;
+pub mod sim;
 
 pub use close::{KickCode, RejectCode};
 pub use codec::{

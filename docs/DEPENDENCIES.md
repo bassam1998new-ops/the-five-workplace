@@ -68,6 +68,8 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `vitest` | The unit and integration test runner (SPEC.md section 1) |
 | npm | `yaml` | Reads the OpenAPI file in the route and breaking-change checks |
 | npm | `zod` | Validates API bodies and messages, at the version HR uses (SPEC.md section 1) |
+| crates | `wasm-bindgen-test` | Exercises exactly the same movement vectors in headless Chrome as on Linux |
+| crates | `proptest` | Tests deterministic avatar motion over generated input sequences on the server target |
 | crates | `jsonschema` | Checks the office fixture documents against their schema in native tests without external resolvers |
 | crates | `postcard` | Encodes one compact office message per WebSocket frame without heapless queues |
 | crates | `axum` | The office server's HTTP and, later, WebSocket framework (SPEC.md section 7a) |
