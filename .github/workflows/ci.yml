@@ -50,6 +50,49 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  engine-scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      changed: ${{ steps.scope.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/wp/changed-since-green.sh engine assets/office \
+            .github/workflows/{ci,wp-engine}.yml scripts/wp/changed-since-green.sh >> "$GITHUB_OUTPUT"
+
+  engine:
+    needs: engine-scope
+    if: needs.engine-scope.outputs.changed == 'true'
+    uses: ./.github/workflows/wp-engine.yml
+
+  engine-complete:
+    if: always()
+    needs: [engine-scope, engine]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require successful builds whenever engine inputs changed
+        env:
+          SCOPE: ${{ needs.engine-scope.result }}
+          CHANGED: ${{ needs.engine-scope.outputs.changed }}
+          BUILD: ${{ needs.engine.result }}
+          PASSED: ${{ needs.engine.outputs.passed }}
+        run: |
+          echo "scope=$SCOPE changed=$CHANGED build=$BUILD"
+          case "$SCOPE:$CHANGED:$BUILD:$PASSED" in
+            success:true:success:true|success:false:skipped:) exit 0 ;;
+            *) exit 1 ;;
+          esac
+
   rust:
     name: rust
     runs-on: ubuntu-latest
@@ -369,6 +412,7 @@ jobs:
         db-migrate-check,
         wp-api,
         secret-scan,
+        engine-complete,
       ]
     if: always()
     runs-on: ubuntu-latest

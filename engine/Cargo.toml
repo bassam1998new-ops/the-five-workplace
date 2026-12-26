@@ -51,6 +51,11 @@ unreachable_pub = "deny"
 [workspace.lints.clippy]
 all = { level = "deny", priority = -1 }
 pedantic = { level = "deny", priority = -1 }
+disallowed_methods = "deny"
+await_holding_lock = "deny"
+large_futures = "deny"
+large_stack_arrays = "deny"
+redundant_clone = "deny"
 unwrap_used = "deny"
 expect_used = "deny"
 panic = "deny"

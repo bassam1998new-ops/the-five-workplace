@@ -4,3 +4,11 @@ allow-expect-in-tests = true
 allow-panic-in-tests = true
 allow-print-in-tests = true
 allow-dbg-in-tests = true
+
+# Browser frames and room ticks must yield instead of blocking their worker.
+disallowed-methods = [
+    { path = "std::thread::sleep", reason = "Use a Bevy timer or tokio::time::sleep" },
+    { path = "std::thread::park", reason = "Use events or an async channel" },
+    { path = "std::sync::mpsc::Receiver::recv", reason = "Drain ready events or await an async receiver" },
+    { path = "std::sync::mpsc::Receiver::recv_timeout", reason = "A timeout still blocks the frame or room tick" },
+]
