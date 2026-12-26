@@ -1,0 +1,176 @@
+// Takes the pictures of every prototype screen and state.
+//   node prototype/tools/capture.mjs <screens|designed|android|marketing> [part] [parts] [id filter]
+// Needs playwright-core, sharp and a Chromium: TOOLS is the folder that holds node_modules, CHROME the browser (optional).
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { serve } from '../serve.mjs';
+
+const need = createRequire(path.resolve(process.env.TOOLS || '.', 'package.json'));
+const { chromium } = need('playwright-core');
+const sharp = need('sharp');
+const P = fileURLToPath(new URL('../', import.meta.url));
+const OUT = path.resolve(process.env.OUT || P) + '/';
+const list = (name) => JSON.parse(fs.readFileSync(`${P}tools/${name}.json`, 'utf8'));
+const [kind, part = '0', parts = '1', filter = '.'] = process.argv.slice(2);
+const wanted = new RegExp(filter);
+const WORKERS = Number(process.env.WORKERS) || 4;
+const WIDE = { width: 1440, height: 900 };
+const { server, url } = await serve();
+const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
+const report = [];
+
+const share = (all) => all.filter((x, i) => i % Number(parts) === Number(part));
+const pool = async (jobs, run) => {
+  const todo = [...jobs];
+  await Promise.all(Array.from({ length: WORKERS }, async () => {
+    while (todo.length) await run(todo.shift());
+  }));
+};
+const save = async (file, shot, quality) => {
+  fs.mkdirSync(path.dirname(OUT + file), { recursive: true });
+  await sharp(shot).webp({ quality, effort: 5 }).toFile(OUT + file);
+};
+const open = async (context, seed) => {
+  const page = await context.newPage();
+  page.errors = [];
+  page.on('pageerror', (e) => page.errors.push(e.message.slice(0, 200)));
+  page.on('dialog', (d) => d.dismiss().catch(() => {}));
+  if (seed) {
+    await page.goto(`${url}project/canvas.json`);
+    await page.evaluate(() => localStorage.setItem('wp-x', JSON.stringify({ xGuide: { w: 1, t: 'done', b: {} } })));
+  }
+  return page;
+};
+const board = async (page, link, wait) => {
+  await page.goto('about:blank');
+  await page.goto(`${url}project/${link}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForTimeout(wait);
+  await page.evaluate(() => document.fonts.ready);
+};
+
+const small = (x) => sharp(x).resize(360, 225, { fit: 'fill' }).greyscale().raw().toBuffer();
+const same = async (file, shot) => {
+  if (!fs.existsSync(P + file)) return false;
+  const [a, b] = await Promise.all([small(P + file), small(shot)]);
+  return a.filter((v, i) => Math.abs(v - b[i]) > 14).length / a.length < 0.002;
+};
+
+const kinds = {
+  // The main screens in every company state, in Day and Night. A picture is written only when it changed.
+  screens: () => pool(share(list('catalog').filter((s) => wanted.test(s.id)).flatMap((s) => s.states.map((st) => [s, st]))), async ([s, st]) => {
+    const night = st.startsWith('night');
+    const day = night ? (st === 'night' ? 'normal' : st.slice(6)) : st;
+    const context = await browser.newContext({ viewport: WIDE });
+    const page = await open(context, day !== 'first-visit');
+    const files = [];
+    const keep = async (file) => {
+      const shot = await page.screenshot({ type: 'jpeg', quality: 76 });
+      files.push(file);
+      if (await same(file, shot)) return;
+      fs.mkdirSync(path.dirname(OUT + file), { recursive: true });
+      fs.writeFileSync(OUT + file, shot);
+    };
+    try {
+      if (day === 'first-visit') {
+        await board(page, 'Home.dc.html#new-company', 2500);
+        if (s.id !== 'home-main') await page.click('.gw button >> text=Later', { timeout: 8000 }).catch(() => page.errors.push('no welcome Later'));
+        await page.waitForTimeout(800);
+      }
+      if (day === 'after-hours') await board(page, 'Home.dc.html#after-hours', 2500);
+      if (night) {
+        await page.goto(`${url}project/canvas.json`);
+        await page.evaluate(() => localStorage.setItem('wp-x', JSON.stringify({ ...JSON.parse(localStorage.getItem('wp-x') || '{}'), xNight: true })));
+      }
+      await board(page, s.url, 3500);
+      if (night && !(await page.evaluate(() => !!document.querySelector('.t-night')))) page.errors.push('night not applied');
+      if (day === 'busy-day') await page.click('text=Busy day', { timeout: 8000 }).catch(() => page.errors.push('no Busy day switch'));
+      if (s.do?.view) {
+        await page.click(`.jvseg button >> text=${s.do.view}`, { timeout: 8000 }).catch(() => page.errors.push(`no view ${s.do.view}`));
+        await page.waitForTimeout(1000);
+        await page.evaluate(() => document.querySelector('.jrn')?.scrollIntoView());
+      }
+      await page.waitForTimeout(1200);
+      const name = `screens/${s.board.toLowerCase()}/${s.id}--${st}`;
+      await keep(`${name}.jpg`);
+      const more = await page.evaluate(() => {
+        const long = [...document.querySelectorAll('*')].filter((e) => e.scrollHeight - e.clientHeight > 160 && e.clientHeight > 300 && /(auto|scroll)/.test(getComputedStyle(e).overflowY));
+        const main = long.sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight)[0];
+        if (!main) return 0;
+        main.setAttribute('data-cap', '1');
+        return Math.min(5, Math.ceil((main.scrollHeight - main.clientHeight) / (main.clientHeight - 140)));
+      });
+      for (let k = 1; k <= more; k++) {
+        await page.evaluate((n) => { const e = document.querySelector('[data-cap]'); if (e) e.scrollTop = n * (e.clientHeight - 140); }, k);
+        await page.waitForTimeout(700);
+        await keep(`${name}--${k + 1}.jpg`);
+      }
+    } catch (e) { page.errors.push(`failed: ${e.message.split('\n')[0]}`); }
+    report.push({ id: s.id, state: st, files, errors: page.errors.slice(0, 3) });
+    await context.close();
+  }),
+
+  // The 190 designed screens, opened with #x-<number>:<state>.
+  designed: () => pool(share(list('designed').filter((s) => wanted.test(s.id))), async (s) => {
+    const context = await browser.newContext({ viewport: WIDE });
+    const page = await open(context, true);
+    try {
+      await board(page, `${s.board}.dc.html#x-${s.id}:${s.states[0][0]}`, 3500);
+      for (const [st] of s.states) {
+        page.errors = [];
+        const shown = await page.evaluate(([b, link]) => window.__xsO[b](link) !== false, [s.board, `x-${s.id}:${st}`]);
+        await page.waitForTimeout(900);
+        await save(`screens/designed/${s.id}--${st}.webp`, await page.screenshot(), 66);
+        report.push({ id: s.id, state: st, errors: shown ? page.errors : ['did not open', ...page.errors] });
+      }
+    } catch (e) { report.push({ id: s.id, state: '*', errors: [`failed: ${e.message.split('\n')[0]}`] }); }
+    await context.close();
+  }),
+
+  android: () => pool(share(list('android').filter((s) => wanted.test(s.id))), async (s) => {
+    const context = await browser.newContext({ viewport: { width: 412, height: 945 } });
+    const page = await open(context);
+    try {
+      await page.goto(`${url}android/index.html`);
+      await page.waitForFunction(() => window.READY, null, { timeout: 30000 });
+      await page.addStyleTag({ content: '#states{display:none!important}' });
+      await page.evaluate(() => document.fonts.ready);
+      for (const [st] of s.states) {
+        page.errors = [];
+        await page.evaluate(([id, state]) => { WEB.show(id, state, { fresh: 1 }); }, [s.id, st]);
+        await page.waitForTimeout(700);
+        await save(`android/screens/${s.id}--${st}.webp`, await page.locator('#phone').screenshot({ animations: 'allow' }), 68);
+        report.push({ id: s.id, state: st, errors: page.errors });
+      }
+    } catch (e) { report.push({ id: s.id, state: '*', errors: [`failed: ${e.message.split('\n')[0]}`] }); }
+    await context.close();
+  }),
+
+  marketing: () => pool(share(fs.readdirSync(`${P}marketing`).filter((f) => f.endsWith('.html') && wanted.test(f)).flatMap((f) => [[f, 'desktop', WIDE], [f, 'phone', { width: 393, height: 852 }]])), async ([file, size, viewport]) => {
+    const context = await browser.newContext({ viewport });
+    const page = await open(context);
+    page.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(url)) page.errors.push(`${r.status()} ${r.url().slice(url.length)}`); });
+    await page.goto(`${url}marketing/${file}`, { waitUntil: 'load' });
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < height; y += viewport.height * 0.6) {
+      await page.evaluate((to) => scrollTo(0, to), y);
+      await page.waitForTimeout(450);
+    }
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.waitForTimeout(900);
+    await save(`marketing/screens/${file.replace('.html', '')}--${size}.webp`, await page.screenshot({ fullPage: true }), 70);
+    report.push({ id: file, state: size, height, errors: page.errors });
+    await context.close();
+  }),
+};
+
+if (!kinds[kind]) throw new Error(`Unknown kind "${kind}". Use one of: ${Object.keys(kinds).join(', ')}`);
+await kinds[kind]();
+fs.mkdirSync(`${OUT}reports`, { recursive: true });
+fs.writeFileSync(`${OUT}reports/${kind}-${part}.json`, JSON.stringify(report));
+const bad = report.filter((r) => r.errors.length);
+console.log(`${kind} part ${part}: ${report.length} states, ${bad.length} with a problem`);
+for (const r of bad.slice(0, 40)) console.log(`  ${r.id} ${r.state}: ${r.errors[0]}`);
+await browser.close();
+server.close();
