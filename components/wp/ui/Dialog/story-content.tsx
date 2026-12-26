@@ -24,7 +24,9 @@ export async function askByEscape(): Promise<void> {
 }
 
 /** Played, so the pictures show the last line with no fade left over it. */
-export function scrollToEnd(): void {
+export async function scrollToEnd(): Promise<void> {
+  // A font that arrives later changes the height, and the end would no longer be in view.
+  await document.fonts.ready;
   const box = document.querySelector("[data-scroll]");
   if (box) box.scrollTop = box.scrollHeight;
 }

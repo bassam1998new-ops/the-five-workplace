@@ -15,7 +15,8 @@ export function MoreBelow(): ReactElement {
       (entries) => {
         setMore(entries.at(-1)?.isIntersecting === false);
       },
-      { root: mark.parentElement },
+      // The last few pixels are the empty part of a line: zoom or a late font can leave them below.
+      { root: mark.parentElement, rootMargin: "0px 0px 8px" },
     );
     watch.observe(mark);
     return () => {
