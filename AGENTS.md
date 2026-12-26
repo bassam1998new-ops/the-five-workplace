@@ -86,7 +86,7 @@ That old code lives in the the-five-hr repo, not here. Since 21 Dec 2026 the del
 
 These stop the problems seen in the HR rebuild, where HR's staging site did not match the prototype.
 
-1. **Work from the linked board.** Every screen ticket links to its exact prototype board. Build from that board, not from a text list of features. If a screen ticket has no board link (and is not marked "screens arrive last"), stop and comment on the issue.
+1. **Work from the linked board.** Every screen ticket links to its exact prototype board. Build from that board, not from a text list of features. If a screen ticket has no board link (and does not say "not drawn yet"), stop and comment on the issue.
 2. **Use the prototype's own parts.** Build each screen from the parts the prototype uses (its score rings, windows, pickers, cards, buttons, menus and so on), made as new Workplace components that match the prototype. Never use parts from the old app, the old Workplace, Teams chat or HR.
 3. **Nothing extra.** A screen shows only what its board shows. Do not add buttons, tip bars, banners, receipts, extra fields or extra steps that the board does not have.
 4. **Side-by-side check before the pull request.** Before you open the pull request for a screen, run it (locally, against the seed companies) and compare it with the linked board screen by screen, in every state the ticket names (empty, loading, error, filled). Post the comparison on the issue. Do not open or merge a pull request for a screen that fails this check. A design check after the merge does not count.
@@ -94,7 +94,9 @@ These stop the problems seen in the HR rebuild, where HR's staging site did not 
 
 ## Screens missing from the prototype
 
-When a feature has no screen in the prototype (for example monitoring, SPEC.md section 7b), the missing screens never block the work. Build the full feature first (data, RPCs, API, jobs, clients, tests), wire it behind its feature flag with plain placeholder screens, and make the last step of the issue: receive the screens from the owner, then build them exactly (owner, 15 Dec 2026). The placeholder screens are never shown to users: the flag stays off, the issue stays open, and everything behind the screens is the real, finished feature, not mock code. Do not ask the owner for the screens earlier and do not design them yourself.
+Nearly every screen is drawn since 26 Dec 2026. Still not drawn or not fully drawn: the right-to-left (Arabic) pictures (design request 3.7), the word list (3.8), Play a round with Dina (10.29), parts of the "yes before something leaves the company" card (10.30) and of the agent answers (10.32), and the two phone-browser prompts (11.1, 11.2). Any other "missing" screen: look in the frozen design first.
+
+When a feature has no screen in the prototype, the missing screens never block the work. Build the full feature first (data, RPCs, API, jobs, clients, tests), wire it behind its feature flag with plain placeholder screens, and make the last step of the issue: receive the screens from the owner, then build them exactly (owner, 15 Dec 2026). The placeholder screens are never shown to users: the flag stays off, the issue stays open, and everything behind the screens is the real, finished feature, not mock code. Do not ask the owner for the screens earlier and do not design them yourself.
 
 ## Hard rule: two teams, one shared core
 

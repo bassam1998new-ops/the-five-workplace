@@ -12,7 +12,7 @@ This is the build spec for a full rebuild of The Five Workplace from the Nov 202
 
 **Hard rule (owner, 15 and 26 Dec 2026): build the prototypes as they are.** The desktop (V358), Android and marketing prototypes are frozen since 26 Dec 2026 and live complete in this repo at `prototype/`, every screen and state with its picture (`prototype/README.md`). They are the binding design for every Workplace screen; iPhone follows when the owner freezes it. Agents wire each screen exactly as its prototype shows it, every control with its real work behind it: same layout, parts, words, states and flows. No redesign, no "improved" or simplified version, no different UI. The prototype covers the UI only. The backend, the engine and the rest of this plan stay as written. The office scene itself looks like SoWork (2.5D moving to 3D, Blender assets, on the Bevy engine and Rust office server, ADR-11 and section 7a), not like the prototype's flat office drawing; the prototype's office board sets the UI around the scene (panels, controls, menus). Where a screen's UI in this spec or an issue differs from the prototype, the prototype wins, except for points the owner has decided in the table below (for example Settings company tabs, Q25). Where the prototype and a decision clash and the owner has not settled it yet, the agent stops and asks the owner; it does not pick a design itself.
 
-**Screens missing from the prototype (owner, 15 Dec 2026).** When a feature in this plan has no screen in the prototype (for example monitoring, section 7b), the missing screens never block the work. The agent builds the full feature first (data, RPCs, API, jobs, clients, tests), wires it behind its feature flag with plain placeholder screens, and the last step of that story is: receive the screens from the owner, then build them exactly as given. The story stays open until that step is done. This applies to every such gap; agents do not ask the owner to design screens earlier and do not design them themselves.
+**Screens missing from the prototype (owner, 15 Dec 2026).** Nearly every screen is drawn since 26 Dec 2026; [AGENTS.md](../AGENTS.md#screens-missing-from-the-prototype) lists the few that are not. When a feature in this plan has no screen in the prototype, the missing screens never block the work. The agent builds the full feature first (data, RPCs, API, jobs, clients, tests), wires it behind its feature flag with plain placeholder screens, and the last step of that story is: receive the screens from the owner, then build them exactly as given. The story stays open until that step is done. This applies to every such gap; agents do not ask the owner to design screens earlier and do not design them themselves.
 
 **Context from owner (11 Dec 2026):** The Five HR is in beta and every existing company is test data. No customer data is migrated, and nothing is sized on current usage.
 
@@ -993,7 +993,7 @@ The office backlog is epic E11 (15 stories, 91 points, Sprints 1 to 10) in the b
 
 ## 7b. Screen and activity monitoring (Q12)
 
-Monitoring is built in full: backend, desktop capture, rules, jobs and tests. The prototype has no monitoring screens yet. The agent builds and wires everything first; the screens arrive from the owner as the last step of the work (see "Screens missing from the prototype" in section 0). Missing screens never block this work.
+Monitoring is built in full: backend, desktop capture, rules, jobs and tests. Its screens are drawn in the frozen designs (desktop, and Android group 13): build them exactly.
 
 **What it does.** The company owner switches monitoring on for chosen people. While a monitored person's timer runs (section 5, `workplace.time_entries`), the desktop app takes a screenshot at the set interval and counts keyboard and mouse activity. Nothing is captured when the timer is stopped, in the browser, or on phones.
 
@@ -1137,7 +1137,7 @@ Errors use the section 6 envelope. Codes: `MONITORING_OWNER_ONLY` 403, `CONFIRMA
 - Desktop: capture only while the timer runs; blur applied before upload (pixel check on a test pattern); no key values in payloads; indicator visible during capture; offline queue sends and clears.
 - E2E: owner switches on, members get banner and email, person accepts terms, capture appears for person and manager, person deletes it and time drops.
 
-**Screens (last step, from the owner).** These screens are not in the prototype yet: owner switch and settings with typed confirmation; join-terms monitoring notice and accept; always-visible indicator in the desktop app and tracker; captures viewer by day for self, manager and owner; "who viewed my captures" list; delete own capture. The agent builds the backend, desktop capture and API above first, with plain placeholder screens behind the `wp_monitoring` flag. As the last step it receives the screens from the owner and builds them exactly. When those screens arrive, two prototype lines are updated to match: "Others only see In or Out, never your times." (You board) and the "Nobody sees your apps" option (Onboarding board).
+**Screens.** Drawn in the frozen designs, build them exactly, behind the `wp_monitoring` flag until the work behind them is finished: owner switch and settings with typed confirmation; join-terms monitoring notice and accept; always-visible indicator in the desktop app and tracker; captures viewer by day for self, manager and owner; "who viewed my captures" list; delete own capture. Two older lines change when monitoring is on (Android 13.7 shows the new sentences): "Others only see In or Out, never your times." (You board) and the "Nobody sees your apps" option (Onboarding board).
 
 ## 8. Notifications
 
@@ -1975,15 +1975,15 @@ Workplace is sold globally, so the rules follow the strictest common ground (GDP
 
 | Feature | Web and desktop | Installable web app on phones | Native phone apps |
 | --- | --- | --- | --- |
-| Office map | Full | View and move, simplified | View, tap a room to join (2D renderer per platform) |
+| Office map | Full | View and move, simplified | Android as frozen: view, tap a room to join, the office as a list, edit the floor (groups 7 and 18). iPhone follows its own frozen design |
 | Chat, threads, polls, files | Yes | Yes | Yes |
 | Calls and screen share | Yes | Calls yes, screen share no | Yes (iPhone screen share needs a broadcast extension) |
 | Incoming call ring | In app and Web Push | Web Push (iPhone only when added to the home screen) | System call screen (CallKit, Telecom) |
 | Projects, tasks, calendar | Yes | Yes | Yes |
 | Time tracker | Yes | Yes | Yes |
-| Monitoring captures | Desktop app only | No | No |
+| Monitoring captures | Taken by the desktop app only | No | Never taken on a phone; seeing and deleting them as frozen (Android group 13) |
 | Dina | Yes | Yes | Yes |
-| Admin settings | Yes | Read only | Read only |
+| Admin settings | Yes | Read only | Yes, as frozen (Android groups 1, 2, 5, 10, 12, 13). Paying is an [open point](phone-apps.md#one-open-point-paying-inside-the-phone-apps) |
 
 **Cost controls for two native codebases** (from the research): API clients generated from the OpenAPI spec for Swift and Kotlin; business rules kept in Postgres RPCs, not in the apps; the calling layer built as a self-contained module per platform; features built on one platform first and ported with AI help, checked by shared acceptance tests and screenshot comparison. The research report on native vs cross-platform is stored with the project files.
 

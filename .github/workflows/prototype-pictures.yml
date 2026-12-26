@@ -5,6 +5,11 @@ name: prototype-pictures
 
 on:
   workflow_dispatch:
+    inputs:
+      kinds:
+        description: Which pictures to take, as a JSON list
+        type: string
+        default: '["screens", "popups", "agents", "designed", "android"]'
 
 permissions:
   contents: read
@@ -21,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [screens, popups, agents, designed, android]
+        kind: ${{ fromJSON(inputs.kinds) }}
         part: [0, 1, 2, 3, 4, 5]
         include:
           - kind: marketing
