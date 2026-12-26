@@ -9,7 +9,7 @@ All names, emails and data are made up. No real person's data is ever used.
 | Part | Rule |
 | --- | --- |
 | Script | `scripts/wp/seed-test-companies.ts` (built by issue QA-1 [#114](https://github.com/bassam1998new-ops/the-five-workplace/issues/114)), run with `pnpm wp:seed` |
-| How it writes | only through the shared core functions (`core.create_company`, `core.add_person`, `core.create_group`, `core.set_group_members`, `core.add_access_rule`, `core.grant_access`, `core.turn_on_product`) and Workplace's own application services. It never inserts `core.*` rows with plain SQL |
+| How it writes | only through the shared core functions (company sign-up of item B3, `core.add_person`, `core.create_group`, `core.set_group_members`, `core.add_access_rule`, `core.grant_access`, `core.turn_on_product`) and Workplace's own application services. It never inserts `core.*` rows with plain SQL |
 | Repeatable | running it twice gives the same result: it deletes the four seed companies by their fixed slugs first, then creates them again |
 | Where it may run | local and the shared staging database (the beta). It refuses to run when `NEXT_PUBLIC_ENV=production` |
 | Logins | one Supabase user per seed person, email as below, password from the secret `WP_SEED_PASSWORD` (never written in the repo or in an issue). Google sign-in is not used for seed people |
@@ -22,7 +22,7 @@ The main company. Every role is here. HR is off.
 
 | Slug | `w1-northwind` |
 | --- | --- |
-| Products | `workplace` on, plan Pro (100 people); `hr` off |
+| Products | `workplace` on, plan Pro (150 people today); `hr` off |
 | Locale, time zone | English, Africa/Cairo |
 | Departments | Design, Engineering, Sales |
 | Groups | Launch squad |
@@ -42,13 +42,13 @@ The main company. Every role is here. HR is off.
 
 Content: office "Northwind HQ" with zones Design, Engineering, Lounge and private room "Board room" (members: Maya, Omar); channels `#general`, `#design` (team channel of Design), `#launch-squad`, `#client-acme` (Alex is a member); projects "Website relaunch" (lead Priya) and "Acme portal" (Alex assigned one task); 20 messages in `#general` including one thread and one mention of Lina; 2 calendar events today; one running timer for Daniel; last week's timesheet for Daniel submitted, not approved.
 
-## W2 Cedar & Co: Workplace and HR, English, Starter plan
+## W2 Cedar & Co: Workplace and HR, English, Team plan
 
 Proves the products work side by side without depending on each other.
 
 | Slug | `w2-cedar` |
 | --- | --- |
-| Products | `hr` on (Free), `workplace` on, plan Starter (30 people) |
+| Products | `hr` on (Free), `workplace` on, plan Team (50 people today) |
 | Departments | Operations, Finance |
 | Access rules | Workplace rule "department Operations" with role `member` |
 
@@ -60,13 +60,13 @@ Proves the products work side by side without depending on each other.
 | Ali Mansour | ali.member@seed.thefive.test | member | employee | Operations; on approved leave today until in 3 days (`hr_api.leave_today`) |
 | Mona Fathy | mona.left@seed.thefive.test | none | employee | Marked as left the company yesterday by HR offboarding; her 5 old messages stay with "has left the company" |
 
-## W3 الواحة للتجارة (Al Waha Trading): Workplace only, Arabic, Starter plan
+## W3 الواحة للتجارة (Al Waha Trading): Workplace only, Arabic, Team plan
 
 Proves Arabic and right-to-left everywhere.
 
 | Slug | `w3-alwaha` |
 | --- | --- |
-| Products | `workplace` on, plan Starter; `hr` off |
+| Products | `workplace` on, plan Team; `hr` off |
 | Company locale | Arabic; time zone Asia/Riyadh (proves a non-Cairo zone) |
 | Departments | المبيعات (Sales), الدعم (Support) |
 
@@ -82,13 +82,13 @@ Proves the plan people limit and "Waiting for room".
 
 | Slug | `w4-tiny` |
 | --- | --- |
-| Products | `workplace` on, plan Free (10 people); `hr` off |
+| Products | `workplace` on, plan Free (20 people today); `hr` off |
 | Access rules | Workplace rule "everyone" with role `member` |
 
 | Person | Email | Workplace role | Notes |
 | --- | --- | --- | --- |
 | Ines Duarte | ines.owner@seed.thefive.test | owner | Company Owner |
-| 9 members, tiny01 to tiny09 | tiny01@seed.thefive.test … tiny09@seed.thefive.test | member | Fill the plan to exactly 10 |
+| 19 members, tiny01 to tiny19 | tiny01@seed.thefive.test … tiny19@seed.thefive.test | member | Fill the plan exactly: the seed reads the people limit from the plan settings and makes one member less than that, because Ines has a place too |
 | Leo Park | leo.waiting@seed.thefive.test | none | In the directory, matched by "everyone", not admitted: listed under "Waiting for room" |
 
 ## Who to use for which role

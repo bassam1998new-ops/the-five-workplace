@@ -116,7 +116,7 @@ Who: Ines Duarte (Owner, W4).
 1. Settings, People and access.
    Expect: Leo Park is listed under "Waiting for room".
 2. Add a manual grant for a new person "J06 Extra".
-   Expect: the message "Workplace Free allows 10 people. This would give it to 11." with Upgrade plan and Narrow the rule; nothing is saved.
+   Expect: the message "Workplace Free allows 20 people. This would give it to 21." (both numbers come from the plan settings) with Upgrade plan and Narrow the rule; nothing is saved.
 3. Sign in as tiny01 (Member) and open Settings.
    Expect: members see "Ask the Owner to upgrade", never the Upgrade button.
 
