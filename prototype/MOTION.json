@@ -11,26 +11,6 @@
   "file": "screens/motion/home-arrive.webp"
  },
  {
-  "id": "agents-busy-day",
-  "screen": "agents-office",
-  "title": "Agents: switching to a busy day",
-  "what": "The counts roll up, agents walk to their desks and the \"Loaded\" message rises.",
-  "issues": [
-   2266
-  ],
-  "file": "screens/motion/agents-busy-day.webp"
- },
- {
-  "id": "agents-today-views",
-  "screen": "agents-office",
-  "title": "Agents: Today views",
-  "what": "The sliding pill moves between Flow, People, Timeline and Focus; the content cross-fades.",
-  "issues": [
-   2266
-  ],
-  "file": "screens/motion/agents-today-views.webp"
- },
- {
   "id": "chat-send",
   "screen": "chat-main",
   "title": "Chat: sending a message",

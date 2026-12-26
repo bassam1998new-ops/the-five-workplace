@@ -10,6 +10,8 @@ Outside people, the members list, roles and teams. 11 items.
 
 ### 5.1 Invite a guest
 
+**Frozen design:** [5.1](../../prototype/designed/05.md#s5-1) in 8 states. Build exactly that.
+
 **Who and when.** Lina wants Alex, an outside designer, in one channel and one project for two months. Alex has no Northwind email.
 
 **What it shows and does.** A pop-up "Invite a guest", opened from three places: Settings People & access (button "Invite a guest" beside "Invite"), a channel's people list, and a project's people list. From a channel or project that place is already ticked.
@@ -38,6 +40,8 @@ Kind: gap found in the review
 
 ### 5.2 Guest joins: invite page and first minutes
 
+**Frozen design:** [5.2](../../prototype/designed/05.md#s5-2) in 6 states. Build exactly that.
+
 **Who and when.** Alex opens the invite email, makes an account and enters.
 
 **What it shows and does.**
@@ -64,6 +68,8 @@ Kind: gap found in the review
 <a id="d5-3"></a>
 
 ### 5.3 What a guest sees in Workplace
+
+**Frozen design:** [5.3](../../prototype/designed/05.md#s5-3) in 10 states. Build exactly that.
 
 **Who and when.** Alex works in Northwind every day with a small set of places.
 
@@ -96,6 +102,8 @@ Kind: gap found in the review
 
 ### 5.4 A guest mark that everyone else can see
 
+**Frozen design:** [5.4](../../prototype/designed/05.md#s5-4) in 7 states. Build exactly that.
+
 **Who and when.** Daniel writes in #brand-refresh. Daniel must see that Alex is from outside before sharing something private.
 
 **What it shows and does.** A small chip "Guest" next to Alex's name in: chat messages, channel people list, mentions list, project people, call tiles, the 3D name label, the profile card. The profile card adds "Invited by Lina" and "Until 21 March".
@@ -120,6 +128,8 @@ Kind: gap found in the review
 <a id="d5-5"></a>
 
 ### 5.5 Guests list: end date, extend, end now
+
+**Frozen design:** [5.5](../../prototype/designed/05.md#s5-5) in 8 states. Build exactly that.
 
 **Who and when.** Omar checks which outside people still have access. Alex needs one more month.
 
@@ -150,6 +160,8 @@ Kind: gap found in the review (two tickets point at each other)
 
 ### 5.6 Full members list and the person panel
 
+**Frozen design:** [5.6](../../prototype/designed/05.md#s5-6) in 9 states. Build exactly that.
+
 **Who and when.** Omar looks for Daniel among 26 people, wants to see why Daniel has Workplace, and fixes a job title.
 
 **What it shows and does.**
@@ -175,6 +187,8 @@ Kind: gap found in the review (#96 says the board already covers it)
 <a id="d5-7"></a>
 
 ### 5.7 Remove from Workplace, and "Removed from this app"
+
+**Frozen design:** [5.7](../../prototype/designed/05.md#s5-7) in 7 states. Build exactly that.
 
 **Who and when.** Omar takes Workplace away from Daniel, who stays in the company. A week later Omar adds Daniel back.
 
@@ -202,6 +216,8 @@ Kind: flagged by ticket (the confirm pop-up and the data delete are gaps found i
 
 ### 5.8 Mark as left the company
 
+**Frozen design:** [5.8](../../prototype/designed/05.md#s5-8) in 5 states. Build exactly that.
+
 **Who and when.** Northwind has no HR app. Maya resigns. Karim must close everything for Maya in one step.
 
 **What it shows and does.** Pop-up from the person panel. "Mark Maya as left?" / "Maya loses every The Five app in Northwind, not only Workplace." Field "Last day" (today). Lines: "Channels show that Maya has left the company.", "Private data is deleted after 30 days." Buttons "Cancel", "Mark as left". Message: "Maya has left the company".
@@ -225,6 +241,8 @@ Kind: flagged by ticket
 <a id="d5-9"></a>
 
 ### 5.9 Add people from your company
+
+**Frozen design:** [5.9](../../prototype/designed/05.md#s5-9) in 10 states. Build exactly that.
 
 **Who and when.** Northwind uses HR. Omar wants to give Workplace to 6 people who are already in the company list.
 
@@ -253,6 +271,8 @@ Kind: flagged by ticket
 
 ### 5.10 "Roles" table and "View as" with Guest
 
+**Frozen design:** [5.10](../../prototype/designed/05.md#s5-10) in 2 states. Build exactly that.
+
 **Who and when.** Karim checks what a guest can do before inviting Alex.
 
 **What it shows and does.**
@@ -280,6 +300,8 @@ Kind: decision changed a board (Settings: columns "Owner, Admin, Team lead, Memb
 <a id="d5-11"></a>
 
 ### 5.11 Rename or archive a team
+
+**Frozen design:** [5.11](../../prototype/designed/05.md#s5-11) in 7 states. Build exactly that.
 
 **Who and when.** "Launch squad" is finished. Omar archives it. The Design team becomes "Brand".
 

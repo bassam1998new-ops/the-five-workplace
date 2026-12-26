@@ -142,7 +142,7 @@ const kinds = {
       page.errors = [];
       await page.evaluate(([id, state]) => { WEB.show(id, state, { fresh: 1 }); }, [s.id, st]);
       await page.waitForTimeout(700);
-      await save(`android/screens/${s.id}--${st}.webp`, await page.locator('#phone').screenshot({ animations: 'allow' }), 68);
+      await save(`android/screens/${s.id}--${st}.webp`, await page.screenshot({ clip: await page.evaluate(() => { const { x, y, width, height } = document.querySelector('#phone').getBoundingClientRect(); return { x, y, width, height }; }), animations: 'allow', timeout: 90000 }), 68);
       report.push({ id: s.id, state: st, errors: page.errors });
     };
     for (const [st] of s.states) await take(st, st === s.states[0][0]).catch(() => take(st, true)).catch((e) => report.push({ id: s.id, state: st, errors: [`failed: ${e.message.split('\n')[0]}`] }));

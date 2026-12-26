@@ -5,9 +5,6 @@ name: prototype-pictures
 
 on:
   workflow_dispatch:
-  push:
-    branches: [frozen-prototypes]
-    paths: ["prototype/tools/**", ".github/workflows/prototype-pictures.yml"]
 
 permissions:
   contents: read

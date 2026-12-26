@@ -16,19 +16,31 @@ Same people, same words for the same thing, same colours and same data in both. 
 
 ## The design
 
-The owner's phone prototypes are the design for the phone screens, one for each app. They replace the "drawn this way for now" layouts in [design-requests/14-phone-apps.md](design-requests/14-phone-apps.md). That page still lists the states and the words that every screen needs.
+| App | Design | State |
+|---|---|---|
+| Android | [prototype/android/](../prototype/android/), [every screen and state with its picture](../prototype/android/SCREENS.md): 288 screens in 2,453 states | **Frozen** (owner, 26 Dec 2026) |
+| iPhone | [prototype/ios/](../prototype/ios/README.md) | Not frozen yet: no iPhone screen is closed as "matching" |
 
-The prototypes are not in this public repo until the owner says they are final. Until then the design lead gives them to the builders, nobody commits them or pictures of them, and no screen is closed as "matching".
+**Hard rule:** build and wire the frozen design exactly the same ([the rule](../AGENTS.md#hard-rule-build-the-prototype-as-it-is)). The state list beside the phone belongs to the prototype, not to the app. Which screens each story builds: [Frozen screens per story](ISSUE-SCREENS.md#frozen-screens-per-story).
 
-Where a phone prototype shows more than a story does, the owner decides before it is built. Open today:
+The frozen design replaces the "drawn this way for now" layouts in [design-requests/14-phone-apps.md](design-requests/14-phone-apps.md). [What each Android part does and why](../prototype/android/BUILD-NOTES.md).
 
-| The prototypes show | The stories say |
+The office picture in the Android prototype is drawn by code. In the app the same rooms, sizes and places use the real office models (SPEC.md ADR-11).
+
+On 25 Dec 2026 the owner said yes to what the prototypes show beyond the first stories. Each has its story now:
+
+| On the phone | Story |
 |---|---|
-| Reports on the phone | Reports stay on the web ([#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87)) |
-| Making a meeting and booking a room | Meetings are read only on the phone ([#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87)) |
-| Giving an agent a task and checking its result | Agents stay on the web ([#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87), [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88)) |
-| Widgets, Live Activity and live updates | No story yet |
-| "Continue with Apple" | Google, company sign-in, password and code ([#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83)) |
+| Reports, making a meeting, booking a room | [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) |
+| Giving an agent a task, watching it, checking its result | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| People, guests, teams and places | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255) |
+| Settings, plan, credits, safety and privacy. Paying: see "One open point" below | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
+| Time off, attendance and pay, when the company also has HR | [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
+| Live bars and the lock screen, and widgets on iPhone | [#258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258) |
+
+## One open point: paying inside the phone apps
+
+The frozen Android design shows plans, prices, cards and buying credits (group 2, for example [2.1 Plans](../prototype/android/pages/02.md#s2-1)). An older release rule on [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) hides all of that on phones, because of the App Store and Google Play payment rules. The owner decides before the first store release. Until then: build the frozen screens exactly as drawn, and connect no payment on phones.
 
 ## Order
 
@@ -46,6 +58,9 @@ The first four stories of each app need nothing from the server, so they start n
 | Calls | [#86](https://github.com/bassam1998new-ops/the-five-workplace/issues/86), [#112](https://github.com/bassam1998new-ops/the-five-workplace/issues/112) | same | The call server |
 | Work and timer | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) | same | The work API |
 | Office and Dina | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) | same | The office server and Dina |
+| Reports, meetings, rooms | [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) | same | The work API |
+| Agents | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) | same | The agents API |
+| People, settings, time off, live bars | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255) to [#258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258) | same | Their web stories |
 | Stores | [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) | same | Everything above |
 
 [#167](https://github.com/bassam1998new-ops/the-five-workplace/issues/167) and [#171](https://github.com/bassam1998new-ops/the-five-workplace/issues/171) now do the project set-up that [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) listed in its steps 4 and 8.
@@ -67,5 +82,4 @@ The first four stories of each app need nothing from the server, so they start n
 
 - The two phone repos, or a yes to create them, and whether they are public. GitHub's Mac machines are free only for public repos.
 - Apple and Google Play developer accounts and signing, before [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) and [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89).
-- "The phone design is final", before any phone screen is closed.
-- A choice for each row in the "Open today" table.
+- "The iPhone design is final", before any iPhone screen is closed.

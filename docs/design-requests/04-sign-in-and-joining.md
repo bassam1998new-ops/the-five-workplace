@@ -12,6 +12,8 @@ From the sign-in page to the first minute inside. 16 items.
 
 ### 4.1 Choose company, and the company switch in the header
 
+**Frozen design:** [4.1](../../prototype/designed/04.md#s4-1) in 9 states. Build exactly that.
+
 **Who and when.** Daniel works for Northwind and for a second company. One account opens both, so Daniel must pick where to go. Later Daniel wants the other company without signing in again.
 
 **What it shows and does.**
@@ -47,6 +49,8 @@ Kind: flagged by ticket (the two "Workplace is off" rows are gaps found in the r
 
 ### 4.2 Create a new company when you already have an account
 
+**Frozen design:** [4.2](../../prototype/designed/04.md#s4-2) in 6 states. Build exactly that.
+
 **Who and when.** Karim already owns Northwind. Karim presses "Create a new company", or signs up again with the same account. The page makes sure Karim wants a second company and not the first one again.
 
 **What it shows and does.** A pop-up. Title "Create a new company?". Text "You already belong to Northwind. A new company starts empty, with its own people, office and plan." Field "Company name". Choice "A company" / "A freelancer" (same two cards as sign-up). Buttons "Go to Northwind" (opens it) and "Create a new company" (goes to setup).
@@ -70,6 +74,8 @@ Kind: flagged by ticket
 <a id="d4-3"></a>
 
 ### 4.3 "You don't have access" to a whole company, and access that ends while you work
+
+**Frozen design:** [4.3](../../prototype/designed/04.md#s4-3) in 6 states. Build exactly that.
 
 **Who and when.** Omar removes Daniel from Workplace while Daniel has the office open. Within a minute Daniel's page must stop and say what happened. Also: Maya has HR but was never given Workplace, and opens Workplace.
 
@@ -100,6 +106,8 @@ Kind: flagged by ticket (guest-ended, never-had-it request and no-company versio
 
 ### 4.4 Sign in with a code sent by email
 
+**Frozen design:** [4.4](../../prototype/designed/04.md#s4-4) in 4 states. Build exactly that.
+
 **Who and when.** Sara forgot the password on a new laptop and wants a 6-digit code by email instead of resetting it.
 
 **What it shows and does.** On "Sign in", a link under the password field: "Email me a code instead". It uses the work email already typed, sends the code and opens the drawn code page ("Check your email", six boxes, "Resend code"). Here the left steps list is the sign-in one, "Change email" goes back to Sign in, and the button says "Sign in" instead of "Verify email".
@@ -121,6 +129,8 @@ Kind: gap found in the review
 <a id="d4-5"></a>
 
 ### 4.5 Sign-in and reset: the cases the board does not show
+
+**Frozen design:** [4.5](../../prototype/designed/04.md#s4-5) in 8 states. Build exactly that.
 
 **Who and when.** Daniel types the wrong password five times. Sara opens a reset link from last week. Maya cancels the Google window.
 
@@ -153,6 +163,8 @@ Kind: gap found in the review
 
 ### 4.6 "You were signed out" on the sign-in page
 
+**Frozen design:** [4.6](../../prototype/designed/04.md#s4-6) in 3 states. Build exactly that.
+
 **Who and when.** Northwind signs people out after 30 minutes idle. Sara comes back from lunch and sees the sign-in page. It must be clear that nothing is broken.
 
 **What it shows and does.** A calm banner (not red) on top of "Sign in", with the email already filled in. After sign-in Sara returns to the last open page.
@@ -178,6 +190,8 @@ Kind: gap found in the review
 <a id="d4-7"></a>
 
 ### 4.7 2-step sign-in: turning it on, and the code page
+
+**Frozen design:** [4.7](../../prototype/designed/04.md#s4-7) in 10 states. Build exactly that.
 
 **Who and when.** Karim turns on "2-step sign-in", which means "Required for admins". Omar is an admin without it. Next time Omar opens Workplace, set-up comes first.
 
@@ -206,6 +220,8 @@ Kind: gap found in the review
 <a id="d4-8"></a>
 
 ### 4.8 Language and numbers: choose Arabic or English anywhere
+
+**Frozen design:** [4.8](../../prototype/designed/04.md#s4-8) in 5 states. Build exactly that.
 
 **Who and when.** Sara reads Arabic. The company works in English. Sara changes only Sara's own language.
 
@@ -237,6 +253,8 @@ Kind: gap found in the review (numbers: flagged by ticket)
 
 ### 4.9 Invite link: used, cancelled, not found, or no room left
 
+**Frozen design:** [4.9](../../prototype/designed/04.md#s4-9) in 7 states. Build exactly that.
+
 **Who and when.** Daniel presses the invite email again a month after joining. Maya presses an invite that Omar has cancelled. A new person presses a good invite, but the company is full.
 
 **What it shows and does.** Same page as "This invite has expired", with other words.
@@ -267,6 +285,8 @@ Kind: flagged by ticket (cancelled, broken and full are gaps found in the review
 
 ### 4.10 Accept an invite with an account you already have
 
+**Frozen design:** [4.10](../../prototype/designed/04.md#s4-10) in 5 states. Build exactly that.
+
 **Who and when.** Maya already uses The Five for another company. Karim sends an invite to Northwind. Maya must not make a second account. Or: Maya opens the invite while signed in as someone else on a shared laptop.
 
 **What it shows and does.** The invite page changes by who is looking.
@@ -294,6 +314,8 @@ Kind: gap found in the review
 
 ### 4.11 Join terms: read and accept before entering
 
+**Frozen design:** [4.11](../../prototype/designed/04.md#s4-11) in 8 states. Build exactly that.
+
 **Who and when.** Daniel accepts the invite. Before the office opens, Daniel reads Northwind's own terms and accepts. When Karim changes the terms, everyone sees this page again on their next visit.
 
 **What it shows and does.** Full page. Title "Before you join Northwind". Line "These are Northwind's own rules for working here." The terms text in a scrolling box with headings. If monitoring is on, a separate block on top: "Northwind records work screens" with what is recorded, when, and who can see it, and "You always see a sign when it is on." Small line "Version 3, 12 Dec 2026". Tick box "I have read and accept these terms". Button "Accept and continue" (off until ticked). Link "Sign out".
@@ -317,6 +339,8 @@ Kind: flagged by ticket
 <a id="d4-12"></a>
 
 ### 4.12 Join terms editor, and who has accepted
+
+**Frozen design:** [4.12](../../prototype/designed/04.md#s4-12) in 9 states. Build exactly that.
 
 **Who and when.** Karim writes Northwind's rules, then checks who has accepted them.
 
@@ -345,6 +369,8 @@ Kind: flagged by ticket (the accepted list is a gap found in the review)
 <a id="d4-13"></a>
 
 ### 4.13 "Join with company email": the new person's side, and "Asked to join"
+
+**Frozen design:** [4.13](../../prototype/designed/04.md#s4-13) in 6 states. Build exactly that.
 
 **Who and when.** Settings has the switch "Join with company email". Maya signs up with a Northwind email and has no invite.
 
@@ -376,6 +402,8 @@ Kind: gap found in the review
 
 ### 4.14 Bring people in: from another tool, a file, or HR
 
+**Frozen design:** [4.14](../../prototype/designed/04.md#s4-14) in 12 states. Build exactly that.
+
 **Who and when.** In setup, Karim presses "Import from Google Workspace". Today the drawing just "finds" 4 people in one press. Karim must choose who to invite. Or Karim has a list in a spreadsheet file.
 
 **What it shows and does.** A pop-up over the invite step, in three parts.
@@ -401,6 +429,8 @@ Kind: gap found in the review
 <a id="d4-15"></a>
 
 ### 4.15 Setup step "Who should get Workplace?"
+
+**Frozen design:** [4.15](../../prototype/designed/04.md#s4-15) in 8 states. Build exactly that.
 
 **Who and when.** Karim opens Workplace from HR, where 26 people already are. Karim chooses who gets it.
 
@@ -429,6 +459,8 @@ Kind: decision changed a board (Onboarding, HR setup: the match step that brings
 <a id="d4-16"></a>
 
 ### 4.16 Company web address, language and first day of week
+
+**Frozen design:** [4.16](../../prototype/designed/04.md#s4-16) in 7 states. Build exactly that.
 
 **Who and when.** In setup Karim names the company. Workplace suggests a web address for it. Later Karim may change it in Settings.
 

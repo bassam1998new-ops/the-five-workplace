@@ -27,6 +27,8 @@ Rules for every item here:
 
 ### 2.1 Plans page with the new plans
 
+**Frozen design:** [2.1](../../prototype/designed/02.md#s2-1) in 12 states. Build exactly that.
+
 **Who and when.** Karim opens Settings, Billing, Plans.
 
 **What it shows and does.** The same card layout as today, with new content.
@@ -56,6 +58,8 @@ Kind: decision changed a board (Settings, Plans: "Starter · 30 people · 200 Di
 <a id="d2-2"></a>
 
 ### 2.2 Old plan words on every other board
+
+**Frozen design:** [2.2](../../prototype/designed/02.md#s2-2) in 3 states. Build exactly that.
 
 **Who and when.** The same offer card and the same numbers are repeated on Home, Office, Chat, Work, Teams, Dina, You and in setup. All must say the same as the Plans page.
 
@@ -88,6 +92,8 @@ Kind: decision changed a board (old and new words above)
 
 ### 2.3 Setup: the plan step for a new company
 
+**Frozen design:** [2.3](../../prototype/designed/02.md#s2-3) in 7 states. Build exactly that.
+
 **Who and when.** Karim makes a new company with 12 people. The board says "Too small for 12 people" on Free and picks a paid plan. That is wrong now: 12 people fit on Free.
 
 **What it shows and does.** The plan step opens with Free chosen: "You start on Free. It has every feature, for up to 20 people." Button "Go on with Free". Under it, folded: "See bigger plans". No card is asked for.
@@ -109,6 +115,8 @@ Kind: decision changed a board (Onboarding, plan step: "Too small for 12 people"
 <a id="d2-4"></a>
 
 ### 2.4 Business: contact us
+
+**Frozen design:** [2.4](../../prototype/designed/02.md#s2-4) in 7 states. Build exactly that.
 
 **Who and when.** Northwind grows to 180 people. Karim presses "Contact us".
 
@@ -132,6 +140,8 @@ Kind: decision changed a board (Settings, Plans: "Choose Business" becomes "Cont
 
 ### 2.5 Moving up: pay only the difference now
 
+**Frozen design:** [2.5](../../prototype/designed/02.md#s2-5) in 8 states. Build exactly that.
+
 **Who and when.** It is the 16th. Karim moves from Team to Pro in the middle of the month.
 
 **What it shows and does.** The drawn "Change to Pro" window gets clear sums: "Pro for 16 to 31 December", "Minus what you already paid for Team", "VAT 14%", "To pay now", and under it "From 1 January: the full Pro price every month". Button "Pay and move now". After paying: "You are on Pro now. Room for 150 people."
@@ -153,6 +163,8 @@ Kind: decision changed a board (Settings, window "Change to …": the full price
 <a id="d2-6"></a>
 
 ### 2.6 Moving down: starts at the next bill
+
+**Frozen design:** [2.6](../../prototype/designed/02.md#s2-6) in 5 states. Build exactly that.
 
 **Who and when.** Karim moves from Pro to Team. Nothing changes until the paid time ends.
 
@@ -176,6 +188,8 @@ Kind: decision of 21 Dec
 
 ### 2.7 Cancel the plan
 
+**Frozen design:** [2.7](../../prototype/designed/02.md#s2-7) in 6 states. Build exactly that.
+
 **Who and when.** Karim looks for "Cancel" and finds only "Stop renewal".
 
 **What it shows and does.** Keep the calm window as drawn. Change these words: button and title "Cancel plan" in place of "Stop renewal". Lines: "Team stays on until 1 December." "Then Northwind moves to Free, with room for 20 people." "Your data stays." "No money back for the days you already paid." One optional question: "Why are you leaving?" (pills: Too expensive, Missing something, Moved to another tool, We don't use it, Other). Buttons "Keep plan" and "Cancel plan".
@@ -198,6 +212,8 @@ Kind: decision changed a board (Settings: "Stop renewal" becomes "Cancel plan", 
 
 ### 2.8 "Not in your plan" message
 
+**Frozen design:** [2.8](../../prototype/designed/02.md#s2-8) in 7 states. Build exactly that.
+
 **Who and when.** Lina presses "Record" in a call, and Northwind is on Team. Recording comes with Pro.
 
 **What it shows and does.** One small card at the button, the same everywhere: a lock, "Recording comes with Pro." and one button. For Karim: "See Pro". For everyone else: "Ask Karim". The button itself keeps its place and has a small lock, so nobody is surprised after pressing.
@@ -219,6 +235,8 @@ Kind: flagged by ticket
 <a id="d2-9"></a>
 
 ### 2.9 A call with more people than the plan allows
+
+**Frozen design:** [2.9](../../prototype/designed/02.md#s2-9) in 10 states. Build exactly that.
 
 **Who and when.** Northwind is on Free. Karim, Omar, Lina and Daniel are in Weekly sync. Sara presses "Join". Or Karim starts a call in a channel with 12 people.
 
@@ -249,6 +267,8 @@ Kind: decision of 18 Dec
 
 ### 2.10 Add a card, and the company's billing details
 
+**Frozen design:** [2.10](../../prototype/designed/02.md#s2-10) in 13 states. Build exactly that.
+
 **Who and when.** Karim buys Team for the first time. The board offers "Visa ending 4242", but a new company has no card at all.
 
 **What it shows and does.**
@@ -274,6 +294,8 @@ Kind: gap found in the review
 <a id="d2-11"></a>
 
 ### 2.11 Billing people: add anyone, and what they see
+
+**Frozen design:** [2.11](../../prototype/designed/02.md#s2-11) in 8 states. Build exactly that.
 
 **Who and when.** Hana works in finance and does not use Workplace. Karim lets Hana pay the bills.
 
@@ -302,6 +324,8 @@ Kind: decision changed a board (Settings, "Billing access": the fixed row "Omar 
 
 ### 2.12 A billing person buys a new product
 
+**Frozen design:** [2.12](../../prototype/designed/02.md#s2-12) in 7 states. Build exactly that.
+
 **Who and when.** Hana adds Finance for the whole company.
 
 **What it shows and does.** From Billing or The Five tab: the product's card with price, "Buy", the normal pay window with one more line: "You will be its first admin. Karim gets a message." After paying: "Finance is on. You are its admin." with "Open Finance" and "Choose who gets it". Karim gets a bell row and email: "Hana bought Finance for Northwind" with the price and "Look".
@@ -323,6 +347,8 @@ Kind: decision of 21 Dec
 <a id="d2-13"></a>
 
 ### 2.13 Buy credit packs, see them, and give one back
+
+**Frozen design:** [2.13](../../prototype/designed/02.md#s2-13) in 12 states. Build exactly that.
 
 **Who and when.** Karim's company used its credits. Karim buys 5,000, and two days later wants to give them back unused.
 
@@ -350,6 +376,8 @@ Kind: decision changed a board (Settings, "Top up Dina credits": 300, 1,000 and 
 
 ### 2.14 The bundle: join it, and leave it with one product
 
+**Frozen design:** [2.14](../../prototype/designed/02.md#s2-14) in 8 states. Build exactly that.
+
 **Who and when.** Northwind pays for HR and Workplace apart. Karim moves both to the bundle and saves 25%. A year later Karim drops HR.
 
 **What it shows and does.**
@@ -376,6 +404,8 @@ Kind: decision changed a board (Settings, "Complete": "Save 15%" for two product
 
 ### 2.15 Bills and receipts
 
+**Frozen design:** [2.15](../../prototype/designed/02.md#s2-15) in 10 states. Build exactly that.
+
 **Who and when.** Hana needs the December bill for the accountant.
 
 **What it shows and does.** Payments list as drawn, with one row for each product's bill. Pressing a row opens the bill: The Five's details, Northwind's billing details and tax number, bill number, what and which days, price, VAT 14%, total, card, "Paid". For Egypt a line with the rate and its month. Buttons "Download PDF", "Send by email". The same bill as a printable page (A4), in English and Arabic.
@@ -398,6 +428,8 @@ Kind: gap found in the review
 
 ### 2.16 Billing emails and bell rows
 
+**Frozen design:** [2.16](../../prototype/designed/02.md#s2-16) in 9 states. Build exactly that.
+
 **Who and when.** Karim and Hana must hear about money without opening Workplace.
 
 **What it shows and does.** One email and one bell row each, sent to the owner and all billing people, English and Arabic: "Your receipt for December"; "Team renews on 1 January" (yearly plans only, 30 days and 7 days before); "Your card ends soon"; "You are on Pro now"; "Team starts on 1 January"; "Your plan ends on 1 December"; "Your money is on its way back"; "A credit pack ends in 30 days". The failed-payment emails are in [1.19 Emails of this flow](01-places.md#d1-19).
@@ -419,6 +451,8 @@ Kind: gap found in the review
 <a id="d2-17"></a>
 
 ### 2.17 Moving from another tool: 3 months free
+
+**Frozen design:** [2.17](../../prototype/designed/02.md#s2-17) in 8 states. Build exactly that.
 
 **Who and when.** Northwind pays for a similar tool today. Karim shows a paid bill and gets 3 months free on a yearly plan.
 

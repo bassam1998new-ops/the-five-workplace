@@ -12,7 +12,7 @@ The Five Workplace is a virtual office for companies: people see each other in a
 | --- | --- |
 | Rules for anyone (human or agent) building here | [AGENTS.md](AGENTS.md) |
 | The plan: what to build and how | [docs/README.md](docs/README.md) and [docs/SPEC.md](docs/SPEC.md) |
-| The design every screen must match | [prototype/README.md](prototype/README.md) (runs offline) |
+| The frozen designs every screen must match: desktop, Android, marketing | [prototype/README.md](prototype/README.md) (runs offline) |
 | Which screens each issue must match | [docs/ISSUE-SCREENS.md](docs/ISSUE-SCREENS.md) |
 | When a story may start and when it is done | [docs/DEFINITION-OF-READY-AND-DONE.md](docs/DEFINITION-OF-READY-AND-DONE.md) |
 | The backlog | [docs/backlog.csv](docs/backlog.csv) |
@@ -24,7 +24,7 @@ The Five Workplace is a virtual office for companies: people see each other in a
 | Folder | What is in it |
 | --- | --- |
 | `docs/` | The plan: spec, backlog, epics, AI design, tests, requests to the HR team, access and secrets (names only) |
-| `prototype/` | The owner's prototype (V332, 19 Dec 2026), the binding design, with a picture of every screen and state |
+| `prototype/` | The owner's frozen prototypes (26 Dec 2026): desktop V358, Android and marketing, with a picture of every screen and state. iPhone comes later |
 | `.github/` | Issue templates, code owners, CI workflows (`ci.yml` with the automatic checks, `secret-scan.yml`) |
 | `scripts/quality/` | The automatic checks (`pnpm check`), their self-test and the proof comment |
 | `tooling/quality-fixtures/` | Bad and good samples that prove each check fails and passes as it should |

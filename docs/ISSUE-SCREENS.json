@@ -29,7 +29,8 @@
    "Stories without a screen are backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 1
  },
  {
   "number": 1943,
@@ -61,7 +62,8 @@
    "Stories without a screen are backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 2
  },
  {
   "number": 1944,
@@ -86,7 +88,8 @@
    "Stories without a screen are backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 3
  },
  {
   "number": 1945,
@@ -110,7 +113,8 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 4
  },
  {
   "number": 1946,
@@ -140,7 +144,8 @@
   "motion": [
    "shell-search",
    "office-walk"
-  ]
+  ],
+  "issue": 5
  },
  {
   "number": 1947,
@@ -176,7 +181,8 @@
    "shell-search",
    "shell-bell",
    "night-switch"
-  ]
+  ],
+  "issue": 6
  },
  {
   "number": 1948,
@@ -201,7 +207,8 @@
    "chat-send",
    "chat-details",
    "office-walk"
-  ]
+  ],
+  "issue": 7
  },
  {
   "number": 1949,
@@ -239,7 +246,8 @@
    "work-task-open",
    "home-timer",
    "night-switch"
-  ]
+  ],
+  "issue": 8
  },
  {
   "number": 1950,
@@ -268,7 +276,6 @@
    "agents-office",
    "agents-team",
    "agents-files",
-   "agents-office-focus",
    "agents-room",
    "agents-welcome",
    "main-agent"
@@ -281,15 +288,14 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "home-arrive",
-   "agents-busy-day",
-   "agents-today-views",
    "chat-send",
    "chat-details",
    "home-timer",
    "shell-search",
    "office-walk",
    "night-switch"
-  ]
+  ],
+  "issue": 9
  },
  {
   "number": 1951,
@@ -335,7 +341,8 @@
    "shell-search",
    "shell-bell",
    "night-switch"
-  ]
+  ],
+  "issue": 10
  },
  {
   "number": 1952,
@@ -370,7 +377,8 @@
    "work-task-open",
    "shell-bell",
    "office-walk"
-  ]
+  ],
+  "issue": 11
  },
  {
   "number": 1953,
@@ -383,7 +391,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 12
  },
  {
   "number": 1962,
@@ -395,7 +404,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 13
  },
  {
   "number": 1963,
@@ -407,7 +417,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 14
  },
  {
   "number": 1964,
@@ -419,7 +430,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 15
  },
  {
   "number": 1965,
@@ -444,7 +456,26 @@
    "Company SSO shows the board message until SAML exists"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 16,
+  "designed": [
+   "1.8",
+   "1.9",
+   "1.11",
+   "2.8",
+   "2.11",
+   "4.1",
+   "4.2",
+   "4.3",
+   "4.4",
+   "4.5",
+   "4.7",
+   "4.13",
+   "12.12"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1966,
@@ -463,7 +494,22 @@
    "Invite sent from Settings People appears in the bell"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 17,
+  "designed": [
+   "4.8",
+   "4.9",
+   "4.10",
+   "4.11",
+   "4.12",
+   "5.1",
+   "5.2",
+   "12.14",
+   "12.15"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1967,
@@ -484,7 +530,36 @@
    "AI meeting notes come with Pro"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 18,
+  "designed": [
+   "1.1",
+   "1.2",
+   "1.3",
+   "1.4",
+   "1.5",
+   "1.6",
+   "1.7",
+   "1.8",
+   "1.19",
+   "2.1",
+   "2.2",
+   "2.3",
+   "2.4",
+   "2.5",
+   "2.6",
+   "2.7",
+   "2.8",
+   "2.9",
+   "2.10",
+   "2.11",
+   "2.14",
+   "2.16",
+   "2.17"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1968,
@@ -496,7 +571,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 19
  },
  {
   "number": 1969,
@@ -514,7 +590,24 @@
    "My data has Download, delete, leave"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 20,
+  "designed": [
+   "2.8",
+   "4.6",
+   "4.7",
+   "12.4",
+   "12.5",
+   "12.6",
+   "12.7",
+   "12.8",
+   "12.11",
+   "12.15",
+   "15.1"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1970,
@@ -526,7 +619,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 21
  },
  {
   "number": 1971,
@@ -544,7 +638,22 @@
    "Plain Add people panel only, no board"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 22,
+  "designed": [
+   "1.13",
+   "1.15",
+   "5.1",
+   "5.7",
+   "5.9",
+   "12.1",
+   "12.9",
+   "12.14",
+   "12.15"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1972,
@@ -561,7 +670,15 @@
    "Team move: Omar now leads Operations"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 23,
+  "designed": [
+   "4.3",
+   "5.7"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1973,
@@ -577,12 +694,19 @@
    "teams-hr-move"
   ],
   "must_match": [
-   "Teams rows read Engineer \u00b7 out today",
-   "Calendar shows name \u00b7 on leave all-day items",
+   "Teams rows read Engineer · out today",
+   "Calendar shows name · on leave all-day items",
    "New hire: Laila's getting ready list"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 24,
+  "designed": [
+   "12.13"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1974,
@@ -594,7 +718,14 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 25,
+  "designed": [
+   "9.8"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1975,
@@ -616,7 +747,14 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 26,
+  "designed": [
+   "1.17"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1976,
@@ -639,7 +777,19 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 27,
+  "designed": [
+   "1.18",
+   "6.8",
+   "7.5",
+   "7.6",
+   "7.7",
+   "7.13"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1977,
@@ -650,7 +800,7 @@
    "main-main"
   ],
   "must_match": [
-   "Side panel reads People \u00b7 n and Rooms \u00b7 8",
+   "Side panel reads People · n and Rooms · 8",
    "Room groups show counts",
    "Person row and room row have the same actions as the map",
    "Person card and room card actions work by keyboard"
@@ -658,7 +808,16 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 28,
+  "designed": [
+   "1.17",
+   "7.4",
+   "7.5"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1978,
@@ -670,7 +829,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 29
  },
  {
   "number": 1979,
@@ -682,7 +842,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 30
  },
  {
   "number": 1980,
@@ -694,7 +855,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 31
  },
  {
   "number": 1981,
@@ -713,7 +875,8 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 32
  },
  {
   "number": 1982,
@@ -734,7 +897,15 @@
   "motion": [
    "shell-search",
    "office-walk"
-  ]
+  ],
+  "issue": 33,
+  "designed": [
+   "1.10",
+   "7.2"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1983,
@@ -752,7 +923,14 @@
   "partly_missing_from_prototype": true,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 34,
+  "designed": [
+   "7.3"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1984,
@@ -770,7 +948,14 @@
   "partly_missing_from_prototype": true,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 35,
+  "designed": [
+   "7.11"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1985,
@@ -788,7 +973,14 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 36,
+  "designed": [
+   "7.12"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1986,
@@ -800,7 +992,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 37
  },
  {
   "number": 1987,
@@ -812,7 +1005,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 38
  },
  {
   "number": 1988,
@@ -830,7 +1024,14 @@
    "Item count shown"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 39,
+  "designed": [
+   "7.8"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1989,
@@ -847,7 +1048,15 @@
    "Toasts Performance mode on and off"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 40,
+  "designed": [
+   "7.2",
+   "8.4"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1990,
@@ -859,7 +1068,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 41
  },
  {
   "number": 1991,
@@ -871,7 +1081,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 42
  },
  {
   "number": 1992,
@@ -883,7 +1094,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 43
  },
  {
   "number": 1993,
@@ -905,7 +1117,20 @@
   "motion": [
    "chat-send",
    "chat-details"
-  ]
+  ],
+  "issue": 44,
+  "designed": [
+   "1.17",
+   "5.3",
+   "5.4",
+   "6.2",
+   "6.3",
+   "6.4",
+   "6.9"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1994,
@@ -926,7 +1151,15 @@
   "motion": [
    "chat-send",
    "chat-details"
-  ]
+  ],
+  "issue": 45,
+  "designed": [
+   "1.17",
+   "6.2"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1995,
@@ -946,7 +1179,8 @@
   "motion": [
    "chat-send",
    "chat-details"
-  ]
+  ],
+  "issue": 46
  },
  {
   "number": 1996,
@@ -958,13 +1192,20 @@
   ],
   "must_match": [
    "Attach menu and file card",
-   "PDF card reads PDF \u00b7 2 pages \u00b7 380 KB"
+   "PDF card reads PDF · 2 pages · 380 KB"
   ],
   "partly_missing_from_prototype": true,
   "motion": [
    "chat-send",
    "chat-details"
-  ]
+  ],
+  "issue": 47,
+  "designed": [
+   "6.1"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1997,
@@ -986,7 +1227,25 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "shell-bell"
-  ]
+  ],
+  "issue": 48,
+  "designed": [
+   "1.4",
+   "1.5",
+   "1.11",
+   "1.14",
+   "6.8",
+   "6.12",
+   "8.2",
+   "8.3",
+   "10.3",
+   "10.9",
+   "12.9",
+   "12.14"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1998,
@@ -1005,7 +1264,15 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "shell-search"
-  ]
+  ],
+  "issue": 49,
+  "designed": [
+   "6.6",
+   "6.7"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 1999,
@@ -1024,7 +1291,8 @@
   "motion": [
    "chat-send",
    "chat-details"
-  ]
+  ],
+  "issue": 50
  },
  {
   "number": 2000,
@@ -1036,7 +1304,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 51
  },
  {
   "number": 2001,
@@ -1048,7 +1317,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 52
  },
  {
   "number": 2002,
@@ -1060,7 +1330,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 53
  },
  {
   "number": 2003,
@@ -1077,7 +1348,20 @@
   "partly_missing_from_prototype": true,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 54,
+  "designed": [
+   "1.10",
+   "2.9",
+   "6.8",
+   "7.13",
+   "8.1",
+   "8.2",
+   "8.3"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2004,
@@ -1099,7 +1383,21 @@
    "chat-send",
    "chat-details",
    "office-walk"
-  ]
+  ],
+  "issue": 55,
+  "designed": [
+   "1.9",
+   "1.10",
+   "2.9",
+   "7.13",
+   "8.4",
+   "8.5",
+   "8.6",
+   "8.10"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2005,
@@ -1118,7 +1416,18 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 56,
+  "designed": [
+   "2.9",
+   "7.13",
+   "8.1",
+   "8.4",
+   "8.6"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2006,
@@ -1138,7 +1447,16 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 57,
+  "designed": [
+   "7.5",
+   "8.7",
+   "11.10"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2007,
@@ -1156,7 +1474,19 @@
   "partly_missing_from_prototype": true,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 58,
+  "designed": [
+   "6.8",
+   "8.6",
+   "8.7",
+   "8.8",
+   "8.9",
+   "10.7"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2008,
@@ -1175,7 +1505,17 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 59,
+  "designed": [
+   "2.8",
+   "6.8",
+   "8.6",
+   "8.10"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2009,
@@ -1187,7 +1527,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 60
  },
  {
   "number": 2010,
@@ -1209,7 +1550,19 @@
    "home-arrive",
    "home-timer",
    "night-switch"
-  ]
+  ],
+  "issue": 61,
+  "designed": [
+   "1.10",
+   "9.7",
+   "9.8",
+   "9.9",
+   "9.10",
+   "9.11"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2011,
@@ -1228,7 +1581,14 @@
   "motion": [
    "work-task-done",
    "work-task-open"
-  ]
+  ],
+  "issue": 62,
+  "designed": [
+   "9.1"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2012,
@@ -1256,7 +1616,21 @@
   "motion": [
    "work-task-done",
    "work-task-open"
-  ]
+  ],
+  "issue": 63,
+  "designed": [
+   "1.17",
+   "3.2",
+   "3.4",
+   "5.3",
+   "9.1",
+   "9.2",
+   "9.3",
+   "9.7"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2013,
@@ -1272,13 +1646,27 @@
   "must_match": [
    "Month and agenda views",
    "New event has Repeat Once or Every week and Reminder 10 min or 1 hour",
-   "HR promo Try free \u00b7 30 days only when HR is off",
+   "HR promo Try free · 30 days only when HR is off",
    "Clash check on room booking",
    "Main Today panel has Join, Book, Open calendar",
    "Settings Calendar has Sync and busy"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 64,
+  "designed": [
+   "1.9",
+   "1.17",
+   "3.2",
+   "8.5",
+   "9.4",
+   "9.5",
+   "9.6",
+   "9.7"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2014,
@@ -1296,7 +1684,14 @@
    "First visit shows \"Reports fill in after your first week\" with its picture"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 65,
+  "designed": [
+   "9.3"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2015,
@@ -1314,7 +1709,20 @@
    "Permissions page covers camera, mic, location"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 66,
+  "designed": [
+   "4.11",
+   "4.12",
+   "6.8",
+   "13.1",
+   "13.2",
+   "13.3",
+   "13.7"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2016,
@@ -1329,7 +1737,16 @@
    "Others only see In or Out, never your times"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 67,
+  "designed": [
+   "13.5",
+   "13.6",
+   "13.7"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2017,
@@ -1341,7 +1758,15 @@
    "No screen: platform console placeholders, no prototype board"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 68,
+  "designed": [
+   "16.1",
+   "16.4"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2018,
@@ -1357,7 +1782,14 @@
    "Agents relay their steps in their own chat channel"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 69,
+  "designed": [
+   "10.10"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2019,
@@ -1378,7 +1810,19 @@
    "Confirmation card before Dina changes anything"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 70,
+  "designed": [
+   "2.2",
+   "10.6",
+   "10.10",
+   "10.12",
+   "10.13",
+   "10.15"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2020,
@@ -1393,7 +1837,15 @@
    "Memory list has no board: placeholder"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 71,
+  "designed": [
+   "10.12",
+   "10.14"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2021,
@@ -1411,7 +1863,15 @@
    "Where Dina's credits went has five rows"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 72,
+  "designed": [
+   "10.11",
+   "16.3"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2022,
@@ -1431,7 +1891,22 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 73,
+  "designed": [
+   "10.9",
+   "10.21",
+   "10.22",
+   "10.23",
+   "10.24",
+   "10.25",
+   "10.26",
+   "10.27",
+   "10.28"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2023,
@@ -1448,7 +1923,14 @@
   "partly_missing_from_prototype": true,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 74,
+  "designed": [
+   "10.24"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2024,
@@ -1464,7 +1946,15 @@
    "English and Arabic"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 75,
+  "designed": [
+   "3.1",
+   "3.4"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2025,
@@ -1489,7 +1979,21 @@
    "Day and Night"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 76,
+  "designed": [
+   "1.8",
+   "4.1",
+   "4.4",
+   "4.5",
+   "4.8",
+   "4.9",
+   "4.10",
+   "4.11"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2026,
@@ -1517,7 +2021,24 @@
    "home-arrive",
    "home-timer",
    "night-switch"
-  ]
+  ],
+  "issue": 77,
+  "designed": [
+   "1.5",
+   "1.16",
+   "2.2",
+   "3.2",
+   "3.6",
+   "5.3",
+   "12.9",
+   "12.10",
+   "12.11",
+   "12.12",
+   "15.1"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2027,
@@ -1532,7 +2053,18 @@
    "Install and push prompts are placeholders, no board"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 78,
+  "designed": [
+   "3.3",
+   "6.10",
+   "11.3",
+   "11.4",
+   "11.5"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2028,
@@ -1546,7 +2078,17 @@
    "Powers the desktop frame; tray and update dialog have no board"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 79,
+  "designed": [
+   "11.6",
+   "11.7",
+   "11.8",
+   "11.9"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2029,
@@ -1563,7 +2105,15 @@
    "Desk circle bottom-right, call window top centre"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 80,
+  "designed": [
+   "11.7",
+   "11.10"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2030,
@@ -1575,7 +2125,15 @@
    "No screen: desktop capture, no prototype board"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 81,
+  "designed": [
+   "11.7",
+   "13.4"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2031,
@@ -1594,7 +2152,15 @@
   "partly_missing_from_prototype": true,
   "motion": [
    "night-switch"
-  ]
+  ],
+  "issue": 82,
+  "designed": [
+   "3.4",
+   "4.8"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2032,
@@ -1609,7 +2175,40 @@
    "Phone sign in uses Auth board words"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 83,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "4.1",
+   "4.2",
+   "4.3",
+   "4.4",
+   "4.5",
+   "4.6",
+   "4.7",
+   "4.8",
+   "4.9",
+   "4.10",
+   "4.11",
+   "4.12",
+   "4.13",
+   "4.14",
+   "4.15",
+   "4.16",
+   "11.6",
+   "11.9",
+   "19.1",
+   "19.2",
+   "19.3",
+   "19.4",
+   "19.5",
+   "19.6",
+   "19.7",
+   "19.8",
+   "19.9"
+  ],
+  "marketing": []
  },
  {
   "number": 2033,
@@ -1627,7 +2226,24 @@
   "motion": [
    "chat-send",
    "chat-details"
-  ]
+  ],
+  "issue": 84,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "6.1",
+   "6.2",
+   "6.6",
+   "6.7",
+   "10.49",
+   "17.2",
+   "17.8",
+   "17.9",
+   "17.13",
+   "18.6",
+   "18.7"
+  ],
+  "marketing": []
  },
  {
   "number": 2034,
@@ -1646,7 +2262,28 @@
   "partly_missing_from_prototype": true,
   "motion": [
    "shell-bell"
-  ]
+  ],
+  "issue": 85,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "6.8",
+   "6.9",
+   "6.10",
+   "6.11",
+   "6.12",
+   "11.4",
+   "20.1",
+   "20.2",
+   "20.3",
+   "20.4",
+   "20.5",
+   "20.6",
+   "20.7",
+   "20.8",
+   "20.9"
+  ],
+  "marketing": []
  },
  {
   "number": 2035,
@@ -1664,7 +2301,26 @@
   "partly_missing_from_prototype": true,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 86,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "8.1",
+   "8.2",
+   "8.3",
+   "8.4",
+   "8.5",
+   "8.6",
+   "8.7",
+   "8.8",
+   "8.9",
+   "8.10",
+   "18.18",
+   "21.1",
+   "21.2"
+  ],
+  "marketing": []
  },
  {
   "number": 2036,
@@ -1685,7 +2341,38 @@
   "motion": [
    "work-task-done",
    "work-task-open"
-  ]
+  ],
+  "issue": 87,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "3.2",
+   "9.1",
+   "9.2",
+   "9.3",
+   "9.8",
+   "9.9",
+   "9.10",
+   "9.11",
+   "10.43",
+   "10.45",
+   "10.46",
+   "10.52",
+   "17.3",
+   "17.4",
+   "17.14",
+   "17.15",
+   "17.18",
+   "18.11",
+   "18.12",
+   "18.13",
+   "18.14",
+   "18.15",
+   "18.19",
+   "18.20",
+   "21.3"
+  ],
+  "marketing": []
  },
  {
   "number": 2037,
@@ -1698,13 +2385,49 @@
   ],
   "must_match": [
    "Office list with Knock on Board room",
-   "Dina input Ask anything\u2026",
+   "Dina input Ask anything…",
    "Dina empty suggestions from the board"
   ],
   "partly_missing_from_prototype": true,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 88,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "3.6",
+   "7.2",
+   "7.3",
+   "7.4",
+   "7.5",
+   "7.6",
+   "7.8",
+   "7.9",
+   "7.10",
+   "7.11",
+   "7.12",
+   "7.13",
+   "7.14",
+   "10.6",
+   "10.10",
+   "10.11",
+   "10.12",
+   "10.13",
+   "10.14",
+   "10.15",
+   "10.16",
+   "10.17",
+   "10.18",
+   "10.19",
+   "10.20",
+   "10.48",
+   "10.51",
+   "17.1",
+   "17.22",
+   "18.25"
+  ],
+  "marketing": []
  },
  {
   "number": 2038,
@@ -1716,7 +2439,14 @@
    "No screen: backend only (account deletion screen is a placeholder)"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 89,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "11.7"
+  ],
+  "marketing": []
  },
  {
   "number": 2039,
@@ -1728,7 +2458,15 @@
    "No screen: backend only (legal pages are placeholders; no prototype screen)"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 90,
+  "designed": [
+   "15.2",
+   "15.3"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2040,
@@ -1740,7 +2478,15 @@
    "No screen: backend only (pilot runbook and console placeholder)"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 91,
+  "designed": [
+   "15.4",
+   "16.15"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2041,
@@ -1752,7 +2498,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 92
  },
  {
   "number": 2042,
@@ -1764,7 +2511,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 93
  },
  {
   "number": 2043,
@@ -1776,7 +2524,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 94
  },
  {
   "number": 2188,
@@ -1797,7 +2546,17 @@
    "Reset HR changes returns to before HR events"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 95,
+  "designed": [
+   "4.15",
+   "12.2",
+   "12.3",
+   "12.15"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2189,
@@ -1822,7 +2581,34 @@
    "My access has Request access"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 96,
+  "designed": [
+   "1.2",
+   "1.6",
+   "1.7",
+   "1.11",
+   "1.13",
+   "1.14",
+   "1.15",
+   "1.17",
+   "1.18",
+   "1.19",
+   "4.13",
+   "4.16",
+   "5.1",
+   "5.3",
+   "5.5",
+   "5.6",
+   "5.7",
+   "5.8",
+   "5.9",
+   "5.10",
+   "5.11"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2191,
@@ -1843,11 +2629,30 @@
    "Works with no HR data"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 97,
+  "designed": [
+   "1.8",
+   "1.9",
+   "1.10",
+   "1.16",
+   "4.3",
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4",
+   "5.5",
+   "5.10",
+   "12.10",
+   "12.14"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2247,
-  "title": "[Request WP\u2192HR] Shared core contract that Workplace relies on",
+  "title": "[Request WP→HR] Shared core contract that Workplace relies on",
   "type": "story",
   "epic": null,
   "screens": [],
@@ -1855,7 +2660,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 2247
  },
  {
   "number": 2257,
@@ -1867,7 +2673,14 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 98,
+  "designed": [
+   "7.13"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2258,
@@ -1887,7 +2700,14 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 99,
+  "designed": [
+   "7.11"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2259,
@@ -1910,7 +2730,15 @@
   "partly_missing_from_prototype": false,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 100,
+  "designed": [
+   "7.12",
+   "8.1"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2260,
@@ -1926,7 +2754,8 @@
    "Items like Whiteboard"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 101
  },
  {
   "number": 2261,
@@ -1944,7 +2773,18 @@
    "Desks and Conversations tabs keep prototype content"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 102,
+  "designed": [
+   "7.2",
+   "7.7",
+   "7.8",
+   "7.9",
+   "7.10"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2262,
@@ -1960,7 +2800,29 @@
    "Quiet hours and digest in notification settings"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 103,
+  "designed": [
+   "1.4",
+   "1.5",
+   "1.11",
+   "1.14",
+   "1.16",
+   "1.19",
+   "2.16",
+   "6.9",
+   "6.10",
+   "6.11",
+   "6.12",
+   "8.2",
+   "8.3",
+   "10.9",
+   "11.4",
+   "12.15"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2263,
@@ -1984,7 +2846,15 @@
    "chat-details",
    "home-timer",
    "night-switch"
-  ]
+  ],
+  "issue": 104,
+  "designed": [
+   "6.5",
+   "6.8"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2264,
@@ -1999,10 +2869,20 @@
    "Tiles, list and table views",
    "New project with templates and colour",
    "Project detail with stages board and milestones",
-   "Finish and Archived \u00b7 read only"
+   "Finish and Archived · read only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 105,
+  "designed": [
+   "1.18",
+   "3.2",
+   "3.3",
+   "9.3"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2265,
@@ -2034,7 +2914,17 @@
    "home-timer",
    "shell-search",
    "night-switch"
-  ]
+  ],
+  "issue": 106,
+  "designed": [
+   "10.1",
+   "10.6",
+   "10.9",
+   "10.18"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2266,
@@ -2051,7 +2941,20 @@
    "Connected agents on the Team page with the label Connected"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 107,
+  "designed": [
+   "1.18",
+   "10.9",
+   "10.23",
+   "10.26",
+   "10.28"
+  ],
+  "agents": [
+   "Chat and all"
+  ],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2267,
@@ -2070,7 +2973,7 @@
   ],
   "must_match": [
    "Side menu and top bar same on every board",
-   "Switcher rows HR, Finance SOON, Sales, Workplace \u00b7 Here",
+   "Switcher rows HR, Finance SOON, Sales, Workplace · Here",
    "Bell, account menu and day line",
    "Chat switcher matches HR, Finance, Workplace"
   ],
@@ -2081,7 +2984,20 @@
    "shell-search",
    "shell-bell",
    "night-switch"
-  ]
+  ],
+  "issue": 108,
+  "designed": [
+   "1.1",
+   "2.2",
+   "3.3",
+   "3.5",
+   "4.1",
+   "4.8",
+   "5.3"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2268,
@@ -2100,7 +3016,19 @@
    "Employee join path with Camera blocked screen"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 109,
+  "designed": [
+   "1.15",
+   "2.3",
+   "4.14",
+   "4.15",
+   "4.16",
+   "5.2"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2269,
@@ -2123,7 +3051,15 @@
    "home-arrive",
    "home-timer",
    "night-switch"
-  ]
+  ],
+  "issue": 110,
+  "designed": [
+   "3.6",
+   "5.3"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2270,
@@ -2142,7 +3078,22 @@
   "motion": [
    "chat-send",
    "chat-details"
-  ]
+  ],
+  "issue": 111,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "6.3",
+   "6.4",
+   "6.5",
+   "17.10",
+   "17.11",
+   "17.12",
+   "18.8",
+   "18.9",
+   "18.10"
+  ],
+  "marketing": []
  },
  {
   "number": 2271,
@@ -2160,7 +3111,17 @@
   "partly_missing_from_prototype": true,
   "motion": [
    "office-walk"
-  ]
+  ],
+  "issue": 112,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "8.3",
+   "11.10",
+   "20.2",
+   "21.6"
+  ],
+  "marketing": []
  },
  {
   "number": 2272,
@@ -2178,7 +3139,36 @@
    "HR card sync controls replaced by access rule list"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 113,
+  "designed": [
+   "1.1",
+   "1.2",
+   "1.3",
+   "1.6",
+   "1.13",
+   "1.15",
+   "2.1",
+   "2.2",
+   "2.4",
+   "2.5",
+   "2.6",
+   "2.7",
+   "2.10",
+   "2.11",
+   "2.12",
+   "2.13",
+   "2.14",
+   "2.15",
+   "2.16",
+   "2.17",
+   "12.1",
+   "12.2",
+   "12.3"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 2273,
@@ -2190,7 +3180,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 114
  },
  {
   "number": 2274,
@@ -2202,7 +3193,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 115
  },
  {
   "number": 2275,
@@ -2214,7 +3206,8 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 116
  },
  {
   "number": 151,
@@ -2226,7 +3219,18 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 151,
+  "designed": [
+   "1.2",
+   "1.8",
+   "1.11",
+   "1.13",
+   "1.14"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 152,
@@ -2240,7 +3244,22 @@
    "The words and states in docs/design-requests/01-places.md"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 152,
+  "designed": [
+   "1.1",
+   "1.2",
+   "1.3",
+   "1.4",
+   "1.6",
+   "1.13",
+   "1.14",
+   "1.15",
+   "1.19"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 153,
@@ -2252,7 +3271,19 @@
    "The words and states in docs/design-requests/01-places.md"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 153,
+  "designed": [
+   "1.5",
+   "1.8",
+   "1.9",
+   "1.10",
+   "1.11",
+   "1.19"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 154,
@@ -2264,7 +3295,17 @@
    "The words and states in docs/design-requests/01-places.md"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 154,
+  "designed": [
+   "1.7",
+   "1.16",
+   "1.17",
+   "1.18"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 155,
@@ -2279,7 +3320,8 @@
    "Setup in six steps, \"Look around first\" and the party"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 155
  },
  {
   "number": 156,
@@ -2291,7 +3333,14 @@
    "No screen: backend only"
   ],
   "partly_missing_from_prototype": false,
-  "motion": []
+  "motion": [],
+  "issue": 156,
+  "designed": [],
+  "agents": [
+   "Live and teamwork"
+  ],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 157,
@@ -2305,7 +3354,15 @@
    "Start a task window, brief chat, recipes"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 157,
+  "designed": [],
+  "agents": [
+   "First start",
+   "Reviews"
+  ],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 158,
@@ -2320,7 +3377,17 @@
    "Agents page with Add agent"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 158,
+  "designed": [
+   "10.22",
+   "10.26"
+  ],
+  "agents": [
+   "Agent"
+  ],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 159,
@@ -2334,7 +3401,8 @@
    "Levels, stars, kudos, badges, stats"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 159
  },
  {
   "number": 160,
@@ -2348,7 +3416,15 @@
    "Skills, memories, base instructions, brains and keys"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 160,
+  "designed": [],
+  "agents": [
+   "Read and edit",
+   "Brain key"
+  ],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 161,
@@ -2363,7 +3439,16 @@
    "Plugins shelf and the link form"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 161,
+  "designed": [],
+  "agents": [
+   "Connections",
+   "Composio",
+   "An app"
+  ],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 162,
@@ -2378,7 +3463,8 @@
    "Rules page says what agents may do"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 162
  },
  {
   "number": 163,
@@ -2387,9 +3473,6 @@
   "epic": 1950,
   "screens": [
    "agents-office",
-   "agents-office-people",
-   "agents-office-timeline",
-   "agents-office-focus",
    "agents-room"
   ],
   "must_match": [
@@ -2399,10 +3482,16 @@
    "Busy day state must show the same parts filled (18 need you, 11 working)"
   ],
   "partly_missing_from_prototype": true,
-  "motion": [
-   "agents-busy-day",
-   "agents-today-views"
-  ]
+  "motion": [],
+  "issue": 163,
+  "designed": [],
+  "agents": [
+   "Busy day",
+   "Live and teamwork",
+   "While they work"
+  ],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 164,
@@ -2417,7 +3506,15 @@
    "Tasks table and Files"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 164,
+  "designed": [],
+  "agents": [
+   "Library",
+   "Scheduled"
+  ],
+  "android": [],
+  "marketing": []
  },
  {
   "number": 165,
@@ -2432,6 +3529,774 @@
    "Dina splits, picks and checks"
   ],
   "partly_missing_from_prototype": true,
-  "motion": []
+  "motion": [],
+  "issue": 165,
+  "designed": [],
+  "agents": [
+   "While they work"
+  ],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 117,
+  "title": "[WP-100] AI action catalog, model classes and gateway pipeline",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 117,
+  "designed": [
+   "10.6",
+   "10.10",
+   "16.1",
+   "16.2",
+   "16.4",
+   "16.6",
+   "16.13"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 118,
+  "title": "[WP-101] Prompt and tool registry with versions and approval",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 118,
+  "designed": [
+   "16.5"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 121,
+  "title": "[WP-104] AI credits: plan terms, grants, holds and step holds, per-person weekly meter",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 121,
+  "designed": [
+   "10.1",
+   "10.8",
+   "10.9",
+   "16.3",
+   "16.6",
+   "16.7"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 122,
+  "title": "[WP-104-b] AI credits: Ask for more, team reserve, packs, company AI key, meter screens",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 122,
+  "designed": [
+   "2.13",
+   "10.1",
+   "10.2",
+   "10.3",
+   "10.4",
+   "10.5",
+   "10.6",
+   "10.8",
+   "10.9",
+   "16.3"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 123,
+  "title": "[WP-105] AI jobs on DBOS: workflows, queues, schedules, versioning and Dina \"Working on\"",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 123,
+  "designed": [
+   "10.15",
+   "16.8"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 124,
+  "title": "[WP-106] AI traces, rollups, dashboards and alerts",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 124,
+  "designed": [
+   "16.1",
+   "16.9",
+   "16.10"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 125,
+  "title": "[WP-107] Feedback, judge sampling, review queue and eval cases from real runs",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 125,
+  "designed": [
+   "16.9",
+   "16.11"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 126,
+  "title": "[WP-108] Prompt and model experiments, shadow runs and model swap approval",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 126,
+  "designed": [
+   "16.9",
+   "16.12",
+   "16.13"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 127,
+  "title": "[WP-109] Weekly AI report, margin and invoice checks, purge",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 127,
+  "designed": [
+   "16.14"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 128,
+  "title": "[WP-110] Shared safety and language eval sets, judge calibration, nightly evals",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 128,
+  "designed": [
+   "16.11"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 129,
+  "title": "[WP-111] Catch up on a channel and summarise a thread",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 129,
+  "designed": [
+   "1.16",
+   "10.6",
+   "10.18"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 131,
+  "title": "[WP-113] Chat workflows: engine, Plan it with Dina, Collect weekly updates",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 131,
+  "designed": [
+   "1.18",
+   "10.9",
+   "10.16"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 132,
+  "title": "[WP-113-b] Chat workflows: unanswered questions, deadline check, meeting prep and follow-up, away cover",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 132,
+  "designed": [
+   "10.16",
+   "10.17"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 133,
+  "title": "[WP-114] Channel watchers (\"Watching #support for urgent asks\")",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 133,
+  "designed": [
+   "10.9",
+   "10.12",
+   "10.15"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 134,
+  "title": "[WP-115] Dina at the office front desk",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 134,
+  "designed": [
+   "10.6",
+   "10.19"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 135,
+  "title": "[WP-116] Call Dina by voice",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 135,
+  "designed": [
+   "10.20"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 136,
+  "title": "[WP-117] Ask for a report in Work",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 136,
+  "designed": [
+   "10.6"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 137,
+  "title": "[WP-118] Transcribe a voice note in chat",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 137,
+  "designed": [
+   "10.6",
+   "10.18"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 138,
+  "title": "[WP-119] Ask Dina to change a setting",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 138,
+  "designed": [
+   "4.6",
+   "10.6",
+   "10.12",
+   "10.13",
+   "10.18"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 139,
+  "title": "[WP-120] AI safety pack and security review (launch blocker)",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 139,
+  "designed": [
+   "16.6"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 141,
+  "title": "[WP-122] Langfuse (free cloud now, self-host later) for AI traces and review",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 141,
+  "designed": [
+   "16.11"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 142,
+  "title": "[WP-123] Free meeting notes hours per plan, outside credits (owner pick P1)",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 142,
+  "designed": [
+   "10.7",
+   "16.3",
+   "16.7"
+  ],
+  "agents": [],
+  "android": [],
+  "marketing": []
+ },
+ {
+  "number": 172,
+  "title": "[WP-148] Android app: colours, text and parts",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 172,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "3.1",
+   "3.4",
+   "3.7",
+   "3.8",
+   "3.9",
+   "22.1",
+   "22.2",
+   "22.3"
+  ],
+  "marketing": []
+ },
+ {
+  "number": 173,
+  "title": "[WP-149] Android app: tabs, moving between pages, sheets and offline",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 173,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "3.3",
+   "3.10",
+   "11.3",
+   "11.5",
+   "11.8",
+   "17.1"
+  ],
+  "marketing": []
+ },
+ {
+  "number": 174,
+  "title": "[WP-150] Android app: the pages, ready for their data",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 174,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "17.1",
+   "17.2",
+   "17.3",
+   "17.4",
+   "17.5",
+   "17.6",
+   "17.7",
+   "17.8",
+   "17.9",
+   "17.10",
+   "17.11",
+   "17.12",
+   "17.13",
+   "17.14",
+   "17.15",
+   "17.16",
+   "17.17",
+   "17.18",
+   "17.19",
+   "17.20",
+   "17.21",
+   "17.22",
+   "17.23",
+   "17.24"
+  ],
+  "marketing": []
+ },
+ {
+  "number": 246,
+  "title": "[WP-151] Marketing site: frame, header, \"The Five\" menu, footer and shared parts",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 246,
+  "designed": [],
+  "agents": [],
+  "android": [],
+  "marketing": [
+   "404.html",
+   "index.html"
+  ]
+ },
+ {
+  "number": 247,
+  "title": "[WP-152] Marketing site: Home, Office and the product pages",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 247,
+  "designed": [],
+  "agents": [],
+  "android": [],
+  "marketing": [
+   "index.html",
+   "office.html",
+   "chat.html",
+   "work.html",
+   "dina.html",
+   "agents.html",
+   "reports.html",
+   "apps.html"
+  ]
+ },
+ {
+  "number": 248,
+  "title": "[WP-153] Marketing site: Prices, Compare, Teams, Security, About, Help, Contact, Privacy and Terms",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 248,
+  "designed": [],
+  "agents": [],
+  "android": [],
+  "marketing": [
+   "prices.html",
+   "compare.html",
+   "teams.html",
+   "security.html",
+   "about.html",
+   "help.html",
+   "contact.html",
+   "privacy.html",
+   "terms.html"
+  ]
+ },
+ {
+  "number": 249,
+  "title": "[WP-154] Marketing site: sign-up, sign-in and contact forms that really work",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 249,
+  "designed": [],
+  "agents": [],
+  "android": [],
+  "marketing": [
+   "start.html",
+   "signin.html",
+   "contact.html"
+  ]
+ },
+ {
+  "number": 250,
+  "title": "[WP-155] Marketing site: found by Google and by AI assistants",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 250,
+  "designed": [],
+  "agents": [],
+  "android": [],
+  "marketing": [
+   "index.html",
+   "office.html",
+   "prices.html",
+   "help.html"
+  ]
+ },
+ {
+  "number": 251,
+  "title": "[WP-156] Marketing site: films, pictures and speed",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 251,
+  "designed": [],
+  "agents": [],
+  "android": [],
+  "marketing": [
+   "index.html",
+   "office.html",
+   "agents.html"
+  ]
+ },
+ {
+  "number": 253,
+  "title": "[WP-158] Native reports, meetings and room booking",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 253,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "7.7",
+   "9.4",
+   "9.5",
+   "9.6",
+   "9.7",
+   "10.46",
+   "17.5",
+   "17.6",
+   "17.16",
+   "17.17",
+   "18.16",
+   "18.17",
+   "21.9"
+  ],
+  "marketing": []
+ },
+ {
+  "number": 254,
+  "title": "[WP-159] Native agents: the crew, live work, reviews, schedule and toolbox",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 254,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "10.21",
+   "10.22",
+   "10.23",
+   "10.24",
+   "10.25",
+   "10.26",
+   "10.27",
+   "10.28",
+   "10.30",
+   "10.31",
+   "10.32",
+   "10.33",
+   "10.34",
+   "10.35",
+   "10.36",
+   "10.37",
+   "10.38",
+   "10.39",
+   "10.40",
+   "10.41",
+   "10.42",
+   "10.44",
+   "17.7",
+   "17.19",
+   "17.20",
+   "17.21",
+   "18.1",
+   "18.2",
+   "18.3",
+   "18.4",
+   "18.5",
+   "21.4"
+  ],
+  "marketing": []
+ },
+ {
+  "number": 255,
+  "title": "[WP-160] Native people, guests, teams and places",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 255,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "1.1",
+   "1.2",
+   "1.3",
+   "1.4",
+   "1.5",
+   "1.6",
+   "1.7",
+   "1.8",
+   "1.9",
+   "1.10",
+   "1.11",
+   "1.13",
+   "1.14",
+   "1.15",
+   "1.16",
+   "1.17",
+   "1.18",
+   "1.19",
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4",
+   "5.5",
+   "5.6",
+   "5.7",
+   "5.8",
+   "5.9",
+   "5.10",
+   "5.11",
+   "10.47",
+   "12.1",
+   "12.2",
+   "12.3",
+   "12.4",
+   "12.5",
+   "12.9",
+   "12.13",
+   "12.14",
+   "18.24"
+  ],
+  "marketing": []
+ },
+ {
+  "number": 256,
+  "title": "[WP-161] Native settings, plan, credits, safety and privacy",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 256,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "2.1",
+   "2.2",
+   "2.3",
+   "2.4",
+   "2.5",
+   "2.6",
+   "2.7",
+   "2.8",
+   "2.9",
+   "2.10",
+   "2.11",
+   "2.12",
+   "2.13",
+   "2.14",
+   "2.15",
+   "2.16",
+   "2.17",
+   "3.5",
+   "10.1",
+   "10.2",
+   "10.3",
+   "10.4",
+   "10.5",
+   "10.7",
+   "10.8",
+   "10.9",
+   "10.50",
+   "12.6",
+   "12.7",
+   "12.8",
+   "12.10",
+   "12.11",
+   "12.12",
+   "12.15",
+   "13.1",
+   "13.2",
+   "13.3",
+   "13.4",
+   "13.5",
+   "13.6",
+   "13.7",
+   "15.1",
+   "15.2",
+   "15.3",
+   "15.4",
+   "17.23",
+   "17.24",
+   "18.21",
+   "18.22",
+   "18.23"
+  ],
+  "marketing": []
+ },
+ {
+  "number": 257,
+  "title": "[WP-162] Native time off, attendance and pay",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 257,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "14.1",
+   "14.2",
+   "14.3",
+   "20.7"
+  ],
+  "marketing": []
+ },
+ {
+  "number": 258,
+  "title": "[WP-163] Native live bars and lock screen",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 258,
+  "designed": [],
+  "agents": [],
+  "android": [
+   "21.1",
+   "21.2",
+   "21.3",
+   "21.4",
+   "21.5",
+   "21.6",
+   "21.7",
+   "21.8",
+   "21.9",
+   "21.10",
+   "21.11",
+   "21.12"
+  ],
+  "marketing": []
  }
 ]

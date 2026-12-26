@@ -4,16 +4,18 @@ The Five Workplace is being rebuilt from scratch, exactly as the owner's prototy
 
 Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workplace` (this repo, public). This plan moved here from `docs/plans/workplace-v2/` in the the-five-hr repo. The shared database and login stay shared with The Five HR (SPEC.md Q32, Q33, ADR-12).
 
-**Hard rule (owner, 15 Dec 2026): build the [prototype](../prototype/README.md) as it is.** No redesign and no different UI. The prototype is the UI; the backend and engine follow SPEC.md, and the office scene looks like SoWork (2.5D moving to 3D, Blender assets, Bevy engine).
+**Hard rule (owner, 15 and 26 Dec 2026): the [desktop, Android and marketing prototypes](../prototype/README.md) are frozen. Build and wire them exactly the same.** No redesign and no different UI ([the rule](../AGENTS.md#hard-rule-build-the-prototype-as-it-is)). The prototypes are the UI; the backend and engine follow SPEC.md, and the office scene looks like SoWork (2.5D moving to 3D, Blender assets, Bevy engine).
 
 ## Where things are
 
 | What | Where |
 |---|---|
-| Prototype: the binding design for every screen | [prototype/](../prototype/README.md) (V332, 19 Dec 2026; runs offline) |
-| Every screen in every state, with pictures | [prototype/SCREENS.md](../prototype/SCREENS.md) |
+| The frozen prototypes: desktop (V358), Android, marketing (26 Dec 2026; run offline) | [prototype/](../prototype/README.md) |
+| Every desktop screen in every state, with pictures | [SCREENS.md](../prototype/SCREENS.md), [DESIGNED.md](../prototype/DESIGNED.md), [agents-more.md](../prototype/agents-more.md) |
+| Every Android screen in every state, with pictures | [android/SCREENS.md](../prototype/android/SCREENS.md) |
+| Every marketing page, with pictures | [marketing/SCREENS.md](../prototype/marketing/SCREENS.md) |
 | Which screens each issue must match | [ISSUE-SCREENS.md](ISSUE-SCREENS.md) |
-| Screens the prototype does not have yet, described for the Designer team | [design-requests/](design-requests/README.md) |
+| What each extra screen has to do, and the few that are not drawn yet | [design-requests/](design-requests/README.md) |
 | One page per epic: its stories, must-match points, screen pictures, pop-ups and motion | Linked from each row of [ISSUE-SCREENS.md](ISSUE-SCREENS.md) |
 | Architecture and implementation spec (source of truth) | [SPEC.md](SPEC.md) (copy of the owner's spec as of 15 Dec 2026) |
 | Owner decisions Q1 to Q31 and design decision records ADR-01 to ADR-13 | SPEC.md, section 0 and "Decision records" |
@@ -33,7 +35,7 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 
 ## Tracking on GitHub
 
-- Every story is an issue labelled `workplace-v2` and `wp:type-story`, with its lane label (`wp:lane-L0` to `wp:lane-L9`, `wp:lane-QA`) and its sprint milestone (`WP Sprint 1` to `WP Sprint 16`).
+- Every story is an issue labelled `workplace-v2` and `wp:type-story`, with its lane label (`wp:lane-L0` to `wp:lane-L10`, `wp:lane-QA`) and its sprint milestone (`WP Sprint 1` to `WP Sprint 16`).
 - Each epic is a parent issue (`wp:type-epic`) with its stories as sub-issues. Dependencies are set as "blocked by" links.
 - Issues live in this repo. Agents work in pull requests to `main` and merge their own pull request when every automatic check is green, with no review gate and no branch rules; `main` is the only long-lived branch (owner, 22 Dec 2026). Pull request titles, and so the commits on `main`, name the backlog key and the issue (`WP-12: ... (#13)`). The builder posts the "Proof of done" comment and closes the story; the owner or a checker may re-run the proof and reopen it ([DEFINITION-OF-READY-AND-DONE.md](DEFINITION-OF-READY-AND-DONE.md)).
 - Every story issue follows one format (Goal, Scope, Where the code goes, Depends on, Data, API and functions, Events, Screens, Steps, Tests to write, Acceptance criteria, Proof to attach, Spec sections). New stories use the issue template "Workplace story" ([.github/ISSUE_TEMPLATE/story.md](../.github/ISSUE_TEMPLATE/story.md)).

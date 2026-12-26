@@ -10,6 +10,8 @@ Messages, spaces, search, the bell, alerts and emails. 12 items.
 
 ### 6.1 Files and pictures in a message: from picking to opening
 
+**Frozen design:** [6.1](../../prototype/designed/06.md#s6-1) in 11 states. Build exactly that.
+
 **Who and when.** Daniel drags a photo and a PDF into #design. Lina opens them.
 
 **What it shows and does.**
@@ -38,6 +40,8 @@ Kind: flagged by ticket (words), gap found in the review (drag cover, picture vi
 <a id="d6-2"></a>
 
 ### 6.2 Messages: loading, not sent, and small refusals
+
+**Frozen design:** [6.2](../../prototype/designed/06.md#s6-2) in 14 states. Build exactly that.
 
 **Who and when.** Sara writes on a train. The internet drops during sending.
 
@@ -69,6 +73,8 @@ Kind: flagged by ticket (part), gap found in the review (the rest)
 
 ### 6.3 Find and join a public space
 
+**Frozen design:** [6.3](../../prototype/designed/06.md#s6-3) in 8 states. Build exactly that.
+
 **Who and when.** Lina made the public space #book-club. Daniel wants to find it and join.
 
 **What it shows and does.**
@@ -96,6 +102,8 @@ Kind: gap found in the review
 
 ### 6.4 Close (archive) a space, and change its name or rules
 
+**Frozen design:** [6.4](../../prototype/designed/06.md#s6-4) in 7 states. Build exactly that.
+
 **Who and when.** The offsite is over. Lina closes #offsite. Before that Lina fixed its purpose text.
 
 **What it shows and does.** In the space details, for people who may manage it: "Edit space" (name, purpose, who can post, Dina on or off, "Save") and "Archive space". Archive asks: "Archive #offsite?" / "Nobody can write in it. Everyone can still read and search it." with "Keep it" and "Archive".
@@ -119,6 +127,8 @@ Kind: gap found in the review
 <a id="d6-5"></a>
 
 ### 6.5 Planned message that was not sent
+
+**Frozen design:** [6.5](../../prototype/designed/06.md#s6-5) in 5 states. Build exactly that.
 
 **Who and when.** Daniel planned a message for tomorrow 9:00. In the night the space was archived.
 
@@ -144,6 +154,8 @@ Kind: gap found in the review
 
 ### 6.6 Search results with filters
 
+**Frozen design:** [6.6](../../prototype/designed/06.md#s6-6) in 8 states. Build exactly that.
+
 **Who and when.** Omar looks for a PDF that Lina sent in #design in November.
 
 **What it shows and does.** The drawn "Search or ask Dina" window. Results come in groups: "People", "Channels", "Messages", "Files", "Tasks", "Projects", each with the number and "Show all". A message row shows who, where, date, and the sentence with the found word marked. Under the box, filter chips: "From", "In", "Has a file", "Before", "After". Typing `from:` opens a list of people; `in:` opens a list of chats. A chosen filter becomes a chip with an X. Pressing a message opens the chat at that message and flashes it.
@@ -165,6 +177,8 @@ Kind: gap found in the review
 <a id="d6-7"></a>
 
 ### 6.7 Search inside one chat
+
+**Frozen design:** [6.7](../../prototype/designed/06.md#s6-7) in 4 states. Build exactly that.
 
 **Who and when.** Sara wants every place "budget" was said in #general, one after the other.
 
@@ -191,6 +205,8 @@ Kind: flagged by ticket. Note: the board does have a way to search one chat. See
 <a id="d6-8"></a>
 
 ### 6.8 New rows in the bell, and the bell when it loads or fails
+
+**Frozen design:** [6.8](../../prototype/designed/06.md#s6-8) in 6 states. Build exactly that.
 
 **Who and when.** Lina was away for two hours and opens the bell.
 
@@ -223,6 +239,8 @@ Kind: gap found in the review
 
 ### 6.9 Switch: hide message text in alerts and emails
 
+**Frozen design:** [6.9](../../prototype/designed/06.md#s6-9) in 3 states. Build exactly that.
+
 **Who and when.** Karim does not want client messages to show on locked phones.
 
 **What it shows and does.** One switch in Settings > Chat > Features: "Hide message text in alerts". Line under it: "Phone alerts, computer alerts and emails say 'New message' and not the text." Only the owner and admins can change it. Members see it locked in their own notification settings: "Your company hides message text in alerts."
@@ -244,6 +262,8 @@ Kind: gap found in the review
 <a id="d6-10"></a>
 
 ### 6.10 Alerts on the phone and computer: how they look
+
+**Frozen design:** [6.10](../../prototype/designed/06.md#s6-10) in 3 states. Build exactly that.
 
 **Who and when.** Sara closed Workplace. Daniel writes a message.
 
@@ -275,6 +295,8 @@ Kind: flagged by ticket
 
 ### 6.11 Emails: unread messages, and "Your day"
 
+**Frozen design:** [6.11](../../prototype/designed/06.md#s6-11) in 4 states. Build exactly that.
+
 **Who and when.** Sara did not open Workplace for 15 minutes and three messages wait. Each morning at 7 Sara also gets a short list.
 
 **What it shows and does.**
@@ -300,6 +322,8 @@ Kind: flagged by ticket
 <a id="d6-12"></a>
 
 ### 6.12 Which alerts reach me, and where
+
+**Frozen design:** [6.12](../../prototype/designed/06.md#s6-12) in 3 states. Build exactly that.
 
 **Who and when.** Daniel wants missed calls on the phone but no emails.
 

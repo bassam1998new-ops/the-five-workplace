@@ -28,6 +28,8 @@ The story in every item: Karim owns Northwind. 45 people work there on Team. A p
 
 ### 1.1 The payment failed: what Karim and the billing people see
 
+**Frozen design:** [1.1](../../prototype/designed/01.md#s1-1) in 9 states. Build exactly that.
+
 **Who and when.** It is 1 March. The card was refused. Karim opens Workplace and must understand three things in five seconds: what happened, by when to act, and that nothing is lost.
 
 **What it shows and does.**
@@ -63,6 +65,8 @@ Kind: flagged by ticket (the banner), decision of 22 Dec (the rest)
 <a id="d1-2"></a>
 
 ### 1.2 Choose who keeps a place
+
+**Frozen design:** [1.2](../../prototype/designed/01.md#s1-2) in 12 states. Build exactly that.
 
 **Who and when.** Karim presses "Choose who stays". There are 45 people and 20 places.
 
@@ -106,6 +110,8 @@ Kind: decision changed a board (Settings, Billing, window "Change to Free": the 
 
 ### 1.3 Cancelling or choosing a smaller plan with too many people
 
+**Frozen design:** [1.3](../../prototype/designed/01.md#s1-3) in 8 states. Build exactly that.
+
 **Who and when.** Karim wants to stop paying at the end of the month, or moves from Pro (120 people) to Team (50 places).
 
 **What it shows and does.** The drawn windows "Stop renewal?" and "Change to …" get one more part, before the last button:
@@ -133,6 +139,8 @@ Kind: decision changed a board (Settings, "Stop renewal?": "The office moves to 
 <a id="d1-4"></a>
 
 ### 1.4 Reminders to Karim, and what we do if Karim chooses nobody
+
+**Frozen design:** [1.4](../../prototype/designed/01.md#s1-4) in 7 states. Build exactly that.
 
 **Who and when.** It is 12 March. Karim is travelling and has not opened the page.
 
@@ -163,6 +171,8 @@ Kind: decision of 22 Dec
 
 ### 1.5 A kind warning before a person loses their place
 
+**Frozen design:** [1.5](../../prototype/designed/01.md#s1-5) in 6 states. Build exactly that.
+
 **Who and when.** It is 12 March. Daniel is not among the 20. Daniel must not find out by hitting a closed door on Monday morning.
 
 **What it shows and does.**
@@ -192,6 +202,8 @@ Kind: decision of 22 Dec
 
 ### 1.6 What Karim sees after the move
 
+**Frozen design:** [1.6](../../prototype/designed/01.md#s1-6) in 7 states. Build exactly that.
+
 **Who and when.** It is 15 March, 00:00 in the company's time zone. Karim opens Workplace.
 
 **What it shows and does.**
@@ -217,6 +229,8 @@ Kind: decision of 22 Dec
 
 ### 1.7 What the people who stay see
 
+**Frozen design:** [1.7](../../prototype/designed/01.md#s1-7) in 2 states. Build exactly that.
+
 **Who and when.** Lina keeps a place and opens Workplace that morning.
 
 **What it shows and does.** One small message, once: "Northwind moved to a smaller plan. Some teammates are waiting for a place." with "See who" (opens the people list with the filter "Waiting for a place"). No bar, no lock, no price, no talk of payment. Everything else works as yesterday.
@@ -240,6 +254,8 @@ Kind: decision of 22 Dec
 <a id="d1-8"></a>
 
 ### 1.8 "You're waiting for a place" page
+
+**Frozen design:** [1.8](../../prototype/designed/01.md#s1-8) in 7 states. Build exactly that.
 
 **Who and when.** Daniel opens workplace.thefive.space on 15 March. Daniel signs in as always. Signing in works. Then this page comes in place of Home. This is the most important screen of the flow.
 
@@ -279,6 +295,8 @@ Kind: decision of 22 Dec
 
 ### 1.9 The same page when Daniel comes from a link, an alert, or a meeting invite
 
+**Frozen design:** [1.9](../../prototype/designed/01.md#s1-9) in 7 states. Build exactly that.
+
 **Who and when.** Daniel does not open Home. Daniel presses a link from a colleague, an old alert on the phone, or "Join" in a meeting invite.
 
 **What it shows and does.** The same page, with one more line on top that says what Daniel wanted to open. It never shows the content.
@@ -306,6 +324,8 @@ Kind: decision of 22 Dec
 <a id="d1-10"></a>
 
 ### 1.10 It happens while Daniel is working
+
+**Frozen design:** [1.10](../../prototype/designed/01.md#s1-10) in 5 states. Build exactly that.
 
 **Who and when.** It is just after midnight. Daniel is still writing in #design, or in a call, with the timer on.
 
@@ -336,6 +356,8 @@ Kind: decision of 22 Dec
 
 ### 1.11 Ask Karim for a place, and the answer
 
+**Frozen design:** [1.11](../../prototype/designed/01.md#s1-11) in 9 states. Build exactly that.
+
 **Who and when.** Daniel presses "Ask Karim for a place".
 
 **What it shows and does.**
@@ -363,6 +385,8 @@ Kind: decision of 22 Dec
 
 ### 1.12 The same on the phone apps and the desktop app
 
+**Frozen design:** Android [1.8](../../prototype/android/pages/01.md#s1-8) and [1.11](../../prototype/android/pages/01.md#s1-11). iPhone: not frozen yet.
+
 **Who and when.** Daniel opens the iPhone app on the way to work.
 
 **What it shows and does.** The same page in one column: small picture, title, two lines, "Ask Karim for a place", "Save a copy of my data" (we email a link), "Switch company", "Sign out". The app never shows a price, a plan name to buy, or a link to pay. The line says "Northwind has room for 20 people right now." Alerts stop while Daniel waits, except two: "There is a place for you" and "Karim answered you". The number on the app icon goes to zero.
@@ -386,6 +410,8 @@ Kind: decision of 22 Dec
 <a id="d1-13"></a>
 
 ### 1.13 Places: who has one, who waits, who asked
+
+**Frozen design:** [1.13](../../prototype/designed/01.md#s1-13) in 13 states. Build exactly that.
 
 **Who and when.** Daniel asked for a place. Karim opens Settings, People & access. Later Maya leaves the company and a place is free.
 
@@ -417,6 +443,8 @@ Kind: decision of 22 Dec, and flagged by ticket #96
 
 ### 1.14 Karim hears that someone asked
 
+**Frozen design:** [1.14](../../prototype/designed/01.md#s1-14) in 8 states. Build exactly that.
+
 **Who and when.** Daniel asked at 9:12. Karim is in the office.
 
 **What it shows and does.** A bell row: "Daniel asks for a place" with the reason in one line, and the buttons "Give a place" and "Not now". If all places are taken, "Give a place" opens the window from "Places". The email has the same row and one button, "Answer Daniel". Many requests in one day become one row: "4 people ask for a place" with "Answer".
@@ -438,6 +466,8 @@ Kind: decision of 22 Dec
 <a id="d1-15"></a>
 
 ### 1.15 Too full: an invite, a rule or HR adds more people than there are places
+
+**Frozen design:** [1.15](../../prototype/designed/01.md#s1-15) in 6 states. Build exactly that.
 
 **Who and when.** Northwind is on Free and all 20 places are taken. Omar invites one more person, or gives Workplace to a department. Or HR adds a new person and the rule is "Everyone".
 
@@ -466,6 +496,8 @@ Kind: flagged by ticket (the page for the waiting person is a gap found in the r
 
 ### 1.16 Welcome back
 
+**Frozen design:** [1.16](../../prototype/designed/01.md#s1-16) in 7 states. Build exactly that.
+
 **Who and when.** Karim paid, or gave Daniel a place, two weeks later. Daniel presses "Open Workplace" in the email.
 
 **What it shows and does.** Daniel lands on the page that was asked for first, or on Home. Once, a friendly card on top: "Welcome back, Daniel. You were away for 14 days. Everything is where you left it." Three short rows: "7 messages for you" (opens them), "2 tasks changed" (opens them), "Weekly sync is at 3:00" (opens it). Button "Catch me up" (Dina makes a short summary, as drawn in Chat). The saved draft and all settings are back. The desk is still Daniel's. In the 3D office Daniel walks in through the door.
@@ -489,6 +521,8 @@ Kind: decision of 22 Dec
 <a id="d1-17"></a>
 
 ### 1.17 What teammates see where Daniel used to be
+
+**Frozen design:** [1.17](../../prototype/designed/01.md#s1-17) in 13 states. Build exactly that.
 
 **Who and when.** Lina wants to write to Daniel, gives Daniel a task, or looks at Daniel's desk.
 
@@ -522,6 +556,8 @@ Kind: decision of 22 Dec
 
 ### 1.18 Things that Daniel was running
 
+**Frozen design:** [1.18](../../prototype/designed/01.md#s1-18) in 5 states. Build exactly that.
+
 **Who and when.** Daniel led Design, ran the weekly update in #design, and had an agent called Echo. Now Daniel waits.
 
 **What it shows and does.** A card for Karim and Omar in "Places", and a bell row for the people it touches: "Daniel ran 3 things". Rows, each with one button:
@@ -549,6 +585,8 @@ Kind: gap found in the review
 <a id="d1-19"></a>
 
 ### 1.19 Emails about places
+
+**Frozen design:** [1.19](../../prototype/designed/01.md#s1-19) in 9 states. Build exactly that.
 
 **Who and when.** Most of these people are not in Workplace when it matters, so email carries the flow.
 

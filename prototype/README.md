@@ -1,8 +1,13 @@
-# The Five Workplace prototype (binding design)
+# The frozen prototypes (binding design)
 
-This folder is the owner's Workplace prototype, copied byte for byte from the claude.ai design project on 19 Dec 2026 (version V332; first copy 15 Dec 2026). It is the binding design for every Workplace screen.
+| Product | Open it | Every screen with its picture | State |
+| --- | --- | --- | --- |
+| Desktop and web app | [project/](project/) | [SCREENS.md](SCREENS.md), [DESIGNED.md](DESIGNED.md), [agents-more.md](agents-more.md) | **Frozen** 26 Dec 2026, V358 |
+| Android app | [android/index.html](android/index.html) | [android/SCREENS.md](android/SCREENS.md) | **Frozen** 26 Dec 2026 |
+| Marketing site | [marketing/index.html](marketing/index.html) | [marketing/SCREENS.md](marketing/SCREENS.md) | **Frozen** 26 Dec 2026, except the film at the top of the Office page |
+| iPhone app | [ios/](ios/README.md) | | Not frozen yet |
 
-**Hard rule (owner, 15 Dec 2026): build the prototype as it is.** Implement each screen exactly as these boards show it: same layout, parts, words, states and flows. No redesign, no "improved" or simplified version, no different UI. The prototype covers the UI only. The backend, the engine and the rest of SPEC.md stay as written. The office scene itself looks like SoWork (2.5D moving to 3D, Blender assets, on the Bevy engine and Rust office server; SPEC.md ADR-11 and section 7a), not like the prototype's flat office drawing; the prototype's office board sets the UI around the scene (panels, controls, menus). Where SPEC.md or an issue seems to describe a screen differently, the prototype wins, except for points the owner has decided in SPEC.md section 0. Where the prototype and a decision clash and the owner has not settled it yet, stop and ask the owner. Do not pick a design yourself.
+**Hard rule (owner, 15 and 26 Dec 2026): build and wire each prototype exactly the same.** The full rule, with its two exceptions, is in [AGENTS.md](../AGENTS.md#hard-rule-build-the-prototype-as-it-is). [FROZEN.json](FROZEN.json) holds the fingerprint of every frozen file; the check `prototype-frozen` fails when one changes.
 
 ## Screens missing from the prototype
 
@@ -17,14 +22,17 @@ When a feature has no screen in the prototype (for example monitoring, SPEC.md s
 
 ## Run it offline
 
-The folder is complete: every board, the viewer (`project/support.js`), every image and video (`_blob/`).
+The folder is complete: every page, picture and film. With Node, in the repo folder:
 
-- **Windows:** double-click `Open prototype.cmd`. It serves this folder on `http://127.0.0.1:8765` (or the next free port up to 8785; this computer only) and opens the test hub. Close its window to stop.
-- **macOS or Linux:** in this folder run `python3 -m http.server 8765 --bind 127.0.0.1`, then open `http://127.0.0.1:8765/project/Hub.dc.html`.
+```bash
+node prototype/serve.mjs
+```
+
+Then open `http://127.0.0.1:8790/`: it links the three prototypes. On Windows without Node, double-click `Open prototype.cmd`; it opens the desktop test hub.
 
 Opening a board straight from disk (`file://`) does not work: the boards load their pictures from `/_blob/`. Fonts load from Google Fonts, so stay online for the exact type. Links to HR and Finance (the platform switcher, "Open in HR") open the owner's other product prototypes on claude.ai; they are not part of this folder. The boards share one saved state in the browser (`localStorage` key `wp-x`); use the hub's "Reset test data" or clear site data to start over.
 
-## States
+## Desktop: states
 
 Every main board shows the same company in these states. Build each screen in every state its issue names.
 
@@ -45,10 +53,11 @@ Each board also covers loading, error and offline states inside the screens (for
 
 ## Deep links
 
-Every screen has a deep link: `project/<Board>.dc.html#<screen>`, for example `project/Work.dc.html#tasks` or `project/Agents.dc.html#files`. The full list with pictures is [SCREENS.md](SCREENS.md); the test hub (`project/Hub.dc.html`) links to them too.
+Desktop: every screen has a deep link: `project/<Board>.dc.html#<screen>`, for example `project/Work.dc.html#tasks` or `project/Agents.dc.html#files`. The full list with pictures is [SCREENS.md](SCREENS.md); the test hub (`project/Hub.dc.html`) links to them too. A designed screen opens with `#x-<number>:<state>`, for example `project/Work.dc.html#x-9.4:ask`.
 
-## Boards
+Android: `android/index.html#<number>:<state>`, for example `android/index.html#17.1:off`. Marketing: one file for each page.
 
+## Desktop boards
 
 | File | Board |
 | --- | --- |
@@ -64,17 +73,19 @@ Every screen has a deep link: `project/<Board>.dc.html#<screen>`, for example `p
 | [project/Dina.dc.html](project/Dina.dc.html) | Dina |
 | [project/Employee.dc.html](project/Employee.dc.html) | You (personal pages) |
 | [project/Settings.dc.html](project/Settings.dc.html) | Settings |
+| [project/Console.dc.html](project/Console.dc.html) | Internal console of The Five |
 | [project/Mini.dc.html](project/Mini.dc.html) | Mini mode |
 | [project/Language.dc.html](project/Language.dc.html) | Design language (Day and Night) |
 | [project/Hub.dc.html](project/Hub.dc.html) | Test hub |
 
 Other files: `canvas.json` (board positions and titles), `support.js` (the viewer), `auth-bg.jpg`, `auth-bg.mp4` and `wp-hr-island.mp4` (media used by the boards), `_blob/` (pictures and videos the boards load), `screens/` (captured pictures of every screen and state) and [SCREENS.md](SCREENS.md) (the screen catalogue).
 
-## Changes in V332 (19 Dec 2026)
-
-- Agents board in Night: cards, panels and text now use the dark theme (before, some panels stayed white with white text).
-- Chat: a conversation opens at the newest message and scrolls to your message when you send it (before, it opened at the top and a sent message could end up out of view).
-
 ## Changing the design
 
-Only the owner changes the design. A new version of the prototype replaces these files in one pull request, with the date and version in this README, new pictures in `screens/` and an updated [SCREENS.md](SCREENS.md) and [../ISSUE-SCREENS.md](../docs/ISSUE-SCREENS.md).
+Only the owner changes a design. A new frozen version comes in one pull request:
+
+1. Replace the files of that prototype.
+2. Write the new version and date in this page and in [FROZEN.json](FROZEN.json), then run `node prototype/check-frozen.mjs --update`.
+3. Run the `prototype-pictures` workflow by hand and put its pictures in.
+4. Update the lists: `node prototype/tools/build-docs.mjs`.
+5. Put a line `Owner approved: <date and the owner's own words>` in the pull request text. The check looks for it.

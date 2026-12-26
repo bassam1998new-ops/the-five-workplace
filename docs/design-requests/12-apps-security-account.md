@@ -10,6 +10,8 @@ Turning apps on and off, ownership, exports and the personal pages. 15 items.
 
 ### 12.1 The Five tab: who gets each app (replaces the HR sync card)
 
+**Frozen design:** [12.1](../../prototype/designed/12.md#s12-1) in 8 states. Build exactly that.
+
 **Who and when.** Karim opens Settings, The Five. The page shows each app the company has and who gets Workplace.
 
 **What it shows and does.**
@@ -40,6 +42,8 @@ Kind: decision changed a board (Settings, The Five). Old words that go: "People 
 
 ### 12.2 Overview card "Choose who gets Workplace"
 
+**Frozen design:** [12.2](../../prototype/designed/12.md#s12-2) in 1 states. Build exactly that.
+
 **Who and when.** Karim chose "Later" in setup, so only Karim has Workplace.
 
 **What it shows and does.** First card on Settings, Company, Overview: "Choose who gets Workplace" / "Only you have it now." Button "Choose" opens [5.9 Add people from your company](05-guests-people-teams.md#d5-9). It goes away after the first rule or person.
@@ -61,6 +65,8 @@ Kind: flagged by ticket
 <a id="d12-3"></a>
 
 ### 12.3 Turn Workplace off, the "Workplace is off" page, and turning it back on
+
+**Frozen design:** [12.3](../../prototype/designed/12.md#s12-3) in 10 states. Build exactly that.
 
 **Who and when.** Karim turns Workplace off. Everyone is stopped. Karim has 90 days to turn it back on.
 
@@ -91,6 +97,8 @@ Kind: flagged by ticket (the confirm, the page for everyone else and the turn-on
 
 ### 12.4 Transfer ownership: waiting, accept, decline
 
+**Frozen design:** [12.4](../../prototype/designed/12.md#s12-4) in 10 states. Build exactly that.
+
 **Who and when.** Karim sends the ownership of Northwind to Omar. The board stops at "Ownership sent to Omar to accept". Omar has nothing to press.
 
 **What it shows and does.**
@@ -118,6 +126,8 @@ Kind: gap found in the review
 
 ### 12.5 Backup owner
 
+**Frozen design:** [12.5](../../prototype/designed/12.md#s12-5) in 9 states. Build exactly that.
+
 **Who and when.** Karim picks Omar as backup owner. Omar must know, and later may need to use it.
 
 **What it shows and does.** After choosing: pop-up "Make Omar the backup owner?" / "Omar can ask to become the owner if you can't. You get 7 days to say no." Buttons "Cancel", "Make backup owner". Omar gets a bell row "You are the backup owner of Northwind". In Omar's Ownership card: "You are the backup owner" with "Ask to take over". Pressing it asks for a reason, then: "Karim has until 30 December to say no." Karim gets an email and a red bar on Home: "Omar asked to take over Northwind" with "Keep ownership" and "Give it to Omar".
@@ -142,6 +152,8 @@ Kind: gap found in the review
 
 ### 12.6 Audit log
 
+**Frozen design:** [12.6](../../prototype/designed/12.md#s12-6) in 6 states. Build exactly that.
+
 **Who and when.** Karim wants to know who removed Daniel and when the terms changed.
 
 **What it shows and does.** Settings, Company, Security & data, row "Audit log" with "Open". Page with a list: time, who (photo and name), what in plain words ("Omar removed Daniel from Workplace", "Karim published join terms version 4", "Karim turned on monitoring", "Omar changed Lina to Team lead", "Karim exported company data"). Filters "Action", "Person", "From, to". Button "Clear filters". Pressing a row opens details: before and after, and a link to the person.
@@ -163,6 +175,8 @@ Kind: flagged by ticket
 <a id="d12-7"></a>
 
 ### 12.7 Company exports: ask, history and results
+
+**Frozen design:** [12.7](../../prototype/designed/12.md#s12-7) in 5 states. Build exactly that.
 
 **Who and when.** Karim presses "Export company data" on the board. Today only a small message shows.
 
@@ -189,6 +203,8 @@ Kind: flagged by ticket (the confirm and the private messages line: decision)
 
 ### 12.8 Support access
 
+**Frozen design:** [12.8](../../prototype/designed/12.md#s12-8) in 6 states. Build exactly that.
+
 **Who and when.** Karim has a problem and turns on "Support access" so The Five support can look for 24 hours.
 
 **What it shows and does.** Pop-up "Let The Five support look in?" / "For 24 hours. They see settings and errors. They can't read messages." Buttons "Cancel", "Allow for 24 hours". The row then says "On until tomorrow 14:05" with "End now". While support is inside, a bar for Karim and Omar: "The Five support is looking in". After it ends: "Support looked in on 23 Dec, 14:20 to 14:35" with "See what they opened" (opens the audit log).
@@ -214,6 +230,8 @@ Kind: gap found in the review (what support may see is for the owner to confirm)
 <a id="d12-9"></a>
 
 ### 12.9 Someone asks for access: the side that answers
+
+**Frozen design:** [12.9](../../prototype/designed/12.md#s12-9) in 9 states. Build exactly that.
 
 **Who and when.** Daniel asks for access to the Finance channel, asks to join a project, or presses "Ask Karim" on a locked settings page. The boards say "Request sent". Nobody receives it.
 
@@ -243,6 +261,8 @@ Kind: gap found in the review
 
 ### 12.10 Leave Workplace: the owner, and a company without HR
 
+**Frozen design:** [12.10](../../prototype/designed/12.md#s12-10) in 6 states. Build exactly that.
+
 **Who and when.** Karim presses "Leave" while Karim is still the owner. Or Daniel leaves Northwind, which has no HR.
 
 **What it shows and does.**
@@ -271,6 +291,8 @@ Kind: gap found in the review
 
 ### 12.11 Download my data: missing kinds and results
 
+**Frozen design:** [12.11](../../prototype/designed/12.md#s12-11) in 6 states. Build exactly that.
+
 **Who and when.** Daniel asks for a copy of everything Workplace keeps about Daniel.
 
 **What it shows and does.** The drawn card gets two more choices: "Time" and "Screen captures" (only if monitoring was on for Daniel). Line "Your own messages, private ones too, are included. Other people's messages are not." When ready: "Ready · 240 MB · until 30 Dec" with "Download".
@@ -293,6 +315,8 @@ Kind: gap found in the review
 
 ### 12.12 My profile: job title, password and sign-in
 
+**Frozen design:** [12.12](../../prototype/designed/12.md#s12-12) in 5 states. Build exactly that.
+
 **Who and when.** Daniel changes a job title and wants a new password.
 
 **What it shows and does.** On Me, My profile: field "Job title"; row "Time zone" (same as in the office's Edit profile). New card "Sign-in": rows "Email" with the address, "Password · Change", "2-step sign-in · Off · Set up", "Your devices" with each device and "Sign out". Change password pop-up: current password, new password with the drawn strength rules, "Save"; tick "Sign out my other devices".
@@ -314,6 +338,8 @@ Kind: gap found in the review
 <a id="d12-13"></a>
 
 ### 12.13 A person who is on leave: call button and "Out until"
+
+**Frozen design:** [12.13](../../prototype/designed/12.md#s12-13) in 3 states. Build exactly that.
 
 **Who and when.** Lina is on leave until Sunday. Daniel wants to call.
 
@@ -338,6 +364,8 @@ Kind: flagged by ticket
 <a id="d12-14"></a>
 
 ### 12.14 Bell notices about people and access
+
+**Frozen design:** [12.14](../../prototype/designed/12.md#s12-14) in 4 states. Build exactly that.
 
 **Who and when.** Things happen to people and access while Karim, Omar, Lina or Daniel work elsewhere.
 
@@ -369,6 +397,8 @@ Kind: gap found in the review
 <a id="d12-15"></a>
 
 ### 12.15 Emails about accounts, people and data
+
+**Frozen design:** [12.15](../../prototype/designed/12.md#s12-15) in 16 states. Build exactly that.
 
 **Who and when.** Everyone gets these emails. No board shows any email, so this item also sets the shared email look for all other emails.
 

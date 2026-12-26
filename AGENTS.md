@@ -27,7 +27,7 @@ This rule wins over speed everywhere in this repo. Where any page seems to allow
 1. This file, all of it.
 2. Your issue.
 3. Its row in [docs/ISSUE-SCREENS.md](docs/ISSUE-SCREENS.md) and its section on the epic page that row links to (must-match points, pictures of every screen and state including Night, its pop-ups and motion clips).
-4. The prototype board the issue links for each screen; run the prototype offline ([prototype/README.md](prototype/README.md#run-it-offline)) and click through those screens.
+4. The frozen screens listed for your issue in [Frozen screens per story](docs/ISSUE-SCREENS.md#frozen-screens-per-story) (desktop, Android or marketing), and the prototype board the issue links for each screen; run the prototype offline ([prototype/README.md](prototype/README.md#run-it-offline)) and click through those screens.
 5. Only the [docs/SPEC.md](docs/SPEC.md) sections the issue names, then the relevant ADRs (SPEC.md, "Decision records").
 6. [docs/DEFINITION-OF-READY-AND-DONE.md](docs/DEFINITION-OF-READY-AND-DONE.md).
 7. If the story deploys, signs, sends or calls an outside service: [docs/ACCESS-AND-SECRETS.md](docs/ACCESS-AND-SECRETS.md).
@@ -38,7 +38,26 @@ The Five is in beta and nobody uses the app (owner, 11 Dec 2026). Delete, destro
 
 ## Hard rule: build the prototype as it is
 
-The owner's prototype in [prototype/](prototype/README.md) is the binding design (owner, 15 Dec 2026). Build every screen exactly as the prototype shows it: same layout, parts, words, states and flows. No redesign, no "improved" or simplified version, no different UI. The prototype covers the UI only. The backend, the engine and the rest of SPEC.md stay as written. The office scene itself looks like SoWork (2.5D moving to 3D, Blender assets, on the Bevy engine and Rust office server; SPEC.md ADR-11 and section 7a), not like the prototype's flat office drawing; the prototype's office board sets the UI around the scene (panels, controls, menus). If SPEC.md or an issue describes a screen differently, the prototype wins, except for points the owner decided in SPEC.md section 0. If the prototype and a decision clash and the owner has not settled it, stop and ask the owner in the issue; do not choose a design yourself. Work that changes a screen posts, on its issue, a screenshot beside the matching picture in [prototype/screens/](prototype/SCREENS.md), for every state the issue names, in Day and Night, and for each pop-up the screen opens.
+The owner's prototypes in [prototype/](prototype/README.md) are the binding design. Desktop, Android and marketing are **frozen** (owner, 26 Dec 2026):
+
+| Product | Frozen design | Every screen with its picture |
+| --- | --- | --- |
+| Desktop and web app | [prototype/project/](prototype/project/) (V358) | [SCREENS.md](prototype/SCREENS.md), [DESIGNED.md](prototype/DESIGNED.md), [agents-more.md](prototype/agents-more.md) |
+| Android app | [prototype/android/](prototype/android/) | [android/SCREENS.md](prototype/android/SCREENS.md) |
+| Marketing site | [prototype/marketing/](prototype/marketing/) | [marketing/SCREENS.md](prototype/marketing/SCREENS.md) |
+| iPhone app | [prototype/ios/](prototype/ios/README.md): **not frozen yet**, no iPhone screen is closed as matching | |
+
+1. **Exactly the same.** Same layout, parts, words, colours, sizes, states, movement and flows. No redesign, no "improved" or simplified version, no different UI.
+2. **Wire everything.** Every button, menu, field, shortcut and link does in the product what it does in the prototype, with real data behind it. A control that looks right and does nothing is not done.
+3. **Every state counts.** First day, loading, empty, problem, offline, not allowed, busy, Day and Night: all states drawn for your screen are part of the story, and so are its pop-ups.
+4. **Leave out only what belongs to the prototype itself:** sample people and numbers, the Test hub, the States list, the state list beside the phone, and links to claude.ai. None of these reach the product.
+5. **Each product has its own design.** Never turn the desktop into the phone app, or Android into iPhone.
+6. **Prove it.** Before the pull request, put your screen beside the picture for every state the issue names, in Day and Night, and for each pop-up, and post that on the issue. No match, no merge.
+7. **Only the owner changes a frozen prototype.** The check `prototype-frozen` fails when a frozen file changes. Something missing or wrong in the design: ask the owner on the issue, never choose a design yourself.
+
+The prototype covers the UI only. The backend, the engine and the rest of SPEC.md stay as written. If SPEC.md or an issue describes a screen differently, the prototype wins, except for points the owner decided in SPEC.md section 0; when the two clash and the owner has not settled it, stop and ask on the issue.
+
+Two known exceptions. The office scene itself looks like SoWork (2.5D moving to 3D, Blender assets, on the Bevy engine and Rust office server; SPEC.md ADR-11 and section 7a), not like the drawn office in the prototypes; they set the UI around the scene (panels, controls, menus) and where things stand. And the film at the top of the marketing Office page will be replaced by the owner.
 
 ## Hard rule: a whole new product, built new
 
@@ -70,7 +89,7 @@ Workplace and HR are two teams with their own product lines (owner, 16 Dec 2026)
 
 GitHub holds the order of work, so agents never need to coordinate by chat (SPEC.md section 25, "Parallel builder agents").
 
-1. **Your lane.** You work in one lane only, given to you by the owner: one label `wp:lane-L0` to `wp:lane-L9`, `wp:lane-L6a`, `wp:lane-L6b` or `wp:lane-QA`. Stay inside your lane's folders (SPEC.md sections 1b and 2). A change outside them needs an RFC issue first.
+1. **Your lane.** You work in one lane only, given to you by the owner: one label `wp:lane-L0` to `wp:lane-L10`, `wp:lane-L6a`, `wp:lane-L6b` or `wp:lane-QA`. Stay inside your lane's folders (SPEC.md sections 1b and 2). A change outside them needs an RFC issue first.
 2. **Pick only ready work.** Take only open issues that have your lane label **and** `wp:parallel-ready`, lowest sprint milestone first. Never take an issue without `wp:parallel-ready`. The label says what **may** start, not what to finish first. That order (owner, 25 Dec 2026): a started story before a new one, and within a sprint the story that most other stories wait for, directly or behind those (follow the GitHub "blocking" links). A story that cannot close before HR or the owner delivers something gives first place to the next one that can. A main agent with helpers in several lanes keeps the same order: the other started stories run beside the first one and never delay it.
 3. **Respect blockers.** Read the issue's GitHub "blocked by" links. Do not start while one of its Workplace blockers is open, even if the label is still there (labels refresh later than closes).
 4. **Respect gates.** `wp:gate-core-ready`: build against the core contract, but the issue closes only when the shared-core items it names are delivered. `wp:gate-billing-ready`: needs Workplace plans and billing (WP-6 and core item D2) before it can be finished. `wp:gate-pilot-ready`: must be done before the pilot; do not leave it half-done.

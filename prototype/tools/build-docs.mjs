@@ -13,6 +13,7 @@ const issue = (n) => `[#${n}](${ISSUES}${n})`;
 const cell = (s) => String(s).replaceAll('|', '/');
 const at = (id) => id.replace('.', '-');
 const group = (id) => id.split('.')[0].padStart(2, '0');
+const sorted = (groups) => Object.entries(groups).sort(([a], [b]) => Number(a) - Number(b));
 
 const designed = json('prototype/tools/designed.json');
 const android = json('prototype/tools/android.json');
@@ -26,12 +27,58 @@ for (const l of links.stories) for (const g of l.agents ?? []) if (!agents.some(
 const anchor = (s) => s.toLowerCase().replaceAll(' ', '-');
 const picture = (f) => { if (!fs.existsSync(ROOT + f)) throw new Error(`No picture ${f}`); return f; };
 
+// The everyday screens: SCREENS.json, SCREENS.md and one page per board, from the catalog and the pictures on disk.
+const STATE = { normal: 'Normal day', 'first-visit': 'First visit', 'after-hours': 'After hours', 'busy-day': 'Busy day', night: 'Night', 'night-first-visit': 'Night · first visit', 'night-after-hours': 'Night · after hours', 'night-busy-day': 'Night · busy day' };
+const catalog = json('prototype/tools/catalog.json');
+const popups = new Map(json('prototype/SCREENS.json').map((s) => [s.id, s.popups]));
+const stories = json('docs/ISSUE-SCREENS.json').filter((x) => x.type === 'story');
+const here = (n) => links.moved[n] ?? n;
+const usedBy = (id) => stories.filter((s) => s.screens.includes(id)).map((s) => issue(here(s.number))).join(', ') || 'none yet';
+const shots = (s, st) => {
+  const base = `prototype/screens/${s.board.toLowerCase()}/${s.id}--${st}`;
+  const out = [picture(`${base}.jpg`)];
+  for (let n = 2; fs.existsSync(`${ROOT}${base}--${n}.jpg`); n++) out.push(`${base}--${n}.jpg`);
+  return out;
+};
+const pictures = new Map(catalog.map((s) => [s.id, Object.fromEntries(s.states.map((st) => [st, shots(s, st)]))]));
+const shell = json('prototype/SCREENS.json').filter((s) => !catalog.some((c) => c.id === s.id) && s.id === 'shell');
+write('prototype/SCREENS.json', JSON.stringify([...catalog.map((s) => ({ id: s.id, board: s.board, title: s.title, url: `project/${s.url}`, pictures: Object.fromEntries(Object.entries(pictures.get(s.id)).map(([st, f]) => [st, f.map((x) => x.replace('prototype/', ''))])), popups: popups.get(s.id) ?? [] })), ...shell], null, 1));
+const block = (s, st, n, level, to) => `${level} ${STATE[st]}${n.length > 1 ? ` (${n.length} pictures, top to bottom)` : ''}\n\n${n.map((f, i) => `![${s.title}, ${STATE[st]}, ${i + 1} of ${n.length}](${to}${f})`).join('\n')}`;
+const opens = (rows, to) => ['What opens when you click on this screen. Click the same control in the prototype to see it move.', '', '| Click | Opens | Picture |', '|---|---|---|', ...rows.map((x) => `| ${cell(x.click)} | ${x.kind === 'status' || x.kind === 'alert' ? 'Message' : 'Window'}: ${cell(x.title)} | [picture](${to}${x.picture}) |`)].join('\n');
+const boards = [...new Set(catalog.map((s) => s.board))];
+const boardTitle = Object.fromEntries([...read('prototype/SCREENS.md').matchAll(/^## (.+)\n[\s\S]*?\]\(project\/(\w+)\.dc\.html/gm)].map((m) => [m[2], m[1]]));
+for (const b of boards) {
+  const own = catalog.filter((s) => s.board === b);
+  write(`prototype/screens/${b.toLowerCase()}.md`, [`# ${boardTitle[b] ?? b} · prototype screens\n`, `Board file: [\`project/${b}.dc.html\`](../project/${b}.dc.html). Back to the [screen catalogue](../SCREENS.md).\n`, ...own.flatMap((s) => {
+    const rows = popups.get(s.id) ?? [];
+    return [`<a id="${s.id}"></a>\n`, `## ${s.title}\n`, `Screen id \`${s.id}\`. ${s.desc}. Open [\`${s.url}\`](../project/${s.url}). Issues: ${usedBy(s.id)}.\n`, ...s.states.map((st) => `${block(s, st, pictures.get(s.id)[st], '###', '../').replaceAll('../prototype/', '../')}\n`), ...(rows.length ? [`### Pop-ups and messages (${rows.length})\n`, `${opens(rows, '../')}\n`] : [])];
+  })].join('\n'));
+}
+const total = catalog.reduce((n, s) => n + s.states.length, 0);
+const files = [...pictures.values()].flatMap((x) => Object.values(x).flat()).length;
+const popCount = [...catalog.map((s) => s.id), 'shell'].reduce((n, id) => n + (popups.get(id)?.length ?? 0), 0);
+write('prototype/SCREENS.md', [`# Desktop: the everyday screens\n`, `Every everyday screen of the frozen desktop prototype (V358) in every state, at 1440 × 900. A built screen looks like its pictures and behaves like its board. Long pages have more than one picture, top to bottom.\n`, `More desktop screens: [DESIGNED.md](DESIGNED.md) (flows, problems, rare cases) and [agents-more.md](agents-more.md) (the Agents board's own screens).\n`, '| State | What it shows | How to open it |', '|---|---|---|', "| Normal day | The seeded company mid-morning | Open any screen |", "| First visit | A new company with nothing set up | `project/Home.dc.html#new-company`, then the screen |", '| After hours | Friday evening, everyone gone | `project/Home.dc.html#after-hours`, then the screen |', '| Busy day | Agents only: a full day | `project/Agents.dc.html#go-busy-office` |', '| Night | Each state above in the dark theme (Mini mode has no Night theme) | The moon button in the top bar, then the state |\n', `${catalog.length} screens, ${total} screen states, ${files} pictures, ${popCount} pictured pop-ups and messages. A pop-up that is not pictured is still binding: open it in the prototype.\n`, 'Shared parts: [app shell pop-ups](screens/shell.md) · [motion clips](screens/motion.md).', ...boards.flatMap((b) => [`\n## ${boardTitle[b] ?? b}\n`, '| Screen | Id | States | Pop-ups | Issues |', '|---|---|---|---|---|', ...catalog.filter((s) => s.board === b).map((s) => `| [${cell(s.title)}](screens/${b.toLowerCase()}.md#${s.id}) | \`${s.id}\` | ${s.states.map((st) => STATE[st]).join(' · ')} | ${popups.get(s.id)?.length || '—'} | ${usedBy(s.id)} |`)])].join('\n'));
+
+// Epic pages show the same pictures: bring each screen's section up to date.
+const byScreen = new Map(catalog.map((s) => [s.id, s]));
+const refresh = (text) => text.replace(/(<a id="i\d+-[\w-]+"><\/a>\n\n### .*\(`([\w-]+)`\)\n\n.*\n)([\s\S]*?)(?=\n<a id="|\n## |\n<!-- later|$)/g, (all, head, id, body) => {
+  const s = byScreen.get(id);
+  if (!s) return '';
+  let out = body.replace(/#### (Normal day|First visit|After hours|Busy day|Night)(?: \(.*\))?\n\n(?:!\[.*\n?)+/g, (old, name) => {
+    const st = Object.keys(STATE).find((k) => STATE[k] === name);
+    return pictures.get(id)[st] ? `${block(s, st, pictures.get(id)[st], '####', '../../')}\n` : '';
+  });
+  const rows = popups.get(id) ?? [];
+  out = out.replace(/#### Pop-ups and messages \(\d+\)[\s\S]*$/, rows.length ? `#### Pop-ups and messages (${rows.length})\n\n${opens(rows, '../../prototype/')}\n` : '');
+  return `${head}${out}`;
+});
+
 const DESKTOP_GROUPS = { '01': 'When a company has more people than its plan allows', '02': 'Plans, paying and bills', '03': 'Parts every page shares, and Home', '04': 'Signing in and joining a company', '05': 'Guests, people and teams', '06': 'Chat, files, search and alerts', '07': 'The office and rooms', '08': 'Calls, huddles, notes and recordings', '09': 'Work, calendar and time', 10: 'Dina, AI credits and agents', 11: 'Phone browser and desktop app', 12: 'The Five apps, security and my account', 13: 'Monitoring', 15: 'Legal and launch', 16: 'Internal console' };
 const ANDROID_GROUPS = { ...DESKTOP_GROUPS, 11: 'The app on the phone', 14: 'Time off, attendance and pay', 17: 'Every page: first day, loading, slow, stuck, offline, not allowed', 18: 'Every action: waiting, done, failed, undo', 19: 'Before you are in: opening, sign in, joining', 20: 'Notifications', 21: 'Live bars and the lock screen', 22: 'The keyboard' };
 
 const pages = (list, groups, kind, folder, back, open, pic) => {
   fs.mkdirSync(ROOT + folder, { recursive: true });
-  for (const [g, title] of Object.entries(groups)) {
+  for (const [g, title] of sorted(groups)) {
     const own = list.filter((x) => group(x.id) === g);
     if (!own.length) continue;
     const out = [`# ${Number(g)}. ${title}\n`, `[Back to the list](${back})\n`];
@@ -43,7 +90,7 @@ const pages = (list, groups, kind, folder, back, open, pic) => {
     write(`${folder}/${g}.md`, out.join('\n'));
   }
 };
-const index = (list, groups, kind, folder) => Object.entries(groups).flatMap(([g, title]) => {
+const index = (list, groups, kind, folder) => sorted(groups).flatMap(([g, title]) => {
   const own = list.filter((x) => group(x.id) === g);
   if (!own.length) return [];
   return [`\n## ${Number(g)}. ${title}\n`, '| Screen | States | Issues |', '|---|---|---|', ...own.map((x) => `| [${x.id} ${cell(x.title)}](${folder}/${g}.md#s${at(x.id)}) | ${x.states.length} | ${waiting(kind, x.id)} |`)];
@@ -73,18 +120,19 @@ const old = json('docs/ISSUE-SCREENS.json').filter((x) => !x.added_with_frozen_p
 const linked = new Map(links.stories.map((l) => [l.old ?? l.number, l]));
 const extra = (l) => ({ issue: l.number, designed: l.designed ?? [], agents: l.agents ?? [], android: l.android ?? [], marketing: l.marketing ?? [] });
 const known = new Set(old.map((x) => x.number));
-write('docs/ISSUE-SCREENS.json', JSON.stringify([...old.map((x) => (linked.has(x.number) ? { ...x, ...extra(linked.get(x.number)) } : x)), ...links.stories.filter((l) => !known.has(l.old ?? l.number)).map((l) => ({ number: l.number, title: l.title, type: 'story', added_with_frozen_prototypes: true, screens: [], ...extra(l) }))], null, 1));
+write('docs/ISSUE-SCREENS.json', JSON.stringify([...old.map((x) => ({ ...x, issue: here(x.number), ...(linked.has(x.number) ? extra(linked.get(x.number)) : {}) })), ...links.stories.filter((l) => !known.has(l.old ?? l.number)).map((l) => ({ number: l.number, title: l.title, type: 'story', added_with_frozen_prototypes: true, screens: [], ...extra(l) }))], null, 1));
 
 const parts = (l, to) => [['Desktop', desk(l, to)], ['Android', show('android', l.android, to)], ['Marketing', show('marketing', l.marketing, to)]].filter(([, s]) => s).map(([t, s]) => `${t} ${s}`).join(' · ');
 const later = { E7: (n) => n >= 155 && n <= 165, E9: (n) => (n >= 167 && n <= 174) || (n >= 253 && n <= 258), E12: (n) => n >= 246 && n <= 252 };
 for (const f of fs.readdirSync(`${ROOT}docs/epics`)) {
-  const text = read(`docs/epics/${f}`).replace(/^\*\*Frozen screens:\*\*.*\n\n/gm, '').replace(/\n<!-- later-stories -->[\s\S]*?<!-- \/later-stories -->\n?/, '');
+  const text = refresh(read(`docs/epics/${f}`)).replace(/^\*\*Frozen screens:\*\*.*\n\n/gm, '').replace(/\n<!-- later-stories -->[\s\S]*?<!-- \/later-stories -->\n?/, '');
   const own = text.replace(/^(## \[#(\d+)\]\(.*)\n\n/gm, (line, head, n) => {
     const l = links.stories.find((s) => s.number === Number(n));
     return l && parts(l, '../../') ? `${head}\n\n**Frozen screens:** ${parts(l, '../../')}\n\n` : line;
   });
+  const clean = own.replace(/(\*\*Frozen screens:\*\* .*\n\n)No prototype screen: .*\n\n/g, '$1');
   const more = links.stories.filter((l) => later[f.replace('.md', '')]?.(l.number));
-  write(`docs/epics/${f}`, more.length ? `${own.trimEnd()}\n\n<!-- later-stories -->\n## Stories with their frozen screens\n\n${more.map((l) => `- ${issue(l.number)} ${l.title}: ${parts(l, '../../')}`).join('\n')}\n<!-- /later-stories -->` : own);
+  write(`docs/epics/${f}`, more.length ? `${clean.trimEnd()}\n\n<!-- later-stories -->\n## Stories with their frozen screens\n\n${more.map((l) => `- ${issue(l.number)} ${l.title}: ${parts(l, '../../')}`).join('\n')}\n<!-- /later-stories -->` : clean);
 }
 
 for (const f of fs.readdirSync(`${ROOT}docs/design-requests`).filter((x) => /^\d/.test(x))) {

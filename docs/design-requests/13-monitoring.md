@@ -8,6 +8,8 @@ Settings, the notice, and who can see what. 7 items.
 
 ### 13.1 Monitoring settings (owner)
 
+**Frozen design:** [13.1](../../prototype/designed/13.md#s13-1) in 11 states. Build exactly that.
+
 **Who and when.** Karim wants screenshots while the design team tracks time. Karim opens Settings > Security. Omar opens the same page and sees that monitoring is on, but cannot change it.
 
 **What it shows and does.** A new card "Monitoring" in Security & data. Off: one line "Take a screenshot now and then while the timer runs. People always see that it is on." and "Set up monitoring". The set-up (a wide window or its own page) has:
@@ -41,6 +43,8 @@ Kind: flagged by ticket
 
 ### 13.2 Turn monitoring on: typed confirmation
 
+**Frozen design:** [13.2](../../prototype/designed/13.md#s13-2) in 6 states. Build exactly that.
+
 **Who and when.** Karim presses "Turn on", or adds more people later.
 
 **What it shows and does.** A window "Tell your team first". Text: "8 people will be monitored while their timer runs. Everyone in Northwind gets a message now." Then "Type this sentence to go on:" and the sentence "I will tell my team that monitoring is on". A field below. Buttons "Cancel" and "Turn on", which wakes up only when the sentence is right.
@@ -62,6 +66,8 @@ Kind: flagged by ticket
 <a id="d13-3"></a>
 
 ### 13.3 Monitoring notice: page to accept, strip and email
+
+**Frozen design:** [13.3](../../prototype/designed/13.md#s13-3) in 9 states. Build exactly that.
 
 **Who and when.** Sara opens Workplace the morning after Karim turned monitoring on. Daniel, who is not monitored, only gets the email.
 
@@ -92,6 +98,8 @@ Kind: flagged by ticket
 
 ### 13.4 "Monitoring is on" mark, always visible
 
+**Frozen design:** [13.4](../../prototype/designed/13.md#s13-4) in 6 states. Build exactly that.
+
 **Who and when.** Daniel starts the timer in the desktop app and is in the monitored group.
 
 **What it shows and does.** Four small pieces, one look:
@@ -118,6 +126,8 @@ Kind: flagged by ticket
 <a id="d13-5"></a>
 
 ### 13.5 My captures, and my team's captures
+
+**Frozen design:** [13.5](../../prototype/designed/13.md#s13-5) in 10 states. Build exactly that.
 
 **Who and when.** Daniel looks at what was saved today and deletes one picture. Lina, Daniel's manager, opens the same day. Karim can open anyone. Omar cannot open it at all.
 
@@ -148,6 +158,8 @@ Kind: flagged by ticket
 
 ### 13.6 Who viewed my captures
 
+**Frozen design:** [13.6](../../prototype/designed/13.md#s13-6) in 4 states. Build exactly that.
+
 **Who and when.** Daniel wants to know who opened the pictures.
 
 **What it shows and does.** A card "Who viewed" beside the day grid. Rows: face, name, "Your manager" or "Owner", picture time, when they opened it. Press a row to jump to that picture. Karim sees the same card for each person.
@@ -169,6 +181,8 @@ Kind: flagged by ticket
 <a id="d13-7"></a>
 
 ### 13.7 Sentences on the boards that are not true when monitoring is on
+
+**Frozen design:** [13.7](../../prototype/designed/13.md#s13-7) in 4 states. Build exactly that.
 
 **Who and when.** Sara is monitored and reads the You page. It must not say the opposite of what happens.
 
