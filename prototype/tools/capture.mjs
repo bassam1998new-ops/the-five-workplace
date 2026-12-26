@@ -108,7 +108,7 @@ const kinds = {
     await context.close();
   }),
 
-  // The 190 designed screens, opened with #x-<number>:<state>.
+  // The designed screens, opened with #x-<number>:<state>.
   designed: () => pool(share(list('designed').filter((s) => wanted.test(s.id))), async (s) => {
     const context = await browser.newContext({ viewport: WIDE });
     const page = await open(context, true);
