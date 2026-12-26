@@ -35,7 +35,7 @@ The designs online: [desktop](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD)
 | Folder | What is in it |
 | --- | --- |
 | `docs/` | The plan: spec, backlog, epics, AI design, tests, requests to the HR team, access and secrets (names only) |
-| `prototype/` | The owner's frozen prototypes (26 Dec 2026): desktop V361, Android and marketing, with a picture of every screen and state. iPhone comes later |
+| `prototype/` | The owner's frozen prototypes (26 Dec 2026): desktop V362, Android and marketing, with a picture of every screen and state. iPhone comes later |
 | `.github/` | Issue templates, code owners, CI workflows (`ci.yml` with the automatic checks, `secret-scan.yml`) |
 | `scripts/quality/` | The automatic checks (`pnpm check`), their self-test and the proof comment |
 | `tooling/quality-fixtures/` | Bad and good samples that prove each check fails and passes as it should |
