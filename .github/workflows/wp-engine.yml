@@ -1,0 +1,203 @@
+name: wp-engine
+
+# What the `rust` job in ci.yml does not cover: the engine as WebAssembly, once per graphics API,
+# and the release build of the office server. Format, native clippy, tests and cargo deny run there.
+# ci.yml calls this when engine files change, so wp-gate sees the result.
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: engine
+
+jobs:
+  engine-layers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+      - name: Check runtime dependencies and the layer rules themselves
+        run: |
+          python3 -B -m unittest discover -s ci -v
+          cargo metadata --no-deps --locked --format-version 1 | python3 ci/layers.py
+      - name: Prove the blocking-call lint catches a sleeping update
+        run: |
+          source=crates/office-protocol/src/lib.rs
+          cp "$source" "$RUNNER_TEMP/protocol.rs"
+          trap 'cp "$RUNNER_TEMP/protocol.rs" "$source"' EXIT
+          cat >> "$source" <<'RS'
+          /// A deliberately blocking frame for the lint self-test.
+          pub fn blocking_frame() {
+              std::thread::sleep(std::time::Duration::from_millis(1));
+          }
+          RS
+          if cargo clippy -p office-protocol --lib --locked --message-format=json > diagnostics.jsonl; then
+            echo "::error::The blocking frame passed Clippy"
+            exit 1
+          fi
+          jq -es 'any(.[]; .message.code.code == "clippy::disallowed_methods" and .message.level == "error")' diagnostics.jsonl
+
+  engine-clippy-wasm:
+    name: engine-clippy-wasm (${{ matrix.api }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [webgpu, webgl2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: engine
+          key: ${{ matrix.api }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Clippy for the browser
+        run: >-
+          cargo clippy -p office-client -p office-protocol -p office-web --target wasm32-unknown-unknown
+          --no-default-features --features office-client/${{ matrix.api }} --locked -- -D warnings
+
+  engine-feature-guard:
+    name: engine-feature-guard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: engine
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Both graphics APIs together must not compile, and must say why
+        run: |
+          if cargo check -p office-web --lib --target wasm32-unknown-unknown --no-default-features \
+              --features office-client/webgpu,office-client/webgl2 --locked 2> both.log; then
+            echo "::error::webgpu and webgl2 compiled together"
+            exit 1
+          fi
+          cat both.log
+          grep -F 'cannot be enabled together' both.log
+
+  engine-build-server:
+    name: engine-build-server
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: engine
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Build the office server for Linux
+        run: cargo build -p office-server --release --locked --target x86_64-unknown-linux-gnu
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: office-server-linux
+          path: engine/target/x86_64-unknown-linux-gnu/release/office-server
+          if-no-files-found: error
+          retention-days: 14
+
+  engine-build-wasm:
+    name: engine-build-wasm (${{ matrix.api }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [webgpu, webgl2]
+    env:
+      BINARYEN_VERSION: "133"
+      BINARYEN_SHA256: 2dc9c7813f5375db93d96ead4b78222fcc3e2677bbb832297af4797782a37489
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: engine
+          key: ${{ matrix.api }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Read the wasm-bindgen version the build links
+        id: bindgen
+        run: |
+          version=$(sed -n '/^name = "wasm-bindgen"$/{n;s/^version = "\(.*\)"$/\1/p}' Cargo.lock)
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: wasm-bindgen@${{ steps.bindgen.outputs.version }}
+      - name: The wasm-bindgen CLI matches the crate
+        run: test "$(wasm-bindgen --version)" = "wasm-bindgen ${{ steps.bindgen.outputs.version }}"
+      - name: Install Binaryen (wasm-opt), checked against its published digest
+        run: |
+          archive="binaryen-version_${BINARYEN_VERSION}-x86_64-linux.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/WebAssembly/binaryen/releases/download/version_${BINARYEN_VERSION}/$archive"
+          echo "$BINARYEN_SHA256  $RUNNER_TEMP/$archive" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/binaryen-version_${BINARYEN_VERSION}/bin" >> "$GITHUB_PATH"
+      - name: Build the browser bundle
+        run: >-
+          cargo build -p office-web -p office-client --lib --bin office-client-dev
+          --target wasm32-unknown-unknown --profile wasm-release
+          --no-default-features --features office-client/${{ matrix.api }} --locked
+      - name: Generate the JavaScript bindings and optimise
+        env:
+          API: ${{ matrix.api }}
+        run: |
+          for name in office_web office-client-dev; do
+            wasm-bindgen --target web --out-dir "web/pkg/$API" --out-name "$name" \
+              "target/wasm32-unknown-unknown/wasm-release/$name.wasm"
+            file="web/pkg/$API/${name}_bg.wasm"
+            wasm-opt -Os "$file" -o "$file"
+          done
+      - name: Report the bundle size
+        env:
+          API: ${{ matrix.api }}
+        run: |
+          node -e '
+            const { readFileSync, appendFileSync } = require("node:fs");
+            const { brotliCompressSync } = require("node:zlib");
+            const { API, GITHUB_STEP_SUMMARY } = process.env;
+            const rows = ["office_web", "office-client-dev"].map(name => {
+              const wasm = readFileSync(`web/pkg/${API}/${name}_bg.wasm`);
+              if (!WebAssembly.validate(wasm)) throw new Error(`Invalid ${name} module`);
+              return `| ${name} | ${wasm.length} | ${brotliCompressSync(wasm).length} |`;
+            });
+            appendFileSync(GITHUB_STEP_SUMMARY,
+              `### Office (${API})\n\n| Module | Raw bytes | Brotli bytes |\n| --- | --- | --- |\n${rows.join("\n")}\n`);
+          '
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: office-web-${{ matrix.api }}
+          path: engine/web/pkg/${{ matrix.api }}
+          if-no-files-found: error
+          retention-days: 14
+
+  engine-results:
+    needs: [engine-layers, engine-clippy-wasm, engine-feature-guard, engine-build-server, engine-build-wasm]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every engine job
+        working-directory: .
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: echo "$JOBS" | jq -e 'length == 5 and all(.[]; .result == "success")'

@@ -46,7 +46,15 @@ To run it in a browser, build with one graphics API and let `wasm-server-runner`
 cargo run -p office-client --bin office-client-dev --target wasm32-unknown-unknown --no-default-features --features webgl2
 ```
 
-`webgpu` and `webgl2` cannot be built together. The `wp-engine` workflow builds both release bundles and reports their sizes.
+`webgpu` and `webgl2` cannot be built together. When engine files change, CI runs the `wp-engine` workflow, which builds both release bundles and reports their sizes.
+
+## Frame and dependency rules
+
+Keep movement and the wire format independent of rendering, browser APIs and the server runtime. Only the client owns Bevy, with explicitly selected features. The browser bridge consumes the client. The server and client may both use asset data and the shared protocol. CI checks direct runtime dependencies by Cargo package name, including renamed and target-specific dependencies.
+
+Clippy rejects blocking sleeps, thread parking, blocking channel receives, locks held across an await, redundant clones and large futures or stack arrays. Use frame timers and buffered input, keep loading outside the update loop and share static meshes and materials between instances. Measure a change with moving avatars and a live call before claiming a frame rate. Lints cannot measure frame time.
+
+CI reports raw and Brotli bytes for both the web library and the development executable. The executable links the renderer even before the web bridge has exports. Compare the same module and graphics API between builds. The final web budget belongs to the integrated client in OFF-5.
 
 ## Dependencies
 

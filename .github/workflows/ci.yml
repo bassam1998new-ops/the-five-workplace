@@ -50,6 +50,60 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  engine-scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      changed: ${{ steps.scope.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base=""
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            base=$(git rev-parse --verify HEAD^1)
+            git rev-parse --verify HEAD^2 >/dev/null || base=""
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            runs="repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=main&event=push&status=success&per_page=1"
+            base=$(gh api "$runs" --jq '.workflow_runs[0].head_sha // empty') || base=""
+          fi
+          changed=true
+          if [[ -n "$base" ]] && git merge-base --is-ancestor "$base" HEAD &&
+            git diff --quiet --no-renames "$base" HEAD -- engine assets/office .github/workflows/{ci,wp-engine}.yml; then
+            changed=false
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+  engine:
+    needs: engine-scope
+    if: needs.engine-scope.outputs.changed == 'true'
+    uses: ./.github/workflows/wp-engine.yml
+
+  engine-complete:
+    if: always()
+    needs: [engine-scope, engine]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require successful builds whenever engine inputs changed
+        env:
+          SCOPE: ${{ needs.engine-scope.result }}
+          CHANGED: ${{ needs.engine-scope.outputs.changed }}
+          BUILD: ${{ needs.engine.result }}
+        run: |
+          echo "scope=$SCOPE changed=$CHANGED build=$BUILD"
+          case "$SCOPE:$CHANGED:$BUILD" in
+            success:true:success|success:false:skipped) exit 0 ;;
+            *) exit 1 ;;
+          esac
+
   rust:
     name: rust
     runs-on: ubuntu-latest
@@ -305,7 +359,7 @@ jobs:
 
   wp-gate:
     name: wp-gate
-    needs: [checks, build, image, rust, checks-self-test, semgrep, osv, trivy]
+    needs: [checks, build, image, rust, checks-self-test, semgrep, osv, trivy, engine-complete]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -340,10 +394,10 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          WP_GATE_RESULT: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || steps.guard.outcome == 'failure') && 'failure' || 'success' }}
+          WP_GATE_RESULT: ${{ (needs.engine-complete.result != 'success' || contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || steps.guard.outcome == 'failure') && 'failure' || 'success' }}
         run: node scripts/quality/main-status.ts
       - name: Gate
-        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || steps.guard.outcome == 'failure'
+        if: needs.engine-complete.result != 'success' || contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || steps.guard.outcome == 'failure'
         run: |
           echo "A check failed: see the job summary and the red job above."
           exit 1
