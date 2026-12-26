@@ -32,6 +32,7 @@
     "wp:openapi:breaking": "node scripts/wp/openapi-breaking.ts",
     "checks:self-test": "node scripts/quality/self-test.ts",
     "proof": "node scripts/quality/proof.ts",
+    "wp:design-states": "node scripts/wp/design-states.ts",
     "wp:fonts": "node scripts/wp/build-fonts.ts",
     "wp:migrate": "node scripts/wp/migrate/cli.ts",
     "wp:product": "node scripts/wp/product-map.ts",
