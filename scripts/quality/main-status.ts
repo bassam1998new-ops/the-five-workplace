@@ -6,6 +6,7 @@ import {
   openIssuesWithLabel,
   type GitHubContext,
 } from "./lib/github.ts";
+import { failingChecks } from "./lib/failing.ts";
 import { say, shout } from "./lib/output.ts";
 import { readResults, resultsDir } from "./lib/results.ts";
 import { TOOLING_ROOT } from "./steps/context.ts";
@@ -45,7 +46,7 @@ async function main(): Promise<void> {
   };
   const gateFailed = required("WP_GATE_RESULT") !== "success";
   const results = await readResults(resultsDir(TOOLING_ROOT));
-  const failing = results.filter((result) => result.status === "failed").map((result) => result.id);
+  const failing = failingChecks(results, required("WP_GATE_JOBS"));
   const open = await openIssuesWithLabel(context, LABEL);
   if (gateFailed || failing.length > 0) {
     await ensureLabel(context, LABEL, "A check failed on main; fix it or revert it first");
