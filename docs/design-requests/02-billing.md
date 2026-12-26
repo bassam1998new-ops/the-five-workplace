@@ -267,7 +267,7 @@ Kind: decision of 18 Dec
 
 ### 2.10 Add a card, and the company's billing details
 
-**Frozen design:** [2.10](../../prototype/designed/02.md#s2-10) in 13 states. Build exactly that.
+**Frozen design:** [2.10](../../prototype/designed/02.md#s2-10) in 14 states. Build exactly that.
 
 **Who and when.** Karim buys Team for the first time. The board offers "Visa ending 4242", but a new company has no card at all.
 

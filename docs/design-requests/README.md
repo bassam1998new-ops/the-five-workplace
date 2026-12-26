@@ -1,6 +1,6 @@
 # Design requests: every screen the plan still needs
 
-The frozen prototypes ([V362](../../prototype/README.md)) are the binding design. This folder says what 236 extra screens, states and flows must do. **On 26 Dec 2026, 190 of them are drawn and frozen for the desktop, and the phone ones for Android**: each item below has a "Frozen design" line with its drawing. Where the words here and the drawing differ, the drawing wins. The checklist is in [#147](https://github.com/bassam1998new-ops/the-five-workplace/issues/147). The full description of each item is here.
+The frozen prototypes ([V362](../../prototype/README.md)) are the binding design. This folder says what 236 extra screens, states and flows must do. **On 26 Dec 2026, 190 of them are drawn and frozen for the desktop, and the phone ones for Android** (groups 17 and 18, 18 more desktop screens for live alerts and for growing from Free to Team and The Five HR, came after this list: [DESIGNED.md](../../prototype/DESIGNED.md)): each item below has a "Frozen design" line with its drawing. Where the words here and the drawing differ, the drawing wins. The checklist is in [#147](https://github.com/bassam1998new-ops/the-five-workplace/issues/147). The full description of each item is here.
 
 ## Rules
 
