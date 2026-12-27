@@ -1,9 +1,9 @@
 //! Floor geometry shared by headless tests and the renderer.
-mod spawn;
 mod fallback;
-pub use fallback::{Fallback,KitPlugin,MissingKits};
+mod spawn;
 use crate::ClientConfig;
 use bevy::prelude::*;
+pub use fallback::{Fallback, KitPlugin, MissingKits};
 use office_protocol::layout::OfficeManifest;
 
 /// One validated floor, in metres in the xz plane.
