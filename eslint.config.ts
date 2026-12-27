@@ -62,6 +62,8 @@ const ELEMENTS = [
 const FILES = [
   { pattern: "lib/wp/*/ports.ts", category: "wp-ports", capture: ["context"] },
   { pattern: "lib/wp/*/index.ts", category: "wp-public", capture: ["context"] },
+  { pattern: "lib/wp/*/*/*.test.ts", category: "wp-test", capture: ["context"] },
+  { pattern: "lib/wp/*/*/*.test.tsx", category: "wp-test", capture: ["context"] },
 ];
 
 const OUTSIDE = { module: { origin: ["external", "core"] } };
@@ -100,6 +102,10 @@ const layerPolicies = [
     from: { element: { type: "wp-domain" } },
     allow: [domainOf("element"), toElements("wp-shared-domain")],
     disallow: { to: OUTSIDE },
+  },
+  {
+    from: { file: { categories: "wp-test" } },
+    allow: [domainOf("file"), toElements("wp-shared-domain"), { to: external("vitest") }],
   },
   {
     from: { file: { categories: "wp-ports" } },
