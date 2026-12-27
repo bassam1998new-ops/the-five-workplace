@@ -1,0 +1,99 @@
+.strip {
+  --fade: 90deg;
+  --step: 16px;
+  --turn: 1;
+
+  display: block;
+  position: relative;
+  width: min(1240px, 100% - 40px);
+  margin-inline: auto;
+  border-radius: clamp(26px, 3vw, 40px);
+  overflow: clip;
+  background: var(--strip);
+  color: #111;
+  color-scheme: light;
+  text-decoration: none;
+}
+
+:global([dir="rtl"]) .strip {
+  --fade: 270deg;
+  --step: -16px;
+  --turn: -1;
+}
+
+.strip:focus-visible {
+  outline: 3px solid #5b57d6;
+  outline-offset: 3px;
+}
+
+.picture {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: -3%;
+  display: block;
+  width: 58%;
+  max-width: none;
+  height: auto;
+  translate: 0 -50%;
+  mask: linear-gradient(var(--fade), #0000, #000 30%), linear-gradient(#0000, #000 20%, #000 80%, #0000);
+  mask-composite: intersect;
+  transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.strip:hover .picture {
+  transform: scale(1.04);
+}
+
+.words {
+  position: relative;
+  z-index: 1;
+  margin-inline: clamp(22px, 5vw, 64px);
+  padding-block: clamp(48px, 6vw, 84px);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  margin: 0;
+  font-family: "Inter Tight", Inter, system-ui, sans-serif;
+  font-size: clamp(30px, 3.8vw, 52px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Arabic letters join, and spacing them breaks the word. */
+.title:lang(ar) {
+  letter-spacing: 0;
+}
+
+.arrow {
+  width: 0.7em;
+  height: 0.7em;
+  transform: scaleX(var(--turn));
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.strip:hover .arrow {
+  transform: translateX(var(--step)) scaleX(var(--turn));
+}
+
+.line {
+  margin: 6px 0 0;
+  font-weight: 500;
+}
+
+@media (max-width: 560px) {
+  .line {
+    max-width: 46%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture,
+  .arrow {
+    transition: none;
+  }
+}
