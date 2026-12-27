@@ -1,4 +1,6 @@
 //! View commands operate on one rig, regardless of input device.
+mod input;
+pub use input::FloorClicked;
 mod iso;
 mod map;
 mod orbit;
@@ -190,9 +192,14 @@ impl Plugin for CameraPlugin {
             },
         )
         .add_systems(Startup, |mut commands: Commands| {
-            commands.spawn((OfficeCamera, Camera3d::default()));
+            commands.spawn((
+                OfficeCamera,
+                Camera3d::default(),
+                bevy::render::view::NoIndirectDrawing,
+            ));
         })
-        .add_systems(Update, update);
+        .init_resource::<input::Gesture>()
+        .add_systems(Update, (input::gestures, update).chain());
     }
 }
 
