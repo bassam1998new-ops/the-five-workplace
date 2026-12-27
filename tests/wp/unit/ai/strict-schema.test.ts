@@ -170,3 +170,18 @@ describe("checkStrictSchema enums and refs", () => {
     );
   });
 });
+
+describe("checkStrictSchema enum value shapes", () => {
+  it("accepts enum values with mixed styles and non-string values", () => {
+    for (const values of [
+      ["1", "2", "all"],
+      ["todo", "inProgress"],
+      ["ar", "en-US"],
+      ["high", "low", null],
+      [1, 2, 3],
+    ]) {
+      const result = checkStrictSchema(withProperty({ enum: values }));
+      expect(result.ok).toBe(true);
+    }
+  });
+});

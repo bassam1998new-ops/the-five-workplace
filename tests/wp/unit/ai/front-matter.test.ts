@@ -34,6 +34,15 @@ describe("parseFrontMatter values", () => {
     expect(result.bodyStartLine).toBe(10);
   });
 
+  it("keeps an apostrophe in an unquoted value and strips the comment after it", () => {
+    const result = parseFrontMatter(
+      ["---", "notes: Dina's names first # v2", "---", "# system", "x"].join("\n"),
+    );
+
+    expect(result.ok).toBe(true);
+    expect(result.values["notes"]).toBe("Dina's names first");
+  });
+
   it("reads single-quoted strings and double-quoted escapes", () => {
     const result = parseFrontMatter(
       ["---", "notes: 'say ''hi'''", 'action: "a\\tb\\n"', "---", "# system", "x"].join("\n"),

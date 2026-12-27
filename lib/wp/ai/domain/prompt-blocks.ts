@@ -38,7 +38,7 @@ function isBlockName(value: string): value is BlockName {
 }
 
 function blockHeading(text: string): string | undefined {
-  if (!text.startsWith("#") || text.startsWith("##")) return undefined;
+  if (!text.startsWith("# ")) return undefined;
   return text.slice(1).trim();
 }
 

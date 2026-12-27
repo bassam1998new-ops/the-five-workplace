@@ -60,6 +60,9 @@ function advanceQuote(quote: string | null, escaped: boolean, char: string, next
 }
 
 function stripComment(raw: string): string {
+  const start = raw.search(/\S/u);
+  const opener = start === -1 ? "" : raw.charAt(start);
+  const quoteStart = opener === '"' || opener === "'" ? start : -1;
   let quote: string | null = null;
   let escaped = false;
   for (let index = 0; index < raw.length;) {
@@ -67,10 +70,14 @@ function stripComment(raw: string): string {
     if (quote === null && char === "#" && (index === 0 || /\s/u.test(raw.charAt(index - 1)))) {
       return raw.slice(0, index);
     }
-    const step = advanceQuote(quote, escaped, char, raw.charAt(index + 1));
-    quote = step.quote;
-    escaped = step.escaped;
-    index += step.consumed;
+    if (quote !== null || index === quoteStart) {
+      const step = advanceQuote(quote, escaped, char, raw.charAt(index + 1));
+      quote = step.quote;
+      escaped = step.escaped;
+      index += step.consumed;
+      continue;
+    }
+    index += 1;
   }
   return raw;
 }

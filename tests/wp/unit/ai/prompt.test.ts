@@ -101,6 +101,13 @@ describe("parsePrompt blocks", () => {
     expect(prompt?.notes).toBe("Shorter bullets, names first");
   });
 
+  it("keeps a text line that starts with # and no space inside its block", () => {
+    const result = parsePrompt(withLine(13, "#general is for everyone"));
+
+    expect(result.ok).toBe(true);
+    expect(result.prompt?.blocks[0]?.text).toBe("#general is for everyone");
+  });
+
   it("leaves optional fields undefined when they are not set", () => {
     const source = [
       "---",

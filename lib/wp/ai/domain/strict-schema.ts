@@ -32,7 +32,7 @@ const SCHEMA_SINGLES = [
   "unevaluatedItems",
 ] as const;
 
-type CaseStyle = "lower" | "upper" | "title" | "camel" | "other";
+type CaseStyle = "lower" | "upper" | "other";
 
 function isRecord(value: unknown): value is JsonObject {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -112,33 +112,32 @@ function checkRequired(
 }
 
 function caseStyle(value: string): CaseStyle {
-  const hasUpper = /[A-Z]/u.test(value);
-  const hasLower = /[a-z]/u.test(value);
-  if (!hasUpper) return hasLower ? "lower" : "other";
-  if (!hasLower) return "upper";
-  const first = /[A-Za-z]/u.exec(value)?.[0] ?? "";
-  return first === first.toUpperCase() ? "title" : "camel";
+  const first = /[A-Za-z]/u.exec(value)?.[0];
+  if (first === undefined) return "other";
+  return first === first.toUpperCase() ? "upper" : "lower";
 }
 
 function checkEnum(value: unknown, path: string, issues: SchemaIssue[]): void {
   const items = unknownList(value);
   if (items === undefined || items.length === 0) {
-    issues.push({ path: `${path}.enum`, message: "enum must be a non-empty list of strings." });
+    issues.push({ path: `${path}.enum`, message: "enum must be a non-empty list." });
     return;
   }
-  const values: string[] = [];
+  const styles = new Set<CaseStyle>();
+  const lowered = new Set<string>();
+  let duplicateCase = false;
   for (const item of items) {
-    if (typeof item !== "string" || item.trim() === "") {
-      issues.push({ path: `${path}.enum`, message: "Every enum value must be a non-empty string." });
-      return;
-    }
-    values.push(item);
+    if (typeof item !== "string") continue;
+    const style = caseStyle(item);
+    if (style !== "other") styles.add(style);
+    const key = item.toLowerCase();
+    if (lowered.has(key)) duplicateCase = true;
+    lowered.add(key);
   }
-  if (new Set(values.map(caseStyle)).size > 1) {
+  if (styles.size > 1) {
     issues.push({ path: `${path}.enum`, message: "Enum values must use one fixed case." });
   }
-  const lowered = values.map((item) => item.toLowerCase());
-  if (new Set(lowered).size !== lowered.length) {
+  if (duplicateCase) {
     issues.push({ path: `${path}.enum`, message: "Enum values must not differ only by case." });
   }
 }
