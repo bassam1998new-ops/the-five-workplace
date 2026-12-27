@@ -175,8 +175,14 @@ impl Plugin for CameraPlugin {
             |event: On<CameraCommandEvent>,
              mut rig: ResMut<CameraRig>,
              plan: Res<Plan>,
+             targets: Query<&Transform>,
              mut commands: Commands| {
                 let before = rig.mode;
+                if let CameraCommand::CentreOnMe = event.event().0
+                    && let Some(target) = rig.follow.and_then(|e| targets.get(e).ok())
+                {
+                    rig.home = target.translation.xz();
+                }
                 rig.apply(event.event().0, plan.extent);
                 if rig.mode != before {
                     commands.trigger(CameraModeChanged(rig.mode));

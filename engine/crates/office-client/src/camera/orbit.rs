@@ -58,6 +58,25 @@ mod tests {
         assert!((rig.pitch - 70.).abs() < 0.01);
         orbit(&mut rig, Vec2::splat(-1000.));
         assert!((rig.pitch - 25.).abs() < 0.01);
-        assert!((STEPS[0] - 6.).abs() < 0.001 && (STEPS[7] - 40.).abs() < 0.001);
+    }
+
+    #[test]
+    fn repeated_zoom_stops_at_the_nearest_and_farthest_views() {
+        use crate::CameraCommand as C;
+        let plan = Plan {
+            extent: Vec2::splat(48.),
+            focus: Vec2::ZERO,
+            pieces: Vec::new(),
+        };
+        let mut rig = CameraRig::default();
+        rig.apply(C::SetAutoSimple(false), plan.extent);
+        let focus = Vec3::Y * 0.85;
+        for (command, limit) in [(C::ZoomIn, 6.), (C::ZoomOut, 40.)] {
+            for _ in 0..12 {
+                rig.apply(command, plan.extent);
+            }
+            let (pose, _) = camera(&rig, &plan);
+            assert!((pose.translation.distance(focus) - limit).abs() < 0.001);
+        }
     }
 }

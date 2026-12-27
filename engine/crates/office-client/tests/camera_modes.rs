@@ -50,6 +50,28 @@ fn views_keep_their_projection_and_layers() -> Result<(), String> {
 }
 
 #[test]
+fn centre_uses_the_current_target_and_stays_inside_the_boardroom() -> Result<(), String> {
+    let mut app = app()?;
+    let w = app.world_mut();
+    let me = w.spawn(Transform::from_xyz(33., 0., 9.5)).id();
+    w.trigger(CameraCommandEvent(C::SetMode(M::Map)));
+    w.trigger(CameraCommandEvent(C::SetFollow(Some(me))));
+    w.trigger(CameraCommandEvent(C::CentreOnMe));
+    app.update();
+    let w = app.world_mut();
+    assert_eq!(w.resource::<CameraRig>().mode, M::ThreeD);
+    let pose = w
+        .query_filtered::<&Transform, With<OfficeCamera>>()
+        .single(w)
+        .map_err(|e| e.to_string())?;
+    let eye = pose.translation;
+    assert!((9.5..9.8).contains(&eye.z));
+    assert!((33.0..33.3).contains(&eye.x));
+    assert!(eye.y >= 1.2);
+    Ok(())
+}
+
+#[test]
 fn automatic_transition_is_optional_and_reversible() -> Result<(), String> {
     let mut app = app()?;
     let w = app.world_mut();
