@@ -73,11 +73,3 @@ Run the GitHub engine checks after changing this crate. Native tests and Chrome 
 The room map uses the same Poppins and IBM Plex Sans Arabic semibold fonts as the web app. The TrueType files in `crates/office-client/fonts` are the Latin and Arabic WOFF2 subsets from `public/wp/fonts` decompressed for Bevy, with the shaping tables intact. Distribute both copyright and licence notices with the client ([Poppins](../public/wp/fonts/LICENSE-poppins.txt), [IBM Plex Sans Arabic](../public/wp/fonts/LICENSE-ibm-plex-sans-arabic.txt)).
 
 Place each door or furniture model in `<asset_base>/<kit_key>.glb`, scene 0, at real scale with its origin at the base centre. If KTX2 loading fails, the renderer tries `<kit_key>.png.glb` with PNG textures. Absent objects keep their rotated footprint. Missing doors leave an open threshold.
-
-## Office development driver
-
-Use the GitHub-built `office-client-dev` on a tester machine. The browser build takes `?mode=threed&avatars=50&bench=60`. Change `threed` to `simple` for the second run and add `&phone=1` on phones. Native takes `--layout fixtures/layouts/northwind-hq.v1.json --mode threed --avatars 50 --bench 60` from this directory. The browser defaults to the same floor and accepts URL-encoded manifest JSON in `layout` for local fixture checks.
-
-Without a benchmark, press 1, 2 or 3 for 3D, Simple or Map. Home centres on the first capsule. Drag to orbit or pan, scroll or pinch to zoom. Use `theme=night` for Night. This driver does not provide app controls or multiplayer.
-
-Frame intervals start after the first mesh draw. The benchmark uses the whole timed run. The live resource uses the last 240 intervals. Draw calls and triangles describe the latest main colour pass and exclude shadow maps and post-processing. Record the revision, browser, device, display size, mode, power state and full output for each reference run.

@@ -49,9 +49,5 @@ features = [
 workspace = true
 features = ["x11"]
 
-[target.'cfg(target_arch = "wasm32")'.dependencies.web-sys]
-workspace = true
-features = ["Window", "Location", "UrlSearchParams"]
-
 [lints]
 workspace = true

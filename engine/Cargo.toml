@@ -13,7 +13,6 @@ publish = false
 # Exact pins only; a dependency is added by the story that needs it (docs/DEPENDENCIES.md).
 # Bevy and Rust change only in the quarterly upgrade story (BEVY_VERSION.md).
 [workspace.dependencies]
-web-sys = "=0.3.107"
 wasm-bindgen-test = "=0.3.80"
 proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
 jsonschema = { version = "=0.66.1", default-features = false }
