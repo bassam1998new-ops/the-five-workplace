@@ -1,6 +1,7 @@
 name: wp-close-gate
 
-# A Workplace story closed as completed must carry its proof (docs/DEFINITION-OF-READY-AND-DONE.md).
+# A Workplace story, an epic and any issue labelled needs-recording must carry their proof when they are
+# closed as completed (docs/DEFINITION-OF-READY-AND-DONE.md).
 # One that does not is reopened and told what is missing. It reports only: it blocks no push.
 
 on:
@@ -24,7 +25,9 @@ jobs:
     name: wp-close-gate
     if: >-
       contains(github.event.issue.labels.*.name, 'workplace-v2') &&
-      contains(github.event.issue.labels.*.name, 'wp:type-story') &&
+      (contains(github.event.issue.labels.*.name, 'wp:type-story') ||
+      contains(github.event.issue.labels.*.name, 'wp:type-epic') ||
+      contains(github.event.issue.labels.*.name, 'needs-recording')) &&
       github.event.issue.state_reason != 'not_planned' &&
       github.event.issue.state_reason != 'duplicate'
     runs-on: ubuntu-latest

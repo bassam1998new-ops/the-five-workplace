@@ -9,7 +9,7 @@ Why this exists: Workplace is built by AI agents. An agent saying "done" proves 
 | Word | Meaning |
 | --- | --- |
 | Builder | The agent (or person) that writes the code for a story |
-| Checker | For a finished part (an epic) always: a second agent that wrote none of its code. For a single story optional: the owner, or an orchestrator agent the owner names, that re-runs a closed story's proof and reopens it if it fails. Never the builder of the same story |
+| Checker | For an epic or a `needs-recording` task always: a second agent that wrote none of its code. For a single story optional: the owner, or an orchestrator agent the owner names, that re-runs a closed story's proof and reopens it if it fails. Never the builder of the same story |
 | Seed companies | The fake test companies W1 to W4 in [testing/test-companies.md](testing/test-companies.md), loaded in the shared staging database (which the beta uses) and in every local database |
 | Journey | A numbered step-by-step check for one role, in [testing/journeys.md](testing/journeys.md) (for example J-07) |
 | Proof | The evidence in the "Proof of done" comment format below |
@@ -72,6 +72,8 @@ The builder posts exactly this comment on the issue, filled in, after its last p
 
 The close check (`wp-close-gate`) reads this comment at every close as completed and reopens the story, labelled `needs-review`, when a line is missing, empty or still a placeholder, a criterion is unticked, `Pull requests` names no merge commit, a merge commit is not on `main`, `Automatic checks` does not link CI's comment for one of those merges with a green run, or the story has frozen screens and the linked side-by-side table does not say "same" for every state.
 
+**A phone story** (`app:android`, `app:iphone`) is merged in the app's own repo, which posts no comment here. Its `Pull requests` line names the merge there, and its `Automatic checks` line links a green `android-ci` or `ios-ci` run on that repo's `main` from that merge or later. A story with both labels needs both. When one app has to wait, split its half into its own issue and take its label off this one.
+
 ```markdown
 ### Proof of done
 - Pull requests: #<pr> (merged as <sha>), #<pr> (merged as <sha>); each title names WP-<nn> and (#<issue>)
@@ -89,47 +91,65 @@ The close check (`wp-close-gate`) reads this comment at every close as completed
 - Owner note: <schema, RLS, auth, monitoring, payments, deletions or AI tool set changes in these pull requests, or "none">
 ```
 
-## Proof of a finished part (an epic)
+## Recorded proof: a big part or a risky task
 
-An epic is a part of the product that a person can use from start to end, for example Chat. It closes only with this proof (owner, 27 Dec 2026: "the agent must submit his work on staging and test it and recored it aganist our prorotype and proves they matches functionaly and design"). It is asked once per epic, never for a hot fix or a single story.
+Who needs it, by label (owner, 27 Dec 2026: "the agent must submit his work on staging and test it and recored it aganist our prorotype and proves they matches functionaly and design"):
 
-**1. The builder** does this on the beta (workplace.thefive.space) with the seed companies, on one commit of `main`. If the beta or the seed companies do not work, the epic waits: a run on your own machine does not count.
+| Label | What it is | Needs |
+| --- | --- | --- |
+| `wp:type-epic` | A whole part of the product, for example Chat | Recorded proof, second check, the owner's yes |
+| `needs-recording` | One risky task: sign-in, payments, deleting data, who can see what | Recorded proof and second check, besides its normal proof |
+| none of these | Everything else, and every hot fix | Nothing more |
 
-- **Every journey of the part**, from [testing/journeys.md](testing/journeys.md), as every role that uses it. A part without a journey gets one first.
-- **A recording of each journey**: one video from the first click to the result, that the owner can open from a link. Seed people only, because this repo is public. No cuts that hide a step.
-- **Beside the prototype**: every screen and state the part uses, the real picture next to the frozen one, in Day and Night.
-- **Real work, not only the look**: after each action that changes something, reload the page and look again, and look as a second person who should see it. Then look as a person who must not see it.
-- **What goes wrong**: at least the empty, not allowed and failed states, made to happen for real.
+`wp-close-gate` checks this when the issue is closed as completed. When something is missing it reopens the issue and names it. It blocks no push, no merge and no other story.
 
-**2. A second agent**, which wrote none of the epic's code, does the same journeys again from the text and does not reuse the builder's recording. It tries to break them, and reports only what it saw happen.
+**1. The builder** runs it on the beta (workplace.thefive.space) with the seed companies, on a commit of `main`:
 
-**3. The owner** looks at the recordings and says yes in chat. An agent never says yes for him.
+- **Every journey** of the part from [testing/journeys.md](testing/journeys.md), as every role that uses it. No journey yet? Write it there first.
+- **A video of each journey**, from the first click to the result, with seed people only: this repo is public. Playwright records one with `recordVideo`; an Android emulator with `adb shell screenrecord`; an iPhone simulator with `xcrun simctl io booted recordVideo`. The phone apps are filmed against the same beta.
+- **Put the videos** in the `recordings` release: `gh release upload recordings J-04-owner.webm -R <owner>/the-five-workplace`, with the journey and the role in the name. Their links go in the proof.
+- **Real work, not only the look**: after each change reload and look again, look as a second person who should see it, and as one who must not.
+- **What goes wrong**: the empty, not allowed and failed states, made to happen for real.
+- **Beside the prototype**: every screen and state, in Day and Night.
 
-A `FAIL` goes back to the builder as an issue in the same epic. After a fix, the journeys that touch it are done again.
+**2. A second agent**, which wrote none of the code, does the journeys again from the text, tries to break them, and reports only what it saw. A `FAIL` becomes an issue in the same epic. After the fix, do only the journeys it touches again, and post the proof and the check again.
+
+**3. The owner** looks at the videos of an epic and says yes in chat. The agent he said it to copies his words in the comment. No agent says yes for him.
+
+### When a step cannot be done
+
+| Case | What you do |
+| --- | --- |
+| The work has no screen (server, engine, database) | Link the green run on GitHub that shows it working, instead of a video |
+| A line does not fit (a public page has no second person) | Write "none, because ..." |
+| The beta or the seed companies are not ready ([#114](https://github.com/bassam1998new-ops/the-five-workplace/issues/114)) | Leave the issue open, comment what it waits for, and take the next story |
+| It cannot be filmed or tried at all (no free Mac, a locked phone, a bank page) | Write it under `Not possible` with the reason and ask the owner. With his yes it closes without that video |
+| A story of the epic will not be built now | The owner decides. Move it to another epic, or close it as not planned |
 
 ```markdown
-### Proof of a finished part
-- Epic: E<nn> <name>, beta commit <sha>
-- Journeys:
-
-| Journey | Role and seed person | Recording | Data still there after reload | Seen by a second person | Hidden from others |
-| --- | --- | --- | --- | --- | --- |
-| J-<nn> | <role>, <person> | <link> | yes | yes, as <person> | yes, as <person> |
-
-- Beside the prototype: <link to the pictures>; states that are not the same: <none, or each one>
-- Made to fail: <state and how>
-- Not done: <none, or each item and why>
+### Recorded proof
+- Run on: <beta or phone>, commit <sha>
+- Journeys: <J-nn as role and seed person, each one>
+- Recordings: <link to each video, or to the green run when there is no screen>
+- Still there: <after a reload, for a second person, and hidden from whom>
+- Made to fail: <each state and how>
+- Beside the prototype: <link, and each state that is not the same, or "none, because ...">
+- Not possible: <none, or each thing and why>
 - Builder: <agent name>
 ```
 
 ```markdown
 ### Second check
-- Verdict: PASS | PASS WITH NOTES | FAIL
-- Checker: <agent name>, wrote none of this epic's code
-- Beta commit: <sha>
-- Journeys done again: J-<nn> as <seed person> → <what happened>
-- Tried to break: <what> → <what happened>
-- Problems: <none, or each one with its recording and issue>
+- Verdict: <PASS, PASS WITH NOTES or FAIL>
+- Checker: <agent name, wrote none of the code>
+- Run on: <beta or phone>, commit <sha>
+- Done again: <each journey, as whom, and what happened>
+- Problems: <none, or each one with its issue>
+```
+
+```markdown
+### Owner said yes
+<his words, and the date>
 ```
 
 ## Re-check after closing (optional, the checker)
