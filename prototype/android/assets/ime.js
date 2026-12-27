@@ -57,7 +57,9 @@ const IME = (() => {
   addEventListener('focusout', () => setTimeout(() => { if (open && !mine(document.activeElement)) hide(); }, 0));
   // a tap on a button keeps the keyboard, so nothing moves away under the finger
   addEventListener('mousedown', (e) => { if (open && ph.contains(e.target) && !e.target.closest(FIELD + ',label')) e.preventDefault(); }, true);
-  addEventListener('click', (e) => { if (!open || !ph.contains(e.target) || box.contains(e.target)) return; const t = e.target.closest('button,a,label,[data-a],[data-go],' + FIELD); if (!t || (t.matches('button') && t.dataset.a === 'back')) { const a = t ? 0 : 1; if (a) hide(); else { open = false; ph.classList.remove('kb', 'kbo'); el?.blur(); el = null; } } }, true);
+  // the box slides up while the finger is still down, so the tap can end on something else: what counts is where it began
+  let from = null; addEventListener('pointerdown', (e) => { from = e.target; }, true);
+  addEventListener('click', (e) => { if (!open || !ph.contains(e.target) || box.contains(e.target)) return; if (from && (box.contains(from) || from.closest?.(FIELD + ',label'))) return; const t = e.target.closest('button,a,label,[data-a],[data-go],' + FIELD); if (!t || (t.matches('button') && t.dataset.a === 'back')) { const a = t ? 0 : 1; if (a) hide(); else { open = false; ph.classList.remove('kb', 'kbo'); el?.blur(); el = null; } } }, true);
   // gone with its page, or something opened over it
   setInterval(() => { if (!open) return; if (!mine(document.activeElement)) { hide(); return; } const o = [...ph.querySelectorAll('#over>.ov')].pop(); if (o && !o.contains(el) && !el.closest('#shade,#lock')) hide(); else if (el !== document.activeElement) show(document.activeElement); }, 160);
   // on a real phone its own keyboard stays closed, this one is used

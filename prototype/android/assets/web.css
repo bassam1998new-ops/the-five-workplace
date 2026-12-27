@@ -101,7 +101,7 @@
 .x-edf0 .x-g2{grid-template-columns:repeat(3,1fr)!important}.x-edf0 .x-g2>.x-cd{padding:14px 6px!important}.x-edf0 .x-edb{position:sticky;bottom:0;padding:8px 0;background:var(--bg)}
 .x-ms .x-cd[style*="flex"]{flex-wrap:wrap}.x-ms .x-cd[style*="flex"]>div{flex:1 1 40%!important}
 .x-brd,.x-raw .x-z{padding:0!important}.x-raw .x-z[style*="60px"]{padding:0!important}.x-cd>.x-ro .x-in,.x-ro>input,.x-ro>.x-in{width:auto}
-.x-tg{max-width:100%}body:not(.framed) #states .hnd{border-radius:0!important}
+.x-tg{max-width:100%}body:not(.framed) #states .hnd{border-radius:0!important;position:static;animation:none}
 .x-hd1 h1{overflow-wrap:anywhere}.x-av4 .x-face{--z:56px}.x-win.x-ct .x-avs{flex-wrap:wrap;justify-content:center}
 .x-b,.x-tg{overflow-wrap:normal}.x-ro>.x-b,.x-ro>.x-r>.x-b{flex:none;max-width:100%}.x-ro>.x-tg,.x-ro>.x-x,.x-ro>.x-sw{flex:none}.x-ro:has(>.x-b+.x-b)>.x-b{flex:1 1 40%}.x-cbd .x-em p,.x-cbd .x-em{color:#fff}
 .x-ro>.x-r:has(.x-b:nth-of-type(3))>.x-b:first-child{flex:2 0 auto}.x-dbar .x-m{min-width:0}.x-cmpo>.x-nt1{margin:0 0 8px}
@@ -223,3 +223,5 @@
 #parts .ntb{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px 28px;align-items:start}#parts .ntb p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:6px}#parts .ntb p b{font-size:16px;font-weight:600}#parts .ntb small{color:var(--q);font-size:12px}#parts .ntb button{display:grid;width:100%;text-align:start;gap:1px;padding:10px 0;border-top:1px solid var(--ln);font-size:14px;min-height:48px}#parts .ntb button b{font-weight:550}
 @media(max-width:760px){#parts .rul>div{grid-template-columns:1fr}#parts .ntb{grid-template-columns:1fr}}
 #parts .spec:has(.wdemo){place-items:center stretch}#parts .wdemo{position:relative;inset:auto;background:none;height:auto;width:100%;overflow:visible;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);font-size:14px}#parts .wdemo .x-bar{position:relative;inset:auto;animation:none}#parts .wdemo .x-em img{height:120px}
+
+.x-fin .x-m small,.x-fin .x-ro small{min-height:0;display:block}

@@ -1,0 +1,28 @@
+/* First steps */
+.gdc{margin:0 16px 16px;border-radius:32px;padding:14px 16px 10px;position:relative}
+.gdc header{display:flex;align-items:center;gap:12px}.gdc header img{width:76px;height:76px;object-fit:contain;flex:none}.gdc header .lt{flex:1;min-width:0}
+.gdc h2{font-size:20px;line-height:24px;font-weight:650;letter-spacing:-.4px}.gdc header small{color:var(--onq);font-size:13px;font-weight:500}.gdc header .btn{align-self:flex-start;color:var(--on);margin:0 -8px 0 0;background:none}
+.gdp{margin:6px 2px 8px}
+.gdr{display:flex;gap:12px;padding:9px 0;align-items:flex-start}.gdr .lt{flex:1;min-width:0;display:grid;justify-items:start}
+.gdn{width:28px;height:28px;border-radius:14px;flex:none;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:650;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--on) 34%,transparent);margin-top:1px}
+.gdr.nx .gdn{background:var(--on);color:var(--lilac);box-shadow:none}.gdr.ok .gdn{background:var(--on);color:var(--lilac);box-shadow:none;animation:gdk .5s var(--spring)}.gdr.ok .gdn .ic{font-size:17px}@keyframes gdk{from{scale:.3}}
+.gdr b{font-size:15px;line-height:20px;font-weight:600}.gdr:not(.nx){align-items:center;padding:6px 0}.gdr:not(.nx) b{font-weight:500}.gdr>.btn{margin:0}.gdr>.ic{font-size:20px;opacity:.7}
+.gdr small{font-size:13px;line-height:18px;color:var(--onq);white-space:normal}.gdr .btn{margin:9px 0 3px}
+/* the welcome */
+#win.calm0>#views,#win.calm0>#nav,#win.calm0>#dock{transition:opacity .7s ease}#win.calm>#views,#win.calm>#nav,#win.calm>#dock{opacity:0;transition:none}
+.gdh{display:grid;justify-items:center;text-align:center;padding:0 20px 20px}.gdh>img{width:190px;height:190px;object-fit:contain;margin:-6px 0 4px;animation:gdi .7s var(--spring) both}@keyframes gdi{from{scale:.7;opacity:0}}
+.gdh h1{font-size:26px;line-height:30px;font-weight:650;letter-spacing:-.8px;text-wrap:balance}.gdh p{color:var(--q);font-size:15px;line-height:21px;margin-top:8px;text-wrap:balance}
+.gdms{width:100%;display:grid;gap:4px;margin-top:18px}.gdm{display:flex;align-items:center;gap:14px;text-align:start;padding:11px 14px;background:var(--c2);border-radius:8px}.gdm:first-child{border-radius:24px 24px 8px 8px}.gdm:last-child{border-radius:8px 8px 24px 24px}.gdm b{font-size:15px;font-weight:600;display:block}.gdm small{font-size:13px;color:var(--q)}
+.gdb{display:flex;gap:8px;width:100%;margin-top:22px}.gdb .btn{flex:1}
+/* a plan opens under the one you pick */
+.wx .x-opx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .36s var(--ease,ease);margin-bottom:-4px}.wx .x-opt.x-on+.x-opx{grid-template-rows:1fr;margin-bottom:0}.wx .x-opx>div{overflow:hidden}.wx .x-opx .x-ck{padding:10px 16px 12px}
+.ckf .ckb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ckf.trn .ckb img+img{animation:gdt 2.2s ease-in-out both}@keyframes gdt{0%,24%{opacity:0}36%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.gdh>img,.gdr.ok .gdn{animation:none}}
+.gdm .hric{width:40px;height:40px;border-radius:12px}.gdm .hric i{width:30px;height:11px}
+
+/* badges: a clay picture on a tile, grey until you did it */
+.bdg{width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;font-style:normal;background:color-mix(in srgb,var(--on) 8%,transparent)}.bdg img{width:27px;height:27px;object-fit:contain;filter:grayscale(1);opacity:.62}
+.bdg.on{background:color-mix(in srgb,#fff 62%,transparent)}.bdg.on img{filter:none;opacity:1}.bdg.aim{box-shadow:0 0 0 2px var(--on)}.bdg.aim img{opacity:.75}
+.bdg.win{background:var(--butter);animation:bdw .8s .15s cubic-bezier(.3,1.7,.5,1) both}.bdg.win img{width:32px;height:32px}@keyframes bdw{from{transform:scale(.2) rotate(-24deg)}}
+.gmd{display:flex;gap:6px;margin-top:12px}.gdh>.gmd{margin-top:18px;gap:8px}.gdh .bdg{width:46px;height:46px;border-radius:15px;background:var(--c2)}.gdh .bdg img{width:35px;height:35px}.gdh .bdg.on{background:var(--butter)}
+@media(prefers-reduced-motion:reduce){.bdg.win{animation:none}}

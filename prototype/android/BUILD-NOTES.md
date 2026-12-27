@@ -1,7 +1,150 @@
-# Changes the Android code must follow
-Only changes to things already built (Now, Work, tabs, colours).
+# Android: how each part works, and why
 
-**In the first version, the owner said yes on 25 Dec 2026:** Reports, making events and booking rooms, giving tasks to agents, and widgets. Nothing is on hold any more.
+Read this with the running prototype (`prototype/android/index.html`). The pictures and the running prototype are the design. This file says what a picture cannot: rules, order and reasons.
+
+- **Part 1** is what is true now. It wins over Part 2.
+- **Part 2** keeps the earlier notes that still hold, in the order they were made.
+
+Rules for everything:
+
+- Android and iPhone have the same content, names, numbers and words. Each uses its own phone's bars, sheets, menus and movement.
+- A phone never has fewer features than the computer.
+- All people, companies and numbers are samples. Nothing in the list beside the phone (states, Owner and Member buttons) is part of the app.
+- In the first version (owner, 25 Dec 2026): Reports, making events, booking rooms, giving tasks to agents, widgets.
+
+# Part 1: how it works now
+
+## Nothing leaves the company without a yes
+An agent or Dina never sends, posts or publishes outside by itself. The freedom choices are **Asks first** (shows every step), **Big things** (asks when it matters) and **Alone** (only sending outside asks). No choice skips the yes. "Ask before sending" is a locked skill of every agent. Why: a wrong message to a client cannot be taken back.
+
+## First steps and Dina on the first day (25.1, 25.5, 25.11, 25.18, 25.21)
+Files: `guide.js` (the list), `walk.js` (Dina and the light).
+
+- The welcome comes after 3 quiet seconds on Now. "Not now" keeps the list on Now, and "Tour with Dina" in the account goes on from there.
+- Every step is something the person really does. The app ticks it, never a "Got it" button.
+
+| Person | Steps |
+|---|---|
+| Owner, Workplace only | invite the first teammate, say hello, walk into the Meeting room, first project, a task with the timer |
+| Owner, both apps | first team, say hello, first project, a task with the timer, set up check in and then check in |
+| Member | check in (with The Five HR) or walk into the Meeting room, say hello, a task with the timer |
+| Team lead | the member's first step, say hello, first project, give someone a task, pick the report day |
+
+- One Dina on the screen. First a card with the goal and the badges, on the real page. Then a small bubble at the part to touch. After 9 quiet seconds she offers to write or name it.
+- A win: the badge turns yellow, the result is lit where it happened, the button says what is next. The last win opens "You are ready".
+- Skip asks: this step, or the whole tour. A skipped step gets no badge and stays on Now with its own "Do it" button.
+- Only the person's own work counts. A task that the owner made is not the lead's first task.
+- The tour on Now is 2 cards. Any other page has one card, the first time only.
+- The light is the real part, with its own corners. It stops at the header, the tab bar, the writing box and the keyboard. A part that is half hidden scrolls into view first.
+- A win or skip card without a light does not block the page. Going to another page closes it.
+- Reduced motion: nothing goes on by itself.
+- "Take the tour" in Help still opens the short tour of the tab bar (3.10).
+
+## A new company starts empty (25.1)
+No people, projects, tasks, teams, hours, messages or agents from anywhere else. Teams can invite one person by email; the invite waits there, with Take back. New chat says "Nobody else is here yet" with Invite people. Attendance shows only today.
+
+## Now and Needs you (10.48, 23.1 to 23.7, 25.11)
+- One slim row shows who waits. Tap a name to bring that card to the front. 23.7 lists every kind of card with its buttons. There are no other kinds.
+- A card has one of many answers, or two buttons with the main one last. Swipe right does the main one, swipe left puts it at the back. A card with many answers does not swipe right.
+- Every answer has Undo. If someone else answered, the card turns grey and says who. Offline: the answer waits on the phone.
+- An employee's Now, top to bottom: check in card with time off, hours this week and pay day; Needs you; one list for today with tasks and meetings; add a task; two messages; who is in. Your week, Pinboard and Moments start off. "Change this page" turns parts on and off.
+- Pay amounts never show on Now.
+- Say welcome and Congratulate open the chat with the words already in the box. Nothing is sent before the person sends it.
+
+## Check in is attendance, the timer is task time (14.2, 25.6, 25.12, 9.8, 9.9)
+File: `checkin.js`. They never share a card, a number or a word.
+
+- Every check in and check out is verified. The same flow for everyone: Check in, the place (only in a mixed company), the check, in.
+- From home or anywhere else: face check (look at the camera, turn your head). At the office: face check or the office code, as the company chose. One of them is always on. Location is an extra switch, off at the start.
+- Remote companies go straight to the face check. Office companies go straight to the office camera. Mixed companies ask "Where are you today?".
+- First time: what it is, camera, your face, then HR confirms once. The day counts while HR confirms.
+- When it fails, the time is kept. The last way out is to ask HR to count the day. The button names the person: "Ask Maya to count today".
+- Check out is final. No Undo. The question before it says so. A mistake goes to HR: "Ask Maya to fix it".
+- Breaks need no check.
+- Check in is set up in The Five HR, once (25.6). Workplace has no switches for it and no page that prints the office code.
+- Why verified, and why final: the same check in counts for pay.
+
+## Working with The Five HR (14.1 to 14.6, 25.5 to 25.17)
+- An employee never opens The Five HR. What they need from it is in Workplace: attendance, time off, pay, requests, documents, my details. All under one row in the account, **My job**, closed at first.
+- What HR needs from a person comes as a normal card in Needs you. There is no HR section on Now.
+- Requests: time off, transport, a place to stay, fix a day, change my details. Transport and a place to stay need a receipt.
+- The person changes phone and emergency contact. Name, job title, ID and bank account go to HR first.
+- When The Five HR does not answer, Workplace keeps the check in or request and sends it again.
+- Someone hired there gets a place here after the owner says yes. Someone who leaves there is signed out here, the messages stay.
+- Without The Five HR none of this shows, and the rest of the app is the same.
+
+## Plans and offers (2.1, 2.3, 2.10, 2.15, 25.2 to 25.5)
+- An offer comes only when a limit stops something: the fifth person in a call, person 21, 160 of 200 credits, 200 credits, the last free notes, or a member who asks. One at a time, never when the app opens. "Not now" keeps it quiet for 7 days.
+- People who waited come in as soon as the payment works, and stopped work goes on.
+- The Five HR is offered to owners only.
+- Prices are in dollars. Egypt has its own price in EGP. The company's country decides.
+- **Not decided:** the prices of credit packs and of The Five Finance are samples.
+
+## Dina (10.55 to 10.60, 10.62)
+Files: `dina.js`, `team.js`.
+
+- One question, one answer: what she does now (one line, with the real skill, app or memory she uses), then the words, then a card that does the real thing. A change edits the same card and moves it down. There is never a second copy.
+- The black button is Stop while she works. If the person scrolls up, the page stays there.
+- Other agents work in the same chat: "Ask Atlas ...", "@Atlas ...", or big work that Dina splits. Finished work comes back into the chat it was asked in, checked by Dina.
+- A big goal: she thinks (can be opened), asks one question, shows the plan with credits and time, and starts only after Start.
+- Voice opens and listens at once. When she starts work, the big screen folds into a bar on top of the chat.
+- Tap Dina for quick settings. Members see fewer of them.
+- Past chats have search, pin, rename and delete with Undo.
+
+## Checking an agent's work (10.54)
+File: `result.js`. One page for every kind of work. The agent sends three answers, the app draws the page. An agent never makes its own button.
+
+- `kind`: text, pics, table, mail, post, web, plan, file, sound, or other. A new kind of work uses "other" and works on its first day.
+- `sides` and `langs`: what the one switch under the title shows. Four or more languages: a button with a list.
+- `act`: the main button. approve is Approve, use is Use this one, send is Send, post is Post, live is Put it live (asks once more).
+- The app decides if work goes outside, not the agent. Outside work is never called Approve.
+- Send back is always on the left and asks "What should change?".
+- The work starts right under a small header, and both buttons stay in place.
+
+## AI agents: the first day (25.19, 25.20)
+File: `first.js`. A dark office, Dina says who she is, one question: New, Normal or Advanced. Then steps on the real buttons, ending in a real first job. Stopped steps wait as a list in the office. Only hired agents are shown anywhere. An employee cannot start the agents, they ask the owner.
+
+## Making an agent (10.39)
+File: `maker.js`. The character stays in the middle, the place around it changes: 1 look and name, 2 job and goal, 3 skills, 4 apps, 5 brain, 6 voice, 7 ready. Any step can be opened at any time and closing keeps the draft. The job is a ready one or the owner's own words. An agent has 6 places for skills; at 6 the next one swaps. At the end: Bring to the crew (Dina introduces it, first practice, one question) or Save for later.
+
+- One ring shows how far a job is, everywhere: the Today line, the office, plan steps, Dina's team card.
+- Skills: search, filters, a short look, tap for the full text.
+
+## Alerts and live bars (20.1 to 20.9, 21.1 to 21.12, 24.1 to 24.3)
+- One alert for each chat. New messages make it grow, they do not stack. No alert for the chat that is open.
+- One alert and one live bar for each agent job, from start to ready. The small one stays until the job ends.
+- A question from an agent can be answered on the lock screen.
+
+## Settings (10.58)
+Notifications and Quiet hours stay open. Below them five sections open in place, one at a time: My profile, More on alerts, This phone, Privacy and my data, Help and about.
+
+## Typing
+- A tap that starts in a text box never closes the keyboard.
+- When a row above the box comes or goes, the box keeps the cursor.
+- Buttons and saves put the keyboard away and close the page. The back swipe closes only the keyboard first. Unsaved text asks before leaving.
+
+## Where things are
+| Part | Files in `assets/` |
+|---|---|
+| Moves, sheets, back | `core.js` |
+| All sample data, once | `data.js` |
+| Now, Needs you | `now.js`, `home.js`, `needs.js` |
+| Office | `world.js` (floor and drawing), `office.js`, `floor.js`, `enter.js`, `knock.js` |
+| Chat, calls | `chat.js`, `call.js` |
+| Work | `work.js`, `daily.js`, `proj.js`, `plan.js`, `hours.js`, `flows.js`, `meet.js`, `review.js` |
+| Agents | `agents.js`, `crew.js`, `desk.js`, `squad.js`, `toolbox.js`, `result.js`, `maker.js`, `first.js`, `logos.js` |
+| Dina | `dina.js`, `team.js` |
+| People, account, settings | `teams.js`, `me.js`, `member.js`, `setup.js` |
+| Check in and HR pages | `checkin.js`, `mywork.js` |
+| First day | `guide.js`, `walk.js`, `tour.js` |
+| Omar's and Yousef's days | `omar.js` |
+| Settings, bills and other designed pages | `web.js`, `screens.js` |
+| Rules for all pages | `form.js` (forms), `pick.js` (choosing), `keep.js` (after a tap), `ime.js` (keyboard), `talk.js` (screen reader), `states.js` (loading, problems, alerts) |
+| Only the list beside the phone | `agst.js`, `morest.js`, `parts.js` |
+
+Some comments in the files name `CHANGES.md`. That is this file.
+
+# Part 2: earlier notes that still hold
 
 ## 25 Dec, round 1
 - Now, Work, tabs, colours: no change.
@@ -22,8 +165,8 @@ Only changes to things already built (Now, Work, tabs, colours).
 
 ## 25 Dec, round 4 (everything the web app has)
 - Now: a bell next to the person picture. It opens all notifications.
-- Work, Office, Chat, Agents: a three dots button next to the person picture. Work has My timesheet, Check a timesheet (managers), My week, Connect my calendar, Workflows.
-- Person picture sheet: Check in, Time off and Pay on top of the settings rows.
+- Work, Office, Chat, Agents: a three dots button next to the person picture. Work has My task time, Review task time (managers), My week, Connect my calendar, Workflows.
+- Person picture sheet: one row, My job, opens Attendance, Time off, Pay, Requests, Documents and My details (only with The Five HR).
 - Settings: new rows for me, my data and this phone. Company settings is a full page now.
 - Tabs, colours: no change.
 - Booking a room (7.7) and new event (9.5) are drawn. In the first version (owner, 25 Dec).
@@ -96,9 +239,8 @@ All of these are in the list beside the phone, groups 17 to 21. The app itself h
 - One loading look for sheets and lists: a tile with two bars, or plain bars for text. The old shimmer is gone. Typed values never show while a page loads.
 - No loading or "did not load" for things that are always on the phone: phone settings, app icon, about, picture in picture, a card in the air, a call with Dina.
 - Lists made from tables: the state sits at the right end, plain words in the small line.
-- Timesheet: the owner sends hours to Omar, also on My timesheet and Review. An owner's own hours need another admin.
+- Task time: the owner sends it to Omar, also on My task time and Review. An owner's own task time needs another admin.
 - Sign in with Google happens over the sign-in page, not over the app.
-- Check in: the question matches the clock behind it (2 h 14 min).
 - Real logos for Google, Outlook, OpenAI, Anthropic, Claude and Mistral (`assets/l-*.svg`).
 - Short full pages (signed in, connected, link too old) sit in the middle.
 - List beside the phone: "Member" marks what only a member sees.
@@ -157,7 +299,7 @@ All of these are in the list beside the phone, groups 17 to 21. The app itself h
 
 ## Round 20 (25 Dec): every button pressed
 - All buttons of all states were pressed by a script. What did nothing now works.
-- Tabs filter their list: Who accepted (4.12), Choose who keeps a place (1.2), Timesheets (9.9), Tasks (9.1), Edit the floor (7.8). Before, the tab moved and the list stayed the same.
+- Tabs filter their list: Who accepted (4.12), Choose who keeps a place (1.2), Review task time (9.9), Tasks (9.1), Edit the floor (7.8). Before, the tab moved and the list stayed the same.
 - Search boxes filter while you type and say when nothing is found.
 - "Pick a day", "Other" and "Other time" open the date or time picker. Bold, italic, heading, list and link in Join terms work. The recording in a huddle can be stopped.
 - New page 3.8 "What connects" (4 states). 10.16 got "Set it up again", "Turning it on", "On again", "Could not turn on".
@@ -243,7 +385,7 @@ All of these are in the list beside the phone, groups 17 to 21. The app itself h
 ## Round 30 (25 Dec): one way to write time
 - All sample screens now write 2:00 PM and 2:00 to 3:00 PM, like the app. Before, many said 14:00. It is done in one place (`T12` in `web.js`).
 - The time picker has AM and PM. Time fields show AM or PM too.
-- Fixed: rows in tables (Timesheets and others) were drawn on top of each other. The tour used the same style name as the rows; it is now `x-tourw`.
+- Fixed: rows in tables (Review task time and others) were drawn on top of each other. The tour used the same style name as the rows; it is now `x-tourw`.
 - Fixed: the clock icon in a time field was gone after setting a time.
 - The page of an agent you connect yourself (10.26) stays its own page. It is not the same as the page of a built-in agent.
 
@@ -254,7 +396,7 @@ All of these are in the list beside the phone, groups 17 to 21. The app itself h
 - Agent names in chat have a bigger touch area.
 
 ## Round 32 (25 Dec): the right page behind each pop-up, new huddle bar
-- About 20 groups of pop-ups opened over Now or the chat list. They now open over the page they come from: task, project, event, chat, timesheet, members, bills, agents list, settings (`HOSTS` in `web.js` and `phone.js`; `>` means a real page of the app).
+- About 20 groups of pop-ups opened over Now or the chat list. They now open over the page they come from: task, project, event, chat, task time, members, bills, agents list, settings (`HOSTS` in `web.js` and `phone.js`; `>` means a real page of the app).
 - Someone changed this (3.2): the old values are now the same as on the page behind.
 - Full text of a meeting (8.8): dated Fri 13 Nov, because today's Weekly sync is still on.
 - Huddle bar (8.6): people and time on top, all tools and Leave in one row. Same by night.
@@ -264,11 +406,11 @@ All of these are in the list beside the phone, groups 17 to 21. The app itself h
 The phone Agents tab now holds what the desktop holds. Files: `logos.js`, `crew.js`, `desk.js`, `squad.js`, `toolbox.js`, `agents.css`. States for builders: `agst.js` (10.30 to 10.42 in the list beside the phone).
 - **Agents** has four tabs: Office, Tasks, Team, Toolbox.
 - **Crew**, the chat all agents share: on Agents, in Chat and in New chat. Everything, For you, Files; who talks to who; `/task`, `/status`, `/pause`, `/files`; stop; pause all.
-- **Office**: the room with every agent at a desk, what they say, when they finish, the pile of finished work, "need you, go through them", the day line, first day.
+- **Office**: the room with every agent at a desk, what they say, when they finish, the pile of finished work, "need you, go through them", the Today line. The first day is in "AI agents: the first day" above.
 - **Tasks**: Live (each job as a path, add or remove a step, give the rest to one agent, put it live, Simple and Technical), Scheduled, Library, Reviews.
 - **Look in**: the page, table or code as it is written; ask about a line; say something; what it tells you; hand over; how it was done, step by step, with the five ways it can fail.
 - **Give a task**: one agent or all together, where it goes, add a file, repeat.
-- **Team**: level, strengths, skills, connections, brain, memory, voice, freedom, limits, checks, access, instructions, try it, look, journey; copy, pause, remove; a new agent in seven steps.
+- **Team**: level, strengths, skills, connections, brain, memory, voice, freedom, limits, checks, access, instructions, try it, look, journey; copy, pause, remove; a new agent (see "Making an agent" above).
 - **Toolbox**: Skills, Connections, Memory, Basics, Brains, Rules; connect an app with every result; your own key with every result.
 - A second company has its own agents and connections.
 
@@ -285,11 +427,11 @@ New files: `hours.js` (Time), `flows.js` (Workflows), `plan.js` (projects, calen
 - **Work, Tasks.** Tags, files, and work that waits for my check.
 - **Work, Reports.** Which projects are behind, with a link to each.
 - **Teams (new).** Chart, people, desks, one team, new team, change, archive, lead, move, add. 6 teams, 25 people. Way in: account sheet, the menu on each tab, company settings, search.
-- **Now.** Add a task in one line, pinboard, your week, who is in, moments, end my day, and choosing what the page shows.
+- **Now.** Add a task in one line, pinboard, your week, who is in, moments, check out, and choosing what the page shows.
 - **Chat.** For you, Saved, save for later, new group, find a time.
 - **Company settings.** Basics, chat, meetings, work, Dina, joining, sign-in and data. Connections open in Agents.
 - **Me.** Who sees what, my meeting notes.
-- **Dina.** What Dina works on, done today, earlier chats, quick or deep answers.
+- **Dina.** Replaced: see "Dina" above.
 
 States 10.43 to 10.51. Meetings on 16 to 19 November were added so the week and the hours agree.
 
@@ -308,7 +450,7 @@ All sizes for the shared parts are in one file, `assets/fit.css`, loaded last. T
 
 ## 25 Dec, round 36: a member gets the same app as the owner
 A member (Yousef) sees every page the owner sees. Only what belongs to the company needs an owner or an admin. New file: `assets/member.js`.
-- Now: the lower half (add a task, pinboard, my week, who is in, moments, end my day) is for everyone. A member's cards: own agent results and questions, a check for a teammate, last week's hours.
+- Now: the lower half (add a task, pinboard, my week, who is in, moments, check out) is for everyone. A member's cards: own agent results and questions, a check for a teammate, last week's task time.
 - Agents: my own agent work comes first, under "Yours". Company work is under "The team". What waits for the owner says "With Karim" or "Waiting for Karim", never "your turn".
 - A member may: give tasks, repeat them on a schedule, make skills, add or remove steps in own work, build workflows, hand in and review files.
 - A member may not: change an agent, connect an app, change shared facts, basics, rules, brains or credits, or change a company workflow. Every one of these has an "Ask" or "Suggest" button that sends Karim a message.

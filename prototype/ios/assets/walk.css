@@ -1,0 +1,21 @@
+/* Dina walks with you: one card that moves */
+#walk{position:absolute;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+.gwd{position:absolute;inset:0}#walk.dim .gwd{pointer-events:auto}
+/* the light is the part itself: its size, its corners, soft neon around it, the rest dimmed */
+.gws{position:absolute;opacity:0;--dm:#0000002e;box-shadow:0 0 0 1400px var(--dm)}.gws.on,.gwr.on{opacity:1}
+.gwr{position:absolute;overflow:hidden;opacity:0}.gwr i{position:absolute;box-shadow:0 0 14px 2px #8B7CF6,0 0 36px 9px #C084FCb3}#walk.dim .gws{--dm:#0009}
+.gwc{position:absolute;left:0;top:0;width:calc(100% - 24px);pointer-events:auto;background:var(--lilac);color:var(--on);border-radius:28px;box-shadow:0 10px 34px #0003;transition:transform .56s var(--spring),opacity .2s}.gwc.nw,.gwc.bye{opacity:0}.gwc.nw{transition:none}.gwc.bye{pointer-events:none}
+.gwc.sm{width:max-content;max-width:min(340px,calc(100% - 24px));border-radius:24px}
+.gwa{position:absolute;width:16px;height:16px;border-radius:4px;rotate:45deg;background:var(--lilac)}
+.gwi{display:flex;align-items:flex-end;gap:12px;padding:16px 16px 14px 10px;position:relative}.gwi.go>*{animation:gwi .42s var(--spring) both}@keyframes gwi{from{opacity:0;translate:0 10px}}
+.gwi>img{width:92px;height:104px;object-fit:contain;flex:none;margin-top:-34px}.gwx{flex:1;min-width:0}
+.gwx h2{font-size:19px;line-height:23px;font-weight:650;letter-spacing:-.3px}.gwx p{font-size:16px;line-height:19px;color:var(--onq);margin-top:3px}
+.gwf{display:flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}.gwf .trd{margin-inline-end:auto}.gwf .btn.text,.sm>.gwi>.btn.text{background:none;color:var(--on)}.gwx h2+.gwf{flex-wrap:nowrap;gap:4px}.gwc:not(.sm)>.gwi>img:has(+.gwx>h2+.gwf){width:70px}.gwx h2+.gwf .btn.tonal{flex:none;font-size:16px;min-width:0;background:color-mix(in srgb,var(--on) 13%,transparent);color:var(--on);padding:0 12px;white-space:nowrap}.gwx h2+.gwf .ib{min-width:0;width:36px;flex:none}.gwf>.btn.cta:only-child{margin:0}
+.sm>.gwi{align-items:center;gap:8px;padding:9px 6px 9px 8px}.sm>.gwi>img{width:44px;height:50px;margin:-8px 0 0;align-self:flex-start}.sm .gwx small{font-size:13px;font-weight:600;color:var(--onq);display:block}.sm .gwx b{font-size:16px;line-height:19px;font-weight:600;display:block}.sm .gwf{margin-top:8px}.sm .gwx h2{font-size:16px;line-height:21px}
+.gwf .auto{position:relative;overflow:hidden}.gwf .auto:before{content:"";position:absolute;inset:0;background:#ffffff38;transform-origin:left;animation:gwg var(--f) linear both}.gwf .auto span{position:relative}@keyframes gwg{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.gwc{transition:none}.gwi.go>*{animation:none}}
+.gwf .trd{display:flex;gap:5px}.gwf .trd i{width:7px;height:7px;border-radius:4px;background:color-mix(in srgb,var(--on) 26%,transparent)}.gwf .trd .on{width:18px;background:var(--on)}
+
+.gwc .gwx h2+.gwf .btn.tonal{padding:0 10px}.gwc.sm .gwx h2+.gwf .btn.tonal{font-size:14px}.gwc .gwx h2+.gwf .ib{width:32px}
+
+.gwi.go>.gcf{animation:none}.gcf{position:absolute;inset:-6px 0 auto;height:0;pointer-events:none}.gcf i{position:absolute;left:var(--x);top:0;width:7px;height:11px;border-radius:3px;background:var(--k);animation:gcf 1.5s var(--w) cubic-bezier(.2,.7,.4,1) both}@keyframes gcf{0%{opacity:0;transform:translateY(10px)}15%{opacity:1;transform:translateY(-46px) rotate(60deg)}100%{opacity:0;transform:translateY(120px) rotate(320deg)}}
