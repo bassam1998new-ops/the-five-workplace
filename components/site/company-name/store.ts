@@ -24,7 +24,10 @@ function read(): StoredName {
 
 function snapshot(): string {
   const stored = read();
-  return stored.readable ? stored.value : memory;
+  if (!stored.readable) return memory;
+  if (stored.value !== "" && memory.trim() === stored.value) return memory;
+  memory = stored.value;
+  return memory;
 }
 
 function serverSnapshot(): string {
@@ -42,17 +45,13 @@ export function saveCompanyName(name: string): void {
   memory = name;
   if (typeof window !== "undefined") {
     try {
-      window.sessionStorage.setItem(COMPANY_NAME_KEY, name);
+      window.sessionStorage.setItem(COMPANY_NAME_KEY, name.trim());
     } catch (error) {
       if (!(error instanceof Error)) throw error;
       // Storage can be blocked; the name stays in memory for this visit.
     }
   }
   for (const listener of listeners) listener();
-}
-
-export function currentCompanyName(): string {
-  return snapshot();
 }
 
 /** The company name, kept for the whole tab and shared by every form and sign on the page. */

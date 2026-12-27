@@ -108,3 +108,42 @@ it("shows the name saved earlier in this tab and carries it to /start", () => {
 
   submit(typeName("  Acme Labs  "), "Acme Labs");
 });
+
+it("keeps both forms on a page in step and submits the name from the last call panel", () => {
+  render(
+    <>
+      <CompanyName id="co-top" />
+      <LastCall heading="Open your office today" />
+    </>,
+  );
+
+  const top = screen.getByLabelText<HTMLInputElement>("Company name", { selector: "#co-top" });
+  const bottom = screen.getByLabelText<HTMLInputElement>("Company name", { selector: "#co-end" });
+
+  fireEvent.change(top, { target: { value: "  Acme Labs  " } });
+  expect(bottom.value).toBe("  Acme Labs  ");
+  expect(screen.getByText("Acme Labs")).toBeTruthy();
+
+  const form = bottom.closest("form");
+  if (form === null) throw new Error("The company name field is outside its form.");
+  fireEvent.submit(form);
+
+  expect(window.sessionStorage.getItem("co")).toBe("Acme Labs");
+  expect(push).toHaveBeenCalledWith("/start");
+});
+
+it("shows what is typed in the last call form in the top form too", () => {
+  render(
+    <>
+      <CompanyName id="co-top" />
+      <LastCall heading="Open your office today" />
+    </>,
+  );
+
+  const top = screen.getByLabelText<HTMLInputElement>("Company name", { selector: "#co-top" });
+  const bottom = screen.getByLabelText<HTMLInputElement>("Company name", { selector: "#co-end" });
+
+  fireEvent.change(bottom, { target: { value: "Acme Labs" } });
+  expect(top.value).toBe("Acme Labs");
+  expect(screen.getByText("Acme Labs")).toBeTruthy();
+});

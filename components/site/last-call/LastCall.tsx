@@ -26,7 +26,7 @@ export function LastCall({ heading }: LastCallProps): ReactElement {
           <CompanyName id="co-end" className={styles["form"]} />
         </div>
         <div className={styles["arch"]}>
-          <div className={styles["sign"]}>{companyName || "Your company"}</div>
+          <div className={styles["sign"]}>{companyName.trim() || "Your company"}</div>
           <Image
             className={styles["dina"]}
             src="/site/media/dina-wave.webp"

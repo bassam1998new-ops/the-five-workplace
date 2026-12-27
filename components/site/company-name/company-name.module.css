@@ -76,7 +76,6 @@
 .button:focus-visible {
   outline: 3px solid #5b57d6;
   outline-offset: 3px;
-  border-radius: 12px;
 }
 
 @media (max-width: 460px) {
