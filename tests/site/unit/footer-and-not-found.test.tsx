@@ -1,11 +1,16 @@
 // @vitest-environment jsdom
 import { readFileSync } from "node:fs";
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { afterEach, expect, it, vi } from "vitest";
 import { Footer } from "../../../components/site/footer";
 import { NotFound } from "../../../components/site/not-found";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 
 function drawn(page: string, selector: string): Element {
   const html = readFileSync(`prototype/marketing/${page}`, "utf8");
@@ -26,6 +31,7 @@ const shapesOf = (element: Element): (string | null)[] =>
   [...element.querySelectorAll("path")].map((path) => path.getAttribute("d"));
 
 it("says what the drawn footer says and links where it links", () => {
+  vi.setSystemTime(new Date(2026, 5, 1));
   render(<Footer />);
   const built = screen.getByRole("contentinfo");
   const design = drawn("index.html", "footer");
@@ -34,6 +40,20 @@ it("says what the drawn footer says and links where it links", () => {
   expect(hrefsOf(built, "a")).toEqual(hrefsOf(design, "a:not(.stb)").map(addressOf));
   expect(shapesOf(built)).toEqual(shapesOf(design));
   expect(screen.getByRole("img", { name: "The Five" })).toBeDefined();
+});
+
+it("moves a page built in an earlier year on to the visitor's year", async () => {
+  vi.setSystemTime(new Date(2026, 11, 31));
+  const page = document.createElement("div");
+  page.innerHTML = renderToString(<Footer />);
+  expect(page.textContent).toContain("© 2026 The Five");
+
+  vi.setSystemTime(new Date(2027, 0, 1));
+  const onRecoverableError = vi.fn();
+  const root = await act(() => hydrateRoot(page, <Footer />, { onRecoverableError }));
+
+  expect(page.textContent).toContain("© 2027 The Five");
+  root.unmount();
 });
 
 it("shows both store badges without offering anything to open", () => {

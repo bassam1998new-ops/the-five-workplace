@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
 import "../site.css";
+import { CopyrightYear } from "./CopyrightYear";
 import styles from "./footer.module.css";
 import { COLUMNS, LEGAL_LINKS } from "./links";
 import { StoreBadges } from "./StoreBadges";
@@ -30,7 +31,9 @@ export function Footer(): ReactElement {
           </div>
         ))}
         <div className={styles["bottom"]}>
-          <span className={styles["copyright"]}>© 2026 The Five</span>
+          <span className={styles["copyright"]}>
+            © <CopyrightYear serverYear={new Date().getFullYear()} /> The Five
+          </span>
           {LEGAL_LINKS.map((link) => (
             <Link key={link.href} className={styles["legal"]} href={link.href}>
               {link.label}
