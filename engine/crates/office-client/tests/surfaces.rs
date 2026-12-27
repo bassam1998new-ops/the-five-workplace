@@ -30,6 +30,10 @@ fn phone_draws_the_floor_and_cuts_walls_without_shadows() -> Result<(), String> 
         .single(w)
         .map_err(|e| e.to_string())?;
     assert!(!key.shadow_maps_enabled);
+    let textures = w.resource::<Assets<Image>>();
+    let (_, atlas) = textures.iter().next().ok_or("Missing room labels")?;
+    assert!(atlas.texture_descriptor.view_formats.is_empty());
+    assert!(atlas.texture_descriptor.format.is_srgb());
     let batches = w.query::<&Mesh3d>().iter(w).count();
     assert!((6..=12).contains(&batches));
     w.trigger(CameraCommandEvent(CameraCommand::SetMode(CameraMode::Simple)));

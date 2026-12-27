@@ -57,12 +57,8 @@ fn atlas(world: &mut World, rooms: &[Piece], layer: usize, font: &FontSource) {
         return;
     };
     let height = rows * 64;
-    let image = Image::new_target_texture(
-        1024,
-        u32::from(height),
-        TextureFormat::Rgba8Unorm,
-        Some(TextureFormat::Rgba8UnormSrgb),
-    );
+    // WebGL 2 cannot reinterpret a linear texture through a separate sRGB view.
+    let image = Image::new_target_texture(1024, u32::from(height), TextureFormat::Rgba8UnormSrgb, None);
     let target = world.resource_mut::<Assets<Image>>().add(image);
     world.spawn((
         LabelAtlas,
