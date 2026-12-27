@@ -47,6 +47,21 @@ jobs:
           mkdir "$RUNNER_TEMP/blender"
           tar -xf "$BLENDER_ARCHIVE" -C "$RUNNER_TEMP/blender" --strip-components=1
           echo "BLENDER=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+      - name: Compare independent carpet exports
+        run: |
+          cd assets/office
+          key=kit_floor_carpet_purple_v1
+          for n in {1..8}; do
+            d="$RUNNER_TEMP/carpet/$n"
+            "$BLENDER" --background --factory-startup --disable-autoexec --python-exit-code 1 --python "tools/blender/items/$key.py" -- --out "$d/$key.blend"
+            "$BLENDER" --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/blender/export_kit.py -- --in "$d" --out "$d" --only "$key"
+            sha256sum "$d/$key.glb"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: carpet-samples
+          path: ${{ runner.temp }}/carpet/
+          if-no-files-found: error
       - name: Build and export every item
         run: assets/office/tools/blender/build.sh
       - name: Build again and compare, so the same scripts give the same bytes
