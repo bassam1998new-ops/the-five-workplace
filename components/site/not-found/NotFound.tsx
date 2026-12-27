@@ -2,9 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactElement } from "react";
 import "../site.css";
+import buttonStyles from "../button.module.css";
 import styles from "./not-found.module.css";
 
-const QUIET_BUTTON_CLASS = [styles["button"], styles["quiet"]].filter(Boolean).join(" ");
+const QUIET_BUTTON_CLASS = [buttonStyles["button"], styles["quiet"]].filter(Boolean).join(" ");
 
 /** What a visitor sees at an address that has no page. The page frame supplies `<main>`. */
 export function NotFound(): ReactElement {
@@ -25,7 +26,7 @@ export function NotFound(): ReactElement {
           <h1 className={styles["heading"]}>This room is empty</h1>
           <p className={styles["lead"]}>The page has moved or never had a desk here.</p>
           <div>
-            <Link className={styles["button"]} href="/">
+            <Link className={buttonStyles["button"]} href="/">
               Back to the front desk
             </Link>
             <Link className={QUIET_BUTTON_CLASS} href="/help">

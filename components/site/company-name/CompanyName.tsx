@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, type ChangeEvent, type ReactElement, type SubmitEvent } from "react";
 import "../site.css";
+import buttonStyles from "../button.module.css";
 import styles from "./company-name.module.css";
 import { saveCompanyName, useCompanyName } from "./store";
 
@@ -45,7 +46,9 @@ export function CompanyName({ id, className }: CompanyNameProps): ReactElement {
         value={companyName}
         onChange={change}
       />
-      <button className={styles["button"]}>Open your office free</button>
+      <button className={[buttonStyles["button"], styles["button"]].filter(Boolean).join(" ")}>
+        Open your office free
+      </button>
     </form>
   );
 }
