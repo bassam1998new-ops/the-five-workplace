@@ -7,8 +7,7 @@ use office_client::{
     look::LookPlugin,
 };
 
-#[test]
-fn phone_draws_the_floor_and_cuts_walls_without_shadows() -> Result<(), String> {
+fn phone() -> Result<App, String> {
     let cfg = ClientConfig {
         floor: "f1".into(),
         manifest_json: include_str!("../../../fixtures/layouts/northwind-hq.v1.json").into(),
@@ -24,6 +23,36 @@ fn phone_draws_the_floor_and_cuts_walls_without_shadows() -> Result<(), String> 
         .add_plugins((LayoutPlugin::new(&cfg)?, CameraPlugin, LookPlugin))
         .insert_resource(cfg);
     app.update();
+    Ok(app)
+}
+
+#[test]
+fn foundation_has_four_outward_sides_and_no_hidden_deck() -> Result<(), String> {
+    let app = phone()?;
+    let centre = Vec3::new(24., -0.22, 16.);
+    let mut sides = Vec::new();
+    for (_, mesh) in app.world().resource::<Assets<Mesh>>().iter() {
+        let triangles = mesh.triangles().map_err(|e| e.to_string())?;
+        let faces: Vec<_> = triangles.map(|t| t.vertices).collect();
+        if !faces.iter().flatten().any(|v| v.y < -0.3) {
+            continue;
+        }
+        for [a, b, c] in faces {
+            let normal = (b - a).cross(c - a).normalize();
+            assert!(normal.dot(a - centre) > 0.);
+            assert!(normal.y.abs() < 0.001);
+            sides.push(normal);
+        }
+    }
+    for axis in [Vec3::X, Vec3::NEG_X, Vec3::Z, Vec3::NEG_Z] {
+        assert_eq!(sides.iter().filter(|n| n.dot(axis) > 0.999).count(), 2);
+    }
+    Ok(())
+}
+
+#[test]
+fn phone_draws_the_floor_and_cuts_walls_without_shadows() -> Result<(), String> {
+    let mut app = phone()?;
     let w = app.world_mut();
     let key = w
         .query::<&DirectionalLight>()
