@@ -13,7 +13,7 @@ use bevy::DefaultPlugins;
 use bevy::MinimalPlugins;
 use bevy::app::{App, Plugin};
 use bevy::camera::ClearColor;
-pub use camera::{CameraCommand,CameraCommandEvent,CameraMode,CameraModeChanged};
+pub use camera::{CameraCommand, CameraCommandEvent, CameraMode, CameraModeChanged};
 pub use config::{ClientConfig, Theme};
 
 /// What the office adds on top of the engine plugins that run it.

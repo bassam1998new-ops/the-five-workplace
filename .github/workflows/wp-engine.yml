@@ -19,34 +19,6 @@ defaults:
     working-directory: engine
 
 jobs:
-  prepare-client:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install pinned Rust
-        run: rustup toolchain install
-      - name: Format the changed crates and resolve locked versions
-        run: |
-          cargo fmt -p office-client -p office-protocol
-          cargo tree -p office-client --depth 1
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: client-draft
-          path: |
-            engine/Cargo.lock
-            engine/crates/office-client/src
-            engine/crates/office-client/tests
-            engine/crates/office-protocol/src
-          retention-days: 1
-          if-no-files-found: error
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          workspaces: engine
-          save-if: false
-      - name: Check the new client code
-        run: cargo clippy -p office-client -p office-protocol --all-targets --locked --message-format=short -- -D warnings
-
   engine-test:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
