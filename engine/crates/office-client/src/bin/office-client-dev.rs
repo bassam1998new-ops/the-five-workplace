@@ -145,7 +145,7 @@ fn measure(world: &mut World) {
     let Some(last) = run.last.replace(now) else {
         return;
     };
-    let seconds = (now - last).as_secs_f32();
+    let seconds = now.saturating_sub(last).as_secs_f32();
     run.elapsed += seconds;
     run.frames.push(seconds * 1000.);
     if run.elapsed >= run.seconds {
