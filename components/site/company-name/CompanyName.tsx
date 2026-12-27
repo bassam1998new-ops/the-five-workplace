@@ -1,10 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, type ChangeEvent, type ReactElement, type SubmitEvent } from "react";
+import { useId, type ChangeEvent, type ReactElement, type SubmitEvent } from "react";
 import "../site.css";
 import styles from "./company-name.module.css";
-import { currentCompanyName, saveCompanyName } from "./store";
+import { saveCompanyName, useCompanyName } from "./store";
 
 interface CompanyNameProps {
   /** The input's id, for its label; every form on a page needs its own. */
@@ -18,20 +18,15 @@ export function CompanyName({ id, className }: CompanyNameProps): ReactElement {
   const router = useRouter();
   const generatedId = useId();
   const inputId = id ?? generatedId;
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (inputRef.current !== null) inputRef.current.value = currentCompanyName();
-  }, []);
+  const companyName = useCompanyName();
 
   const change = (event: ChangeEvent<HTMLInputElement>): void => {
-    saveCompanyName(event.target.value.trim());
+    saveCompanyName(event.target.value);
   };
 
   const submit = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
-    const company = inputRef.current?.value.trim() ?? "";
-    saveCompanyName(company);
+    saveCompanyName(companyName);
     router.push("/start");
   };
 
@@ -41,13 +36,13 @@ export function CompanyName({ id, className }: CompanyNameProps): ReactElement {
         Company name
       </label>
       <input
-        ref={inputRef}
         id={inputId}
         className={styles["input"]}
         name="company"
         maxLength={28}
         autoComplete="organization"
         placeholder="Company name"
+        value={companyName}
         onChange={change}
       />
       <button className={styles["button"]}>Open your office free</button>
