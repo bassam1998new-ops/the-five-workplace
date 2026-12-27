@@ -116,6 +116,9 @@ describe("weekTotals empty and invalid input", () => {
     expect(() => weekTotals([entry("bad", "p1", "not a date", 30)], "2026-12-21", CAIRO_MONDAY)).toThrow(
       RangeError,
     );
+    expect(() =>
+      weekTotals([entry("zone-less", "p1", "2026-03-10T23:30:00", 30)], "2026-03-09", CAIRO_MONDAY),
+    ).toThrow(/must include its time zone/u);
     expect(() => weekTotals([], "2026-12-22", CAIRO_MONDAY)).toThrow(RangeError);
   });
 });

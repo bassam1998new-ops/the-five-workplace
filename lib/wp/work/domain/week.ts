@@ -27,6 +27,7 @@ export interface WeekBounds {
 }
 
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/u;
+const ZONED_SUFFIX_PATTERN = /(?:Z|[+-]\d{2}:?\d{2})$/iu;
 const WEEK_LENGTH = 7;
 const MS_PER_SECOND = 1_000;
 const MS_PER_HOUR = 3_600_000;
@@ -130,8 +131,19 @@ function formatZonedDate(parts: ZonedParts): LocalDate {
 }
 
 function instantMs(instant: Instant): number {
-  const ms = instant instanceof Date ? instant.getTime() : new Date(instant).getTime();
-  if (Number.isNaN(ms)) throw new RangeError(`Invalid instant "${String(instant)}"`);
+  if (instant instanceof Date) {
+    const ms = instant.getTime();
+    if (Number.isNaN(ms)) throw new RangeError(`Invalid instant "${instant.toString()}"`);
+    return ms;
+  }
+  const text = instant.trim();
+  const ms = new Date(text).getTime();
+  if (Number.isNaN(ms)) throw new RangeError(`Invalid instant "${instant}"`);
+  if (!ZONED_SUFFIX_PATTERN.test(text)) {
+    throw new RangeError(
+      `Instant "${instant}" must include its time zone: end with Z or an offset like +02:00`,
+    );
+  }
   return ms;
 }
 

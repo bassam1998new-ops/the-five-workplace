@@ -34,6 +34,24 @@ describe("localDateInZone", () => {
     expect(() => localDateInZone("not a date", "Africa/Cairo")).toThrow(RangeError);
     expect(() => localDateInZone("2026-12-21T22:30:00Z", "Not/A_Zone")).toThrow(RangeError);
   });
+
+  it("refuses an instant that does not state its time zone", () => {
+    for (const zoneLess of ["2026-03-10T23:30:00", "2026-03-10 23:30:00", "2026-03-10"]) {
+      expect(() => localDateInZone(zoneLess, "Africa/Cairo")).toThrow(/must include its time zone/u);
+    }
+    expect(() =>
+      weekStartForInstant("2026-03-10T23:30:00", {
+        timeZone: "Africa/Cairo",
+        weekStartDow: MONDAY,
+      }),
+    ).toThrow(/must include its time zone/u);
+  });
+
+  it("reads the same wall-clock time by its stated zone", () => {
+    expect(localDateInZone("2026-03-10T23:30:00Z", "Africa/Cairo")).toBe("2026-03-11");
+    expect(localDateInZone("2026-03-10T23:30:00+02:00", "Africa/Cairo")).toBe("2026-03-10");
+    expect(localDateInZone("2026-03-10T23:30:00+0200", "Africa/Cairo")).toBe("2026-03-10");
+  });
 });
 
 describe("weekStartOf", () => {
