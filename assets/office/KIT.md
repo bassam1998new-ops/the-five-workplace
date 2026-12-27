@@ -51,7 +51,9 @@ A key is `kit_<group>_<name>_v<n>`, and the group in the key is the group in the
 | `src/export/<key>.glb` | The raw export |
 | `src/export/export-lock.json` | The Blender version and the hashes of the item script, `kit_common.py` and the `.glb` |
 
-No `.blend` or `.glb` is committed: the scripts rebuild them on GitHub's machines. A saved `.blend` differs on every save, so the lock holds no hash of it.
+For a generated kit item, commit its script and export lock. GitHub builds the editable `src/kit/*.blend` and raw `.glb` twice and checks the export hashes. The `office-kit` artifact contains the generated files. A saved `.blend` differs on every save, so the lock holds no hash of it.
+
+For artwork edited by hand, keep the original under `src/art/` with Git LFS. If you start by editing a generated model, save it there under a new name before the next build. Only check out those originals when editing them. Exported models stay out of Git.
 
 ## Budgets
 
@@ -67,3 +69,4 @@ The `office-kit-previews` artifact of the `wp-kit` workflow contains a 512 × 51
 
 - `pnpm office:kit:lint` compares the catalogue, the scripts, the built files and the lock, and measures each raw `.glb` against its footprint.
 - `pnpm office:kit:budget <folder>` measures each catalogue item's `.glb` in that folder against its budgets.
+- `pnpm office:kit:build` checks the raw models with the Khronos validator, compresses geometry with Meshopt, decodes it and validates the expanded geometry. It reports triangles, packed bytes, errors and warnings. The generated files in `build/kit/` require a Meshopt decoder. Use the results only after the entire build passes.

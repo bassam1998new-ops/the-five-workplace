@@ -1,6 +1,7 @@
 /** `pnpm office:kit:lint` and `pnpm office:kit:budget <folder>` (assets/office/KIT.md). */
 import { say, shout } from "../../quality/lib/output.ts";
 import { budget } from "./budget.ts";
+import { build } from "./build.ts";
 import { OFFICE } from "./catalogue.ts";
 import { lint } from "./lint.ts";
 
@@ -11,6 +12,12 @@ function report(problems: readonly string[], passed: string): void {
 }
 
 export async function main([command, folder]: readonly string[], office = OFFICE): Promise<void> {
+  if (command === "build") {
+    const { rows, problems } = await build(office);
+    for (const row of rows) say(row);
+    report(problems, `Built and validated ${String(rows.length)} kit items.`);
+    return;
+  }
   if (command === "lint") {
     const { items, problems } = await lint(office);
     report(problems, `Kit lint passed: ${String(items)} items.`);

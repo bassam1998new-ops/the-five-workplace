@@ -118,7 +118,7 @@ Options on 21 Dec: (a) keep Workplace in the the-five-hr repo next to HR; (b) gi
 | MCP server for outside agents | `app/api/mcp/workplace` |
 | Workplace database migrations, for schemas `workplace` and `workplace_api` only | `supabase/migrations/` (runner and rules in section 24, "Workplace migrations") |
 | Rust office engine and Rust office server | `engine/` |
-| Office 3D assets (Blender sources in Git LFS, built glb and ktx2) | `assets/office/` |
+| Office 3D assets (model scripts in Git and hand-edited Blender originals in Git LFS, built glb and ktx2) | `assets/office/` |
 | AI worker `wp-ai-worker` (DBOS Transact), AI gateway and harness | `lib/wp/ai`, `worker.ts` (ai/02-AI-HARNESS.md) |
 | Langfuse setup (free cloud now, self-host later, WP-122) | `ops/langfuse/` (Assumed name; WP-122 sets it) |
 | LiveKit, egress, Redis, coturn and nginx config for calls | `ops/wp-media/` |
@@ -168,7 +168,7 @@ Versions marked (repo) were read from the the-five-hr repo's `package.json` at c
 | Chat and live updates | Own chat engine on Postgres; Supabase Realtime Broadcast on private channels as the delivery pipe at launch, Centrifugo later with no client change (Q18, WP-95) | hosted (confirmed) | RLS on `realtime.messages`; section 7 |
 | Office server | Rust (tokio, axum, WebSocket) in `engine/crates/office-server`, sharing the `office-protocol` crate with the client | Rust toolchain pinned exactly in `engine/rust-toolchain.toml` (OFF-1) | Server-authoritative rooms at 10 Hz (ADR-11, section 7a) |
 | Office engine (renderer) | Bevy (ECS) in `engine/crates/office-client`, compiled to WebAssembly (WebGPU, WebGL 2 fallback); React draws panels and menus around the canvas | `bevy = "=0.20.N"`, the newest 0.20 patch on build day (0.20.1 on crates.io on 18 Dec 2026), pinned exactly (OFF-1) | ADR-11, section 7a |
-| Office 3D assets | Blender sources in Git LFS; glTF 2.0 with Meshopt and KTX2 through gltf-transform; Khronos glTF-Validator in CI | Blender 5.2.1 LTS, headless (OFF-9); tool versions pinned in OFF-10 | Section 7a |
+| Office 3D assets | model scripts in Git and hand-edited Blender originals in Git LFS; glTF 2.0 with Meshopt and KTX2 through gltf-transform; Khronos glTF-Validator in CI | Blender 5.2.1 LTS, headless (OFF-9); tool versions pinned in OFF-10 | Section 7a |
 | Media | LiveKit server + egress; livekit-client in browser; livekit-server-sdk on server | server 1.13.x, client 2.22.3 (repo), server SDK 2.x (new) | SFU, tokens, recording (ADR-04) |
 | Cache | Redis | 7.x (new) | One-use office ticket keys for the Rust office server; LiveKit routing; nothing kept |
 | Jobs | `public.jobs` table + `/api/cron/*` routes triggered by Coolify scheduled tasks; pg\_cron for SQL-only purges | existing (confirmed) | No new queue technology |
@@ -278,7 +278,7 @@ lib/wp/
 engine/                            # Rust cargo workspace: office engine and office server (section 7a, OFF-1)
   crates/{office-protocol,office-client,office-server,office-assets}/
   web/office-web/                  # wasm-bindgen glue and the TypeScript bridge used by app/wp
-assets/office/{src,dist}/          # Blender sources (Git LFS) and built glb and ktx2
+assets/office/{src,dist}/          # generated files, hand-edited originals (Git LFS) and built glb and ktx2
 supabase/migrations/2026xxxx_wp_*.sql   # schemas workplace and workplace_api only; runner in scripts/wp/migrate (WP-126)
 tests/wp/{unit,integration,rls,e2e}/
 docs/{SPEC.md,adr/,runbooks/,prd/,rfc/} # this plan (moved here from the the-five-hr repo on 21 Dec 2026)
@@ -959,7 +959,7 @@ Three realtime paths, each used only for what it is good at. Postgres is the sou
 - Identity, tenancy and people come from the platform core; the office server accepts only the 60-second office ticket (section 4) carrying `person_id` and `org_id`.
 - The office server is written in **Rust** (tokio, WebSocket now, WebTransport later, which became baseline in all major browsers in March 2026), lives in this repo under `engine/crates/office-server`, is built and tested in this repo's CI, deployed from `main` to the beta office host on the AWS VPS (Q34), and publishes `workplace.office.*` events to `core.events`. It mints LiveKit room tokens through the `livekit-api` crate when people enter zones. Presence stays in memory only (ADR-09). This replaces Colyseus in ADR-03.
 - Layouts, rooms and assets metadata live in Postgres (`workplace.office_layouts`, `workplace.rooms`, `workplace.office_assets`); asset files in the `wp-office-assets` bucket.
-- **Blender pipeline:** modular kit on a 0.5 m grid (walls, floors, doors, windows, desks, chairs, meeting tables, plants, screens), named `kit_<category>_<name>_v<n>`; export glTF 2.0 (.glb), then `gltf-transform optimize` with Meshopt geometry and KTX2 (UASTC for normal maps, ETC1S for colour) textures, 1K texture atlases, baked ambient occlusion; Khronos glTF-Validator in CI fails the build on errors. Budgets: 1 MB and 40,000 triangles per furniture item, whole office scene under 3 MB and 150,000 triangles on phones, about 20 draw calls ([Khronos-community guidelines](https://github.com/mlimper/3DC-Asset-Creation/blob/main/asset-creation-guidelines/full-version/sec99_PublishingTargets/PublishingTargets.md)). Avatars: one rigged base body with swappable clothing meshes, 4 bone influences, idle, walk, sit, wave and talk animations. Source .blend files live in Git LFS under `assets/office/src`.
+- **Blender pipeline:** modular kit on a 0.5 m grid (walls, floors, doors, windows, desks, chairs, meeting tables, plants, screens), named `kit_<category>_<name>_v<n>`; export glTF 2.0 (.glb), then `gltf-transform optimize` with Meshopt geometry and KTX2 (UASTC for normal maps, ETC1S for colour) textures, 1K texture atlases, baked ambient occlusion; Khronos glTF-Validator in CI fails the build on errors. Budgets: 1 MB and 40,000 triangles per furniture item, whole office scene under 3 MB and 150,000 triangles on phones, about 20 draw calls ([Khronos-community guidelines](https://github.com/mlimper/3DC-Asset-Creation/blob/main/asset-creation-guidelines/full-version/sec99_PublishingTargets/PublishingTargets.md)). Avatars: one rigged base body with swappable clothing meshes, 4 bone influences, idle, walk, sit, wave and talk animations. Keep hand-edited .blend originals in Git LFS under `assets/office/src/art/`. For generated kit items, store the scripts and export lock in Git. GitHub rebuilds the .blend files and checks the .glb hashes.
 
 **Engine (decided Q17, ADR-11): own Rust engine on Bevy, the SoWork route.**
 
@@ -973,7 +973,7 @@ engine/                      cargo workspace in this repo
     office-server/           tokio server: tickets, rooms, authoritative movement, zones, LiveKit tokens
     office-assets/           asset manifest types, budget checks
   web/                       wasm-bindgen glue and the TypeScript bridge used by app/wp
-assets/office/src/           Blender sources (Git LFS)
+assets/office/src/           generated kit files and hand-edited originals (Git LFS)
 assets/office/dist/          optimised glb and ktx2 (built in CI, uploaded to wp-office-assets)
 ```
 

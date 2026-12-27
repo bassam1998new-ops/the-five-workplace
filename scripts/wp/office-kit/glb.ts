@@ -1,6 +1,8 @@
 /** What the checks need to know about one exported .glb file. */
 import { statSync } from "node:fs";
-import { getBounds, NodeIO, type Node, type Primitive } from "@gltf-transform/core";
+import { getBounds, NodeIO, type Document, type Node, type Primitive } from "@gltf-transform/core";
+import { EXTMeshoptCompression } from "@gltf-transform/extensions";
+import { MeshoptDecoder, MeshoptEncoder } from "meshoptimizer";
 
 export interface Measured {
   readonly bytes: number;
@@ -20,11 +22,23 @@ function trianglesOf(primitive: Primitive): number {
   return mode === MODE.strip || mode === MODE.fan ? Math.max(0, corners - 2) : 0;
 }
 
+export async function kitIO(): Promise<NodeIO> {
+  await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
+  return new NodeIO().registerExtensions([EXTMeshoptCompression]).registerDependencies({
+    "meshopt.decoder": MeshoptDecoder,
+    "meshopt.encoder": MeshoptEncoder,
+  });
+}
+
 export async function measure(file: string): Promise<Measured> {
-  const document = await new NodeIO().read(file);
+  const io = await kitIO();
+  return measureDocument(await io.read(file), statSync(file).size);
+}
+
+export function measureDocument(document: Document, bytes: number): Measured {
   const root = document.getRoot();
   const scene = root.getDefaultScene() ?? root.listScenes()[0];
-  if (scene === undefined) throw new Error(`${file}: no scene`);
+  if (scene === undefined) throw new Error("No scene in the model.");
   let triangles = 0;
   // Counted per node: a mesh used twice is drawn twice.
   scene.traverse((node: Node) => {
@@ -32,5 +46,5 @@ export async function measure(file: string): Promise<Measured> {
   });
   const { min, max } = getBounds(scene);
   const animations = root.listAnimations().map((animation) => animation.getName());
-  return { bytes: statSync(file).size, triangles, min, max, animations };
+  return { bytes, triangles, min, max, animations };
 }

@@ -1,6 +1,6 @@
 name: wp-kit
 
-# Builds the office kit from its scripts with Blender (#37). No .blend or .glb is committed.
+# Rebuilds generated models without fetching hand-edited originals (#37).
 
 on:
   pull_request:
@@ -58,6 +58,13 @@ jobs:
         run: |
           pnpm office:kit:lint
           pnpm office:kit:budget assets/office/src/export
+      - name: Compress and validate the kit
+        run: pnpm office:kit:build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: office-kit-compressed
+          path: assets/office/build/kit/*.glb
+          if-no-files-found: error
       - name: Sizes
         run: |
           {
@@ -69,7 +76,9 @@ jobs:
         if: always()
         with:
           name: office-kit
-          path: assets/office/src/
+          path: |
+            assets/office/src/kit/
+            assets/office/src/export/
           if-no-files-found: warn
       - name: The committed lock is the one this build gives
         # `git diff` says nothing about a file that was never committed, so that is asked first.
