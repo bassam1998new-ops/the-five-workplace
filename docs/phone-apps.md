@@ -9,7 +9,7 @@ Owner, 24 Dec 2026: the iPhone app and the Android app are designed and built as
 | Repo | `five-workplace-ios` | `five-workplace-android` |
 | Built with | Swift 6, SwiftUI | Kotlin 2, Jetpack Compose |
 | Look | The iPhone's own bars, sheets, menus and movement | Material 3 Expressive bars, sheets, menus and movement |
-| First pages | Today, Office, Chat, Work, and a Dina button | Now, Office, Chat, Work, Agents |
+| Tabs | Now, Office, Chat, Work, Agents, icons only, and a round Dina button beside them | Now, Office, Chat, Work, Agents, and a round Dina button |
 | Checks | GitHub Actions, macOS | GitHub Actions, Ubuntu |
 
 Same people, same words for the same thing, same colours and same data in both. A page may be put together differently, because each phone has its own habits.
@@ -18,12 +18,12 @@ Same people, same words for the same thing, same colours and same data in both. 
 
 | App | Design | State |
 |---|---|---|
-| Android | [prototype/android/](../prototype/android/), [every screen and state with its picture](../prototype/android/SCREENS.md): 288 screens in 2,453 states | **Frozen** (owner, 26 Dec 2026) |
-| iPhone | [prototype/ios/](../prototype/ios/README.md) | Not frozen yet: no iPhone screen is closed as "matching" |
+| Android | [prototype/android/](../prototype/android/), [every screen and state with its picture](../prototype/android/SCREENS.md): 330 screens in 3,063 states | **Frozen** (owner, 27 Dec 2026) |
+| iPhone | [prototype/ios/](../prototype/ios/), [every screen and state with its picture](../prototype/ios/SCREENS.md): 338 screens in 3,081 states | **Frozen** (owner, 27 Dec 2026) |
 
 **Hard rule:** build and wire the frozen design exactly the same ([the rule](../AGENTS.md#hard-rule-build-the-prototype-as-it-is)). The state list beside the phone belongs to the prototype, not to the app. Which screens each story builds: [Frozen screens per story](ISSUE-SCREENS.md#frozen-screens-per-story).
 
-The frozen design replaces the "drawn this way for now" layouts in [design-requests/14-phone-apps.md](design-requests/14-phone-apps.md). [What each Android part does and why](../prototype/android/BUILD-NOTES.md).
+The frozen design replaces the "drawn this way for now" layouts in [design-requests/14-phone-apps.md](design-requests/14-phone-apps.md). What each part does and why: [Android](../prototype/android/BUILD-NOTES.md), [iPhone](../prototype/ios/BUILD-NOTES.md).
 
 The office picture in the Android prototype is drawn by code. In the app the same rooms, sizes and places use the real office models (SPEC.md ADR-11).
 
@@ -49,7 +49,7 @@ On 25 Dec 2026 the owner said yes to what the prototypes show beyond the first s
 
 ## One open point: paying inside the phone apps
 
-The frozen Android design shows plans, prices, cards and buying credits (group 2, for example [2.1 Plans](../prototype/android/pages/02.md#s2-1)). An older release rule on [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) hides all of that on phones, because of the App Store and Google Play payment rules. The owner decides before the first store release. Until then: build the frozen screens exactly as drawn, and connect no payment on phones.
+The frozen phone designs show plans, prices, cards and buying credits (group 2, for example [2.1 Plans](../prototype/android/pages/02.md#s2-1)). An older release rule on [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) hides all of that on phones, because of the App Store and Google Play payment rules. The owner decides before the first store release. Until then: build the frozen screens exactly as drawn, and connect no payment on phones.
 
 ## Order
 
@@ -75,7 +75,7 @@ The first four stories of each app need nothing from the server. The rest wait f
 | 16 | Live bars and the lock screen | [#258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258) | same | Calls, work, office |
 | 17 | The stores | [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) | same | Everything above |
 
-**Small tasks.** Each Android story has a part "Android tasks, in this order": one line is one pull request, with links to its screens. All 288 Android screens are in those lists. A builder ticks a line when it is merged and matches its pictures.
+**Small tasks.** Each story has a part "Android tasks, in this order": one line is one pull request, with links to its screens. All Android and iPhone screens are in those lists; the iPhone has its own part, "iPhone tasks, in this order". A builder ticks a line when it is merged and matches its pictures.
 
 **What the frozen Android design changed in the plan (26 Dec 2026).** These were "web only" before and are on the phone now, because the design draws them: making and deleting a project ([#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87)), editing the floor and what Dina remembers ([#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88)), recordings ([#86](https://github.com/bassam1998new-ops/the-five-workplace/issues/86)), changing and archiving a space ([#111](https://github.com/bassam1998new-ops/the-five-workplace/issues/111)), company settings ([#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256)).
 

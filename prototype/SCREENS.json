@@ -262,12 +262,6 @@
     "picture": "screens/main/pop/send-nearby.jpg"
    },
    {
-    "click": "End day",
-    "kind": "alertdialog",
-    "title": "End your day",
-    "picture": "screens/main/pop/end-your-day.jpg"
-   },
-   {
     "click": "Join meeting",
     "kind": "status",
     "title": "You joined Weekly sync",
@@ -1346,10 +1340,10 @@
     "picture": "screens/settings/pop/change-a-setting-by-asking-dina.jpg"
    },
    {
-    "click": "UAE",
+    "click": "Saudi",
     "kind": "status",
-    "title": "Country: UAE Undo",
-    "picture": "screens/settings/pop/country-uae-undo.jpg"
+    "title": "Country: Saudi Undo",
+    "picture": "screens/settings/pop/country-saudi-undo.jpg"
    },
    {
     "click": "Saudi",
@@ -2245,12 +2239,6 @@
     "kind": "status",
     "title": "Mini mode opens by itself off Undo",
     "picture": "screens/settings/pop/mini-mode-opens-by-itself-off-undo.jpg"
-   },
-   {
-    "click": "Tips on new pages",
-    "kind": "status",
-    "title": "Tips off Undo",
-    "picture": "screens/settings/pop/tips-off-undo.jpg"
    },
    {
     "click": "Seen in direct chats",
@@ -3205,14 +3193,7 @@
     "screens/employee/employee-attendance--night-after-hours.jpg"
    ]
   },
-  "popups": [
-   {
-    "click": "End my day · in 9:02",
-    "kind": "status",
-    "title": "Asked HR to fix Thu 19 Undo",
-    "picture": "screens/employee/pop/asked-hr-to-fix-thu-19-undo.jpg"
-   }
-  ]
+  "popups": []
  },
  {
   "id": "employee-pay",

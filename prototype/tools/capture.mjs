@@ -51,6 +51,17 @@ const board = async (page, link, wait) => {
   await page.evaluate(() => document.fonts.ready);
 };
 
+// Dina answers piece by piece: wait until her words stay the same for 2.5 seconds.
+const answered = async (page) => {
+  let last = '';
+  for (let k = 0; k < 7; k++) {
+    const now = await page.evaluate(() => document.querySelector('.b-dina')?.innerText ?? '');
+    if (now === last) return;
+    last = now;
+    await page.waitForTimeout(2500);
+  }
+};
+
 const small = (x) => sharp(x).resize(360, 225, { fit: 'fill' }).greyscale().raw().toBuffer();
 const same = async (file, shot) => {
   if (!fs.existsSync(P + file)) return false;
@@ -103,7 +114,7 @@ const kinds = {
     try {
       if (day === 'first-visit') {
         await board(page, 'Home.dc.html#new-company', 2500);
-        if (s.id !== 'home-main') await page.click('.gw button >> text=Later', { timeout: 8000 }).catch(() => page.errors.push('no welcome Later'));
+        if (s.id !== 'home-main') await page.click('button:text-is("Not now"):visible', { timeout: 8000 }).catch(() => page.errors.push('no welcome Not now'));
         await page.waitForTimeout(800);
       }
       if (day === 'after-hours') await board(page, 'Home.dc.html#after-hours', 2500);
@@ -151,6 +162,7 @@ const kinds = {
         await page.waitForTimeout(900);
         // A new board needs time for its background pictures.
         if (page.url().split('#')[0] !== at) await page.waitForTimeout(3000);
+        if (/^10\.(29|31)$/.test(s.id)) await answered(page);
         await save(`screens/designed/${s.id}--${st}.webp`, await page.screenshot(), 66);
         report.push({ id: s.id, state: st, errors: page.errors });
       };

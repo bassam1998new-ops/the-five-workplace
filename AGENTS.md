@@ -20,7 +20,7 @@ One plan, three code repos. The plan, every issue and every design are in this r
 | Web app, desktop app, server, office engine | This repo | [Desktop](prototype/README.md) |
 | Marketing site | This repo (epic [#245](https://github.com/bassam1998new-ops/the-five-workplace/issues/245)) | [Marketing](prototype/marketing/SCREENS.md) |
 | Android app | [five-workplace-android](https://github.com/bassam1998new-ops/five-workplace-android) | [Android](prototype/android/SCREENS.md) |
-| iPhone app | [five-workplace-ios](https://github.com/bassam1998new-ops/five-workplace-ios) | [Not frozen yet](prototype/ios/README.md) |
+| iPhone app | [five-workplace-ios](https://github.com/bassam1998new-ops/five-workplace-ios) | [iPhone](prototype/ios/SCREENS.md) |
 
 **First five minutes:** read this file, open your issue, open the pictures under "Frozen design" in it, then run the prototype and click through the same screen: `node prototype/serve.mjs`.
 
@@ -57,16 +57,16 @@ The Five is in beta and nobody uses the app (owner, 11 Dec 2026). Delete, destro
 
 ## Hard rule: build the prototype as it is
 
-The owner's prototypes in [prototype/](prototype/README.md) are the binding design. Desktop, Android and marketing are **frozen** (owner, 26 Dec 2026):
+The owner's prototypes in [prototype/](prototype/README.md) are the binding design. They are the source of the product: when an issue, the spec or older code says something else about what people see or do, the prototype wins. All four are **frozen** (owner, 26 and 27 Dec 2026):
 
 | Product | Frozen design | Every screen with its picture |
 | --- | --- | --- |
-| Desktop and web app | [prototype/project/](prototype/project/) (V362) | [SCREENS.md](prototype/SCREENS.md), [DESIGNED.md](prototype/DESIGNED.md), [agents-more.md](prototype/agents-more.md) |
+| Desktop and web app | [prototype/project/](prototype/project/) (V384) | [SCREENS.md](prototype/SCREENS.md), [DESIGNED.md](prototype/DESIGNED.md), [agents-more.md](prototype/agents-more.md) |
 | Android app | [prototype/android/](prototype/android/) | [android/SCREENS.md](prototype/android/SCREENS.md) |
 | Marketing site | [prototype/marketing/](prototype/marketing/) | [marketing/SCREENS.md](prototype/marketing/SCREENS.md) |
-| iPhone app | [prototype/ios/](prototype/ios/README.md): **not frozen yet**, no iPhone screen is closed as matching | |
+| iPhone app | [prototype/ios/](prototype/ios/) | [ios/SCREENS.md](prototype/ios/SCREENS.md) |
 
-**Look at them online** (for people, no install): [desktop](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) · [Android](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) · [marketing](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8). claude.ai may turn away an automated browser, so agents use the files in this repo. They are what everyone builds from: they are complete, they run offline, and every state has a link and a picture. If an online page and this repo ever differ, stop and ask on the issue.
+**Look at them online** (for people, no install): [desktop](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) · [Android](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) · [iPhone](https://claude.ai/artifact/ARQpLtkSYwHWkDbe5puE5e) · [marketing](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8). claude.ai may turn away an automated browser, so agents use the files in this repo. They are what everyone builds from: they are complete, they run offline, and every state has a link and a picture. If an online page and this repo ever differ, stop and ask on the issue.
 
 1. **Exactly the same.** Same layout, parts, words, colours, sizes, states, movement and flows. No redesign, no "improved" or simplified version, no different UI.
 2. **Wire everything.** Every button, menu, field, shortcut and link does in the product what it does in the prototype, with real data behind it. A control that looks right and does nothing is not done.
