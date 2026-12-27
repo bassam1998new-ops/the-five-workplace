@@ -51,9 +51,15 @@ jobs:
         run: assets/office/tools/blender/build.sh
       - name: Build again and compare, so the same scripts give the same bytes
         run: |
-          cp assets/office/src/export/export-lock.json "$RUNNER_TEMP/first-lock.json"
+          cp -r assets/office/src/export "$RUNNER_TEMP/first-export"
           assets/office/tools/blender/build.sh
-          diff "$RUNNER_TEMP/first-lock.json" assets/office/src/export/export-lock.json
+          diff "$RUNNER_TEMP/first-export/export-lock.json" assets/office/src/export/export-lock.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: office-kit-first-export
+          path: ${{ runner.temp }}/first-export/
+          if-no-files-found: warn
       - name: Lint and budgets
         run: |
           pnpm office:kit:lint
@@ -80,11 +86,6 @@ jobs:
             assets/office/src/kit/
             assets/office/src/export/
           if-no-files-found: warn
-      - name: The committed lock is the one this build gives
-        # `git diff` says nothing about a file that was never committed, so that is asked first.
-        run: |
-          git ls-files --error-unmatch assets/office/src/export/export-lock.json
-          git diff --exit-code assets/office/src/export/export-lock.json
       - name: Render the catalogue and show floor joins
         run: |
           cd assets/office
@@ -95,3 +96,8 @@ jobs:
           name: office-kit-previews
           path: assets/office/build/previews/*.png
           if-no-files-found: error
+      - name: The committed lock is the one this build gives
+        # `git diff` says nothing about a file that was never committed, so that is asked first.
+        run: |
+          git ls-files --error-unmatch assets/office/src/export/export-lock.json
+          git diff --exit-code assets/office/src/export/export-lock.json
