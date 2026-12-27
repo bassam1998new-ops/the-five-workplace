@@ -58,7 +58,7 @@ What opens when you click on this screen. Click the same control in the prototyp
 | Invite people | Window: People & access | [picture](../screens/settings/pop/people-access.jpg) |
 | Set rules | Window: Dina & AI | [picture](../screens/settings/pop/dina-ai.jpg) |
 | Egypt | Window: Change a setting by asking Dina | [picture](../screens/settings/pop/change-a-setting-by-asking-dina.jpg) |
-| UAE | Message: Country: UAE Undo | [picture](../screens/settings/pop/country-uae-undo.jpg) |
+| Saudi | Message: Country: Saudi Undo | [picture](../screens/settings/pop/country-saudi-undo.jpg) |
 | Saudi | Message: Country: Saudi Undo | [picture](../screens/settings/pop/country-saudi-undo.jpg) |
 | Mon–Fri | Message: Work week: Mon–Fri Undo | [picture](../screens/settings/pop/work-week-mon-fri-undo.jpg) |
 | 9 – 6 | Message: Hours: 9 – 6 Undo | [picture](../screens/settings/pop/hours-9-6-undo.jpg) |
@@ -322,7 +322,7 @@ Screen id `settings-teams`. Leads and areas. Open [`Settings.dc.html#teams`](../
 
 ## Security
 
-Screen id `settings-security`. Sign-in and data. Open [`Settings.dc.html#security`](../project/Settings.dc.html#security). Issues: [#20](https://github.com/bassam1998new-ops/the-five-workplace/issues/20).
+Screen id `settings-security`. Sign-in and data. Open [`Settings.dc.html#security`](../project/Settings.dc.html#security). Issues: [#20](https://github.com/bassam1998new-ops/the-five-workplace/issues/20), [#301](https://github.com/bassam1998new-ops/the-five-workplace/issues/301).
 
 ### Normal day (2 pictures, top to bottom)
 
@@ -687,7 +687,7 @@ Screen id `settings-me-prefs`. Look, motion, sounds. Open [`Settings.dc.html#me-
 
 ![Preferences, Night · after hours, 1 of 1](../screens/settings/settings-me-prefs--night-after-hours.jpg)
 
-### Pop-ups and messages (12)
+### Pop-ups and messages (11)
 
 What opens when you click on this screen. Click the same control in the prototype to see it move.
 
@@ -701,7 +701,6 @@ What opens when you click on this screen. Click the same control in the prototyp
 | Slow | Message: Walking speed: Slow Undo | [picture](../screens/settings/pop/walking-speed-slow-undo.jpg) |
 | Close | Message: Conversation range: Close Undo | [picture](../screens/settings/pop/conversation-range-close-undo.jpg) |
 | Mini mode opens by itself | Message: Mini mode opens by itself off Undo | [picture](../screens/settings/pop/mini-mode-opens-by-itself-off-undo.jpg) |
-| Tips on new pages | Message: Tips off Undo | [picture](../screens/settings/pop/tips-off-undo.jpg) |
 | Seen in direct chats | Message: Seen in direct chats off Undo | [picture](../screens/settings/pop/seen-in-direct-chats-off-undo.jpg) |
 | Remember starred chats and folded sections | Message: Remember starred chats and folded sections off Undo | [picture](../screens/settings/pop/remember-starred-chats-and-folded-sections-off-u.jpg) |
 | Board | Message: Task view: Board Undo | [picture](../screens/settings/pop/task-view-board-undo.jpg) |

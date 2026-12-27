@@ -73,11 +73,19 @@ The first four stories of each app need nothing from the server. The rest wait f
 | 14 | Settings, credits, plan and privacy | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) | same | Their web stories |
 | 15 | Time off, attendance and pay | [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) | same | The shared core |
 | 16 | Live bars and the lock screen | [#258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258) | same | Calls, work, office |
-| 17 | The stores | [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) | same | Everything above |
+| 17 | The first-day guide | [#295](https://github.com/bassam1998new-ops/the-five-workplace/issues/295) | same | The web guide ([#289](https://github.com/bassam1998new-ops/the-five-workplace/issues/289)) |
+| 18 | Check in, requests, documents, my details | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) | same | [#291](https://github.com/bassam1998new-ops/the-five-workplace/issues/291), and HR (contract F3 and F4) |
+| 19 | Dina's chat, voice, agents and big goals | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) | same | [#292](https://github.com/bassam1998new-ops/the-five-workplace/issues/292), [#293](https://github.com/bassam1998new-ops/the-five-workplace/issues/293) |
+| 20 | Every kind of Needs you | [#300](https://github.com/bassam1998new-ops/the-five-workplace/issues/300) | same | The story that owns each answer |
+| 21 | Face ID lock | [#298](https://github.com/bassam1998new-ops/the-five-workplace/issues/298) | not on Android | Sign in |
+| 22 | Siri, search, sharing and scanning | [#299](https://github.com/bassam1998new-ops/the-five-workplace/issues/299) | not on Android | Chat, files, tasks |
+| 23 | The stores | [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) | same | Everything above |
 
 **Small tasks.** Each story has a part "Android tasks, in this order": one line is one pull request, with links to its screens. All Android and iPhone screens are in those lists; the iPhone has its own part, "iPhone tasks, in this order". A builder ticks a line when it is merged and matches its pictures.
 
 **What the frozen Android design changed in the plan (26 Dec 2026).** These were "web only" before and are on the phone now, because the design draws them: making and deleting a project ([#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87)), editing the floor and what Dina remembers ([#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88)), recordings ([#86](https://github.com/bassam1998new-ops/the-five-workplace/issues/86)), changing and archiving a space ([#111](https://github.com/bassam1998new-ops/the-five-workplace/issues/111)), company settings ([#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256)).
+
+**What the newest phone designs added (27 Dec 2026).** The first-day guide, everything a person does with HR, Dina with the agents, and every kind of Needs you, on both phones; Face ID, Siri, search, sharing and scanning on the iPhone only: [#295](https://github.com/bassam1998new-ops/the-five-workplace/issues/295), [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296), [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297), [#300](https://github.com/bassam1998new-ops/the-five-workplace/issues/300), [#298](https://github.com/bassam1998new-ops/the-five-workplace/issues/298), [#299](https://github.com/bassam1998new-ops/the-five-workplace/issues/299).
 
 ## Who works on what
 
@@ -96,4 +104,3 @@ The first four stories of each app need nothing from the server. The rest wait f
 
 - Apple and Google Play developer accounts and signing, before [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) and [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89).
 - The decision on paying inside the phone apps (see the open point on this page).
-- "The iPhone design is final", before any iPhone screen is closed.

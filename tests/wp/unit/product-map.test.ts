@@ -13,6 +13,9 @@ const SCREENS = new Map([
   screen("android 6.2", "failed"),
   screen("desktop 17.1", "all"),
   screen("android 17.1", "off"),
+  screen("ios 6.2", "failed"),
+  screen("ios 17.1", "off"),
+  screen("ios 26.1", "ask"),
 ]);
 const STORIES = new Map([
   [45, { title: "[WP-31] Send", screens: new Set(["chat-main", "desktop 6.2"]) }],
@@ -32,6 +35,7 @@ const SEND: Feature = {
   designed: ["6.2", "17.1"],
   agents: [],
   android: ["17.1"],
+  ios: ["26.1"],
   marketing: [],
 };
 const problems = (change: Partial<Feature>, ...more: Feature[]): string[] => {
@@ -51,7 +55,8 @@ describe("the product map", () => {
 
   it.each([
     [{ everyday: [] }, '"chat-main" belongs to no feature.'],
-    [{ android: [] }, '"android 17.1" belongs to no feature.'],
+    [{ ios: [] }, '"ios 26.1" belongs to no feature.'],
+    [{ ios: ["26.1", "26.9"] }, 'CHAT-2 names "ios 26.9", which is not a frozen screen.'],
     [{ everyday: ["chat-main", "chat-old"] }, 'CHAT-2 names "chat-old", which is not a frozen screen.'],
     [{ rules: [] }, "CHAT-2 does not say how it must work."],
     [{ stories: [44] }, "#45 [WP-31] Send has no feature."],
@@ -59,8 +64,15 @@ describe("the product map", () => {
     expect(problems(change)).toEqual([reason]);
   });
 
+  it("takes the iPhone screen along with the Android one", () => {
+    expect(problems({ android: [] })).toEqual([
+      '"android 17.1" belongs to no feature.',
+      '"ios 17.1" belongs to no feature.',
+    ]);
+  });
+
   it("is refused when two features hold one screen", () => {
-    const second = { ...SEND, id: "CHAT-9", designed: [], android: [] };
+    const second = { ...SEND, id: "CHAT-9", designed: [], android: [], ios: [] };
 
     expect(problems({}, second)).toEqual(['"chat-main" belongs to more than one feature: CHAT-2, CHAT-9.']);
   });

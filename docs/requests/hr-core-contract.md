@@ -44,10 +44,14 @@ So the Workplace team does **not** build the core. It uses it. This page says ex
 | D1 | Turn an app off and the 90-day purge | none | Delivered 16 Dec ([#2296](https://github.com/bassam1998new-ops/the-five-hr/pull/2296)); works for Workplace after A6 and A7 | WP Sprint 3 |
 | D2 | Workplace plan versions with a people limit | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) item 3 (HR only) | Open. HR's two questions of 16 Dec are answered in D2 below | WP Sprint 3 |
 | D5 | Too many people for the plan: who keeps a place, who waits, and the way back | none | Open, no answer yet (added 23 Dec) | WP Sprint 4 |
+| D6 | One bill for two apps | none | Open, no answer yet (added 27 Dec) | WP Sprint 6 |
+| D7 | Give the company to someone else, and the backup owner | none | Open, no answer yet (added 27 Dec) | WP Sprint 7 |
 | E1 | Event payloads and JSON Schemas for `core.*` events | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) (events written) | Schemas delivered 16 Dec; three are missing, see E1 | WP Sprint 3 |
 | E2 | Event delivery worker over `core.event_deliveries` | none | Delivered 16 Dec ([#2299](https://github.com/bassam1998new-ops/the-five-hr/pull/2299)) | WP Sprint 4 |
 | F1 | `hr_api.leave_today` view and `hr.leave.*` events | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) | Delivered 16 Dec; the events are still there, the view `hr_api.leave_today` was **removed 22 Dec**, see A6 | WP Sprint 6 |
 | F2 | HR imports approved Workplace timesheets for payroll | none | Owner said yes on 16 Dec (only when a company uses HR and Workplace together). Not built | WP Sprint 6 |
+| F3 | Check in from Workplace | none | Open, no answer yet (added 27 Dec) | WP Sprint 7 |
+| F4 | Requests, documents and my details from Workplace | none | Open, no answer yet (added 27 Dec) | WP Sprint 7 |
 | G1 | Merge two companies (`core.merge_orgs`) | none | Not planned; after general availability | WP Sprint 13 |
 | H1 | Publish `@thefive/core-client` by git tag | none | Open: no package and no tag in the HR repo | WP Sprint 1 |
 | H2 | Migration order rule and `core.contract_version()` | none | Open: `core.contract_version()` does not exist | WP Sprint 1 |
@@ -310,6 +314,35 @@ Events (E1 rules, in the same transaction). No payload says why the plan changes
 
 **Delivered when:** a test company on a plan made by the test, with room for 3 people, has 6 people. The Owner saves a choice of 2 and the move runs: exactly the Owner and the 2 chosen people have access, 3 people read `waiting` with the Owner's name and keep their role, and no `core.access.revoked` is written. The Owner swaps one. The plan's limit is raised in the plan settings, and all 6 have access again. A second company saves no choice, and the Owner, the admins and the first people of the product's list stay. HR rows are untouched.
 
+### D6. One bill for two apps (added 27 Dec 2026)
+
+A company can buy The Five HR and Workplace together, also in the first setup. It pays once and gets one bill with two lines.
+
+| Part | Contract |
+| --- | --- |
+| `POST /api/core/v1/billing/checkout` | Owner or billing people. `{ items: [{ product, planVersionId, period }], returnTo }` with an `Idempotency-Key`; gives the address of the payment page and one total. One app or more. Prices come from the plan versions of D2, never from the caller |
+| After paying | In one transaction: a subscription for each app (D2), `core.org_products` on for each app, one invoice with one line for each app. All or nothing: a failed payment turns on neither |
+| `GET /api/core/v1/billing/checkout/{id}` | `waiting`, `paid`, `failed` or `cancelled`, so the setup can go on by itself |
+| Later | Adding the second app puts it on the same bill. Ending one app leaves the other as it is |
+
+**Used by:** [#290](https://github.com/bassam1998new-ops/the-five-workplace/issues/290), [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18), [#95](https://github.com/bassam1998new-ops/the-five-workplace/issues/95).
+
+**Delivered when:** a test company buys both in one payment and has both apps and one bill with two lines; a declined card leaves it with no paid app; the same request sent twice charges once.
+
+### D7. Give the company to someone else, and the backup owner (added 27 Dec 2026)
+
+| Part | Contract |
+| --- | --- |
+| `core.transfer_ownership(p_org uuid, p_to_person uuid, p_request uuid) returns void` | Service role, after the new owner accepted in the app. In one transaction the new person becomes the owner and the old owner becomes an admin. The company always has exactly one owner. `CORE_OWNER_CHANGED` 409 when the owner is not the same as when it was asked; `CORE_OWNER_NEEDS_TWO_STEP` 422 |
+| `core.set_backup_owner(p_org uuid, p_person uuid default null) returns void` | Owner only. The person is an active admin. Null removes the backup. A person who leaves the company stops being the backup |
+| Event `core.owner.changed` v1 | `{ fromPersonId, toPersonId, why }`, `why` is `transfer` or `no_answer` |
+
+Asking, accepting, declining and the 7 days are built by the app where it happens. The rule is the same for every app, so HR can use the same functions.
+
+**Used by:** [#301](https://github.com/bassam1998new-ops/the-five-workplace/issues/301).
+
+**Delivered when:** a test moves the ownership and checks there is one owner before and after, also when two transfers run at the same moment.
+
 ## E. Events
 
 ### E1. Event payloads and schemas
@@ -366,6 +399,43 @@ This is the one item where HR uses Workplace data. The Workplace team builds the
 | Import | HR team | consumer `hr.timesheet_import` reads the event, then the view row, and adds the hours to that person's payroll run in HR's own tables; idempotent by `timesheet_id` |
 
 Monitoring captures (screenshots, app and site activity) are never shared with HR.
+
+### F3. Check in from Workplace (added 27 Dec 2026)
+
+Only for a company that has The Five HR. The person checks in from Workplace; HR does the check, keeps the attendance and owns every rule. Workplace never gets a picture or any face data.
+
+| Part | Contract |
+| --- | --- |
+| `GET /api/hr/v1/me/attendance/today` | `{ setup: 'none' or 'waiting' or 'soon' or 'ready', state: 'out' or 'in' or 'break', since, place, late, openDay, ask }` |
+| `POST /api/hr/v1/me/attendance/checks` | `{ direction, place, note? }` gives `{ checkId, method: 'face' or 'code', token, expiresAt }`. The token opens HR's own signed camera step and works once |
+| `GET /api/hr/v1/me/attendance/checks/{id}` | `waiting`, `ok` or `refused`, with `problem` and `triesLeft`. `problem` is one of `blur`, `other`, `tries`, `camera_off`, `camera_busy`, `slow`, `location_off`, `far` |
+| `POST /api/hr/v1/me/attendance/{break,place,fix,ask}` | a break, another place, a time that was wrong, or asking HR when it does not work |
+| Events | `hr.attendance.changed` v1 `{ personId, day }`, `hr.attendance.answered` v1 `{ requestId, personId, answer }`. No time, place or reason in the payload |
+
+Every call runs as the signed-in person. HR's admins answer a request, a team lead does not. Turning on the face check, places and the printed door code stay in HR.
+
+**Used by:** [#291](https://github.com/bassam1998new-ops/the-five-workplace/issues/291), [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296).
+
+**Delivered when:** a test person checks in through the API with the face step and with a code, sees it in HR and in the event; an expired or used token is refused; a person of a company without HR gets 404.
+
+### F4. Requests, documents and my details from Workplace (added 27 Dec 2026)
+
+An employee never has to open The Five HR. Everything below is only the signed-in person's own, except answering, which is only for the person HR names as approver.
+
+| Part | Contract |
+| --- | --- |
+| `GET` and `POST /api/hr/v1/me/requests`, `DELETE /api/hr/v1/me/requests/{id}` | time off (with the days that are left), a letter, money, a fixed day. HR says which kinds this person can ask for |
+| `GET /api/hr/v1/approvals`, `POST /api/hr/v1/approvals/{id}` | what waits for this approver; `{ approve, note? }`, 409 when it is already answered. `PUT /api/hr/v1/me/stand-in`: who approves while I am away |
+| `GET /api/hr/v1/me/documents`, `POST /api/hr/v1/me/documents` | my papers, what HR asks for, and sending one with a signed upload address |
+| `GET /api/hr/v1/me/details`, `PATCH /api/hr/v1/me/details` | my own details; HR decides which change at once and which wait for a yes |
+| `GET /api/hr/v1/me/payslips` | the list, and a signed address of 5 minutes for one |
+| Events | `hr.request.changed` v1 `{ requestId, personId, approverPersonId, kind, state }`, `hr.document.asked` v1 `{ personId, documentId }`. Never an amount, a reason or a detail |
+
+Workplace shows these and keeps no copy. They are never given to an AI model.
+
+**Used by:** [#302](https://github.com/bassam1998new-ops/the-five-workplace/issues/302), [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296), [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257).
+
+**Delivered when:** a test person asks for days off through the API and the approver says yes through the API; the person sees it in both apps; a second answer gets 409; another person of the same company gets nothing of it.
 
 ## G. Later
 

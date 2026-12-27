@@ -391,7 +391,7 @@ Owner decision Q5: Workplace calls and the office server run on the existing AWS
 
 ## 4. Auth, tenant and role
 
-**Identity provider:** Supabase Auth, shared with HR (confirmed). Session cookie on `.thefive.space` (confirmed), so one sign-in covers `hr.` and `workplace.`. Methods: email + password, email OTP (6 digits), Google OAuth (confirmed in `app/(auth)/login`). SAML SSO is a later ticket (AUTH-12) and needs the Supabase SSO add-on; the prototype's Company SSO button ships now and shows its "SSO isn't set up for this domain" message until then. No Apple sign-in and no magic link (not in the prototype).
+**Identity provider:** Supabase Auth, shared with HR (confirmed). Session cookie on `.thefive.space` (confirmed), so one sign-in covers `hr.` and `workplace.`. Methods: email + password, email OTP (6 digits), Google OAuth (confirmed in `app/(auth)/login`). SAML SSO is a later ticket (AUTH-12) and needs the Supabase SSO add-on; the prototype's Company SSO button ships now and shows its "SSO isn't set up for this domain" message until then. Sign in with Apple only in the iPhone app (drawn there; the App Store asks for it beside Google). No magic link (not in the prototype).
 
 **JWT claims used:** standard Supabase claims only: `sub` (user id), `role` = `authenticated`, `email`, `aal` (MFA level), `session_id`, `exp`. No custom access-token hook exists today (none found in migrations), and this spec adds none: tenant and role are resolved in the database on every request, so a role change takes effect immediately.
 

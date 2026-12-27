@@ -35,7 +35,7 @@ const catalog = json('prototype/tools/catalog.json');
 const popups = new Map(json('prototype/SCREENS.json').map((s) => [s.id, s.popups]));
 const stories = json('docs/ISSUE-SCREENS.json').filter((x) => x.type === 'story');
 const here = (n) => links.moved[n] ?? n;
-const usedBy = (id) => stories.filter((s) => s.screens.includes(id)).map((s) => issue(here(s.number))).join(', ') || 'none yet';
+const usedBy = (id) => [...stories.filter((s) => !s.added_with_frozen_prototypes && s.screens.includes(id)).map((s) => here(s.number)), ...links.stories.filter((l) => l.everyday?.includes(id)).map((l) => l.number)].map(issue).join(', ') || 'none yet';
 const shots = (s, st) => {
   const base = `prototype/screens/${s.board.toLowerCase()}/${s.id}--${st}`;
   const out = [picture(`${base}.jpg`)];
@@ -124,7 +124,7 @@ const old = json('docs/ISSUE-SCREENS.json').filter((x) => !x.added_with_frozen_p
 const linked = new Map(links.stories.map((l) => [l.old ?? l.number, l]));
 const extra = (l) => ({ issue: l.number, designed: l.designed ?? [], agents: l.agents ?? [], android: l.android ?? [], ios: l.ios ?? [], marketing: l.marketing ?? [] });
 const known = new Set(old.map((x) => x.number));
-write('docs/ISSUE-SCREENS.json', JSON.stringify([...old.map((x) => ({ ...x, issue: here(x.number), ...(linked.has(x.number) ? extra(linked.get(x.number)) : {}) })), ...links.stories.filter((l) => !known.has(l.old ?? l.number)).map((l) => ({ number: l.number, title: l.title, type: 'story', added_with_frozen_prototypes: true, screens: [], ...extra(l) }))], null, 1));
+write('docs/ISSUE-SCREENS.json', JSON.stringify([...old.map((x) => ({ ...x, issue: here(x.number), ...(linked.has(x.number) ? extra(linked.get(x.number)) : {}) })), ...links.stories.filter((l) => !known.has(l.old ?? l.number)).map((l) => ({ number: l.number, title: l.title, type: 'story', added_with_frozen_prototypes: true, screens: l.everyday ?? [], ...extra(l) }))], null, 1));
 
 const parts = (l, to) => [['Desktop', desk(l, to)], ['Android', show('android', l.android, to)], ['iPhone', show('ios', l.ios, to)], ['Marketing', show('marketing', l.marketing, to)]].filter(([, s]) => s).map(([t, s]) => `${t} ${s}`).join(' · ');
 const later = { E7: (n) => n >= 155 && n <= 165, E9: (n) => (n >= 167 && n <= 174) || (n >= 253 && n <= 258), E12: (n) => n >= 246 && n <= 252 };
@@ -135,7 +135,7 @@ for (const f of fs.readdirSync(`${ROOT}docs/epics`)) {
     return l && parts(l, '../../') ? `${head}\n\n**Frozen screens:** ${parts(l, '../../')}\n\n` : line;
   });
   const clean = own.replace(/(\*\*Frozen screens:\*\* .*\n\n)No prototype screen: .*\n\n/g, '$1');
-  const more = links.stories.filter((l) => later[f.replace('.md', '')]?.(l.number));
+  const more = links.stories.filter((l) => later[f.replace('.md', '')]?.(l.number) || l.epic === f.replace('.md', ''));
   write(`docs/epics/${f}`, more.length ? `${clean.trimEnd()}\n\n<!-- later-stories -->\n## Stories with their frozen screens\n\n${more.map((l) => `- ${issue(l.number)} ${l.title}: ${parts(l, '../../')}`).join('\n')}\n<!-- /later-stories -->` : clean);
 }
 

@@ -34,7 +34,7 @@ Screen id `main-main`. Click to walk, drag to look. Open [`Main.dc.html`](../pro
 
 ![Walk the floor, Night · after hours, 1 of 1](../screens/main/main-main--night-after-hours.jpg)
 
-### Pop-ups and messages (5)
+### Pop-ups and messages (4)
 
 What opens when you click on this screen. Click the same control in the prototype to see it move.
 
@@ -42,7 +42,6 @@ What opens when you click on this screen. Click the same control in the prototyp
 |---|---|---|
 | Pin room | Message: Meeting room pinned to your side panel | [picture](../screens/main/pop/meeting-room-pinned-to-your-side-panel.jpg) |
 | Chat nearby | Window: Send nearby | [picture](../screens/main/pop/send-nearby.jpg) |
-| End day | Window: End your day | [picture](../screens/main/pop/end-your-day.jpg) |
 | Join meeting | Message: You joined Weekly sync | [picture](../screens/main/pop/you-joined-weekly-sync.jpg) |
 | Copy link | Message: Meeting room link copied · teammates land right there | [picture](../screens/main/pop/meeting-room-link-copied-teammates-land-right-th.jpg) |
 
@@ -289,7 +288,7 @@ Screen id `main-dina`. Ask, preview, confirm. Open [`Main.dc.html#dina`](../proj
 
 ## Decorate
 
-Screen id `main-decorate`. Add and move objects. Open [`Main.dc.html#decorate`](../project/Main.dc.html#decorate). Issues: [#39](https://github.com/bassam1998new-ops/the-five-workplace/issues/39), [#101](https://github.com/bassam1998new-ops/the-five-workplace/issues/101), [#102](https://github.com/bassam1998new-ops/the-five-workplace/issues/102).
+Screen id `main-decorate`. Add and move objects. Open [`Main.dc.html#decorate`](../project/Main.dc.html#decorate). Issues: [#39](https://github.com/bassam1998new-ops/the-five-workplace/issues/39), [#101](https://github.com/bassam1998new-ops/the-five-workplace/issues/101), [#102](https://github.com/bassam1998new-ops/the-five-workplace/issues/102), [#307](https://github.com/bassam1998new-ops/the-five-workplace/issues/307).
 
 ### Normal day (2 pictures, top to bottom)
 

@@ -1,22 +1,52 @@
 # Agents board: its own screens
 
-115 more screens of the frozen Agents board. Open one with `project/Agents.dc.html#go-<name>`. The everyday Agents screens are in [screens/agents.md](screens/agents.md). For scripts: [tools/agents.json](tools/agents.json).
+130 more screens of the frozen Agents board. Open one with `project/Agents.dc.html#go-<name>`. The everyday Agents screens are in [screens/agents.md](screens/agents.md). For scripts: [tools/agents.json](tools/agents.json).
 
 ## First start
 
-Issues: [#157](https://github.com/bassam1998new-ops/the-five-workplace/issues/157)
+Issues: [#294](https://github.com/bassam1998new-ops/the-five-workplace/issues/294)
 
 | Name in the link | Picture |
 |---|---|
 | `start` | [picture](screens/agents-more/start.webp) |
-| `start-helpers` | [picture](screens/agents-more/start-helpers.webp) |
+| `start-level` | [picture](screens/agents-more/start-level.webp) |
+| `start-places` | [picture](screens/agents-more/start-places.webp) |
+| `start-hire` | [picture](screens/agents-more/start-hire.webp) |
+| `start-role` | [picture](screens/agents-more/start-role.webp) |
+| `start-hired` | [picture](screens/agents-more/start-hired.webp) |
 | `start-job` | [picture](screens/agents-more/start-job.webp) |
-| `start-working` | [picture](screens/agents-more/start-working.webp) |
+| `start-job-open` | [picture](screens/agents-more/start-job-open.webp) |
+| `start-who` | [picture](screens/agents-more/start-who.webp) |
+| `start-watch` | [picture](screens/agents-more/start-watch.webp) |
+| `start-wait` | [picture](screens/agents-more/start-wait.webp) |
+| `start-check` | [picture](screens/agents-more/start-check.webp) |
+| `start-freedom` | [picture](screens/agents-more/start-freedom.webp) |
+| `start-apps` | [picture](screens/agents-more/start-apps.webp) |
+| `start-weekly` | [picture](screens/agents-more/start-weekly.webp) |
+| `start-credits` | [picture](screens/agents-more/start-credits.webp) |
+| `start-own-ai` | [picture](screens/agents-more/start-own-ai.webp) |
+| `start-ready` | [picture](screens/agents-more/start-ready.webp) |
+| `start-later` | [picture](screens/agents-more/start-later.webp) |
 
 <img src="screens/agents-more/start.webp" alt="Agents start" title="start" width="420">
-<img src="screens/agents-more/start-helpers.webp" alt="Agents start-helpers" title="start-helpers" width="420">
+<img src="screens/agents-more/start-level.webp" alt="Agents start-level" title="start-level" width="420">
+<img src="screens/agents-more/start-places.webp" alt="Agents start-places" title="start-places" width="420">
+<img src="screens/agents-more/start-hire.webp" alt="Agents start-hire" title="start-hire" width="420">
+<img src="screens/agents-more/start-role.webp" alt="Agents start-role" title="start-role" width="420">
+<img src="screens/agents-more/start-hired.webp" alt="Agents start-hired" title="start-hired" width="420">
 <img src="screens/agents-more/start-job.webp" alt="Agents start-job" title="start-job" width="420">
-<img src="screens/agents-more/start-working.webp" alt="Agents start-working" title="start-working" width="420">
+<img src="screens/agents-more/start-job-open.webp" alt="Agents start-job-open" title="start-job-open" width="420">
+<img src="screens/agents-more/start-who.webp" alt="Agents start-who" title="start-who" width="420">
+<img src="screens/agents-more/start-watch.webp" alt="Agents start-watch" title="start-watch" width="420">
+<img src="screens/agents-more/start-wait.webp" alt="Agents start-wait" title="start-wait" width="420">
+<img src="screens/agents-more/start-check.webp" alt="Agents start-check" title="start-check" width="420">
+<img src="screens/agents-more/start-freedom.webp" alt="Agents start-freedom" title="start-freedom" width="420">
+<img src="screens/agents-more/start-apps.webp" alt="Agents start-apps" title="start-apps" width="420">
+<img src="screens/agents-more/start-weekly.webp" alt="Agents start-weekly" title="start-weekly" width="420">
+<img src="screens/agents-more/start-credits.webp" alt="Agents start-credits" title="start-credits" width="420">
+<img src="screens/agents-more/start-own-ai.webp" alt="Agents start-own-ai" title="start-own-ai" width="420">
+<img src="screens/agents-more/start-ready.webp" alt="Agents start-ready" title="start-ready" width="420">
+<img src="screens/agents-more/start-later.webp" alt="Agents start-later" title="start-later" width="420">
 
 ## Read and edit
 
@@ -36,7 +66,7 @@ Issues: [#160](https://github.com/bassam1998new-ops/the-five-workplace/issues/16
 
 ## Live and teamwork
 
-Issues: [#156](https://github.com/bassam1998new-ops/the-five-workplace/issues/156), [#163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163)
+Issues: [#304](https://github.com/bassam1998new-ops/the-five-workplace/issues/304)
 
 | Name in the link | Picture |
 |---|---|
@@ -88,7 +118,7 @@ Issues: [#163](https://github.com/bassam1998new-ops/the-five-workplace/issues/16
 
 ## While they work
 
-Issues: [#163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163), [#165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165)
+Issues: [#163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163), [#165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165), [#304](https://github.com/bassam1998new-ops/the-five-workplace/issues/304)
 
 | Name in the link | Picture |
 |---|---|
@@ -128,7 +158,7 @@ Issues: [#163](https://github.com/bassam1998new-ops/the-five-workplace/issues/16
 
 ## Scheduled
 
-Issues: [#164](https://github.com/bassam1998new-ops/the-five-workplace/issues/164)
+Issues: [#305](https://github.com/bassam1998new-ops/the-five-workplace/issues/305)
 
 | Name in the link | Picture |
 |---|---|
@@ -178,7 +208,7 @@ Issues: [#164](https://github.com/bassam1998new-ops/the-five-workplace/issues/16
 
 ## Reviews
 
-Issues: [#157](https://github.com/bassam1998new-ops/the-five-workplace/issues/157)
+Issues: [#305](https://github.com/bassam1998new-ops/the-five-workplace/issues/305)
 
 | Name in the link | Picture |
 |---|---|

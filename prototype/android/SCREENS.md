@@ -1,10 +1,10 @@
 # Android: every screen and state
 
-288 screens in 2453 states, from the frozen Android prototype.
+330 screens in 3063 states, from the frozen Android prototype.
 
 Open any state with its link: `android/index.html#<number>:<state>`, for example `android/index.html#17.1:off`. For scripts: [../tools/android.json](../tools/android.json).
 
-Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these exceptions: 3.7 to 3.10, 10.30 to 10.52, 11.3 and 11.6 to 11.10 are phone screens of their own. Groups 14 and 17 to 22 exist only here; group 14 is not the same as group 14 in the design requests.
+Android and iPhone use the same numbers for the same thing. Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these exceptions: 3.7 to 3.10, 10.29 to 10.62, 11.3 and 11.6 to 11.10 are phone screens of their own. Groups 14 and 17 to 25 are phone screens of their own too: 17 to 19 on the desktop are something else, and group 14 is not group 14 of the design requests.
 
 ## 1. When a company has more people than its plan allows
 
@@ -35,14 +35,14 @@ Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these excepti
 |---|---|---|
 | [2.1 Plans](pages/02.md#s2-1) | 14 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.2 New plan words on every board](pages/02.md#s2-2) | 7 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
-| [2.3 Setup: the plan step](pages/02.md#s2-3) | 7 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
+| [2.3 Setup: the plan step](pages/02.md#s2-3) | 8 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.4 Business: contact us](pages/02.md#s2-4) | 7 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.5 Moving up: pay only the difference](pages/02.md#s2-5) | 8 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.6 Moving down: starts at the next bill](pages/02.md#s2-6) | 9 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.7 Cancel the plan](pages/02.md#s2-7) | 10 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.8 Not in your plan](pages/02.md#s2-8) | 11 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.9 A call with more people than the plan allows](pages/02.md#s2-9) | 10 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
-| [2.10 Add a card and billing details](pages/02.md#s2-10) | 17 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
+| [2.10 Add a card and billing details](pages/02.md#s2-10) | 18 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.11 Billing people](pages/02.md#s2-11) | 12 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.12 A billing person buys a new product](pages/02.md#s2-12) | 11 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.13 Credit packs](pages/02.md#s2-13) | 16 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
@@ -85,7 +85,7 @@ Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these excepti
 | [4.13 Join with company email](pages/04.md#s4-13) | 6 | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) |
 | [4.14 Bring people in](pages/04.md#s4-14) | 12 | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) |
 | [4.15 Who should get Workplace?](pages/04.md#s4-15) | 8 | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) |
-| [4.16 Web address, language and week](pages/04.md#s4-16) | 11 | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) |
+| [4.16 Web address, language and week](pages/04.md#s4-16) | 12 | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) |
 
 ## 5. Guests, people and teams
 
@@ -164,8 +164,8 @@ Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these excepti
 | [9.5 Calendar and new event](pages/09.md#s9-5) | 13 | [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) |
 | [9.6 Connect my calendar](pages/09.md#s9-6) | 15 | [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) |
 | [9.7 Reminders and event messages](pages/09.md#s9-7) | 10 | [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) |
-| [9.8 My timesheet](pages/09.md#s9-8) | 15 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
-| [9.9 Review a timesheet](pages/09.md#s9-9) | 13 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
+| [9.8 My task time](pages/09.md#s9-8) | 15 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
+| [9.9 Review task time](pages/09.md#s9-9) | 13 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
 | [9.10 Edit a time entry](pages/09.md#s9-10) | 6 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
 | [9.11 Timer that stopped by itself](pages/09.md#s9-11) | 7 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
 
@@ -201,7 +201,7 @@ Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these excepti
 | [10.26 My agent's page](pages/10.md#s10-26) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.27 Agent asks for one more yes](pages/10.md#s10-27) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.28 Agent posts and drafts in chat](pages/10.md#s10-28) | 14 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
-| [10.30 The agents’ office](pages/10.md#s10-30) | 13 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| [10.30 The agents’ office](pages/10.md#s10-30) | 11 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.31 Crew, the chat of all agents](pages/10.md#s10-31) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.32 Live work](pages/10.md#s10-32) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.33 Look in while it works](pages/10.md#s10-33) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
@@ -210,7 +210,7 @@ Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these excepti
 | [10.36 Library](pages/10.md#s10-36) | 11 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.37 Reviews](pages/10.md#s10-37) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.38 Team and one agent](pages/10.md#s10-38) | 17 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
-| [10.39 A new agent](pages/10.md#s10-39) | 9 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| [10.39 A new agent](pages/10.md#s10-39) | 20 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.40 Toolbox](pages/10.md#s10-40) | 14 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.41 Connect an app](pages/10.md#s10-41) | 14 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.42 Your own brain](pages/10.md#s10-42) | 6 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
@@ -219,11 +219,19 @@ Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these excepti
 | [10.45 Projects in full](pages/10.md#s10-45) | 11 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
 | [10.46 Calendar and task tags](pages/10.md#s10-46) | 8 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87), [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) |
 | [10.47 Teams](pages/10.md#s10-47) | 16 | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255) |
-| [10.48 Now, further down](pages/10.md#s10-48) | 11 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
+| [10.48 Now, further down](pages/10.md#s10-48) | 12 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
 | [10.49 Chat, saved and groups](pages/10.md#s10-49) | 5 | [#84](https://github.com/bassam1998new-ops/the-five-workplace/issues/84) |
-| [10.50 Company rules](pages/10.md#s10-50) | 9 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
+| [10.50 Company rules](pages/10.md#s10-50) | 10 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [10.51 Dina’s work and privacy](pages/10.md#s10-51) | 6 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
 | [10.52 Day, time and tasks](pages/10.md#s10-52) | 9 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
+| [10.54 Check an agent’s work](pages/10.md#s10-54) | 19 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| [10.55 Chat with Dina](pages/10.md#s10-55) | 20 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) |
+| [10.56 Past chats with Dina](pages/10.md#s10-56) | 8 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) |
+| [10.57 Talk to Dina](pages/10.md#s10-57) | 12 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) |
+| [10.58 Settings, opened](pages/10.md#s10-58) | 6 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
+| [10.59 Dina with the agents](pages/10.md#s10-59) | 14 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) |
+| [10.60 Dina, quick settings](pages/10.md#s10-60) | 7 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) |
+| [10.62 A big goal for Dina](pages/10.md#s10-62) | 17 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) |
 
 ## 11. The app on the phone
 
@@ -274,9 +282,12 @@ Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these excepti
 
 | Screen | States | Issues |
 |---|---|---|
-| [14.1 My time off](pages/14.md#s14-1) | 16 | [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
-| [14.2 My attendance](pages/14.md#s14-2) | 17 | [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
+| [14.1 My time off](pages/14.md#s14-1) | 17 | [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
+| [14.2 My attendance](pages/14.md#s14-2) | 42 | [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
 | [14.3 My pay](pages/14.md#s14-3) | 13 | [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
+| [14.4 My requests](pages/14.md#s14-4) | 17 | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) |
+| [14.5 My documents](pages/14.md#s14-5) | 13 | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) |
+| [14.6 My details in HR](pages/14.md#s14-6) | 11 | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) |
 
 ## 15. Legal and launch
 
@@ -308,7 +319,7 @@ Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these excepti
 | [17.15 A project](pages/17.md#s17-15) | 8 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87), [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) |
 | [17.16 A meeting](pages/17.md#s17-16) | 8 | [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174), [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) |
 | [17.17 Book a room](pages/17.md#s17-17) | 6 | [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174), [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) |
-| [17.18 Last week’s hours](pages/17.md#s17-18) | 6 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87), [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) |
+| [17.18 Last week’s task time](pages/17.md#s17-18) | 6 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87), [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) |
 | [17.19 An agent](pages/17.md#s17-19) | 8 | [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174), [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [17.20 Watch an agent work](pages/17.md#s17-20) | 8 | [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174), [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [17.21 Check finished work](pages/17.md#s17-21) | 8 | [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174), [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
@@ -334,7 +345,7 @@ Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these excepti
 | [18.12 Finish a task](pages/18.md#s18-12) | 5 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
 | [18.13 Give a task to a person](pages/18.md#s18-13) | 3 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
 | [18.14 Start a timer](pages/18.md#s18-14) | 4 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
-| [18.15 Send last week’s hours](pages/18.md#s18-15) | 4 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
+| [18.15 Send last week’s task time](pages/18.md#s18-15) | 4 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
 | [18.16 Book a room](pages/18.md#s18-16) | 5 | [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) |
 | [18.17 Answer an invitation](pages/18.md#s18-17) | 5 | [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) |
 | [18.18 Join a live meeting](pages/18.md#s18-18) | 5 | [#86](https://github.com/bassam1998new-ops/the-five-workplace/issues/86) |
@@ -364,15 +375,15 @@ Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these excepti
 
 | Screen | States | Issues |
 |---|---|---|
-| [20.1 Messages](pages/20.md#s20-1) | 13 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) |
-| [20.2 Calls and knocks](pages/20.md#s20-2) | 9 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85), [#112](https://github.com/bassam1998new-ops/the-five-workplace/issues/112) |
+| [20.1 Messages](pages/20.md#s20-1) | 15 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) |
+| [20.2 Calls and knocks](pages/20.md#s20-2) | 10 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85), [#112](https://github.com/bassam1998new-ops/the-five-workplace/issues/112) |
 | [20.3 Meetings](pages/20.md#s20-3) | 10 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) |
-| [20.4 Tasks and projects](pages/20.md#s20-4) | 10 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) |
-| [20.5 Agents and Dina](pages/20.md#s20-5) | 10 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) |
+| [20.4 Tasks and projects](pages/20.md#s20-4) | 16 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) |
+| [20.5 Agents and Dina](pages/20.md#s20-5) | 12 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) |
 | [20.6 People and access](pages/20.md#s20-6) | 9 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) |
-| [20.7 Time off, attendance, pay](pages/20.md#s20-7) | 10 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85), [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
-| [20.8 Plan and safety](pages/20.md#s20-8) | 9 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) |
-| [20.9 The app itself](pages/20.md#s20-9) | 8 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) |
+| [20.7 Time off, attendance, pay](pages/20.md#s20-7) | 11 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85), [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
+| [20.8 Plan and safety](pages/20.md#s20-8) | 13 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) |
+| [20.9 The app itself](pages/20.md#s20-9) | 9 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) |
 
 ## 21. Live bars and the lock screen
 
@@ -398,3 +409,49 @@ Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these excepti
 | [22.1 Writing](pages/22.md#s22-1) | 5 | [#172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172) |
 | [22.2 Forms](pages/22.md#s22-2) | 5 | [#172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172) |
 | [22.3 Signing in](pages/22.md#s22-3) | 4 | [#172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172) |
+
+## 23. Needs you: every kind
+
+| Screen | States | Issues |
+|---|---|---|
+| [23.1 From agents and Dina](pages/23.md#s23-1) | 11 | [#300](https://github.com/bassam1998new-ops/the-five-workplace/issues/300) |
+| [23.2 From chat and calls](pages/23.md#s23-2) | 7 | [#300](https://github.com/bassam1998new-ops/the-five-workplace/issues/300) |
+| [23.3 From tasks and the calendar](pages/23.md#s23-3) | 10 | [#300](https://github.com/bassam1998new-ops/the-five-workplace/issues/300) |
+| [23.4 For owners and admins](pages/23.md#s23-4) | 11 | [#300](https://github.com/bassam1998new-ops/the-five-workplace/issues/300) |
+| [23.5 For a member](pages/23.md#s23-5) | 7 | [#300](https://github.com/bassam1998new-ops/the-five-workplace/issues/300) |
+| [23.6 How it behaves](pages/23.md#s23-6) | 11 | [#300](https://github.com/bassam1998new-ops/the-five-workplace/issues/300) |
+| [23.7 The whole list](pages/23.md#s23-7) | 1 | [#300](https://github.com/bassam1998new-ops/the-five-workplace/issues/300) |
+
+## 24. Live alerts from chat and agents
+
+| Screen | States | Issues |
+|---|---|---|
+| [24.1 A chat, live](pages/24.md#s24-1) | 16 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85), [#258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258) |
+| [24.2 An agent’s work, live](pages/24.md#s24-2) | 14 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85), [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254), [#258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258) |
+| [24.3 Alert parts](pages/24.md#s24-3) | 1 | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85), [#258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258) |
+
+## 25. The first days: Omar and Yousef, with both apps
+
+| Screen | States | Issues |
+|---|---|---|
+| [25.1 Omar starts on Free](pages/25.md#s25-1) | 11 | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83), [#173](https://github.com/bassam1998new-ops/the-five-workplace/issues/173) |
+| [25.2 When we offer more](pages/25.md#s25-2) | 11 | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255), [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
+| [25.3 Omar moves to Team](pages/25.md#s25-3) | 7 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
+| [25.4 It worked](pages/25.md#s25-4) | 9 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
+| [25.5 The Five HR joins](pages/25.md#s25-5) | 16 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256), [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
+| [25.6 Check in, with both apps](pages/25.md#s25-6) | 28 | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) |
+| [25.7 Time off, with both apps](pages/25.md#s25-7) | 8 | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) |
+| [25.8 From check in to pay](pages/25.md#s25-8) | 8 | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) |
+| [25.9 People come and go](pages/25.md#s25-9) | 5 | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255), [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
+| [25.10 Omar goes between the two apps](pages/25.md#s25-10) | 9 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256), [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
+| [25.11 Yousef’s home, with The Five HR](pages/25.md#s25-11) | 31 | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) |
+| [25.12 Yousef’s attendance](pages/25.md#s25-12) | 42 | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) |
+| [25.13 Yousef’s pay](pages/25.md#s25-13) | 13 | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) |
+| [25.14 Yousef’s requests](pages/25.md#s25-14) | 17 | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) |
+| [25.15 Yousef’s documents](pages/25.md#s25-15) | 13 | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) |
+| [25.16 Yousef’s details](pages/25.md#s25-16) | 9 | [#296](https://github.com/bassam1998new-ops/the-five-workplace/issues/296) |
+| [25.17 Yousef’s time on tasks](pages/25.md#s25-17) | 15 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87) |
+| [25.18 Yousef joins as a team lead](pages/25.md#s25-18) | 7 | [#295](https://github.com/bassam1998new-ops/the-five-workplace/issues/295) |
+| [25.19 Agents, for Yousef](pages/25.md#s25-19) | 4 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| [25.20 Omar starts his AI agents](pages/25.md#s25-20) | 40 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| [25.21 Dina walks with you](pages/25.md#s25-21) | 17 | [#295](https://github.com/bassam1998new-ops/the-five-workplace/issues/295) |

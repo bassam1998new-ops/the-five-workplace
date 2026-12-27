@@ -53,6 +53,7 @@ A visitor understands Workplace in a minute and starts for free. Back to the [pr
 
 - Computer: [15.2 Data agreement and helper companies](../../prototype/designed/15.md#s15-2) (3) · [15.3 Email: we are adding a helper company](../../prototype/designed/15.md#s15-3) (2)
 - Android: [15.2 Data agreement and helper companies](../../prototype/android/pages/15.md#s15-2) (3) · [15.3 Email: we are adding a helper company](../../prototype/android/pages/15.md#s15-3) (2)
+- iPhone: [15.2 Data agreement and helper companies](../../prototype/ios/pages/15.md#s15-2) (3) · [15.3 Email: we are adding a helper company](../../prototype/ios/pages/15.md#s15-3) (2)
 - Marketing site: [Privacy](../../prototype/marketing/SCREENS.md) (2) · [Terms](../../prototype/marketing/SCREENS.md) (2)
 
 **Stories:** [WP-90 #90](https://github.com/bassam1998new-ops/the-five-workplace/issues/90) · [WP-153 #248](https://github.com/bassam1998new-ops/the-five-workplace/issues/248)
@@ -71,5 +72,6 @@ A visitor understands Workplace in a minute and starts for free. Back to the [pr
 
 - Computer: [15.4 Weekly question](../../prototype/designed/15.md#s15-4) (2)
 - Android: [15.4 Weekly question](../../prototype/android/pages/15.md#s15-4) (2)
+- iPhone: [15.4 Weekly question](../../prototype/ios/pages/15.md#s15-4) (2)
 
 **Stories:** [WP-91 #91](https://github.com/bassam1998new-ops/the-five-workplace/issues/91)

@@ -38,7 +38,7 @@ After creating the issue, add its lane label (wp:lane-L0 to wp:lane-L10, wp:lane
 <!-- Events written and consumed, with payload fields and JSON Schema file. -->
 
 ## Screens
-<!-- Frozen screens this story builds exactly the same (desktop, Android or marketing), with their ids in docs/ISSUE-SCREENS.md; after adding them, put the issue in prototype/tools/issue-links.json. Prototype board file, states to build (first visit, normal day, after hours, busy day where it applies, each in Day and Night, plus loading and error), pop-ups it opens. Or: "not drawn yet" (AGENTS.md, "Screens missing from the prototype"). -->
+<!-- Frozen screens this story builds exactly the same (desktop, Android, iPhone or marketing), with their ids in docs/ISSUE-SCREENS.md; after adding them, put the issue in prototype/tools/issue-links.json. Prototype board file, states to build (first visit, normal day, after hours, busy day where it applies, each in Day and Night, plus loading and error), pop-ups it opens. Or: "not drawn yet" (AGENTS.md, "Screens missing from the prototype"). -->
 
 ## Steps
 1.

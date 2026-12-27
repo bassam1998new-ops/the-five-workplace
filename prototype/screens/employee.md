@@ -229,14 +229,6 @@ Screen id `employee-attendance`. Week from HR, start or end day. Open [`Employee
 
 ![My attendance, Night · after hours, 1 of 1](../screens/employee/employee-attendance--night-after-hours.jpg)
 
-### Pop-ups and messages (1)
-
-What opens when you click on this screen. Click the same control in the prototype to see it move.
-
-| Click | Opens | Picture |
-|---|---|---|
-| End my day · in 9:02 | Message: Asked HR to fix Thu 19 Undo | [picture](../screens/employee/pop/asked-hr-to-fix-thu-19-undo.jpg) |
-
 <a id="employee-pay"></a>
 
 ## My pay
