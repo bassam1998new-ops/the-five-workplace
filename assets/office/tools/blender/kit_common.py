@@ -179,24 +179,25 @@ def build_floor(key, colour, pattern):
     _check_fit(patches)
     export = new_item()
     shape = _rim()
-    tint = shape.faces.layers.float.new("tint")
-    for x, y, w, h, shade in patches:
-        corners = [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
-        points = [shape.verts.new(Vector((u / SIDE - 0.5, v / SIDE - 0.5, TOP))) for u, v in corners]
-        shape.faces.new(points)[tint] = shade
-    shape.normal_update()
-    mesh = bpy.data.meshes.new(key)
-    shape.to_mesh(mesh)
+    # Bevel frees face slots. Inserting tiles there lets Blender reorder their triangles.
+    shape.verts.index_update()
+    vertices = [tuple(v.co) for v in shape.verts]
+    faces = sorted(tuple(v.index for v in face.verts) for face in shape.faces)
     shape.free()
+    first_tile = len(faces)
+    for x, y, w, h, _ in patches:
+        corners = [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
+        start = len(vertices)
+        vertices.extend((u / SIDE - 0.5, v / SIDE - 0.5, TOP) for u, v in corners)
+        faces.append((start, start + 1, start + 2, start + 3))
+    mesh = bpy.data.meshes.new(key)
+    mesh.from_pydata(vertices, [], faces)
     mesh.materials.append(material(colour))
     model = bpy.data.objects.new(key, mesh)
     export.objects.link(model)
     bake_ao(model)
     colours = mesh.color_attributes["AO"].data
-    for polygon in mesh.polygons:
-        factor = mesh.attributes["tint"].data[polygon.index].value
-        if factor > 0:
-            for index in polygon.loop_indices:
-                colours[index].color = (factor, factor, factor, 1)
-    mesh.attributes.remove(mesh.attributes["tint"])
+    for index, (_, _, _, _, factor) in enumerate(patches, first_tile):
+        for corner in mesh.polygons[index].loop_indices:
+            colours[corner].color = (factor, factor, factor, 1)
     save(argument("--out"))
