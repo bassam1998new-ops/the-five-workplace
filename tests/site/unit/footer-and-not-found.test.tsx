@@ -45,7 +45,8 @@ it("says what the drawn footer says and links where it links", () => {
 it("moves a page built in an earlier year on to the visitor's year", async () => {
   vi.setSystemTime(new Date(2026, 11, 31));
   const page = document.createElement("div");
-  page.innerHTML = renderToString(<Footer />);
+  const served = new DOMParser().parseFromString(renderToString(<Footer />), "text/html");
+  page.append(...served.body.childNodes);
   expect(page.textContent).toContain("© 2026 The Five");
 
   vi.setSystemTime(new Date(2027, 0, 1));
