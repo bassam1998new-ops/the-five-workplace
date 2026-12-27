@@ -1,0 +1,118 @@
+.panel,
+.panel *,
+.panel *::before,
+.panel *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.panel {
+  position: relative;
+  width: min(1400px, 100% - 24px);
+  margin-inline: auto;
+  margin-bottom: 0;
+  padding: 0;
+  border-radius: clamp(28px, 3.4vw, 48px);
+  overflow: clip;
+  background: #f3cf76;
+  color: #111;
+  color-scheme: light;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 24px 40px;
+  align-items: end;
+  margin-inline: clamp(20px, 5.4vw, 80px);
+}
+
+.go {
+  position: relative;
+  align-self: center;
+  padding-block: clamp(40px, 6vw, 90px);
+  text-align: start;
+}
+
+.heading {
+  margin: 0;
+  padding: 0;
+  color: #111;
+  font-family: "Inter Tight", Inter, system-ui, sans-serif;
+  font-size: clamp(34px, 4.4vw, 60px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.heading:lang(ar) {
+  letter-spacing: 0;
+}
+
+.form {
+  position: relative;
+  z-index: 2;
+  margin: 24px 0 0;
+}
+
+.arch {
+  position: relative;
+  justify-self: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: min(330px, 80%);
+  aspect-ratio: 430 / 500;
+  margin-top: clamp(20px, 4vw, 56px);
+  border: 16px solid #e3b99a;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  background: #fbf3df;
+  box-shadow: inset 26px 10px 40px -8px #c98f6a59;
+}
+
+.dina {
+  display: block;
+  width: 84%;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: -2%;
+}
+
+.sign {
+  position: absolute;
+  top: 14%;
+  inset-inline: 7%;
+  z-index: 1;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 13px 26px;
+  border-radius: 18px;
+  background: #d3cdf6;
+  color: #111;
+  font-family: "Inter Tight", sans-serif;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+  overflow-wrap: break-word;
+  box-shadow:
+    0 8px 0 -2px #b5adea,
+    0 16px 26px -8px #7a5a2066;
+}
+
+.sign:lang(ar) {
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .go {
+    padding-bottom: 0;
+  }
+}
