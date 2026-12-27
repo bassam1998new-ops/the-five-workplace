@@ -22,6 +22,7 @@
     "lib/**/*.tsx",
     "tests/**/*.ts",
     "tests/**/*.tsx",
+    "scripts/wp/office-kit/*.d.ts",
     "*.config.ts",
     ".storybook-wp/**/*.ts",
     ".storybook-wp/**/*.tsx"

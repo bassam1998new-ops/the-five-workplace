@@ -1,0 +1,1 @@
+assets/office/src/art/**/*.blend filter=lfs diff=lfs merge=lfs -text

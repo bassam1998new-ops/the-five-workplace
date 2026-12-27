@@ -14,6 +14,9 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `@fontsource/inter-tight` | The source of the self-hosted heading font files and their licence |
 | npm | `@fontsource/poppins` | The source of the self-hosted interface font files and their licence |
 | npm | `@gltf-transform/core` | Reads the office kit's glTF files for the lint and budget checks (issue #37) |
+| npm | `@gltf-transform/extensions` | Writes and reads the Meshopt buffer views in office kit models (#37) |
+| npm | `gltf-validator` | Checks the original and decoded kit models with the Khronos validator (#37) |
+| npm | `meshoptimizer` | Compresses and decodes kit geometry for the budget check (#37) |
 | npm | `@hey-api/openapi-ts` | Generates the Zod validators of the API from the OpenAPI file |
 | npm | `@next/eslint-plugin-next` | The Next.js lint rules, at the same version as Next.js |
 | npm | `@playwright/test` | Takes and compares the picture of every story and drives the browser tests (issue #75) |
