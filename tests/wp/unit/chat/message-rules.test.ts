@@ -44,6 +44,7 @@ const msgOf = (overrides: Partial<MessageEditTarget> = {}): MessageEditTarget =>
 const txt = (text: string): MessageFormatSpan => ({ kind: "text", text });
 const bold = (text: string): MessageFormatSpan => ({ kind: "bold", text });
 const code = (text: string): MessageFormatSpan => ({ kind: "code", text });
+const boldCode = (text: string): MessageFormatSpan => ({ kind: "code", text, bold: true });
 const canEdit: EditPermission = { allowed: true, expiresAtMs: EXPIRES_AT };
 const editDenied = (reason: Extract<EditPermission, { allowed: false }>["reason"]): EditPermission => ({
   allowed: false,
@@ -217,6 +218,16 @@ const FORMAT_CASES: readonly [string, string, readonly MessageFormatSpan[]][] = 
     "bold markers inside code stay literal",
     "Use `**not bold**` verbatim",
     [txt("Use "), code("**not bold**"), txt(" verbatim")],
+  ],
+  [
+    "code containing ** inside bold does not close bold early",
+    "**run `a**b` now**",
+    [bold("run "), boldCode("a**b"), bold(" now")],
+  ],
+  [
+    "unclosed bold before code containing ** keeps bold markers literal",
+    "**run `a**b` later",
+    [txt("**run "), code("a**b"), txt(" later")],
   ],
   ["single asterisk inside bold", "**2 * 3 = 6**", [bold("2 * 3 = 6")]],
   ["single asterisk alone is not bold", "*not bold*", [txt("*not bold*")]],

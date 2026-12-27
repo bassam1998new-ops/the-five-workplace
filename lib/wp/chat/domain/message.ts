@@ -52,7 +52,7 @@ export type DeletePermission =
 export type MessageFormatSpan =
   | { readonly kind: "text"; readonly text: string }
   | { readonly kind: "bold"; readonly text: string }
-  | { readonly kind: "code"; readonly text: string };
+  | { readonly kind: "code"; readonly text: string; readonly bold?: true };
 
 /** Counts Unicode code points so length rules match Postgres `char_length(body)`. */
 export function countMessageCharacters(body: string): number {
@@ -123,14 +123,14 @@ export function canDeleteMessage(input: {
   return { allowed: false, reason: author ? "deleting_own_disabled" : "not_allowed" };
 }
 
-function pushText(spans: MessageFormatSpan[], text: string): void {
+function pushSpan(spans: MessageFormatSpan[], kind: "text" | "bold", text: string): void {
   if (text.length === 0) return;
   const last = spans.at(-1);
-  if (last?.kind === "text") {
-    spans[spans.length - 1] = { kind: "text", text: last.text + text };
+  if (last?.kind === kind) {
+    spans[spans.length - 1] = { kind, text: last.text + text };
     return;
   }
-  spans.push({ kind: "text", text });
+  spans.push({ kind, text });
 }
 
 function findLineEnd(body: string, from: number): number {
@@ -148,17 +148,50 @@ function matchCodeSpan(
   return { end: close + 1, text: body.slice(index + 1, close) };
 }
 
+function findBoldClose(body: string, contentStart: number, lineEnd: number): number {
+  let cursor = contentStart;
+  while (cursor + 1 < lineEnd) {
+    if (body[cursor] === "`") {
+      const codeMatch = matchCodeSpan(body, cursor, lineEnd);
+      if (codeMatch !== null) {
+        cursor = codeMatch.end;
+        continue;
+      }
+    }
+    if (body[cursor] === "*" && body[cursor + 1] === "*") {
+      return cursor;
+    }
+    cursor += 1;
+  }
+  return -1;
+}
+
 function matchBoldSpan(
   body: string,
   index: number,
   lineEnd: number,
-): { readonly end: number; readonly text: string } | null {
+): { readonly start: number; readonly close: number; readonly end: number } | null {
   if (body[index + 1] !== "*" || body[index + 2] === "*") return null;
-  const close = body.indexOf("**", index + 2);
-  if (close === -1 || close >= lineEnd) return null;
-  const text = body.slice(index + 2, close);
-  if (text.trim().length === 0) return null;
-  return { end: close + 2, text };
+  const start = index + 2;
+  const close = findBoldClose(body, start, lineEnd);
+  if (close === -1 || body.slice(start, close).trim().length === 0) return null;
+  return { start, close, end: close + 2 };
+}
+
+function appendBoldContent(body: string, start: number, end: number, spans: MessageFormatSpan[]): void {
+  let cursor = start;
+  while (cursor < end) {
+    if (body[cursor] === "`") {
+      const codeMatch = matchCodeSpan(body, cursor, end);
+      if (codeMatch !== null) {
+        spans.push({ kind: "code", text: codeMatch.text, bold: true });
+        cursor = codeMatch.end;
+        continue;
+      }
+    }
+    pushSpan(spans, "bold", body[cursor] ?? "");
+    cursor += 1;
+  }
 }
 
 /** Parses the WP-31 inline markdown subset (`**bold**` and `` `code` ``) into safe spans without HTML. */
@@ -170,7 +203,7 @@ export function parseMessageFormatting(body: string): readonly MessageFormatSpan
   while (index < body.length) {
     const ch = body[index];
     if (ch === "\n") {
-      pushText(spans, "\n");
+      pushSpan(spans, "text", "\n");
       index += 1;
       lineEnd = findLineEnd(body, index);
       continue;
@@ -186,12 +219,12 @@ export function parseMessageFormatting(body: string): readonly MessageFormatSpan
     if (ch === "*") {
       const match = matchBoldSpan(body, index, lineEnd);
       if (match !== null) {
-        spans.push({ kind: "bold", text: match.text });
+        appendBoldContent(body, match.start, match.close, spans);
         index = match.end;
         continue;
       }
     }
-    pushText(spans, ch ?? "");
+    pushSpan(spans, "text", ch ?? "");
     index += 1;
   }
 

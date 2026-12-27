@@ -61,6 +61,10 @@ function draft(clientId: string, body: string, createdAtMs = 5_000): PendingMess
   };
 }
 
+function msgRange(start: number, end: number): readonly ConfirmedMessage[] {
+  return Array.from({ length: end - start + 1 }, (_unused, offset) => msg(start + offset));
+}
+
 function seqsOf(state: ChannelSeqState): number[] {
   return selectTimeline(state)
     .filter((item): item is Extract<TimelineItem, { kind: "confirmed" }> => item.kind === "confirmed")
@@ -170,10 +174,13 @@ describe("gap fill, reconnect catch-up and history paging", () => {
     expect(settled.effects).toEqual([]);
     expect(seqsOf(settled.state)).toEqual([1, 3, 4]);
   });
+});
 
+describe("initial load race, history paging and stale gap-fill pages", () => {
   it("merges older pages without moving lastSeq backwards and reconciles raced live messages on initial load", () => {
-    const raced = receiveLiveMessage(createChannelSeqState(CHANNEL), msg(52)).state;
-    const loaded = loadInitialMessages(raced, [msg(49), msg(50)]);
+    const raced = receiveLiveMessage(createChannelSeqState(CHANNEL), msg(52));
+    expect(raced.effects).toEqual([]);
+    const loaded = loadInitialMessages(raced.state, [msg(49), msg(50)]);
     expect(loaded.state.lastSeq).toBe(50);
     expect(loaded.effects).toEqual([
       { kind: "fetch_after", channelId: CHANNEL, afterSeq: 50, reason: "gap" },
@@ -182,6 +189,33 @@ describe("gap fill, reconnect catch-up and history paging", () => {
     const older = mergeOlderMessages(loaded.state, [msg(47), msg(48)]);
     expect(older.state.lastSeq).toBe(50);
     expect(seqsOf(older.state)).toEqual([47, 48, 49, 50, 52]);
+  });
+
+  it("does not fetch from 0 when a live message precedes the initial page and ignores stale 1..50 responses", () => {
+    const live = receiveLiveMessage(createChannelSeqState(CHANNEL), msg(502));
+    expect(live.effects).toEqual([]);
+
+    const loaded = loadInitialMessages(live.state, msgRange(451, 500));
+    expect(loaded.state.lastSeq).toBe(500);
+    expect(loaded.effects).toEqual([
+      { kind: "fetch_after", channelId: CHANNEL, afterSeq: 500, reason: "gap" },
+    ]);
+
+    const stale = receiveGapFillPage(loaded.state, { messages: msgRange(1, 50), hasMore: true });
+    expect(stale.effects).toEqual([]);
+    expect(seqsOf(stale.state)).toEqual([...Array.from({ length: 50 }, (_, i) => 451 + i), 502]);
+
+    const filled = receiveGapFillPage(stale.state, {
+      messages: [msg(501), msg(502)],
+      hasMore: false,
+      afterSeq: 500,
+    });
+    expect(filled.effects).toEqual([]);
+    expect(filled.state.lastSeq).toBe(502);
+    expect(seqsOf(filled.state)).toEqual(Array.from({ length: 52 }, (_, i) => 451 + i));
+
+    const staleAfterIdle = receiveGapFillPage(filled.state, { messages: msgRange(1, 50), hasMore: true });
+    expect(seqsOf(staleAfterIdle.state)).toEqual(Array.from({ length: 52 }, (_, i) => 451 + i));
   });
 });
 
@@ -214,12 +248,10 @@ describe("optimistic sends and client_id deduplication", () => {
   });
 
   it("cancels stale retry timers once gap-fill confirms the message by client_id", () => {
-    const sent = enqueuePendingMessage(
-      createChannelSeqState(CHANNEL),
-      draft("cid-drop", "Sent before drop"),
-    ).state;
+    const opened = loadInitialMessages(createChannelSeqState(CHANNEL), []).state;
+    const sent = enqueuePendingMessage(opened, draft("cid-drop", "Sent before drop")).state;
     const scheduled = failPendingMessage(sent, { clientId: "cid-drop", retryable: true, nowMs: 2_000 }).state;
-    const synced = receiveGapFillPage(scheduled, {
+    const synced = receiveGapFillPage(requestGapSync(scheduled, "online").state, {
       messages: [msg(1, { clientId: "cid-drop", body: "Sent before drop" })],
       hasMore: false,
     }).state;
@@ -337,6 +369,55 @@ describe("live edits and deletes", () => {
   });
 });
 
+describe("live edits and deletes during gap fill", () => {
+  it("applies live deletes and edits that arrive during gap fill when the stale page lands", () => {
+    const base = loadInitialMessages(createChannelSeqState(CHANNEL), msgRange(1, 5)).state;
+    const gapped = receiveLiveMessage(base, msg(9));
+    expect(gapped.effects).toEqual([{ kind: "fetch_after", channelId: CHANNEL, afterSeq: 5, reason: "gap" }]);
+
+    const afterDelete = applyLiveDelete(gapped.state, {
+      id: "msg-7",
+      channelId: CHANNEL,
+      seq: 7,
+      deletedAtMs: 9_000,
+    }).state;
+    const afterEdit = applyLiveEdit(afterDelete, {
+      id: "msg-8",
+      channelId: CHANNEL,
+      seq: 8,
+      body: "edited 8",
+      editedAtMs: 9_500,
+      mentionIds: ["sara"],
+    }).state;
+    const afterStaleEdit = applyLiveEdit(afterEdit, {
+      id: "msg-8",
+      channelId: CHANNEL,
+      seq: 8,
+      body: "stale 8",
+      editedAtMs: 9_000,
+    }).state;
+
+    const filled = receiveGapFillPage(afterStaleEdit, {
+      messages: [msg(6), msg(7, { body: "old 7" }), msg(8, { body: "old 8" }), msg(9)],
+      hasMore: false,
+    });
+
+    expect(filled.effects).toEqual([]);
+    expect(filled.state.lastSeq).toBe(9);
+    expect(seqsOf(filled.state)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(filled.state.confirmedById.get("msg-7")).toMatchObject({
+      body: "",
+      mentionIds: [],
+      deletedAtMs: 9_000,
+    });
+    expect(filled.state.confirmedById.get("msg-8")).toMatchObject({
+      body: "edited 8",
+      editedAtMs: 9_500,
+      mentionIds: ["sara"],
+    });
+  });
+});
+
 describe("multi-client convergence", () => {
   it("converges three clients to the exact same ordered list despite drops, duplicates and shuffling", () => {
     const m1 = msg(1, { clientId: "c1", body: "one" });
@@ -344,18 +425,19 @@ describe("multi-client convergence", () => {
     const m3 = msg(3, { clientId: "c3", body: "three" });
     const m4 = msg(4, { clientId: "c4", body: "four" });
     const canonical = [m1, m2, m3, m4];
+    const opened = loadInitialMessages(createChannelSeqState(CHANNEL), []).state;
 
-    let senderA = enqueuePendingMessage(createChannelSeqState(CHANNEL), draft("c1", "one")).state;
+    let senderA = enqueuePendingMessage(opened, draft("c1", "one")).state;
     senderA = enqueuePendingMessage(senderA, draft("c3", "three")).state;
     senderA = ackPendingMessage(senderA, { clientId: "c3", id: "msg-3", seq: 3, createdAtMs: 1_300 }).state;
     senderA = receiveGapFillPage(senderA, { messages: canonical, hasMore: false }).state;
 
-    let wifiDropB = receiveLiveMessage(createChannelSeqState(CHANNEL), m1).state;
+    let wifiDropB = receiveLiveMessage(opened, m1).state;
     wifiDropB = requestGapSync(wifiDropB, "online").state;
     wifiDropB = receiveGapFillPage(wifiDropB, { messages: [m2, m3], hasMore: true }).state;
     wifiDropB = receiveGapFillPage(wifiDropB, { messages: [m4], hasMore: false }).state;
 
-    let shuffledC = createChannelSeqState(CHANNEL);
+    let shuffledC = opened;
     for (const item of [m4, m2, m4, m1, m3, m2]) {
       shuffledC = receiveLiveMessage(shuffledC, item).state;
     }

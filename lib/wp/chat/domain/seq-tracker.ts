@@ -1,29 +1,21 @@
-import type { MessageAuthorKind } from "./message";
+import {
+  advanceContiguousSeq,
+  hasConfirmedClientId,
+  maxPendingMutationSeq,
+  mergeConfirmedBatch,
+  mergePendingMutation,
+  nextGapFetchPlan,
+  selectForwardGapMessages,
+  type ConfirmedMessage,
+  type GapFetchReason,
+  type PendingMutation,
+  type SyncTrigger,
+} from "./seq-merge";
+
+export type { ConfirmedMessage, SyncTrigger };
 
 /** Exponential retry schedule in milliseconds for network send failures (WP-31). */
 export const SEND_RETRY_DELAYS_MS = [1_000, 2_000, 4_000, 8_000, 16_000] as const;
-
-type MessageKind = "text" | "voice" | "poll" | "system";
-export type SyncTrigger = "subscribed_reconnect" | "window_focus" | "online";
-type GapFetchReason = "gap" | SyncTrigger;
-
-export interface ConfirmedMessage {
-  readonly id: string;
-  readonly channelId: string;
-  readonly seq: number;
-  readonly clientId: string | null;
-  readonly parentId: string | null;
-  readonly authorKind: MessageAuthorKind;
-  readonly authorPersonId: string | null;
-  readonly authorAgentId: string | null;
-  readonly body: string;
-  readonly kind: MessageKind;
-  readonly mentionIds: readonly string[];
-  readonly editedAtMs: number | null;
-  readonly deletedAtMs: number | null;
-  readonly createdAtMs: number;
-  readonly attachmentCount: number;
-}
 
 type PendingDelivery =
   | { readonly status: "sending"; readonly retryCount: number }
@@ -46,6 +38,7 @@ interface PendingMessage extends PendingMessageDraft {
 }
 
 type SyncState =
+  | { readonly status: "uninitialized"; readonly deferredTrigger: SyncTrigger | null }
   | { readonly status: "idle" }
   | { readonly status: "fetching"; readonly afterSeq: number; readonly rerunReason: GapFetchReason | null };
 
@@ -53,6 +46,7 @@ export interface ChannelSeqState {
   readonly channelId: string;
   readonly lastSeq: number;
   readonly confirmedById: ReadonlyMap<string, ConfirmedMessage>;
+  readonly pendingMutationsById: ReadonlyMap<string, PendingMutation>;
   readonly pending: readonly PendingMessage[];
   readonly sync: SyncState;
 }
@@ -83,70 +77,48 @@ export type TimelineItem =
   | { readonly kind: "pending"; readonly message: PendingMessage };
 
 export function createChannelSeqState(channelId: string): ChannelSeqState {
-  return { channelId, lastSeq: 0, confirmedById: new Map(), pending: [], sync: { status: "idle" } };
+  return {
+    channelId,
+    lastSeq: 0,
+    confirmedById: new Map(),
+    pendingMutationsById: new Map(),
+    pending: [],
+    sync: { status: "uninitialized", deferredTrigger: null },
+  };
 }
 
 const noChange = (state: ChannelSeqState): TrackerTransition => ({ state, effects: [] });
-
-function mergeConfirmedPair(previous: ConfirmedMessage, incoming: ConfirmedMessage): ConfirmedMessage {
-  if (previous.deletedAtMs !== null) return previous;
-  if (incoming.deletedAtMs !== null) return { ...incoming, body: "", mentionIds: [] };
-  if (
-    previous.editedAtMs !== null &&
-    (incoming.editedAtMs === null || incoming.editedAtMs < previous.editedAtMs)
-  ) {
-    return previous;
-  }
-  if (previous.editedAtMs === incoming.editedAtMs && incoming.body.length < previous.body.length) {
-    return previous;
-  }
-  return incoming;
-}
-
-function mergeConfirmedBatch(state: ChannelSeqState, incoming: readonly ConfirmedMessage[]) {
-  const confirmedById = new Map(state.confirmedById);
-  const confirmedClientIds = new Set<string>();
-  let maxIncomingSeq = 0;
-
-  for (const message of incoming) {
-    if (message.channelId !== state.channelId) continue;
-    const existing = confirmedById.get(message.id);
-    const merged = existing === undefined ? message : mergeConfirmedPair(existing, message);
-    confirmedById.set(merged.id, merged);
-    if (merged.clientId !== null) confirmedClientIds.add(merged.clientId);
-    if (merged.seq > maxIncomingSeq) maxIncomingSeq = merged.seq;
-  }
-  const pending =
-    confirmedClientIds.size === 0 || state.pending.length === 0
-      ? state.pending
-      : state.pending.filter((item) => !confirmedClientIds.has(item.clientId));
-  return { confirmedById, pending, maxIncomingSeq };
-}
-
-function advanceContiguousSeq(confirmedById: ReadonlyMap<string, ConfirmedMessage>, startSeq: number) {
-  const presentSeqs = new Set<number>();
-  let maxSeq = startSeq;
-  for (const message of confirmedById.values()) {
-    presentSeqs.add(message.seq);
-    if (message.seq > maxSeq) maxSeq = message.seq;
-  }
-  let lastSeq = startSeq;
-  while (presentSeqs.has(lastSeq + 1)) lastSeq += 1;
-  return { lastSeq, maxSeq };
-}
 
 function startOrQueueFetch(
   state: ChannelSeqState,
   afterSeq: number,
   reason: GapFetchReason,
 ): TrackerTransition {
+  if (state.sync.status === "uninitialized") {
+    if (reason === "gap") return noChange(state);
+    return noChange({ ...state, sync: { status: "uninitialized", deferredTrigger: reason } });
+  }
   if (state.sync.status === "fetching") {
-    return { state: { ...state, sync: { ...state.sync, rerunReason: reason } }, effects: [] };
+    const rerunReason = reason === "gap" ? (state.sync.rerunReason ?? "gap") : reason;
+    return noChange({ ...state, sync: { ...state.sync, rerunReason } });
   }
   return {
     state: { ...state, sync: { status: "fetching", afterSeq, rerunReason: null } },
     effects: [{ kind: "fetch_after", channelId: state.channelId, afterSeq, reason }],
   };
+}
+
+function recordPendingMutation(
+  state: ChannelSeqState,
+  id: string,
+  mutation: PendingMutation,
+): TrackerTransition {
+  const pendingMutationsById = new Map(state.pendingMutationsById);
+  pendingMutationsById.set(id, mergePendingMutation(pendingMutationsById.get(id), mutation));
+  const nextState: ChannelSeqState = { ...state, pendingMutationsById };
+  return mutation.seq > state.lastSeq
+    ? startOrQueueFetch(nextState, state.lastSeq, "gap")
+    : noChange(nextState);
 }
 
 function updatePendingDelivery(
@@ -155,16 +127,6 @@ function updatePendingDelivery(
   delivery: PendingDelivery,
 ): readonly PendingMessage[] {
   return pending.map((item) => (item.clientId === clientId ? { ...item, delivery } : item));
-}
-
-function hasConfirmedClientId(
-  confirmedById: ReadonlyMap<string, ConfirmedMessage>,
-  clientId: string,
-): boolean {
-  for (const message of confirmedById.values()) {
-    if (message.clientId === clientId) return true;
-  }
-  return false;
 }
 
 function resendPending(
@@ -190,10 +152,24 @@ export function loadInitialMessages(
   state: ChannelSeqState,
   messages: readonly ConfirmedMessage[],
 ): TrackerTransition {
-  const { confirmedById, pending, maxIncomingSeq } = mergeConfirmedBatch(state, messages);
+  const { confirmedById, pendingMutationsById, pending, maxIncomingSeq } = mergeConfirmedBatch(
+    state,
+    messages,
+  );
+  const deferredTrigger = state.sync.status === "uninitialized" ? state.sync.deferredTrigger : null;
   const { lastSeq, maxSeq } = advanceContiguousSeq(confirmedById, Math.max(state.lastSeq, maxIncomingSeq));
-  const nextState: ChannelSeqState = { ...state, lastSeq, confirmedById, pending, sync: { status: "idle" } };
-  return maxSeq > lastSeq ? startOrQueueFetch(nextState, lastSeq, "gap") : noChange(nextState);
+  const highestKnownSeq = Math.max(maxSeq, maxPendingMutationSeq(pendingMutationsById));
+  const nextState: ChannelSeqState = {
+    ...state,
+    lastSeq,
+    confirmedById,
+    pendingMutationsById,
+    pending,
+    sync: { status: "idle" },
+  };
+  if (highestKnownSeq > lastSeq) return startOrQueueFetch(nextState, lastSeq, "gap");
+  if (deferredTrigger !== null) return startOrQueueFetch(nextState, lastSeq, deferredTrigger);
+  return noChange(nextState);
 }
 
 /** Merges older history fetched via `before_seq` without moving the forward watermark backwards. */
@@ -201,23 +177,23 @@ export function mergeOlderMessages(
   state: ChannelSeqState,
   messages: readonly ConfirmedMessage[],
 ): TrackerTransition {
-  const { confirmedById, pending } = mergeConfirmedBatch(state, messages);
-  return noChange({ ...state, confirmedById, pending });
+  const { confirmedById, pendingMutationsById, pending } = mergeConfirmedBatch(state, messages);
+  return noChange({ ...state, confirmedById, pendingMutationsById, pending });
 }
 
 /** Handles a live `msg.new` event: deduplicates, resolves pending by `client_id`, and detects gaps. */
 export function receiveLiveMessage(state: ChannelSeqState, message: ConfirmedMessage): TrackerTransition {
   if (message.channelId !== state.channelId) return noChange(state);
   const alreadyConfirmed = state.confirmedById.has(message.id);
-  const { confirmedById, pending } = mergeConfirmedBatch(state, [message]);
+  const { confirmedById, pendingMutationsById, pending } = mergeConfirmedBatch(state, [message]);
   const { lastSeq, maxSeq } = advanceContiguousSeq(confirmedById, state.lastSeq);
-  const nextState: ChannelSeqState = { ...state, lastSeq, confirmedById, pending };
+  const nextState: ChannelSeqState = { ...state, lastSeq, confirmedById, pendingMutationsById, pending };
   return alreadyConfirmed || maxSeq <= lastSeq
     ? noChange(nextState)
     : startOrQueueFetch(nextState, lastSeq, "gap");
 }
 
-/** Applies a live `msg.edit` event, or triggers gap fill if the edited message is ahead of `lastSeq`. */
+/** Applies a live `msg.edit` event, or buffers it and triggers gap fill if the message has not arrived yet. */
 export function applyLiveEdit(
   state: ChannelSeqState,
   edit: {
@@ -232,7 +208,13 @@ export function applyLiveEdit(
   if (edit.channelId !== state.channelId) return noChange(state);
   const existing = state.confirmedById.get(edit.id);
   if (existing === undefined) {
-    return edit.seq > state.lastSeq ? startOrQueueFetch(state, state.lastSeq, "gap") : noChange(state);
+    return recordPendingMutation(state, edit.id, {
+      kind: "edit",
+      seq: edit.seq,
+      body: edit.body,
+      editedAtMs: edit.editedAtMs,
+      mentionIds: edit.mentionIds ?? null,
+    });
   }
   if (existing.deletedAtMs !== null) return noChange(state);
   if (existing.editedAtMs !== null && edit.editedAtMs < existing.editedAtMs) return noChange(state);
@@ -246,7 +228,7 @@ export function applyLiveEdit(
   return noChange({ ...state, confirmedById });
 }
 
-/** Applies a live `msg.delete` tombstone, or triggers gap fill if the deleted message is ahead of `lastSeq`. */
+/** Applies a live `msg.delete` tombstone, or buffers it and triggers gap fill if the message has not arrived yet. */
 export function applyLiveDelete(
   state: ChannelSeqState,
   deletion: {
@@ -259,7 +241,11 @@ export function applyLiveDelete(
   if (deletion.channelId !== state.channelId) return noChange(state);
   const existing = state.confirmedById.get(deletion.id);
   if (existing === undefined) {
-    return deletion.seq > state.lastSeq ? startOrQueueFetch(state, state.lastSeq, "gap") : noChange(state);
+    return recordPendingMutation(state, deletion.id, {
+      kind: "delete",
+      seq: deletion.seq,
+      deletedAtMs: deletion.deletedAtMs,
+    });
   }
   if (existing.deletedAtMs !== null) return noChange(state);
   const confirmedById = new Map(state.confirmedById);
@@ -280,32 +266,69 @@ export function requestGapSync(state: ChannelSeqState, trigger: SyncTrigger): Tr
 /** Applies one `GET /messages?after_seq=` response, continuing until `hasMore` is false. */
 export function receiveGapFillPage(
   state: ChannelSeqState,
-  page: { readonly messages: readonly ConfirmedMessage[]; readonly hasMore: boolean },
+  page: {
+    readonly messages: readonly ConfirmedMessage[];
+    readonly hasMore: boolean;
+    readonly afterSeq?: number;
+  },
 ): TrackerTransition {
-  const { confirmedById, pending, maxIncomingSeq } = mergeConfirmedBatch(state, page.messages);
-  const rerunReason = state.sync.status === "fetching" ? state.sync.rerunReason : null;
+  if (state.sync.status !== "fetching") return noChange(state);
+  if (page.afterSeq !== undefined && page.afterSeq !== state.sync.afterSeq) return noChange(state);
+  const forwardMessages = selectForwardGapMessages(page.messages, state.channelId, state.sync.afterSeq);
+  if (forwardMessages === null) return noChange(state);
+
+  const { confirmedById, pendingMutationsById, pending, maxIncomingSeq } = mergeConfirmedBatch(
+    state,
+    forwardMessages,
+  );
   const { lastSeq: contiguousSeq, maxSeq } = advanceContiguousSeq(
     confirmedById,
     Math.max(state.lastSeq, maxIncomingSeq),
   );
-  const hasNextPage = page.hasMore && page.messages.length > 0 && maxIncomingSeq > state.lastSeq;
-  if (hasNextPage || rerunReason !== null) {
-    const afterSeq = hasNextPage ? maxIncomingSeq : contiguousSeq;
-    const reason: GapFetchReason = hasNextPage ? "gap" : (rerunReason ?? "gap");
-    const sync: SyncState = { status: "fetching", afterSeq, rerunReason: hasNextPage ? rerunReason : null };
+  const highestKnownSeq = Math.max(maxSeq, maxPendingMutationSeq(pendingMutationsById));
+  const nextFetch = nextGapFetchPlan({
+    hasMore: page.hasMore,
+    forwardCount: forwardMessages.length,
+    maxIncomingSeq,
+    contiguousSeq,
+    highestKnownSeq,
+    rerunReason: state.sync.rerunReason,
+  });
+  if (nextFetch !== null) {
+    const sync: SyncState = {
+      status: "fetching",
+      afterSeq: nextFetch.afterSeq,
+      rerunReason: nextFetch.rerunReason,
+    };
     return {
-      state: { ...state, lastSeq: afterSeq, confirmedById, pending, sync },
-      effects: [{ kind: "fetch_after", channelId: state.channelId, afterSeq, reason }],
+      state: { ...state, lastSeq: nextFetch.afterSeq, confirmedById, pendingMutationsById, pending, sync },
+      effects: [
+        {
+          kind: "fetch_after",
+          channelId: state.channelId,
+          afterSeq: nextFetch.afterSeq,
+          reason: nextFetch.reason,
+        },
+      ],
     };
   }
   // An authoritative final page started after all known events settles any permanent server gap.
-  const settledSeq = page.hasMore ? contiguousSeq : Math.max(contiguousSeq, maxSeq);
-  return noChange({ ...state, lastSeq: settledSeq, confirmedById, pending, sync: { status: "idle" } });
+  const settledSeq = page.hasMore ? contiguousSeq : Math.max(contiguousSeq, highestKnownSeq);
+  return noChange({
+    ...state,
+    lastSeq: settledSeq,
+    confirmedById,
+    pendingMutationsById,
+    pending,
+    sync: { status: "idle" },
+  });
 }
 
 /** Releases an in-flight gap-fill request after an error so later triggers can retry from `lastSeq`. */
 export function failGapFill(state: ChannelSeqState): TrackerTransition {
-  return state.sync.status === "idle" ? noChange(state) : noChange({ ...state, sync: { status: "idle" } });
+  return state.sync.status !== "fetching"
+    ? noChange(state)
+    : noChange({ ...state, sync: { status: "idle" } });
 }
 
 /** Adds an optimistic message immediately before the server responds and requests sending it. */
