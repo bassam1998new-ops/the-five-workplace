@@ -1,0 +1,15 @@
+.rise {
+  transform: translateY(44px);
+  transition: transform 1s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.rise[data-risen="true"] {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    transform: none;
+    transition: none;
+  }
+}
