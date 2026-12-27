@@ -192,9 +192,14 @@ impl Plugin for CameraPlugin {
             },
         )
         .add_systems(Startup, |mut commands: Commands| {
-            commands.spawn((OfficeCamera, Camera3d::default(),bevy::render::view::NoIndirectDrawing));
+            commands.spawn((
+                OfficeCamera,
+                Camera3d::default(),
+                bevy::render::view::NoIndirectDrawing,
+            ));
         })
-        .init_resource::<input::Gesture>().add_systems(Update,(input::gestures,update).chain());
+        .init_resource::<input::Gesture>()
+        .add_systems(Update, (input::gestures, update).chain());
     }
 }
 
