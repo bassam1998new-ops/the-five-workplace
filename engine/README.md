@@ -67,3 +67,9 @@ Use one binary WebSocket frame per message. Read the hello version before decodi
 Validate a manifest before publishing it. Use `schemas/office-manifest.v1.json` for document shape, then `OfficeManifest::validate` for dimensions, references and placement. A wall runs between grid-line points. Objects start at the minimum occupied cell after rotation. Build one immutable collision grid per floor and layout revision, shared by all its players. An unknown or invalid floor rejects all movement.
 
 Run the GitHub engine checks after changing this crate. Native tests and Chrome compare the same 500 positions in `tests/golden/motion.bin` (signed little-endian x then y, 32 bits each). The reference advances each axis one centimetre at a time against the test room. Wire fixtures are separate. To regenerate them intentionally after a version change, run `WRITE_OFFICE_FIXTURES=1 cargo test -p office-protocol --test golden --locked` on an isolated GitHub runner and review every binary difference.
+
+## Office rendering
+
+The room map uses the same Poppins and IBM Plex Sans Arabic semibold fonts as the web app. The TrueType files in `crates/office-client/fonts` are the Latin and Arabic WOFF2 subsets from `public/wp/fonts` decompressed for Bevy, with the shaping tables intact. Distribute both copyright and licence notices with the client ([Poppins](../public/wp/fonts/LICENSE-poppins.txt), [IBM Plex Sans Arabic](../public/wp/fonts/LICENSE-ibm-plex-sans-arabic.txt)).
+
+Place each door or furniture model in `<asset_base>/<kit_key>.glb`, scene 0, at real scale with its origin at the base centre. If KTX2 loading fails, the renderer tries `<kit_key>.png.glb` with PNG textures. Absent objects keep their rotated footprint. Missing doors leave an open threshold.

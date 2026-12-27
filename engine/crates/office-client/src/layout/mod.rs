@@ -1,5 +1,7 @@
 //! Floor geometry shared by headless tests and the renderer.
 mod spawn;
+mod fallback;
+pub use fallback::{Fallback,KitPlugin,MissingKits};
 use crate::ClientConfig;
 use bevy::prelude::*;
 use office_protocol::layout::OfficeManifest;

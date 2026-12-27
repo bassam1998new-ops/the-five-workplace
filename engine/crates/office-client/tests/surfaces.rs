@@ -17,7 +17,7 @@ fn phone_draws_the_floor_and_cuts_walls_without_shadows() -> Result<(), String> 
     };
     let mut app = App::new();
     app.add_plugins((MinimalPlugins, AssetPlugin::default()))
-        .init_asset::<Mesh>()
+        .init_asset::<Font>().init_asset::<Image>().init_asset::<Mesh>()
         .init_asset::<StandardMaterial>()
         .add_plugins((LayoutPlugin::new(&cfg)?, CameraPlugin, LookPlugin))
         .insert_resource(cfg);
