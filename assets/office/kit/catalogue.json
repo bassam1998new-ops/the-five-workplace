@@ -15,6 +15,81 @@
       "blocks": false,
       "layer": "structure",
       "rot_step": 90
+    },
+    {
+      "key": "kit_floor_carpet_purple_v1",
+      "group": "floor",
+      "ui_category": "structure",
+      "name": {
+        "en": "Purple carpet",
+        "ar": "سجاد بنفسجي"
+      },
+      "footprint": [2, 2],
+      "height_m": 0.04,
+      "place": "floor",
+      "blocks": false,
+      "layer": "structure",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_floor_concrete_grey_v1",
+      "group": "floor",
+      "ui_category": "structure",
+      "name": {
+        "en": "Grey floor",
+        "ar": "أرضية رمادية"
+      },
+      "footprint": [2, 2],
+      "height_m": 0.04,
+      "place": "floor",
+      "blocks": false,
+      "layer": "structure",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_floor_plaza_v1",
+      "group": "floor",
+      "ui_category": "structure",
+      "name": {
+        "en": "Plaza floor",
+        "ar": "أرضية ساحة"
+      },
+      "footprint": [2, 2],
+      "height_m": 0.04,
+      "place": "floor",
+      "blocks": false,
+      "layer": "structure",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_floor_brick_v1",
+      "group": "floor",
+      "ui_category": "structure",
+      "name": {
+        "en": "Brick floor",
+        "ar": "أرضية طوب"
+      },
+      "footprint": [2, 2],
+      "height_m": 0.04,
+      "place": "floor",
+      "blocks": false,
+      "layer": "structure",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_floor_grass_mint_v1",
+      "group": "floor",
+      "ui_category": "structure",
+      "name": {
+        "en": "Garden grass",
+        "ar": "عشب الحديقة"
+      },
+      "footprint": [2, 2],
+      "height_m": 0.04,
+      "place": "floor",
+      "blocks": false,
+      "layer": "structure",
+      "rot_step": 90
     }
   ]
 }
