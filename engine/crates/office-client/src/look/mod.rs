@@ -1,4 +1,5 @@
 //! Static architecture is batched independently of the GLB instances.
+mod labels;
 mod surfaces;
 
 use crate::{ClientConfig, Theme, camera::OfficeCamera};
@@ -11,8 +12,11 @@ use bevy::{
 pub struct LookPlugin;
 impl Plugin for LookPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Startup, (lights, surfaces::build))
-            .add_systems(Update, (configure_camera, limit_density, surfaces::cutaway));
+        app.add_systems(Startup, (lights, surfaces::build, labels::setup))
+            .add_systems(
+                Update,
+                (configure_camera, limit_density, surfaces::cutaway, labels::active),
+            );
     }
 }
 fn lights(world: &mut World) {

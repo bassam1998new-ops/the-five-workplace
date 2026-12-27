@@ -58,7 +58,7 @@ pub fn build_app(cfg: ClientConfig) -> App {
         .add_plugins((defaults, OfficeClientPlugin));
     match layout {
         Ok(plugin) => {
-            app.add_plugins((plugin, camera::CameraPlugin, look::LookPlugin));
+            app.add_plugins((plugin, camera::CameraPlugin, look::LookPlugin, layout::KitPlugin));
         }
         Err(reason) => {
             bevy::log::error!("Cannot open floor: {reason}");
