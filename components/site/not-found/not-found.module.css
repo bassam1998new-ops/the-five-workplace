@@ -79,33 +79,6 @@
   text-wrap: pretty;
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding-block: 0;
-  padding-inline: 26px;
-  border-radius: 99px;
-  background: var(--btn);
-  color: var(--onbtn);
-  font-size: 16px;
-  font-weight: 600;
-  white-space: nowrap;
-  text-decoration: none;
-  transition:
-    transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
-    background 0.2s;
-}
-
-.button:hover {
-  transform: translateY(-2px) scale(1.02);
-}
-
-.button:active {
-  transform: scale(0.97);
-}
-
 .quiet {
   background: var(--half);
   color: var(--fg);
@@ -150,8 +123,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .picture,
-  .button {
+  .picture {
     animation: none;
     transition: none;
   }
