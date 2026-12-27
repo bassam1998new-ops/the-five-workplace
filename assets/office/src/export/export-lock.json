@@ -1,8 +1,38 @@
 {
+  "kit_floor_brick_v1": {
+    "blender": "5.2.1",
+    "common_sha256": "dfe54e31d90668b77a148166725a4c8f2bdf26d072f1b5bdd507fe82c8801876",
+    "glb_sha256": "10079613fc218236dfb568d97680e14b664b71d78e868525f1bb64a553ad1f76",
+    "script_sha256": "826e83ec9f3e93472c1eede0e226fcb4c0e284087d4fd75d8a55dd8fbb59022e"
+  },
+  "kit_floor_carpet_purple_v1": {
+    "blender": "5.2.1",
+    "common_sha256": "dfe54e31d90668b77a148166725a4c8f2bdf26d072f1b5bdd507fe82c8801876",
+    "glb_sha256": "832f65fc972590047667f2667401b0cc74152e55c9a3ba070b662bca255f0ef6",
+    "script_sha256": "6cacb6bc982feafc5cb226cd4fb40392476f488829278ff84d7b431218a23064"
+  },
+  "kit_floor_concrete_grey_v1": {
+    "blender": "5.2.1",
+    "common_sha256": "dfe54e31d90668b77a148166725a4c8f2bdf26d072f1b5bdd507fe82c8801876",
+    "glb_sha256": "c677fa460b936e823fee46e136aba4ee07f80e2bac85096f6b237eee6e9218f6",
+    "script_sha256": "ba08688ec593bd43980d935505ba5275b32771aef0afeaf4a99cbc3557959a4d"
+  },
+  "kit_floor_grass_mint_v1": {
+    "blender": "5.2.1",
+    "common_sha256": "dfe54e31d90668b77a148166725a4c8f2bdf26d072f1b5bdd507fe82c8801876",
+    "glb_sha256": "ab7e86ac2f6f0eec0aba1b20e96fe98e0115b4e70fb3c7cf0431a6b19727dba7",
+    "script_sha256": "5e454826a3e1ba4fbb7d59befb2091115772e1a5137fce4b980d81392b9960a1"
+  },
+  "kit_floor_plaza_v1": {
+    "blender": "5.2.1",
+    "common_sha256": "dfe54e31d90668b77a148166725a4c8f2bdf26d072f1b5bdd507fe82c8801876",
+    "glb_sha256": "a3fa76ec170321be780b8868acb6211886a5047ff75c88e1b77638c9d4964ab0",
+    "script_sha256": "d9db1ec5c281d68b832471791f6a9f6d0223471e37f7859e5c86d6a0a3501dd1"
+  },
   "kit_floor_wood_v1": {
     "blender": "5.2.1",
-    "common_sha256": "b637606a4e6e7de7942130033c6e5bcd0ebb4bea22c1330733870561d5df58f8",
-    "glb_sha256": "a49f0041ba6bf728f20f085e7e4662a3c28e9fcc41bb965d1b6029d9f28f2795",
-    "script_sha256": "a0858010c6667ade11e906f85b5e22a83f545c6ae7f2434c52c2a059bc3cc48d"
+    "common_sha256": "dfe54e31d90668b77a148166725a4c8f2bdf26d072f1b5bdd507fe82c8801876",
+    "glb_sha256": "f6ea47084d6e460cbc45fb386217b4c4752ffdf17edca6927c67a1f82319051b",
+    "script_sha256": "16dd077996e210251eb241819ebe25e51ab5c2582d8b3ed3fd38a3b7f68a4f67"
   }
 }
