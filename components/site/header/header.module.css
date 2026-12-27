@@ -50,9 +50,13 @@
   --prod-fade: 270deg;
 }
 
-.nav :is(a, button):focus-visible {
+.nav :focus-visible {
   outline: 3px solid #5b57d6;
   outline-offset: 3px;
+}
+
+/* Zero specificity keeps the 12px fallback from squaring pills (99px) and menu cards (20px) on focus. */
+:where(.nav :focus-visible) {
   border-radius: 12px;
 }
 
