@@ -44,7 +44,7 @@ const RINGING_TRANSITIONS: TransitionTable = {
 };
 
 const IDLE_ONLY_TRANSITIONS: TransitionTable = {
-  idle: ["live", "cancelled", "ended"],
+  idle: ["live", "ended"],
   ringing: [],
   live: ["ended"],
   missed: [],
@@ -54,7 +54,7 @@ const IDLE_ONLY_TRANSITIONS: TransitionTable = {
 };
 
 const HUDDLE_TRANSITIONS: TransitionTable = {
-  idle: ["live", "cancelled", "ended"],
+  idle: ["live", "ended"],
   ringing: ["live", "missed", "declined", "cancelled"],
   live: ["ended"],
   missed: [],

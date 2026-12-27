@@ -139,7 +139,13 @@ function checkCallInvariants(state: CallState): readonly string[] {
   if (state.revision < 1) {
     violations.push(`revision (${String(state.revision)}) < 1`);
   }
-  if ((state.status === "ringing") !== (state.ringExpiresAtMs !== null)) {
+  const hasRingingInvitees = Object.values(state.participants).some(
+    (participant) => participant.ringState === "ringing",
+  );
+  if (state.status === "ringing" && !hasRingingInvitees) {
+    violations.push("ringing call has no ringing invitees");
+  }
+  if (hasRingingInvitees !== (state.ringExpiresAtMs !== null)) {
     violations.push(`ringExpiresAtMs mismatch for status ${state.status}`);
   }
   if (isTerminalCallStatus(state.status) && (state.endedAtMs === null || state.endReason === null)) {

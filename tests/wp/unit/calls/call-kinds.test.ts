@@ -156,7 +156,7 @@ describe("host promotion on leave", () => {
       captureDomainErrorCode(() =>
         endCall(hostLeft.state, { actorPersonId: THIRD, actorRole: "member", atMs: T0 + 6_000 }),
       ),
-    ).toBe("WP_FORBIDDEN");
+    ).toBe("WP_INVALID_TRANSITION");
     const hostEnded = endCall(hostLeft.state, {
       actorPersonId: FOURTH,
       actorRole: "member",
@@ -175,7 +175,7 @@ describe("host promotion on leave", () => {
 });
 
 describe("meetings: idle endings", () => {
-  it("handles idle timeout and idle cancel permissions", () => {
+  it("handles idle timeout and rejects end_call on idle calls with WP_INVALID_TRANSITION", () => {
     const meeting = createCall({
       id: "mtg-1",
       orgId: ORG_ID,
@@ -194,12 +194,15 @@ describe("meetings: idle endings", () => {
       captureDomainErrorCode(() =>
         endCall(meeting, { actorPersonId: THIRD, actorRole: "member", atMs: T0 + 5_000 }),
       ),
-    ).toBe("WP_FORBIDDEN");
-    const idleCancel = applyCallAction(meeting, {
-      type: "end",
-      input: { actorPersonId: CALLER, actorRole: "member", atMs: T0 + 5_000 },
-    });
-    expect(idleCancel.state.status).toBe("cancelled");
+    ).toBe("WP_INVALID_TRANSITION");
+    expect(
+      captureDomainErrorCode(() =>
+        applyCallAction(meeting, {
+          type: "end",
+          input: { actorPersonId: CALLER, actorRole: "owner", atMs: T0 + 5_000 },
+        }),
+      ),
+    ).toBe("WP_INVALID_TRANSITION");
   });
 });
 

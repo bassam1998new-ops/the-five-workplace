@@ -41,7 +41,6 @@ const EXPECTED_ALLOWED: Readonly<Record<CallKind, readonly `${CallStatus}->${Cal
   direct: ["ringing->live", "ringing->missed", "ringing->declined", "ringing->cancelled", "live->ended"],
   huddle: [
     "idle->live",
-    "idle->cancelled",
     "idle->ended",
     "ringing->live",
     "ringing->missed",
@@ -49,8 +48,8 @@ const EXPECTED_ALLOWED: Readonly<Record<CallKind, readonly `${CallStatus}->${Cal
     "ringing->cancelled",
     "live->ended",
   ],
-  room: ["idle->live", "idle->cancelled", "idle->ended", "live->ended"],
-  meeting: ["idle->live", "idle->cancelled", "idle->ended", "live->ended"],
+  room: ["idle->live", "idle->ended", "live->ended"],
+  meeting: ["idle->live", "idle->ended", "live->ended"],
 };
 
 describe("call status transition matrix (SPEC.md 5a)", () => {
@@ -298,6 +297,6 @@ describe("direct call cancel and end authorization", () => {
       captureDomainErrorCode(() =>
         endCall(live, { actorPersonId: THIRD, actorRole: "member", atMs: T0 + 9_000 }),
       ),
-    ).toBe("WP_FORBIDDEN");
+    ).toBe("WP_INVALID_TRANSITION");
   });
 });

@@ -112,7 +112,12 @@ export function declineCall(state: CallState, input: DeclineCallInput): CallTran
       deleteRoom: true,
     };
   }
-  const next: CallState = { ...state, revision: state.revision + 1, participants: updatedParticipants };
+  const next: CallState = {
+    ...state,
+    ringExpiresAtMs: stillRinging.length === 0 ? null : state.ringExpiresAtMs,
+    revision: state.revision + 1,
+    participants: updatedParticipants,
+  };
   return { outcome: "applied", state: next, effects: [callStateEffect(next)], deleteRoom: false };
 }
 
@@ -159,67 +164,77 @@ function cancelRingingByCaller(state: CallState, input: EndCallInput): CallTrans
   };
 }
 
-function cancelIdleCall(state: CallState, input: EndCallInput): CallTransitionResult {
-  const canCancel =
-    isAdminRole(input.actorRole) ||
-    input.actorPersonId === state.startedBy ||
-    input.actorPersonId === state.hostId;
-  if (!canCancel) {
-    throw new CallDomainError("WP_FORBIDDEN", "Only the host, starter, or an admin can cancel an idle call.");
+/**
+ * Handles an explicit `end_call` command (WP-39 #54).
+ * Cancels `ringing` (caller only) immediately and authorizes room deletion on `live`
+ * (direct participant, starter, host, or owner/admin) without moving to `ended` until LiveKit
+ * confirms `room_finished`. Any other state or actor raises `WP_INVALID_TRANSITION`.
+ */
+export function endCall(state: CallState, input: EndCallInput): CallTransitionResult {
+  if (state.status === "ringing") {
+    return cancelRingingByCaller(state, input);
   }
-  assertCallStatusTransition(state.kind, "idle", "cancelled");
+  if (state.status === "live" && canEndLiveCall(state, input)) {
+    return {
+      outcome: "applied_delete_room",
+      state,
+      effects: [deleteRoomEffect(state.livekitRoom)],
+      deleteRoom: true,
+    };
+  }
+  throw new CallDomainError(
+    "WP_INVALID_TRANSITION",
+    `Cannot end ${state.kind} call in ${state.status} state for this actor.`,
+  );
+}
+
+function markRingingParticipantsMissed(
+  participants: Readonly<Record<string, CallParticipant>>,
+): Readonly<Record<string, CallParticipant>> {
+  const next: Record<string, CallParticipant> = {};
+  for (const [personId, participant] of Object.entries(participants)) {
+    next[personId] =
+      participant.ringState === "ringing" ? { ...participant, ringState: "missed" } : participant;
+  }
+  return next;
+}
+
+function expireLiveCallRings(state: CallState, missedPersonIds: readonly string[]): CallTransitionResult {
   const next: CallState = {
     ...state,
-    status: "cancelled",
-    endedAtMs: input.atMs,
-    endReason: "cancelled",
+    ringExpiresAtMs: null,
     revision: state.revision + 1,
+    participants: markRingingParticipantsMissed(state.participants),
   };
   return {
-    outcome: "applied_delete_room",
+    outcome: "applied",
     state: next,
     effects: [
+      ...callCancelEffects(next.id, missedPersonIds, "missed"),
       callStateEffect(next),
-      callEndedEffect(next, "cancelled", input.atMs),
-      deleteRoomEffect(next.livekitRoom),
+      callMissedEffect(next, missedPersonIds),
     ],
-    deleteRoom: true,
+    deleteRoom: false,
   };
 }
 
 /**
- * Handles an explicit `end_call` command.
- * Cancels `ringing` (caller only) or `idle` (host/starter/admin) immediately, and authorizes
- * room deletion on `live` without moving to `ended` until LiveKit confirms `room_finished`.
+ * Expires unanswered rings once `atMs >= ringExpiresAtMs` (45 seconds after start).
+ * Moves a `ringing` call to `missed`, and stops lingering rings on a `live` call without
+ * ending the call or disconnecting active participants.
  */
-export function endCall(state: CallState, input: EndCallInput): CallTransitionResult {
-  if (isTerminalCallStatus(state.status)) {
-    throw new CallDomainError("WP_INVALID_TRANSITION", `Cannot end a ${state.status} call.`);
-  }
-  if (state.status === "ringing") {
-    return cancelRingingByCaller(state, input);
-  }
-  if (state.status === "idle") {
-    return cancelIdleCall(state, input);
-  }
-  if (!canEndLiveCall(state, input)) {
-    throw new CallDomainError("WP_FORBIDDEN", "Actor is not allowed to end this live call.");
-  }
-  return {
-    outcome: "applied_delete_room",
-    state,
-    effects: [deleteRoomEffect(state.livekitRoom)],
-    deleteRoom: true,
-  };
-}
-
-/** Transitions a ringing call to `missed` once `atMs >= ringExpiresAtMs` (45 seconds after start). */
 export function expireRingingCall(state: CallState, atMs: number): CallTransitionResult {
-  if (state.status !== "ringing" || state.ringExpiresAtMs === null || atMs < state.ringExpiresAtMs) {
+  if (state.ringExpiresAtMs === null || atMs < state.ringExpiresAtMs) {
+    return ignoredResult(state);
+  }
+  const missedPersonIds = listRingingPersonIds(state.participants);
+  if (state.status === "live") {
+    return missedPersonIds.length === 0 ? ignoredResult(state) : expireLiveCallRings(state, missedPersonIds);
+  }
+  if (state.status !== "ringing") {
     return ignoredResult(state);
   }
   assertCallStatusTransition(state.kind, "ringing", "missed");
-  const missedPersonIds = listRingingPersonIds(state.participants);
   const settled = settleAllParticipants(state.participants, atMs, "missed");
   const next: CallState = {
     ...state,
@@ -251,35 +266,14 @@ export function failCallMedia(state: CallState, atMs: number): CallTransitionRes
   if (isTerminalCallStatus(state.status)) {
     return ignoredResult(state);
   }
-  if (state.status === "ringing") {
-    assertCallStatusTransition(state.kind, "ringing", "cancelled");
-    const ringingIds = listRingingPersonIds(state.participants);
-    const settled = settleAllParticipants(state.participants, atMs, "cancelled");
-    const next: CallState = {
-      ...state,
-      status: "cancelled",
-      ringExpiresAtMs: null,
-      endedAtMs: atMs,
-      endReason: "media_error",
-      revision: state.revision + 1,
-      participants: settled,
-    };
-    return {
-      outcome: "applied",
-      state: next,
-      effects: [
-        ...callCancelEffects(next.id, ringingIds, "media_error"),
-        callStateEffect(next),
-        callEndedEffect(next, "cancelled", atMs),
-      ],
-      deleteRoom: false,
-    };
-  }
-  assertCallStatusTransition(state.kind, state.status, "ended");
-  const settled = settleAllParticipants(state.participants, atMs, "missed");
+  const nextStatus = state.status === "ringing" ? "cancelled" : "ended";
+  const endedOutcome = state.status === "ringing" ? "cancelled" : "completed";
+  assertCallStatusTransition(state.kind, state.status, nextStatus);
+  const ringingIds = listRingingPersonIds(state.participants);
+  const settled = settleAllParticipants(state.participants, atMs, "cancelled");
   const next: CallState = {
     ...state,
-    status: "ended",
+    status: nextStatus,
     ringExpiresAtMs: null,
     endedAtMs: atMs,
     endReason: "media_error",
@@ -289,7 +283,11 @@ export function failCallMedia(state: CallState, atMs: number): CallTransitionRes
   return {
     outcome: "applied",
     state: next,
-    effects: [callStateEffect(next), callEndedEffect(next, "completed", atMs)],
+    effects: [
+      ...callCancelEffects(next.id, ringingIds, "media_error"),
+      callStateEffect(next),
+      callEndedEffect(next, endedOutcome, atMs),
+    ],
     deleteRoom: false,
   };
 }

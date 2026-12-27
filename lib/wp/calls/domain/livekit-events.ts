@@ -85,20 +85,18 @@ interface ResolvedJoinParticipant {
 
 function resolveJoinParticipant(state: CallState, personId: string): ResolvedJoinParticipant | null {
   const existing = state.participants[personId];
-  if (existing !== undefined) {
-    return {
-      participant: existing,
-      startedBy: state.startedBy,
-      hostId: state.hostId,
-      emitStarted: false,
-    };
-  }
-  if (state.kind === "direct") {
+  if (existing === undefined && state.kind === "direct") {
     return null;
   }
   const becomesFirstHost = (state.kind === "room" || state.kind === "meeting") && state.startedBy === null;
+  const participant =
+    existing === undefined
+      ? createParticipant(personId, becomesFirstHost ? "host" : "joiner", "none")
+      : becomesFirstHost
+        ? { ...existing, role: "host" as const }
+        : existing;
   return {
-    participant: createParticipant(personId, becomesFirstHost ? "host" : "joiner", "none"),
+    participant,
     startedBy: becomesFirstHost ? personId : state.startedBy,
     hostId: becomesFirstHost ? personId : state.hostId,
     emitStarted: becomesFirstHost,
@@ -137,16 +135,22 @@ interface LifecyclePatch {
   readonly ringExpiresAtMs: number | null;
 }
 
-function resolveJoinStatus(state: CallState, personId: string, atMs: number): LifecyclePatch {
+function resolveJoinStatus(
+  state: CallState,
+  personId: string,
+  atMs: number,
+  hasRingingInvitees: boolean,
+): LifecyclePatch {
+  const ringExpiresAtMs = hasRingingInvitees ? state.ringExpiresAtMs : null;
   if (state.status === "idle") {
     assertCallStatusTransition(state.kind, "idle", "live");
-    return { status: "live", liveAtMs: atMs, ringExpiresAtMs: null };
+    return { status: "live", liveAtMs: atMs, ringExpiresAtMs };
   }
   if (state.status === "ringing" && personId !== state.startedBy) {
     assertCallStatusTransition(state.kind, "ringing", "live");
-    return { status: "live", liveAtMs: atMs, ringExpiresAtMs: null };
+    return { status: "live", liveAtMs: atMs, ringExpiresAtMs };
   }
-  return { status: state.status, liveAtMs: state.liveAtMs, ringExpiresAtMs: state.ringExpiresAtMs };
+  return { status: state.status, liveAtMs: state.liveAtMs, ringExpiresAtMs };
 }
 
 function callerAlreadyLeftWhileRinging(
@@ -213,9 +217,10 @@ function handleParticipantJoined(
     return cancelRingingOnCallerLeave(base, participants, joinUpdate.participant.lastLeftAtMs ?? event.atMs);
   }
   const connected = countConnectedParticipants(participants);
+  const hasRingingInvitees = listRingingPersonIds(participants).length > 0;
   const next: CallState = {
     ...base,
-    ...resolveJoinStatus(base, event.personId, event.atMs),
+    ...resolveJoinStatus(base, event.personId, event.atMs, hasRingingInvitees),
     startedBy: resolved.startedBy,
     hostId: resolved.hostId,
     peakParticipants: Math.max(base.peakParticipants, connected, 1),
@@ -288,38 +293,16 @@ function handleParticipantLeft(state: CallState, event: LivekitParticipantLeftEv
 
 function handleRoomFinished(state: CallState, event: LivekitRoomFinishedEvent): CallTransitionResult {
   const base = withSeenEvent(state, event);
-  if (base.status === "ringing") {
-    assertCallStatusTransition(base.kind, "ringing", "cancelled");
-    const ringingIds = listRingingPersonIds(base.participants);
-    const settled = settleAllParticipants(base.participants, event.atMs, "cancelled");
-    const next: CallState = {
-      ...base,
-      status: "cancelled",
-      ringExpiresAtMs: null,
-      endedAtMs: event.atMs,
-      endReason: "cancelled",
-      roomClosedAtMs: event.atMs,
-      revision: base.revision + 1,
-      participants: settled,
-    };
-    return {
-      outcome: "applied",
-      state: next,
-      effects: [
-        ...callCancelEffects(next.id, ringingIds, "cancelled"),
-        callStateEffect(next),
-        callEndedEffect(next, "cancelled", event.atMs),
-      ],
-      deleteRoom: false,
-    };
-  }
-
-  const endReason = base.status === "idle" ? "idle_timeout" : "room_finished";
-  assertCallStatusTransition(base.kind, base.status, "ended");
-  const settled = settleAllParticipants(base.participants, event.atMs, "missed");
+  const nextStatus = base.status === "ringing" ? "cancelled" : "ended";
+  const endReason =
+    base.status === "ringing" ? "cancelled" : base.status === "idle" ? "idle_timeout" : "room_finished";
+  const endedOutcome = base.status === "ringing" ? "cancelled" : "completed";
+  assertCallStatusTransition(base.kind, base.status, nextStatus);
+  const ringingIds = listRingingPersonIds(base.participants);
+  const settled = settleAllParticipants(base.participants, event.atMs, "cancelled");
   const next: CallState = {
     ...base,
-    status: "ended",
+    status: nextStatus,
     ringExpiresAtMs: null,
     endedAtMs: event.atMs,
     endReason,
@@ -330,7 +313,11 @@ function handleRoomFinished(state: CallState, event: LivekitRoomFinishedEvent): 
   return {
     outcome: "applied",
     state: next,
-    effects: [callStateEffect(next), callEndedEffect(next, "completed", event.atMs)],
+    effects: [
+      ...callCancelEffects(next.id, ringingIds, "cancelled"),
+      callStateEffect(next),
+      callEndedEffect(next, endedOutcome, event.atMs),
+    ],
     deleteRoom: false,
   };
 }
