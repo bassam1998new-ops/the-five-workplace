@@ -2287,6 +2287,7 @@
     "Card details go to the payment company. Workplace never sees them.",
     "A refused card says what to do next, and nothing stops the same day.",
     "Every bill can be opened, downloaded and sent, in English and Arabic.",
+    "On the phones every price, bill and card is shown, and \"Pay on the web\" opens the web app, signed in, at the same plan. Back in the app it checks and says paid or not paid yet.",
     "Emails and bell rows go only to the owner and the billing people."
    ],
    "stories": [
