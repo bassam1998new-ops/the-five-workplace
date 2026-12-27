@@ -1,6 +1,6 @@
 # Desktop: designed screens, one by one
 
-208 screens and flows in 1574 states, drawn into the frozen desktop prototype (V362). The numbers are the same as in [docs/design-requests](../docs/design-requests/README.md) and in the issues.
+218 screens and flows in 1659 states, drawn into the frozen desktop prototype (V384). The numbers are the same as in [docs/design-requests](../docs/design-requests/README.md) and in the issues.
 
 Open any state with its link: `project/<Board>.dc.html#x-<number>:<state>`, for example `project/Work.dc.html#x-9.4:ask`. The everyday screens (Home, Office, Chat and so on) are in [SCREENS.md](SCREENS.md). For scripts: [tools/designed.json](tools/designed.json).
 
@@ -181,8 +181,8 @@ Open any state with its link: `project/<Board>.dc.html#x-<number>:<state>`, for 
 | [10.13 When a Dina card can not be done](designed/10.md#s10-13) | 9 | [#70](https://github.com/bassam1998new-ops/the-five-workplace/issues/70), [#138](https://github.com/bassam1998new-ops/the-five-workplace/issues/138) |
 | [10.14 What Dina remembers](designed/10.md#s10-14) | 5 | [#71](https://github.com/bassam1998new-ops/the-five-workplace/issues/71) |
 | [10.15 Overview: waiting, failed, watching](designed/10.md#s10-15) | 3 | [#70](https://github.com/bassam1998new-ops/the-five-workplace/issues/70), [#123](https://github.com/bassam1998new-ops/the-five-workplace/issues/123), [#133](https://github.com/bassam1998new-ops/the-five-workplace/issues/133) |
-| [10.16 Workflow paused by the system](designed/10.md#s10-16) | 9 | [#131](https://github.com/bassam1998new-ops/the-five-workplace/issues/131), [#132](https://github.com/bassam1998new-ops/the-five-workplace/issues/132) |
-| [10.17 Workflow cards in the Dina chat](designed/10.md#s10-17) | 8 | [#132](https://github.com/bassam1998new-ops/the-five-workplace/issues/132) |
+| [10.16 Workflow paused by the system](designed/10.md#s10-16) | 9 | [#131](https://github.com/bassam1998new-ops/the-five-workplace/issues/131), [#132](https://github.com/bassam1998new-ops/the-five-workplace/issues/132), [#303](https://github.com/bassam1998new-ops/the-five-workplace/issues/303) |
+| [10.17 Workflow cards in the Dina chat](designed/10.md#s10-17) | 8 | [#132](https://github.com/bassam1998new-ops/the-five-workplace/issues/132), [#303](https://github.com/bassam1998new-ops/the-five-workplace/issues/303) |
 | [10.18 Small Dina tools: working and failed](designed/10.md#s10-18) | 11 | [#106](https://github.com/bassam1998new-ops/the-five-workplace/issues/106), [#129](https://github.com/bassam1998new-ops/the-five-workplace/issues/129), [#137](https://github.com/bassam1998new-ops/the-five-workplace/issues/137), [#138](https://github.com/bassam1998new-ops/the-five-workplace/issues/138) |
 | [10.19 Front desk: short answers](designed/10.md#s10-19) | 4 | [#134](https://github.com/bassam1998new-ops/the-five-workplace/issues/134) |
 | [10.20 Call Dina](designed/10.md#s10-20) | 14 | [#135](https://github.com/bassam1998new-ops/the-five-workplace/issues/135) |
@@ -194,6 +194,9 @@ Open any state with its link: `project/<Board>.dc.html#x-<number>:<state>`, for 
 | [10.26 My agent's page](designed/10.md#s10-26) | 8 | [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73), [#107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107), [#158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158) |
 | [10.27 Agent asks for one more yes](designed/10.md#s10-27) | 8 | [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73) |
 | [10.28 Agent posts and drafts in chat](designed/10.md#s10-28) | 10 | [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73), [#107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) |
+| [10.29 Dina and the agents in one chat](designed/10.md#s10-29) | 10 | [#292](https://github.com/bassam1998new-ops/the-five-workplace/issues/292) |
+| [10.30 Dina: quick settings and past chats](designed/10.md#s10-30) | 4 | [#293](https://github.com/bassam1998new-ops/the-five-workplace/issues/293) |
+| [10.31 Dina: call bar and live cards](designed/10.md#s10-31) | 7 | [#293](https://github.com/bassam1998new-ops/the-five-workplace/issues/293) |
 
 ## 11. Phone browser and desktop app
 
@@ -215,11 +218,11 @@ Open any state with its link: `project/<Board>.dc.html#x-<number>:<state>`, for 
 | [12.1 The Five: who gets each app](designed/12.md#s12-1) | 8 | [#22](https://github.com/bassam1998new-ops/the-five-workplace/issues/22), [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) |
 | [12.2 Choose who gets Workplace](designed/12.md#s12-2) | 1 | [#95](https://github.com/bassam1998new-ops/the-five-workplace/issues/95), [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) |
 | [12.3 Turn Workplace off and back on](designed/12.md#s12-3) | 10 | [#95](https://github.com/bassam1998new-ops/the-five-workplace/issues/95), [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) |
-| [12.4 Transfer ownership](designed/12.md#s12-4) | 10 | [#20](https://github.com/bassam1998new-ops/the-five-workplace/issues/20) |
-| [12.5 Backup owner](designed/12.md#s12-5) | 9 | [#20](https://github.com/bassam1998new-ops/the-five-workplace/issues/20) |
+| [12.4 Transfer ownership](designed/12.md#s12-4) | 10 | [#301](https://github.com/bassam1998new-ops/the-five-workplace/issues/301) |
+| [12.5 Backup owner](designed/12.md#s12-5) | 9 | [#301](https://github.com/bassam1998new-ops/the-five-workplace/issues/301) |
 | [12.6 Audit log](designed/12.md#s12-6) | 6 | [#20](https://github.com/bassam1998new-ops/the-five-workplace/issues/20) |
 | [12.7 Company exports](designed/12.md#s12-7) | 5 | [#20](https://github.com/bassam1998new-ops/the-five-workplace/issues/20) |
-| [12.8 Support access](designed/12.md#s12-8) | 6 | [#20](https://github.com/bassam1998new-ops/the-five-workplace/issues/20) |
+| [12.8 Support access](designed/12.md#s12-8) | 6 | [#301](https://github.com/bassam1998new-ops/the-five-workplace/issues/301) |
 | [12.9 Someone asks for access: the answer](designed/12.md#s12-9) | 9 | [#22](https://github.com/bassam1998new-ops/the-five-workplace/issues/22), [#48](https://github.com/bassam1998new-ops/the-five-workplace/issues/48), [#77](https://github.com/bassam1998new-ops/the-five-workplace/issues/77) |
 | [12.10 Leave Workplace](designed/12.md#s12-10) | 6 | [#77](https://github.com/bassam1998new-ops/the-five-workplace/issues/77), [#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97) |
 | [12.11 Download my data](designed/12.md#s12-11) | 6 | [#20](https://github.com/bassam1998new-ops/the-five-workplace/issues/20), [#77](https://github.com/bassam1998new-ops/the-five-workplace/issues/77) |
@@ -281,7 +284,7 @@ Open any state with its link: `project/<Board>.dc.html#x-<number>:<state>`, for 
 | [17.6 How an alert behaves](designed/17.md#s17-6) | 10 | [#48](https://github.com/bassam1998new-ops/the-five-workplace/issues/48), [#103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103), [#108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108) |
 | [17.7 Needs you: everything that waits for you](designed/17.md#s17-7) | 7 | [#110](https://github.com/bassam1998new-ops/the-five-workplace/issues/110) |
 
-## 18. From Free to Team, and The Five HR beside Workplace
+## 18. From Free to Team, The Five HR beside Workplace, and the first steps
 
 | Screen | States | Issues |
 |---|---|---|
@@ -291,8 +294,20 @@ Open any state with its link: `project/<Board>.dc.html#x-<number>:<state>`, for 
 | [18.4 Move to Team](designed/18.md#s18-4) | 9 | [#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18), [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) |
 | [18.5 You are on Team](designed/18.md#s18-5) | 5 | [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) |
 | [18.6 Dina offers The Five HR](designed/18.md#s18-6) | 3 | [#95](https://github.com/bassam1998new-ops/the-five-workplace/issues/95), [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) |
-| [18.7 Buy The Five HR](designed/18.md#s18-7) | 7 | [#95](https://github.com/bassam1998new-ops/the-five-workplace/issues/95), [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) |
-| [18.8 Together: the working day](designed/18.md#s18-8) | 8 | [#24](https://github.com/bassam1998new-ops/the-five-workplace/issues/24), [#25](https://github.com/bassam1998new-ops/the-five-workplace/issues/25), [#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97) |
-| [18.9 Together: time off](designed/18.md#s18-9) | 7 | [#24](https://github.com/bassam1998new-ops/the-five-workplace/issues/24), [#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97) |
+| [18.7 Buy The Five HR](designed/18.md#s18-7) | 8 | [#95](https://github.com/bassam1998new-ops/the-five-workplace/issues/95), [#113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) |
+| [18.8 Check in and check out](designed/18.md#s18-8) | 37 | [#25](https://github.com/bassam1998new-ops/the-five-workplace/issues/25), [#291](https://github.com/bassam1998new-ops/the-five-workplace/issues/291) |
+| [18.9 Together: time off](designed/18.md#s18-9) | 7 | [#302](https://github.com/bassam1998new-ops/the-five-workplace/issues/302) |
 | [18.10 Together: people and pay](designed/18.md#s18-10) | 6 | [#23](https://github.com/bassam1998new-ops/the-five-workplace/issues/23), [#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97) |
 | [18.11 The Five HR is turned off](designed/18.md#s18-11) | 3 | [#95](https://github.com/bassam1998new-ops/the-five-workplace/issues/95) |
+| [18.12 The first steps guide](designed/18.md#s18-12) | 11 | [#289](https://github.com/bassam1998new-ops/the-five-workplace/issues/289) |
+
+## 19. Setup and the first days with both apps
+
+| Screen | States | Issues |
+|---|---|---|
+| [19.2 Setup: pay for the plan](designed/19.md#s19-2) | 7 | [#290](https://github.com/bassam1998new-ops/the-five-workplace/issues/290) |
+| [19.3 Setup: when it goes wrong](designed/19.md#s19-3) | 2 | [#290](https://github.com/bassam1998new-ops/the-five-workplace/issues/290) |
+| [19.5 Adam joins](designed/19.md#s19-5) | 4 | [#76](https://github.com/bassam1998new-ops/the-five-workplace/issues/76), [#109](https://github.com/bassam1998new-ops/the-five-workplace/issues/109) |
+| [19.7 Monday: people come in](designed/19.md#s19-7) | 1 | [#77](https://github.com/bassam1998new-ops/the-five-workplace/issues/77), [#110](https://github.com/bassam1998new-ops/the-five-workplace/issues/110) |
+| [19.8 The first day off](designed/19.md#s19-8) | 2 | [#302](https://github.com/bassam1998new-ops/the-five-workplace/issues/302) |
+| [19.9 One bill for two apps](designed/19.md#s19-9) | 7 | [#290](https://github.com/bassam1998new-ops/the-five-workplace/issues/290) |

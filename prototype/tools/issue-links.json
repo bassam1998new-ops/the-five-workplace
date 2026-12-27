@@ -222,11 +222,8 @@
     "2.8",
     "4.6",
     "4.7",
-    "12.4",
-    "12.5",
     "12.6",
     "12.7",
-    "12.8",
     "12.11",
     "12.15",
     "15.1"
@@ -263,9 +260,7 @@
    "title": "[WP-12] Leave status from HR",
    "old": 1973,
    "designed": [
-    "12.13",
-    "18.8",
-    "18.9"
+    "12.13"
    ]
   },
   {
@@ -679,7 +674,8 @@
     "4.8",
     "4.9",
     "4.10",
-    "4.11"
+    "4.11",
+    "19.5"
    ]
   },
   {
@@ -697,7 +693,8 @@
     "12.10",
     "12.11",
     "12.12",
-    "15.1"
+    "15.1",
+    "19.7"
    ]
   },
   {
@@ -781,7 +778,39 @@
     "19.6",
     "19.7",
     "19.8",
-    "19.9"
+    "19.9",
+    "25.1"
+   ],
+   "ios": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.8",
+    "4.9",
+    "4.10",
+    "4.11",
+    "4.12",
+    "4.13",
+    "4.14",
+    "4.15",
+    "4.16",
+    "11.6",
+    "11.9",
+    "19.1",
+    "19.2",
+    "19.3",
+    "19.4",
+    "19.5",
+    "19.6",
+    "19.7",
+    "19.8",
+    "19.9",
+    "25.1",
+    "26.8"
    ]
   },
   {
@@ -789,6 +818,19 @@
    "title": "[WP-81] Native chat",
    "old": 2033,
    "android": [
+    "6.1",
+    "6.2",
+    "6.6",
+    "6.7",
+    "10.49",
+    "17.2",
+    "17.8",
+    "17.9",
+    "17.13",
+    "18.6",
+    "18.7"
+   ],
+   "ios": [
     "6.1",
     "6.2",
     "6.6",
@@ -821,7 +863,30 @@
     "20.6",
     "20.7",
     "20.8",
-    "20.9"
+    "20.9",
+    "24.1",
+    "24.2",
+    "24.3"
+   ],
+   "ios": [
+    "6.8",
+    "6.9",
+    "6.10",
+    "6.11",
+    "6.12",
+    "11.4",
+    "20.1",
+    "20.2",
+    "20.3",
+    "20.4",
+    "20.5",
+    "20.6",
+    "20.7",
+    "20.8",
+    "20.9",
+    "24.1",
+    "24.2",
+    "24.3"
    ]
   },
   {
@@ -829,6 +894,21 @@
    "title": "[WP-83] Native calls with CallKit and Telecom",
    "old": 2035,
    "android": [
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.4",
+    "8.5",
+    "8.6",
+    "8.7",
+    "8.8",
+    "8.9",
+    "8.10",
+    "18.18",
+    "21.1",
+    "21.2"
+   ],
+   "ios": [
     "8.1",
     "8.2",
     "8.3",
@@ -873,7 +953,36 @@
     "18.15",
     "18.19",
     "18.20",
-    "21.3"
+    "21.3",
+    "25.17"
+   ],
+   "ios": [
+    "3.2",
+    "9.1",
+    "9.2",
+    "9.3",
+    "9.8",
+    "9.9",
+    "9.10",
+    "9.11",
+    "10.43",
+    "10.45",
+    "10.46",
+    "10.52",
+    "17.3",
+    "17.4",
+    "17.14",
+    "17.15",
+    "17.18",
+    "18.11",
+    "18.12",
+    "18.13",
+    "18.14",
+    "18.15",
+    "18.19",
+    "18.20",
+    "21.3",
+    "25.17"
    ]
   },
   {
@@ -911,6 +1020,38 @@
     "17.1",
     "17.22",
     "18.25"
+   ],
+   "ios": [
+    "3.6",
+    "7.2",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6",
+    "7.8",
+    "7.9",
+    "7.10",
+    "7.11",
+    "7.12",
+    "7.13",
+    "7.14",
+    "10.6",
+    "10.10",
+    "10.11",
+    "10.12",
+    "10.13",
+    "10.14",
+    "10.15",
+    "10.16",
+    "10.17",
+    "10.18",
+    "10.19",
+    "10.20",
+    "10.48",
+    "10.51",
+    "17.1",
+    "17.22",
+    "18.25"
    ]
   },
   {
@@ -918,6 +1059,9 @@
    "title": "[WP-86] Store submission and release",
    "old": 2038,
    "android": [
+    "11.7"
+   ],
+   "ios": [
     "11.7"
    ]
   },
@@ -999,8 +1143,6 @@
     "5.10",
     "12.10",
     "12.14",
-    "18.8",
-    "18.9",
     "18.10"
    ]
   },
@@ -1139,7 +1281,8 @@
     "4.14",
     "4.15",
     "4.16",
-    "5.2"
+    "5.2",
+    "19.5"
    ]
   },
   {
@@ -1149,7 +1292,8 @@
    "designed": [
     "3.6",
     "5.3",
-    "17.7"
+    "17.7",
+    "19.7"
    ]
   },
   {
@@ -1166,6 +1310,17 @@
     "18.8",
     "18.9",
     "18.10"
+   ],
+   "ios": [
+    "6.3",
+    "6.4",
+    "6.5",
+    "17.10",
+    "17.11",
+    "17.12",
+    "18.8",
+    "18.9",
+    "18.10"
    ]
   },
   {
@@ -1173,6 +1328,12 @@
    "title": "[WP-83-b] Native calls part B: ring locked phones (PushKit VoIP and FCM), picture in picture and screen share",
    "old": 2271,
    "android": [
+    "8.3",
+    "11.10",
+    "20.2",
+    "21.6"
+   ],
+   "ios": [
     "8.3",
     "11.10",
     "20.2",
@@ -1482,18 +1643,11 @@
   },
   {
    "number": 156,
-   "title": "[WP-133] The Five's own agents: the engine that does a task (queue, blocks of work, budget, stuck, pause, credits)",
-   "agents": [
-    "Live and teamwork"
-   ]
+   "title": "[WP-133] The Five's own agents: the engine that does a task (queue, blocks of work, budget, stuck, pause, credits)"
   },
   {
    "number": 157,
-   "title": "[WP-134] The Five's own agents: start a task, brief chat, recipes, reviews and results",
-   "agents": [
-    "First start",
-    "Reviews"
-   ]
+   "title": "[WP-134] The Five's own agents: start a task, brief chat and results"
   },
   {
    "number": 158,
@@ -1528,7 +1682,6 @@
    "title": "[WP-140] The Five's own agents: Office page (agent wing, control desk, Today views, Needs you, agent room)",
    "agents": [
     "Busy day",
-    "Live and teamwork",
     "While they work"
    ],
    "designed": [
@@ -1539,8 +1692,7 @@
    "number": 164,
    "title": "[WP-141] The Five's own agents: Tasks page and Files page",
    "agents": [
-    "Library",
-    "Scheduled"
+    "Library"
    ]
   },
   {
@@ -1548,6 +1700,63 @@
    "title": "[WP-142] The Five's own agents: Dina manages the team (splits work, picks agents, checks, agents help each other)",
    "agents": [
     "While they work"
+   ]
+  },
+  {
+   "number": 168,
+   "title": "[WP-144] iPhone app: colours, text and parts",
+   "ios": [
+    "3.1",
+    "3.4",
+    "3.7",
+    "3.8",
+    "3.9",
+    "22.1",
+    "22.2",
+    "22.3"
+   ]
+  },
+  {
+   "number": 169,
+   "title": "[WP-145] iPhone app: tabs, moving between pages, sheets and offline",
+   "ios": [
+    "3.3",
+    "3.10",
+    "11.3",
+    "11.5",
+    "11.8",
+    "17.1",
+    "25.1"
+   ]
+  },
+  {
+   "number": 170,
+   "title": "[WP-146] iPhone app: the pages, ready for their data",
+   "ios": [
+    "17.1",
+    "17.2",
+    "17.3",
+    "17.4",
+    "17.5",
+    "17.6",
+    "17.7",
+    "17.8",
+    "17.9",
+    "17.10",
+    "17.11",
+    "17.12",
+    "17.13",
+    "17.14",
+    "17.15",
+    "17.16",
+    "17.17",
+    "17.18",
+    "17.19",
+    "17.20",
+    "17.21",
+    "17.22",
+    "17.23",
+    "17.24"
    ]
   },
   {
@@ -1573,7 +1782,8 @@
     "11.3",
     "11.5",
     "11.8",
-    "17.1"
+    "17.1",
+    "25.1"
    ]
   },
   {
@@ -1688,6 +1898,21 @@
     "18.16",
     "18.17",
     "21.9"
+   ],
+   "ios": [
+    "7.7",
+    "9.4",
+    "9.5",
+    "9.6",
+    "9.7",
+    "10.46",
+    "17.5",
+    "17.6",
+    "17.16",
+    "17.17",
+    "18.16",
+    "18.17",
+    "21.9"
    ]
   },
   {
@@ -1716,6 +1941,7 @@
     "10.41",
     "10.42",
     "10.44",
+    "10.54",
     "17.7",
     "17.19",
     "17.20",
@@ -1725,7 +1951,48 @@
     "18.3",
     "18.4",
     "18.5",
-    "21.4"
+    "21.4",
+    "24.2",
+    "25.19",
+    "25.20"
+   ],
+   "ios": [
+    "10.21",
+    "10.22",
+    "10.23",
+    "10.24",
+    "10.25",
+    "10.26",
+    "10.27",
+    "10.28",
+    "10.30",
+    "10.31",
+    "10.32",
+    "10.33",
+    "10.34",
+    "10.35",
+    "10.36",
+    "10.37",
+    "10.38",
+    "10.39",
+    "10.40",
+    "10.41",
+    "10.42",
+    "10.44",
+    "10.54",
+    "17.7",
+    "17.19",
+    "17.20",
+    "17.21",
+    "18.1",
+    "18.2",
+    "18.3",
+    "18.4",
+    "18.5",
+    "21.4",
+    "24.2",
+    "25.19",
+    "25.20"
    ]
   },
   {
@@ -1770,7 +2037,52 @@
     "12.9",
     "12.13",
     "12.14",
-    "18.24"
+    "18.24",
+    "25.2",
+    "25.9"
+   ],
+   "ios": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "1.6",
+    "1.7",
+    "1.8",
+    "1.9",
+    "1.10",
+    "1.11",
+    "1.13",
+    "1.14",
+    "1.15",
+    "1.16",
+    "1.17",
+    "1.18",
+    "1.19",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "5.6",
+    "5.7",
+    "5.8",
+    "5.9",
+    "5.10",
+    "5.11",
+    "10.47",
+    "12.1",
+    "12.2",
+    "12.3",
+    "12.4",
+    "12.5",
+    "12.9",
+    "12.13",
+    "12.14",
+    "18.24",
+    "25.2",
+    "25.9"
    ]
   },
   {
@@ -1804,6 +2116,7 @@
     "10.8",
     "10.9",
     "10.50",
+    "10.58",
     "12.6",
     "12.7",
     "12.8",
@@ -1826,7 +2139,71 @@
     "17.24",
     "18.21",
     "18.22",
-    "18.23"
+    "18.23",
+    "25.2",
+    "25.3",
+    "25.4",
+    "25.5",
+    "25.10"
+   ],
+   "ios": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17",
+    "3.5",
+    "10.1",
+    "10.2",
+    "10.3",
+    "10.4",
+    "10.5",
+    "10.7",
+    "10.8",
+    "10.9",
+    "10.50",
+    "10.58",
+    "12.6",
+    "12.7",
+    "12.8",
+    "12.10",
+    "12.11",
+    "12.12",
+    "12.15",
+    "13.1",
+    "13.2",
+    "13.3",
+    "13.4",
+    "13.5",
+    "13.6",
+    "13.7",
+    "15.1",
+    "15.2",
+    "15.3",
+    "15.4",
+    "17.23",
+    "17.24",
+    "18.21",
+    "18.22",
+    "18.23",
+    "25.2",
+    "25.3",
+    "25.4",
+    "25.5",
+    "25.10",
+    "26.7"
    ]
   },
   {
@@ -1836,7 +2213,19 @@
     "14.1",
     "14.2",
     "14.3",
-    "20.7"
+    "20.7",
+    "25.5",
+    "25.9",
+    "25.10"
+   ],
+   "ios": [
+    "14.1",
+    "14.2",
+    "14.3",
+    "20.7",
+    "25.5",
+    "25.9",
+    "25.10"
    ]
   },
   {
@@ -1854,7 +2243,256 @@
     "21.9",
     "21.10",
     "21.11",
-    "21.12"
+    "21.12",
+    "24.1",
+    "24.2",
+    "24.3"
+   ],
+   "ios": [
+    "21.1",
+    "21.2",
+    "21.3",
+    "21.4",
+    "21.5",
+    "21.6",
+    "21.7",
+    "21.8",
+    "21.9",
+    "21.10",
+    "21.11",
+    "21.12",
+    "24.1",
+    "24.2",
+    "24.3"
+   ]
+  },
+  {
+   "number": 289,
+   "title": "[WP-164] First-day guide: Dina, real wins and badges",
+   "epic": "E8",
+   "designed": [
+    "18.12"
+   ]
+  },
+  {
+   "number": 290,
+   "title": "[WP-165] Setup with both apps: pay inside setup, and one bill for two apps",
+   "epic": "E8",
+   "designed": [
+    "19.2",
+    "19.3",
+    "19.9"
+   ]
+  },
+  {
+   "number": 291,
+   "title": "[WP-166] Check in and check out in Workplace, with The Five HR",
+   "epic": "E2",
+   "designed": [
+    "18.8"
+   ]
+  },
+  {
+   "number": 292,
+   "title": "[WP-167] Dina works with the agents in her chat",
+   "epic": "E7",
+   "designed": [
+    "10.29"
+   ]
+  },
+  {
+   "number": 293,
+   "title": "[WP-168] Dina: quick settings, past chats, call bar and live cards",
+   "epic": "E7",
+   "designed": [
+    "10.30",
+    "10.31"
+   ]
+  },
+  {
+   "number": 294,
+   "title": "[WP-169] Dina walks the owner through Agents, on the real page",
+   "epic": "E7",
+   "agents": [
+    "First start"
+   ]
+  },
+  {
+   "number": 295,
+   "title": "[WP-170] Native first-day guide",
+   "epic": "E9",
+   "android": [
+    "25.18",
+    "25.21"
+   ],
+   "ios": [
+    "25.18",
+    "25.21"
+   ]
+  },
+  {
+   "number": 296,
+   "title": "[WP-171] Native check in, requests, documents and my details",
+   "epic": "E9",
+   "android": [
+    "14.4",
+    "14.5",
+    "14.6",
+    "25.6",
+    "25.7",
+    "25.8",
+    "25.11",
+    "25.12",
+    "25.13",
+    "25.14",
+    "25.15",
+    "25.16"
+   ],
+   "ios": [
+    "14.4",
+    "14.5",
+    "14.6",
+    "25.6",
+    "25.7",
+    "25.8",
+    "25.11",
+    "25.12",
+    "25.13",
+    "25.14",
+    "25.15",
+    "25.16"
+   ]
+  },
+  {
+   "number": 297,
+   "title": "[WP-172] Native Dina: past chats, voice, with the agents and big goals",
+   "epic": "E9",
+   "android": [
+    "10.55",
+    "10.56",
+    "10.57",
+    "10.59",
+    "10.60",
+    "10.62"
+   ],
+   "ios": [
+    "10.55",
+    "10.56",
+    "10.57",
+    "10.59",
+    "10.60",
+    "10.62"
+   ]
+  },
+  {
+   "number": 298,
+   "title": "[WP-173] iPhone: Face ID lock and hidden content",
+   "epic": "E9",
+   "ios": [
+    "26.1",
+    "26.2"
+   ]
+  },
+  {
+   "number": 299,
+   "title": "[WP-174] iPhone: Siri, search, sharing into Workplace and scanning",
+   "epic": "E9",
+   "ios": [
+    "26.3",
+    "26.4",
+    "26.5",
+    "26.6"
+   ]
+  },
+  {
+   "number": 300,
+   "title": "[WP-175] Native Needs you: every kind and every answer",
+   "epic": "E9",
+   "android": [
+    "23.1",
+    "23.2",
+    "23.3",
+    "23.4",
+    "23.5",
+    "23.6",
+    "23.7"
+   ],
+   "ios": [
+    "23.1",
+    "23.2",
+    "23.3",
+    "23.4",
+    "23.5",
+    "23.6",
+    "23.7"
+   ]
+  },
+  {
+   "number": 301,
+   "title": "[WP-176] Give the company to someone else, backup owner, support access and sign-in safety",
+   "epic": "E1",
+   "everyday": [
+    "settings-security"
+   ],
+   "designed": [
+    "12.4",
+    "12.5",
+    "12.8"
+   ]
+  },
+  {
+   "number": 302,
+   "title": "[WP-177] Ask for time off and approve it inside Workplace",
+   "epic": "E2",
+   "designed": [
+    "18.9",
+    "19.8"
+   ]
+  },
+  {
+   "number": 303,
+   "title": "[WP-178] Workflows page: build \"When this, then that\" in your own words",
+   "epic": "E6",
+   "everyday": [
+    "work-workflows"
+   ],
+   "designed": [
+    "10.16",
+    "10.17"
+   ]
+  },
+  {
+   "number": 304,
+   "title": "[WP-179] Look in on an agent: the live work window, the code preview and the steps",
+   "epic": "E7",
+   "agents": [
+    "Live and teamwork",
+    "While they work"
+   ]
+  },
+  {
+   "number": 305,
+   "title": "[WP-180] Agents: scheduled work, and handing work in for review",
+   "epic": "E7",
+   "agents": [
+    "Scheduled",
+    "Reviews"
+   ]
+  },
+  {
+   "number": 306,
+   "title": "[WP-181] Tasks: help, give to a team, kinds of task, and coming back from leave",
+   "epic": "E6",
+   "everyday": [
+    "work-tasks"
+   ]
+  },
+  {
+   "number": 307,
+   "title": "[WP-182] Decorate my desk",
+   "epic": "E11",
+   "everyday": [
+    "main-decorate"
    ]
   }
  ],
@@ -2007,12 +2645,12 @@
  },
  "notDrawn": {
   "7.1": "the clear pictures are in [prototype/screens/main.md](../../prototype/screens/main.md).",
-  "1.12": "Android [1.8](../../prototype/android/pages/01.md#s1-8) and [1.11](../../prototype/android/pages/01.md#s1-11). iPhone: not frozen yet.",
+  "1.12": "Android [1.8](../../prototype/android/pages/01.md#s1-8) and [1.11](../../prototype/android/pages/01.md#s1-11). iPhone [1.8](../../prototype/ios/pages/01.md#s1-8) and [1.11](../../prototype/ios/pages/01.md#s1-11).",
   "3.7": "not drawn yet. The frozen prototype is English first; build right to left by the rules in SPEC.md and wait for these pictures.",
   "3.8": "not written yet: the owner approves the word list.",
-  "10.29": "not drawn yet.",
-  "10.30": "partly: approving, sending back and credits are in [Agents, its own screens](../../prototype/agents-more.md) (Reviews, Agent, Live and teamwork). The \"Send\" card and the plan card are not drawn yet.",
-  "10.31": "in [Agents, its own screens](../../prototype/agents-more.md) (An app, Connections).",
+  "10.29": "not drawn yet. (The desktop screen numbered 10.29 is another screen.)",
+  "10.30": "partly: approving, sending back and credits are in [Agents, its own screens](../../prototype/agents-more.md) (Reviews, Agent, Live and teamwork). The \"Send\" card and the plan card are not drawn yet. (The desktop screen numbered 10.30 is another screen.)",
+  "10.31": "in [Agents, its own screens](../../prototype/agents-more.md) (An app, Connections). (The desktop screen numbered 10.31 is another screen.)",
   "10.32": "in [Agents, its own screens](../../prototype/agents-more.md) (Connections: link, trust, sign in, none found). The other answers in the list below are not drawn yet.",
   "11.1": "not drawn. The Android app is not the phone browser; do not copy it here.",
   "11.2": "not drawn. The Android app is not the phone browser; do not copy it here."

@@ -1,25 +1,25 @@
 // One person's own day. Company things stay shared; tasks for agents, hours, reviews, pins and notifications belong to the person who is signed in.
 {
   const { E, G } = window.TLE, on_ = (id, x) => ({ id, mk: 'yousef', ...x });
-  DOC.q1 = { en: ['Now, Office, Chat, Work, Agents', ['One word each, easy to read at a small size.', 'A folder for Projects and a clock for Time.'], 'Use these names'], ar: ['الآن، المكتب، المحادثة، العمل، المساعدون', ['كلمة واحدة لكل أيقونة، سهلة القراءة بحجم صغير.', 'مجلد للمشاريع وساعة للوقت.'], 'استخدم هذه الأسماء'] };
+  DOC.q1 = { en: ['One place for your whole team', ['Chat, tasks, meetings and your office, together in one app.', 'Start free and invite your team in a minute.'], 'Try it free'], ar: ['مكان واحد لكل فريقك', ['المحادثات والمهام والاجتماعات ومكتبك في تطبيق واحد.', 'ابدأ مجانًا وادعُ فريقك في دقيقة.'], 'جرّبه مجانًا'] };
 
   const first = {
     yousef: () => ({
       jobs: [
-        on_('q1', { ag: 'nova', t: 'Names for the menu icons', st: 'ready', v: 2, p: 1, pj: 'web', by: '10 names' }),
+        on_('q1', { ag: 'nova', t: 'Home page text', st: 'ready', v: 2, p: 1, pj: 'web', by: '28 words' }),
         on_('q2', { ag: 'atlas', t: 'Photo styles for the About page', st: 'ask', p: .7, pj: 'web', q: 'Two styles fit our colours. Which one do you want?', opt: ['Warm light', 'Plain white', 'Show me both'] }),
         on_('q3', { ag: 'forge', t: 'Crop 12 team photos to square', st: 'work', p: .55, at: '11:40', pj: 'web' }),
         on_('q4', { ag: 'dina', t: 'Plan for the design review', st: 'done', p: 1, at: '9:20', pj: 'web' }), on_('q5', { ag: 'sage', t: 'Reply about the icon licence', st: 'done', p: 1, at: '8:50', pj: 'web' })
       ],
       flows: [
-        on_('fy1', { t: 'Menu icons', pj: 'web', end: '1:15 PM', N: [{ id: 'a', who: 'nova', t: 'The names', job: 'q1' }, { id: 'b', who: 'you', t: 'Check the names', chk: 'q1' }, { id: 'c', who: 'forge', t: 'Put them in the menu' }, { id: 'd', who: 'lina', t: 'Last look' }] }),
+        on_('fy1', { t: 'Home page', pj: 'web', end: '1:15 PM', N: [{ id: 'a', who: 'nova', t: 'The text', job: 'q1' }, { id: 'b', who: 'you', t: 'Check the text', chk: 'q1' }, { id: 'c', who: 'forge', t: 'Put it on the page' }, { id: 'd', who: 'lina', t: 'Last look' }] }),
         on_('fy2', { t: 'About page photos', pj: 'web', end: '2:30 PM', N: [{ id: 'a', who: 'forge', t: 'Crop 12 photos', job: 'q3' }, { id: 'b', who: 'atlas', t: 'Find the style', job: 'q2' }, { id: 'c', who: 'you', t: 'Pick the best 6' }, { id: 'd', who: 'forge', t: 'Put them on the page' }] })
       ],
       sched: [
         on_('cy1', { t: 'Design news in five lines', ag: 'atlas', f: 'week', d: 1, s: 540, to: 'me', cr: 3, runs: 'oooooo' }), on_('cy2', { t: 'My plan for tomorrow', ag: 'dina', f: 'wd', s: 1170, to: 'me', cr: 2, runs: 'oooooo' }), on_('cy3', { t: 'Icons without a name', ag: 'forge', f: 'week', d: 1, s: 600, to: 'task', cr: 5, runs: 'ooxo' })
       ],
       lib: [
-        on_('ly1', { n: 'Menu icon names.docx', k: 'doc', pj: 'web', ag: 'nova', d: 0, at: '11:01', v: 2, job: 'q1', L: ['Names for the menu icons', 'Now, Office, Chat, Work, Agents.', 'One word each, easy to read at a small size.', 'A folder for Projects and a clock for Time.'], o: 'Dashboard, Headquarters, Messages, Tasks, Assistants.' }),
+        on_('ly1', { n: 'Home page text.docx', k: 'doc', pj: 'web', ag: 'nova', d: 0, at: '11:01', v: 2, job: 'q1', L: ['One place for your whole team', 'Chat, tasks, meetings and your office, together in one app.', 'Start free and invite your team in a minute.', 'Try it free'], o: 'The all-in-one platform for modern teamwork.' }),
         on_('ly2', { n: 'Photo styles.xlsx', k: 'sheet', pj: 'web', ag: 'atlas', d: 0, at: '10:52', v: 1, job: 'q2', G: [['Style', 'Fits', 'Photos'], ['Warm light', 'Yes', '12'], ['Plain white', 'Yes', '12'], ['Dark room', 'No', '4']] }),
         on_('ly3', { n: 'Plan for the design review', k: 'doc', pj: 'web', ag: 'dina', d: 0, at: '9:20', v: 1, job: 'q4', L: ['Plan for the design review', 'Show the icons first, 5 minutes.', 'Then the About page photos, 10 minutes.', 'Ask Lina which size she wants in the lobby.'] })
       ],
@@ -47,14 +47,14 @@
   // private chats and notifications for the second person
   const Y = S.box.yousef, chatY = (who, t, un, ...ms) => ({ id: who, k: AG[who] ? 'agent' : 'direct', ...(AG[who] ? { ag: who } : { who }), t, un, ms });
   Y.chats = [Y.chats.find((c) => c.id === 'karim'),
-    chatY('nova', '11:01', 0, M('yousef', '10:20', 'I need short names for the menu icons.'), M('nova', '11:01', 'The names are ready. One word each.', { job: 'q1' })),
+    chatY('nova', '11:01', 0, M('yousef', '10:20', 'I need short text for the top of our home page.'), M('nova', '11:01', 'The text is ready, in English and Arabic.', { job: 'q1' })),
     chatY('sara', '10:58', 1, M('yousef', '10:31', 'Is the lobby mockup ready?'), M('sara', '10:58', 'Yes. Can you look before lunch?', { photo: 'island.webp' })),
     chatY('lina', '9:30', 0, M('yousef', '9:12', 'The menu icons are done. Two sizes, day and night.'), M('lina', '9:30', 'Your icons look great. Bring them to the review at 2.', { re: { '🎉': ['yousef'] } })),
     chatY('dina', '9:20', 0, M('dina', '9:02', 'Your first-week checklist has two steps left.'), M('dina', '9:20', 'Your plan for the design review is ready.', { job: 'q4' })),
     chatY('maya', 'Thu', 0, M('maya', '3:40 PM', 'Photo day is on Tuesday at 1. Can you bring the list?'), M('yousef', '3:52 PM', 'Yes, you get it on Monday.')),
     chatY('omar', 'Thu', 0, M('omar', '1:15 PM', 'Please write down the open questions for the client call.'), M('yousef', '1:20 PM', 'On it.'))];
   ['maya', 'omar'].forEach((k) => { Y.chats.find((c) => c.id === k).day = 'Thursday'; });
-  Y.hist = [{ id: 'job-q1', mk: 'yousef', app: 'Nova', who: 'nova', t: 'Names for the menu icons are ready', go: 'result:q1', b: [['Approve', 'approve:q1'], ['Open', 'ngo:job-q1']], at: '11:01', ag: 1 }, { id: 'chat-sara', app: 'Sara', who: 'sara', t: 'Yes. Can you look before lunch?', go: 'thread:sara', reply: 'sara', at: '10:58' }, { id: 'job-q2', mk: 'yousef', app: 'Atlas', who: 'atlas', t: 'Which photo style do you want?', go: 'watch:q2', b: [['Warm light', 'nans:q2:0'], ['Plain white', 'nans:q2:1']], at: '10:52', ag: 1 }, ...Y.hist];
+  Y.hist = [{ id: 'job-q1', mk: 'yousef', app: 'Nova', who: 'nova', t: 'Home page text is ready', go: 'result:q1', b: [['Approve', 'approve:q1'], ['Open', 'ngo:job-q1']], at: '11:01', ag: 1 }, { id: 'chat-sara', app: 'Sara', who: 'sara', t: 'Yes. Can you look before lunch?', go: 'thread:sara', reply: 'sara', at: '10:58' }, { id: 'job-q2', mk: 'yousef', app: 'Atlas', who: 'atlas', t: 'Which photo style do you want?', go: 'watch:q2', b: [['Warm light', 'nans:q2:0'], ['Plain white', 'nans:q2:1']], at: '10:52', ag: 1 }, ...Y.hist];
   Y.hist.find((n) => n.id === 'chat-sara').app = P.sara.n;
 
   // hand the phone's own things over when another person signs in
@@ -77,5 +77,5 @@
   const SUG = { mem: ['Suggest a fact', 'Something every agent should know'], base: ['Suggest a basic', 'How should agents always work?'], rules: ['Suggest a rule', 'When should an agent ask first?'], flow: ['Ask for a change', 'What should be different?'] };
   on.axsug = (k) => { closeOver(); const w = S.flw.L.find((x) => 'flow-' + x.id === k), g = SUG[w || /^agent-/.test(k) ? 'flow' : k], n = w?.n || AG[k.slice(6)]?.n; S.sg = { t: '', w: n }; sheet(() => `<div class="sh">${face('karim', 52, { dot: false })}<div class="lt"><h2>${g[0]}</h2>${n ? `<p>${esc(n)}</p>` : ''}</div></div><div class="pad"><label class="fld"><textarea id="sgt" placeholder="${g[1]}" data-in="sgt">${esc(S.sg.t)}</textarea></label></div><div class="foot">${btn('Send to Karim', 'sggo', 'cta big wx-full' + (S.sg.t.trim() ? '' : ' dis'))}</div>`); };
   on.sgt = (ev, el) => { S.sg.t = el.value; sync(); };
-  on.sggo = () => { const q = S.sg, t = q.t.trim(); if (!t || noNet()) return; say('karim', S.me, `${q.w ? q.w : 'For all agents'}: ${t}`); closeOver(); sync(); snack('Karim gets your request', 'Open', () => push('thread', { id: 'karim' })); };
+  on.sggo = () => { const q = S.sg, t = q.t.trim(); if (!t || noNet()) return; say('karim', S.me, `${q.w ? q.w : 'For all agents'}: ${t}`); push('thread', { id: 'karim' }); sync(); };
 }

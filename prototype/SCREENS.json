@@ -262,12 +262,6 @@
     "picture": "screens/main/pop/send-nearby.jpg"
    },
    {
-    "click": "End day",
-    "kind": "alertdialog",
-    "title": "End your day",
-    "picture": "screens/main/pop/end-your-day.jpg"
-   },
-   {
     "click": "Join meeting",
     "kind": "status",
     "title": "You joined Weekly sync",
@@ -1346,10 +1340,10 @@
     "picture": "screens/settings/pop/change-a-setting-by-asking-dina.jpg"
    },
    {
-    "click": "UAE",
+    "click": "Saudi",
     "kind": "status",
-    "title": "Country: UAE Undo",
-    "picture": "screens/settings/pop/country-uae-undo.jpg"
+    "title": "Country: Saudi Undo",
+    "picture": "screens/settings/pop/country-saudi-undo.jpg"
    },
    {
     "click": "Saudi",
@@ -2245,12 +2239,6 @@
     "kind": "status",
     "title": "Mini mode opens by itself off Undo",
     "picture": "screens/settings/pop/mini-mode-opens-by-itself-off-undo.jpg"
-   },
-   {
-    "click": "Tips on new pages",
-    "kind": "status",
-    "title": "Tips off Undo",
-    "picture": "screens/settings/pop/tips-off-undo.jpg"
    },
    {
     "click": "Seen in direct chats",
@@ -3205,14 +3193,7 @@
     "screens/employee/employee-attendance--night-after-hours.jpg"
    ]
   },
-  "popups": [
-   {
-    "click": "End my day · in 9:02",
-    "kind": "status",
-    "title": "Asked HR to fix Thu 19 Undo",
-    "picture": "screens/employee/pop/asked-hr-to-fix-thu-19-undo.jpg"
-   }
-  ]
+  "popups": []
  },
  {
   "id": "employee-pay",
@@ -3679,7 +3660,9 @@
     "screens/agents/agents-office--normal--3.jpg"
    ],
    "first-visit": [
-    "screens/agents/agents-office--first-visit.jpg"
+    "screens/agents/agents-office--first-visit.jpg",
+    "screens/agents/agents-office--first-visit--2.jpg",
+    "screens/agents/agents-office--first-visit--3.jpg"
    ],
    "after-hours": [
     "screens/agents/agents-office--after-hours.jpg",
@@ -3697,7 +3680,9 @@
     "screens/agents/agents-office--night--3.jpg"
    ],
    "night-first-visit": [
-    "screens/agents/agents-office--night-first-visit.jpg"
+    "screens/agents/agents-office--night-first-visit.jpg",
+    "screens/agents/agents-office--night-first-visit--2.jpg",
+    "screens/agents/agents-office--night-first-visit--3.jpg"
    ],
    "night-after-hours": [
     "screens/agents/agents-office--night-after-hours.jpg",
@@ -3827,7 +3812,8 @@
     "screens/agents/agents-toolbox--normal--2.jpg"
    ],
    "first-visit": [
-    "screens/agents/agents-toolbox--first-visit.jpg"
+    "screens/agents/agents-toolbox--first-visit.jpg",
+    "screens/agents/agents-toolbox--first-visit--2.jpg"
    ],
    "after-hours": [
     "screens/agents/agents-toolbox--after-hours.jpg",
@@ -3838,7 +3824,8 @@
     "screens/agents/agents-toolbox--night--2.jpg"
    ],
    "night-first-visit": [
-    "screens/agents/agents-toolbox--night-first-visit.jpg"
+    "screens/agents/agents-toolbox--night-first-visit.jpg",
+    "screens/agents/agents-toolbox--night-first-visit--2.jpg"
    ],
    "night-after-hours": [
     "screens/agents/agents-toolbox--night-after-hours.jpg",
@@ -4109,21 +4096,6 @@
     "screens/agents/agents-start--night.jpg",
     "screens/agents/agents-start--night--2.jpg",
     "screens/agents/agents-start--night--3.jpg"
-   ]
-  },
-  "popups": []
- },
- {
-  "id": "agents-welcome",
-  "board": "Agents",
-  "title": "Agents · Welcome",
-  "url": "project/Agents.dc.html#welcome",
-  "pictures": {
-   "normal": [
-    "screens/agents/agents-welcome--normal.jpg"
-   ],
-   "night": [
-    "screens/agents/agents-welcome--night.jpg"
    ]
   },
   "popups": []

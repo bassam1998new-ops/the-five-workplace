@@ -115,7 +115,6 @@
 {"id": "chat-writing", "board": "Chat", "title": "Writing help", "desc": "Format and shortcuts help", "url": "Chat.dc.html#writing", "states": ["normal", "night"]},
 {"id": "agents-room", "board": "Agents", "title": "Agents \u00b7 Agent room", "desc": "Agent room view with live work", "url": "Agents.dc.html#room", "states": ["normal", "night"]},
 {"id": "agents-start", "board": "Agents", "title": "Agents \u00b7 Start a task", "desc": "Start-task window with brief chat", "url": "Agents.dc.html#start", "states": ["normal", "night"]},
-{"id": "agents-welcome", "board": "Agents", "title": "Agents \u00b7 Welcome", "desc": "First run: pick jobs and team", "url": "Agents.dc.html#welcome", "states": ["normal", "night"]},
 {"id": "work-time", "board": "Work", "title": "Time", "desc": "Time entries and timer", "url": "Work.dc.html#time", "states": ["normal", "first-visit", "after-hours", "night", "night-first-visit", "night-after-hours"]},
 {"id": "work-reports", "board": "Work", "title": "Reports", "desc": "Ready reports and Ask Dina", "url": "Work.dc.html#reports", "states": ["normal", "first-visit", "after-hours", "night", "night-first-visit", "night-after-hours"]}
 ]

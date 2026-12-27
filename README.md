@@ -26,7 +26,7 @@ The Five Workplace is a virtual office for companies: people see each other in a
 | Web app, desktop app, server, office engine | This repo | [Desktop](prototype/README.md) |
 | Marketing site | This repo (epic [#245](https://github.com/bassam1998new-ops/the-five-workplace/issues/245)) | [Marketing](prototype/marketing/SCREENS.md) |
 | Android app | [five-workplace-android](https://github.com/bassam1998new-ops/five-workplace-android) | [Android](prototype/android/SCREENS.md) |
-| iPhone app | [five-workplace-ios](https://github.com/bassam1998new-ops/five-workplace-ios) | [Not frozen yet](prototype/ios/README.md) |
+| iPhone app | [five-workplace-ios](https://github.com/bassam1998new-ops/five-workplace-ios) | [iPhone](prototype/ios/SCREENS.md) |
 
 The designs online: [desktop](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) · [Android](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) · [marketing](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8). Issues of all four products are in this repo.
 
@@ -35,7 +35,7 @@ The designs online: [desktop](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD)
 | Folder | What is in it |
 | --- | --- |
 | `docs/` | The plan: spec, backlog, epics, AI design, tests, requests to the HR team, access and secrets (names only) |
-| `prototype/` | The owner's frozen prototypes (26 Dec 2026): desktop V362, Android and marketing, with a picture of every screen and state. iPhone comes later |
+| `prototype/` | The owner's frozen prototypes (27 Dec 2026): desktop V384, Android, iPhone and marketing, with a picture of every screen and state |
 | `.github/` | Issue templates, code owners, CI workflows (`ci.yml` with the automatic checks, `secret-scan.yml`) |
 | `scripts/quality/` | The automatic checks (`pnpm check`), their self-test and the proof comment |
 | `tooling/quality-fixtures/` | Bad and good samples that prove each check fails and passes as it should |

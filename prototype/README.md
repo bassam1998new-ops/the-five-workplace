@@ -2,10 +2,10 @@
 
 | Product | Online | Files | Every screen with its picture | State |
 | --- | --- | --- | --- | --- |
-| Desktop and web app | [open](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) | [project/](project/) | [SCREENS.md](SCREENS.md), [DESIGNED.md](DESIGNED.md), [agents-more.md](agents-more.md) | **Frozen** 26 Dec 2026, V362 |
-| Android app | [open](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) | [android/index.html](android/index.html) | [android/SCREENS.md](android/SCREENS.md) | **Frozen** 26 Dec 2026, third version |
+| Desktop and web app | [open](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) | [project/](project/) | [SCREENS.md](SCREENS.md), [DESIGNED.md](DESIGNED.md), [agents-more.md](agents-more.md) | **Frozen** 27 Dec 2026, V384 |
+| Android app | [open](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) | [android/index.html](android/index.html) | [android/SCREENS.md](android/SCREENS.md) | **Frozen** 27 Dec 2026, fourth version |
 | Marketing site | [open](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8) | [marketing/index.html](marketing/index.html) | [marketing/SCREENS.md](marketing/SCREENS.md) | **Frozen** 26 Dec 2026, except the film at the top of the Office page |
-| iPhone app | | [ios/](ios/README.md) | | Not frozen yet |
+| iPhone app | [open](https://claude.ai/artifact/ARQpLtkSYwHWkDbe5puE5e) | [ios/index.html](ios/index.html) | [ios/SCREENS.md](ios/SCREENS.md) | **Frozen** 27 Dec 2026, first version |
 
 **Hard rule (owner, 15 and 26 Dec 2026): build and wire each prototype exactly the same.** The full rule, with its two exceptions, is in [AGENTS.md](../AGENTS.md#hard-rule-build-the-prototype-as-it-is). [FROZEN.sha256](FROZEN.sha256) holds the fingerprint of every frozen file; the check `prototype-frozen` fails when one changes.
 
@@ -26,7 +26,7 @@ The folder is complete: every page, picture and film. With Node, in the repo fol
 node prototype/serve.mjs
 ```
 
-Then open `http://127.0.0.1:8790/`: it links the three prototypes. On Windows without Node, double-click `Open prototype.cmd`; it opens the desktop test hub.
+Then open `http://127.0.0.1:8790/`: it links the four prototypes. On Windows without Node, double-click `Open prototype.cmd`; it opens the desktop test hub.
 
 Opening a board straight from disk (`file://`) does not work: the boards load their pictures from `/_blob/`. Fonts load from Google Fonts, so stay online for the exact type. Links to HR and Finance (the platform switcher, "Open in HR") open the owner's other product prototypes on claude.ai; they are not part of this folder. The boards share one saved state in the browser (`localStorage` key `wp-x`); use the hub's "Reset test data" or clear site data to start over.
 
@@ -37,7 +37,7 @@ Every main board shows the same company in these states. Build each screen in ev
 | State | How to open it | What it is |
 | --- | --- | --- |
 | Normal day | Open any screen | The seeded company mid-morning: people in, projects, chat and tasks filled |
-| First visit | `project/Home.dc.html#new-company`, then any board | A new company with nothing set up: Dina's welcome on Home, then each board's first-visit tip and empty states (the Agents board opens its team setup) |
+| First visit | `project/Home.dc.html#new-company`, then any board | A new company with nothing set up: Dina's welcome on Home, then each board's first-visit tip and empty states (on the Agents board Dina walks the owner through the first steps) |
 | After hours | `project/Home.dc.html#after-hours`, then any board | Friday evening, everyone gone home: idle and quiet states |
 | Busy day | `project/Agents.dc.html#go-busy-office` | A full day for the agents: 18 things need you, 11 working |
 | Night | The moon button in the top bar (Mini mode has no Night look) | Every state above in the dark theme; it is saved, so it stays on as you move between boards |

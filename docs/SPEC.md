@@ -10,7 +10,7 @@ This is the build spec for a full rebuild of The Five Workplace from the Nov 202
 
 **Locked by owner (11 Dec 2026):** full rebuild; the old Workplace and HR's old Teams chat are deleted completely in Sprint 1 (section 28). From the old code only the Blender office scene (as a source for the new 3D office) and the meeting rules module (`meeting-machine.ts` with its test) are carried into the new structure; the interview LiveKit setup in `ops/livekit` is HR's and stays.
 
-**Hard rule (owner, 15 and 26 Dec 2026): build the prototypes as they are.** The desktop (V362), Android and marketing prototypes are frozen since 26 Dec 2026 and live complete in this repo at `prototype/`, every screen and state with its picture (`prototype/README.md`). They are the binding design for every Workplace screen; iPhone follows when the owner freezes it. Agents wire each screen exactly as its prototype shows it, every control with its real work behind it: same layout, parts, words, states and flows. No redesign, no "improved" or simplified version, no different UI. The prototype covers the UI only. The backend, the engine and the rest of this plan stay as written. The office scene itself looks like SoWork (2.5D moving to 3D, Blender assets, on the Bevy engine and Rust office server, ADR-11 and section 7a), not like the prototype's flat office drawing; the prototype's office board sets the UI around the scene (panels, controls, menus). Where a screen's UI in this spec or an issue differs from the prototype, the prototype wins, except for points the owner has decided in the table below (for example Settings company tabs, Q25). Where the prototype and a decision clash and the owner has not settled it yet, the agent stops and asks the owner; it does not pick a design itself.
+**Hard rule (owner, 15 and 26 Dec 2026): build the prototypes as they are.** The desktop (V384), Android, iPhone and marketing prototypes are frozen (owner, 26 and 27 Dec 2026) and live complete in this repo at `prototype/`, every screen and state with its picture (`prototype/README.md`). They are the source of the product and the binding design for every Workplace screen. Agents wire each screen exactly as its prototype shows it, every control with its real work behind it: same layout, parts, words, states and flows. No redesign, no "improved" or simplified version, no different UI. The prototype covers the UI only. The backend, the engine and the rest of this plan stay as written. The office scene itself looks like SoWork (2.5D moving to 3D, Blender assets, on the Bevy engine and Rust office server, ADR-11 and section 7a), not like the prototype's flat office drawing; the prototype's office board sets the UI around the scene (panels, controls, menus). Where a screen's UI in this spec or an issue differs from the prototype, the prototype wins, except for points the owner has decided in the table below (for example Settings company tabs, Q25). Where the prototype and a decision clash and the owner has not settled it yet, the agent stops and asks the owner; it does not pick a design itself.
 
 **Screens missing from the prototype (owner, 15 Dec 2026).** Nearly every screen is drawn since 26 Dec 2026; [AGENTS.md](../AGENTS.md#screens-missing-from-the-prototype) lists the few that are not. When a feature in this plan has no screen in the prototype, the missing screens never block the work. The agent builds the full feature first (data, RPCs, API, jobs, clients, tests), wires it behind its feature flag with plain placeholder screens, and the last step of that story is: receive the screens from the owner, then build them exactly as given. The story stays open until that step is done. This applies to every such gap; agents do not ask the owner to design screens earlier and do not design them themselves.
 
@@ -282,7 +282,7 @@ assets/office/{src,dist}/          # Blender sources (Git LFS) and built glb and
 supabase/migrations/2026xxxx_wp_*.sql   # schemas workplace and workplace_api only; runner in scripts/wp/migrate (WP-126)
 tests/wp/{unit,integration,rls,e2e}/
 docs/{SPEC.md,adr/,runbooks/,prd/,rfc/} # this plan (moved here from the the-five-hr repo on 21 Dec 2026)
-prototype/                         # the owner's frozen prototypes, the binding design: project/ (desktop V362), android/, marketing/, ios/ (later)
+prototype/                         # the owner's frozen prototypes, the binding design: project/ (desktop V384), android/, ios/, marketing/
 app/(site)/ components/site/       # marketing site (lane L10)
 ops/wp-media/                      # LiveKit, egress, Redis, coturn, nginx configs for the new box
 ops/langfuse/                      # Langfuse setup notes: cloud now, self-host later (WP-122; Assumed name)
@@ -391,7 +391,7 @@ Owner decision Q5: Workplace calls and the office server run on the existing AWS
 
 ## 4. Auth, tenant and role
 
-**Identity provider:** Supabase Auth, shared with HR (confirmed). Session cookie on `.thefive.space` (confirmed), so one sign-in covers `hr.` and `workplace.`. Methods: email + password, email OTP (6 digits), Google OAuth (confirmed in `app/(auth)/login`). SAML SSO is a later ticket (AUTH-12) and needs the Supabase SSO add-on; the prototype's Company SSO button ships now and shows its "SSO isn't set up for this domain" message until then. No Apple sign-in and no magic link (not in the prototype).
+**Identity provider:** Supabase Auth, shared with HR (confirmed). Session cookie on `.thefive.space` (confirmed), so one sign-in covers `hr.` and `workplace.`. Methods: email + password, email OTP (6 digits), Google OAuth (confirmed in `app/(auth)/login`). SAML SSO is a later ticket (AUTH-12) and needs the Supabase SSO add-on; the prototype's Company SSO button ships now and shows its "SSO isn't set up for this domain" message until then. Sign in with Apple only in the iPhone app (drawn there; the App Store asks for it beside Google). No magic link (not in the prototype).
 
 **JWT claims used:** standard Supabase claims only: `sub` (user id), `role` = `authenticated`, `email`, `aal` (MFA level), `session_id`, `exp`. No custom access-token hook exists today (none found in migrations), and this spec adds none: tenant and role are resolved in the database on every request, so a role change takes effect immediately.
 
@@ -1957,7 +1957,7 @@ Workplace is sold globally, so the rules follow the strictest common ground (GDP
 
 ## 22. Clients: web, desktop, phones, mini mode
 
-**Frozen designs (owner, 26 Dec 2026):** desktop and web app `prototype/project/`, Android app `prototype/android/`, marketing site `prototype/marketing/`. The iPhone design is not frozen yet. Each client is built from its own prototype, never from another one.
+**Frozen designs (owner, 26 and 27 Dec 2026):** desktop and web app `prototype/project/`, Android app `prototype/android/`, iPhone app `prototype/ios/`, marketing site `prototype/marketing/`. Each client is built from its own prototype, never from another one.
 
 | Client | Technology | Ships | Notes |
 | --- | --- | --- | --- |

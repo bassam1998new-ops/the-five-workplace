@@ -53,7 +53,7 @@ What opens when you click on this screen. Click the same control in the prototyp
 
 ## Tasks
 
-Screen id `work-tasks`. Board and list, move one. Open [`Work.dc.html#tasks`](../project/Work.dc.html#tasks). Issues: [#62](https://github.com/bassam1998new-ops/the-five-workplace/issues/62), [#63](https://github.com/bassam1998new-ops/the-five-workplace/issues/63), [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87).
+Screen id `work-tasks`. Board and list, move one. Open [`Work.dc.html#tasks`](../project/Work.dc.html#tasks). Issues: [#62](https://github.com/bassam1998new-ops/the-five-workplace/issues/62), [#63](https://github.com/bassam1998new-ops/the-five-workplace/issues/63), [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87), [#306](https://github.com/bassam1998new-ops/the-five-workplace/issues/306).
 
 ### Normal day (2 pictures, top to bottom)
 
@@ -127,7 +127,7 @@ Screen id `work-calendar`. Month and agenda. Open [`Work.dc.html#calendar`](../p
 
 ## Workflows
 
-Screen id `work-workflows`. Turn on, preview. Open [`Work.dc.html#workflows`](../project/Work.dc.html#workflows). Issues: [#106](https://github.com/bassam1998new-ops/the-five-workplace/issues/106).
+Screen id `work-workflows`. Turn on, preview. Open [`Work.dc.html#workflows`](../project/Work.dc.html#workflows). Issues: [#106](https://github.com/bassam1998new-ops/the-five-workplace/issues/106), [#303](https://github.com/bassam1998new-ops/the-five-workplace/issues/303).
 
 ### Normal day
 

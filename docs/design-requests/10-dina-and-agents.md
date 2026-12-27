@@ -786,7 +786,7 @@ Kind: gap found in the review (the owner's name is flagged by #73)
 
 ### 10.29 Agents pages for people who can't change them, and the states the board leaves out
 
-**Frozen design:** not drawn yet.
+**Frozen design:** not drawn yet. (The desktop screen numbered 10.29 is another screen.)
 
 **Who and when.** Daniel is a member and opens Agents. Daniel can give tasks and read everything, but only Karim and Omar can change the team. Lina leads a team and can change only the agent that Lina recruited.
 
@@ -821,7 +821,7 @@ Kind: gap found while writing the tickets (23 Dec)
 
 ### 10.30 A yes before something leaves the company, Dina's plan, and credits
 
-**Frozen design:** partly: approving, sending back and credits are in [Agents, its own screens](../../prototype/agents-more.md) (Reviews, Agent, Live and teamwork). The "Send" card and the plan card are not drawn yet.
+**Frozen design:** partly: approving, sending back and credits are in [Agents, its own screens](../../prototype/agents-more.md) (Reviews, Agent, Live and teamwork). The "Send" card and the plan card are not drawn yet. (The desktop screen numbered 10.30 is another screen.)
 
 **Who and when.** Nova finished a post and wants to put it in Slack. Or Maya gave Dina one big piece of work, and Dina made a plan with four parts.
 
@@ -856,7 +856,7 @@ Kind: gap found while writing the tickets (23 Dec); also decision changed a boar
 
 ### 10.31 My own account for an agent's tool
 
-**Frozen design:** in [Agents, its own screens](../../prototype/agents-more.md) (An app, Connections).
+**Frozen design:** in [Agents, its own screens](../../prototype/agents-more.md) (An app, Connections). (The desktop screen numbered 10.31 is another screen.)
 
 **Who and when.** Omar connected Google for the company. Lina gives Nova a task that needs Google. Nova may only use Lina's own Google account, and Lina has not signed in yet.
 

@@ -1,5 +1,5 @@
 // Takes the pictures of every prototype screen and state.
-//   node prototype/tools/capture.mjs <screens|popups|agents|designed|android|marketing> [part] [parts] [id filter]
+//   node prototype/tools/capture.mjs <screens|popups|agents|designed|android|ios|marketing> [part] [parts] [id filter]
 // Needs playwright-core, sharp and a Chromium: TOOLS is the folder that holds node_modules, CHROME the browser (optional).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,7 +15,7 @@ const OUT = path.resolve(process.env.OUT || P) + '/';
 const list = (name) => JSON.parse(fs.readFileSync(`${P}tools/${name}.json`, 'utf8'));
 const [kind, part = '0', parts = '1', filter = '.'] = process.argv.slice(2);
 const wanted = new RegExp(filter);
-const only = process.env.ONLY && new Set(process.env.ONLY.split(',')); // Android: just these states, such as 9.8--run,9.8--sent
+const only = process.env.ONLY && new Set(process.env.ONLY.split(',')); // Android and iPhone: just these states, such as 9.8--run,9.8--sent
 const WORKERS = Number(process.env.WORKERS) || 4;
 const WIDE = { width: 1440, height: 900 };
 const { server, url } = await serve();
@@ -51,12 +51,50 @@ const board = async (page, link, wait) => {
   await page.evaluate(() => document.fonts.ready);
 };
 
+// Dina answers piece by piece: wait until her words stay the same for 2.5 seconds.
+const answered = async (page) => {
+  let last = '';
+  for (let k = 0; k < 7; k++) {
+    const now = await page.evaluate(() => document.querySelector('.b-dina')?.innerText ?? '');
+    if (now === last) return;
+    last = now;
+    await page.waitForTimeout(2500);
+  }
+};
+
 const small = (x) => sharp(x).resize(360, 225, { fit: 'fill' }).greyscale().raw().toBuffer();
 const same = async (file, shot) => {
   if (!fs.existsSync(P + file)) return false;
   const [a, b] = await Promise.all([small(P + file), small(shot)]);
   return a.filter((v, i) => Math.abs(v - b[i]) > 14).length / a.length < 0.002;
 };
+
+// Every screen of a phone app, opened with WEB.show, cut to the phone itself.
+const phone = (app, viewport) => pool(share(list(app).filter((s) => wanted.test(s.id) && (!only || s.states.some(([st]) => only.has(`${s.id}--${st}`))))), async (s) => {
+  const states = s.states.filter(([st]) => !only || only.has(`${s.id}--${st}`));
+  const context = await browser.newContext({ viewport });
+  let page;
+  const take = async (st, fresh) => {
+    if (fresh) {
+      await page?.close();
+      page = await open(context);
+      await page.goto(`${url}${app}/index.html`);
+      await page.waitForFunction(() => window.READY, null, { timeout: 60000 });
+      await page.addStyleTag({ content: '#states{display:none!important}' });
+      await page.evaluate(() => document.fonts.ready);
+    }
+    page.errors = [];
+    await page.evaluate(([id, state]) => { WEB.show(id, state, { fresh: 1 }); }, [s.id, st]);
+    await page.waitForTimeout(700);
+    // A busy machine can still be sliding the page in: wait for every movement that has an end.
+    // People in the office and in calls never stand still: after 8 seconds take the picture as it is.
+    await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().endTime === Infinity), null, { timeout: 8000 }).catch(() => {});
+    await save(`${app}/screens/${s.id}--${st}.webp`, await page.screenshot({ clip: await page.evaluate(() => { const { x, y, width, height } = document.querySelector('#phone').getBoundingClientRect(); return { x, y, width, height }; }), animations: 'allow', timeout: 90000 }), 68);
+    report.push({ id: s.id, state: st, errors: page.errors });
+  };
+  for (const [st] of states) await take(st, st === states[0][0]).catch(() => take(st, true)).catch((e) => report.push({ id: s.id, state: st, errors: [`failed: ${e.message.split('\n')[0]}`] }));
+  await context.close();
+});
 
 const kinds = {
   // The main screens in every company state, in Day and Night. A picture is written only when it changed.
@@ -76,7 +114,7 @@ const kinds = {
     try {
       if (day === 'first-visit') {
         await board(page, 'Home.dc.html#new-company', 2500);
-        if (s.id !== 'home-main') await page.click('.gw button >> text=Later', { timeout: 8000 }).catch(() => page.errors.push('no welcome Later'));
+        if (s.id !== 'home-main') await page.click('button:text-is("Not now"):visible', { timeout: 8000 }).catch(() => page.errors.push('no welcome Not now'));
         await page.waitForTimeout(800);
       }
       if (day === 'after-hours') await board(page, 'Home.dc.html#after-hours', 2500);
@@ -124,6 +162,7 @@ const kinds = {
         await page.waitForTimeout(900);
         // A new board needs time for its background pictures.
         if (page.url().split('#')[0] !== at) await page.waitForTimeout(3000);
+        if (/^10\.(29|31)$/.test(s.id)) await answered(page);
         await save(`screens/designed/${s.id}--${st}.webp`, await page.screenshot(), 66);
         report.push({ id: s.id, state: st, errors: page.errors });
       };
@@ -132,31 +171,8 @@ const kinds = {
     await context.close();
   }),
 
-  android: () => pool(share(list('android').filter((s) => wanted.test(s.id) && (!only || s.states.some(([st]) => only.has(`${s.id}--${st}`))))), async (s) => {
-    const states = s.states.filter(([st]) => !only || only.has(`${s.id}--${st}`));
-    const context = await browser.newContext({ viewport: { width: 412, height: 945 } });
-    let page;
-    const take = async (st, fresh) => {
-      if (fresh) {
-        await page?.close();
-        page = await open(context);
-        await page.goto(`${url}android/index.html`);
-        await page.waitForFunction(() => window.READY, null, { timeout: 60000 });
-        await page.addStyleTag({ content: '#states{display:none!important}' });
-        await page.evaluate(() => document.fonts.ready);
-      }
-      page.errors = [];
-      await page.evaluate(([id, state]) => { WEB.show(id, state, { fresh: 1 }); }, [s.id, st]);
-      await page.waitForTimeout(700);
-      // A busy machine can still be sliding the page in: wait for every movement that has an end.
-      // People in the office and in calls never stand still: after 8 seconds take the picture as it is.
-      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().endTime === Infinity), null, { timeout: 8000 }).catch(() => {});
-      await save(`android/screens/${s.id}--${st}.webp`, await page.screenshot({ clip: await page.evaluate(() => { const { x, y, width, height } = document.querySelector('#phone').getBoundingClientRect(); return { x, y, width, height }; }), animations: 'allow', timeout: 90000 }), 68);
-      report.push({ id: s.id, state: st, errors: page.errors });
-    };
-    for (const [st] of states) await take(st, st === states[0][0]).catch(() => take(st, true)).catch((e) => report.push({ id: s.id, state: st, errors: [`failed: ${e.message.split('\n')[0]}`] }));
-    await context.close();
-  }),
+  android: () => phone('android', { width: 412, height: 945 }),
+  ios: () => phone('ios', { width: 402, height: 874 }),
 
   // The Agents board's own screens: Agents.dc.html#go-<name>.
   agents: () => pool(share(list('agents').flatMap((g) => g.states).filter((k) => wanted.test(k))), async (k) => {

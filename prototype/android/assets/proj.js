@@ -36,7 +36,7 @@
   const bRow = (t, i) => li({ k: 'b' + t.id, c: 'px-tk', lead: `<button class="ck" data-a="tdone:${t.id}" aria-label="Done"></button>`, t: esc(t.t), s: `${nm(t.who)}, ${dl(t.d)}${t.late ? `, <b class="lt8">${t.late} days late</b>` : ''}`, a: `open:task:${t.id}`, end: `<button data-a="${boss() ? `twho:${t.id}` : `person:${t.who}`}" aria-label="${nm(t.who)}">${face(t.who, 32, { dot: false })}</button>${i == null ? '' : ib('swap_horiz', `pmvm:${t.id}`, 'Move to another stage')}` });
   const r0 = R.project; R.project = (q) => {
     const id = q.id, p = pj(id); if (!p || (p.prv && !boss())) return r0(q);
-    const T = S.tasks.filter((t) => t.p === id), op = T.filter((t) => !t.st).sort((a, b) => a.d - b.d), dn = T.filter((t) => t.st && !t.off), F = S.pfl[id] || [], n = num(p), v = S.pvw, cur = stage(id), bs = S.pbs ?? cur, B = PBR[id], ch = id === 'web' && S.chats.some((c) => c.id === 'crit');
+    const T = (newCo() ? S.fresh || [] : S.tasks).filter((t) => t.p === id), op = T.filter((t) => !t.st).sort((a, b) => a.d - b.d), dn = T.filter((t) => t.st && !t.off), F = S.pfl[id] || [], n = num(p), v = S.pvw, cur = stage(id), bs = S.pbs ?? cur, B = PBR[id], ch = id === 'web' && S.chats.some((c) => c.id === 'crit');
     const V = {
       over: () => `<h3 class="st">Stage</h3>${joined(id, cur, 'pstep')}
         <h3 class="st">Next${op.length ? `<span class="ct">${op.length} open</span>` : ''}</h3>${op.slice(0, 3).map((t) => bRow(t)).join('') || '<p class="px-no">No open tasks</p>'}${op.length > 3 ? `<div class="pad">${btn('See the board', 'pvw:board', 'tonal wx-full')}</div>` : ''}

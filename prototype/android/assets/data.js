@@ -26,7 +26,7 @@ const tasks0 = () => [
 const jobs0 = () => [
   { id: 'j1', ag: 'nova', t: 'Careers page copy, English and Arabic', st: 'ready', v: 3, p: 1, pj: 'web' },
   { id: 'j2', ag: 'forge', t: 'Fix the broken footer links', st: 'ask', p: .7, pj: 'web', q: 'The Careers link goes to a page that is gone. Where should it go?', opt: ['New careers page', 'Contact page', 'Remove the link'] },
-  { id: 'j3', ag: 'atlas', t: 'Compare 3 rival pricing pages', st: 'stuck', p: .55, q: 'Two rivals show their prices. The third needs a sales call.', opt: ['Use the two', 'Ask Omar to call'], pj: 'web' },
+  { id: 'j3', ag: 'atlas', t: 'Compare 3 rival pricing pages', st: 'stuck', p: .55, q: 'I have all three prices. Loopwork tells its price for big teams only on a call.', opt: ['Leave it out', 'Ask Omar to call'], pj: 'web' },
   { id: 'j4', ag: 'sage', t: 'Onboarding checklist wording', st: 'work', p: .82, at: '11:25', pj: 'hr' }, { id: 'j5', ag: 'dina', t: 'Plan the onboarding refresh', st: 'work', p: .6, at: '11:35', pj: 'hr' }, { id: 'j9', ag: 'forge', t: 'Contact form for the website', st: 'work', p: .35, at: '12:10', pj: 'web' },
   { id: 'j6', ag: 'sage', t: 'Morning inbox summary', st: 'done', p: 1, at: '8:30' }, { id: 'j7', ag: 'nova', t: 'Support emails, sorted', st: 'done', p: 1, at: '8:41' }, { id: 'j8', ag: 'dina', t: 'Weekly update', st: 'done', p: 1, at: '9:02' }
 ];
@@ -53,8 +53,8 @@ const ev0 = () => [
 ];
 const S = { me: 'karim', co: 'five', theme: 'day', offline: false, dnd: false, quiet: { on: true, a: '20:00', b: '08:00' }, nset: { msg: 'mentions', ag: true, mt: true, day: true }, dot: 'in', note: '', loc: 'open', t0: Date.now(), locked: false, inApp: true, perm: { mic: null, cam: null, note: true }, timer: null, logged: {}, credits: 151, pj: PJ0(), tasks: tasks0(), jobs: jobs0(), chats: chats0(), ev: ev0(), resp: {}, drafts: {}, notes: [], queue: [], call: null, wtab: 'tasks', cday: 20, rep: { who: 'all', per: 'w', cmp: false }, sched: null, done: { karim: 0 }, picks: {}, seen: {}, hist: [] };
 const boss = () => S.me === 'karim', newCo = () => S.co !== 'five', night = () => S.theme === 'night';
-const me = () => (newCo() ? { ...P[S.me], r: S.co === 'harbor' ? 'Guest' : P[S.me].r } : P[S.me]);
-const task = (id) => S.tasks.find((t) => t.id === id), job = (id) => S.jobs.find((j) => j.id === id), chat = (id) => S.chats.find((c) => c.id === id), evt = (id) => S.ev.find((e) => e.id === id) || (String(id).includes('@') ? evOn(+id.split('@')[1]).find((e) => e.id === id) : undefined);
+const me = () => (newCo() ? { ...P[S.me], r: S.co === 'harbor' && !S.wk ? 'Guest' : P[S.me].r } : P[S.me]);
+const task = (id) => S.tasks.find((t) => t.id === id) || (newCo() ? S.fresh?.find((t) => t.id === id) : undefined), job = (id) => S.jobs.find((j) => j.id === id), chat = (id) => S.chats.find((c) => c.id === id), evt = (id) => S.ev.find((e) => e.id === id) || (String(id).includes('@') ? evOn(+id.split('@')[1]).find((e) => e.id === id) : undefined);
 // days are counted from 1 November 2026: 31 is 1 December. A weekly event is one record, evOn makes its other dates.
 const DT = (d) => new Date(2026, 10, d), MONS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], mon1 = (m) => Math.round((new Date(2026, 10 + m, 1, 12) - new Date(2026, 10, 1, 12)) / 864e5) + 1, monOf = (d) => (DT(d).getFullYear() - 2026) * 12 + DT(d).getMonth() - 10, monN = (m) => { const x = new Date(2026, 10 + m, 1); return `${MONS[x.getMonth()]} ${x.getFullYear()}`; };
 const evOn = (d) => S.ev.flatMap((e) => (e.d === d ? [e] : e.rep && d > e.d && (d - e.d) % 7 === 0 && !e.skip?.includes(d) ? [{ ...e, id: `${e.id}@${d}`, base: e.id, d, live: 0, over: 0, ans: Object.fromEntries((e.who || []).map((w) => [w, 0])) }] : []));
@@ -68,14 +68,17 @@ const dur = (s) => { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) /
 const dl = (d) => (d === 20 ? 'Today' : d === 21 ? 'Tomorrow' : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][DT(d).getDay()] + ' ' + DT(d).getDate() + (d > 30 || d < 1 ? ' ' + MONS[DT(d).getMonth()].slice(0, 3) : ''));
 const liveMin = () => mins() - 660;
 const pj = (id) => S.pj[id];
-const seeP = () => (newCo() ? [] : Object.entries(S.pj).filter(([, p]) => (boss() || !p.prv) && (boss() || p.team.includes(S.me))));
-const mine = () => (newCo() ? S.fresh || [] : S.tasks.filter((t) => t.who === S.me));
+const seeP = () => Object.entries(S.pj || {}).filter(([, p]) => (newCo() ? p.team.includes(S.me) : boss() || (!p.prv && p.team.includes(S.me))));
+const mine = () => (newCo() ? (S.fresh || []).filter((t) => t.who === S.me) : S.tasks.filter((t) => t.who === S.me));
 const openMine = () => mine().filter((t) => !t.st).sort((a, b) => a.d - b.d);
 const timerSecs = () => (S.timer ? S.timer.base + (S.timer.run ? (Date.now() - S.timer.at) / 1000 : 0) : 0);
 const WHERE = { lina: 'meet', omar: 'meet', maya: 'open', sara: 'focus', yousef: 'lounge', karim: 'front' };
-const where = (id) => (id === S.me ? S.loc : WHERE[id] || null);
-const stat = (id) => { if (P[id]?.st) return P[id].st; if (id === S.me) return S.dot === 'in' ? ['in', S.note || 'Available'] : S.dot === 'busy' ? ['busy', S.note || 'Busy'] : S.dot === 'focus' ? ['focus', S.note || 'Focusing'] : ['away', S.note || 'Away']; const o = evt('sync')?.over; return { lina: o ? ['in', 'Available'] : ['busy', 'In Weekly sync, presenting'], omar: o ? ['in', 'Available'] : ['busy', 'In Weekly sync'], maya: ['in', 'Available'], sara: ['focus', 'Focusing, 18 min left'], yousef: ['away', 'Away, back at 3:00'], nour: ['out', 'On leave, back Monday'], karim: ['in', 'Available'] }[id]; };
-const team = () => Object.keys(P).filter((k) => k !== S.me);
+// alone: nobody else is in the office yet. True on the owner's first day, not for someone who joins a company that is already at work
+const alone = () => newCo() && !(S.wk?.g && S.wk.g !== 'own'), WHERE2 = { omar: 'open', sara: 'focus', nour: 'team', tarek: 'lounge', yousef: 'open' };
+const where = (id) => (id === S.me ? S.loc : (newCo() ? WHERE2 : WHERE)[id] || null);
+const stat = (id) => { if (P[id]?.st) return P[id].st; if (id === S.me) return S.dot === 'in' ? ['in', S.note || 'Available'] : S.dot === 'busy' ? ['busy', S.note || 'Busy'] : S.dot === 'focus' ? ['focus', S.note || 'Focusing'] : ['away', S.note || 'Away']; const o = newCo() || evt('sync')?.over; return { lina: o ? ['in', 'Available'] : ['busy', 'In Weekly sync, presenting'], omar: o ? ['in', 'Available'] : ['busy', 'In Weekly sync'], maya: ['in', 'Available'], sara: ['focus', 'Focusing, 18 min left'], yousef: ['away', 'Away, back at 3:00'], nour: ['out', 'On leave, back Monday'], karim: ['in', 'Available'] }[id] || ['in', 'Available']; };
+const team = () => Object.keys(P).filter((k) => k !== S.me && (!newCo() || (S.wk ? (S.wk.g === 'own' ? (S.steps?.people ? ['dalia', 'tarek'] : []) : ['omar', 'yousef', 'sara', 'nour', 'dalia', 'tarek', 'hana']) : S.co === 'harbor' ? ['omar'] : []).includes(k)));
+const lead = () => boss() || (newCo() && (S.wk ? S.me === 'omar' || !!S.wk.lead : S.co !== 'harbor')); // may start projects and give work: owner, admins and team leads // at Harbor Studio: only the people who work there
 
 // faces: a shape and a colour per person, a clay picture per agent
 const SKIN = ['#D79C72', '#F0C3A0', '#E3AE86', '#C98A5F', '#EDBB96', '#B97C52', '#DDA379'], HAIRC = ['#2B211C', '#5B3524', '#8A4B2B', '#1F1B1A', '#3A2620', '#241C19', '#4A2E21'];
@@ -88,6 +91,7 @@ const nm = (id) => (id === S.me ? 'You' : (P[id] || AG[id] || LEFT[id]).f || AG[
 
 // what needs me: worked out from the same tasks and agent work the other pages show
 function needs() {
+  if (S.nd0) { const l = S.later || []; return S.nd0.slice().sort((a, b) => l.indexOf(a.k) - l.indexOf(b.k)); }
   if (newCo()) return [];
   if (!boss()) { const later = S.later || []; return [...S.jobs.filter((j) => own(j) && isNeed(j)).map((j) => ({ k: j.id, kind: j.st, j })), ...chkL().map((c) => ({ k: c[0], kind: 'chk', c })), ...(S.picks.hours ? [] : [{ k: 'hours', kind: 'hours' }])].sort((a, b) => later.indexOf(a.k) - later.indexOf(b.k)); }
   const L = S.jobs.filter((j) => ['ready', 'ask', 'stuck'].includes(j.st)).map((j) => ({ k: j.id, kind: j.st, j }));

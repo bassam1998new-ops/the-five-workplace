@@ -385,7 +385,7 @@ Kind: decision of 22 Dec
 
 ### 1.12 The same on the phone apps and the desktop app
 
-**Frozen design:** Android [1.8](../../prototype/android/pages/01.md#s1-8) and [1.11](../../prototype/android/pages/01.md#s1-11). iPhone: not frozen yet.
+**Frozen design:** Android [1.8](../../prototype/android/pages/01.md#s1-8) and [1.11](../../prototype/android/pages/01.md#s1-11). iPhone [1.8](../../prototype/ios/pages/01.md#s1-8) and [1.11](../../prototype/ios/pages/01.md#s1-11).
 
 **Who and when.** Daniel opens the iPhone app on the way to work.
 

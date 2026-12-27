@@ -14,9 +14,11 @@ Screen id `agents-office`. Office map and Today (Flow view). Open [`Agents.dc.ht
 ![Agents · Office, Normal day, 2 of 3](../screens/agents/agents-office--normal--2.jpg)
 ![Agents · Office, Normal day, 3 of 3](../screens/agents/agents-office--normal--3.jpg)
 
-### First visit
+### First visit (3 pictures, top to bottom)
 
-![Agents · Office, First visit, 1 of 1](../screens/agents/agents-office--first-visit.jpg)
+![Agents · Office, First visit, 1 of 3](../screens/agents/agents-office--first-visit.jpg)
+![Agents · Office, First visit, 2 of 3](../screens/agents/agents-office--first-visit--2.jpg)
+![Agents · Office, First visit, 3 of 3](../screens/agents/agents-office--first-visit--3.jpg)
 
 ### After hours (3 pictures, top to bottom)
 
@@ -36,9 +38,11 @@ Screen id `agents-office`. Office map and Today (Flow view). Open [`Agents.dc.ht
 ![Agents · Office, Night, 2 of 3](../screens/agents/agents-office--night--2.jpg)
 ![Agents · Office, Night, 3 of 3](../screens/agents/agents-office--night--3.jpg)
 
-### Night · first visit
+### Night · first visit (3 pictures, top to bottom)
 
-![Agents · Office, Night · first visit, 1 of 1](../screens/agents/agents-office--night-first-visit.jpg)
+![Agents · Office, Night · first visit, 1 of 3](../screens/agents/agents-office--night-first-visit.jpg)
+![Agents · Office, Night · first visit, 2 of 3](../screens/agents/agents-office--night-first-visit--2.jpg)
+![Agents · Office, Night · first visit, 3 of 3](../screens/agents/agents-office--night-first-visit--3.jpg)
 
 ### Night · after hours (3 pictures, top to bottom)
 
@@ -177,9 +181,10 @@ Screen id `agents-toolbox`. Tools, keys and skills. Open [`Agents.dc.html#toolbo
 ![Agents · Toolbox, Normal day, 1 of 2](../screens/agents/agents-toolbox--normal.jpg)
 ![Agents · Toolbox, Normal day, 2 of 2](../screens/agents/agents-toolbox--normal--2.jpg)
 
-### First visit
+### First visit (2 pictures, top to bottom)
 
-![Agents · Toolbox, First visit, 1 of 1](../screens/agents/agents-toolbox--first-visit.jpg)
+![Agents · Toolbox, First visit, 1 of 2](../screens/agents/agents-toolbox--first-visit.jpg)
+![Agents · Toolbox, First visit, 2 of 2](../screens/agents/agents-toolbox--first-visit--2.jpg)
 
 ### After hours (2 pictures, top to bottom)
 
@@ -191,9 +196,10 @@ Screen id `agents-toolbox`. Tools, keys and skills. Open [`Agents.dc.html#toolbo
 ![Agents · Toolbox, Night, 1 of 2](../screens/agents/agents-toolbox--night.jpg)
 ![Agents · Toolbox, Night, 2 of 2](../screens/agents/agents-toolbox--night--2.jpg)
 
-### Night · first visit
+### Night · first visit (2 pictures, top to bottom)
 
-![Agents · Toolbox, Night · first visit, 1 of 1](../screens/agents/agents-toolbox--night-first-visit.jpg)
+![Agents · Toolbox, Night · first visit, 1 of 2](../screens/agents/agents-toolbox--night-first-visit.jpg)
+![Agents · Toolbox, Night · first visit, 2 of 2](../screens/agents/agents-toolbox--night-first-visit--2.jpg)
 
 ### Night · after hours (2 pictures, top to bottom)
 
@@ -273,17 +279,3 @@ Screen id `agents-start`. Start-task window with brief chat. Open [`Agents.dc.ht
 ![Agents · Start a task, Night, 1 of 3](../screens/agents/agents-start--night.jpg)
 ![Agents · Start a task, Night, 2 of 3](../screens/agents/agents-start--night--2.jpg)
 ![Agents · Start a task, Night, 3 of 3](../screens/agents/agents-start--night--3.jpg)
-
-<a id="agents-welcome"></a>
-
-## Agents · Welcome
-
-Screen id `agents-welcome`. First run: pick jobs and team. Open [`Agents.dc.html#welcome`](../project/Agents.dc.html#welcome). Issues: [#155](https://github.com/bassam1998new-ops/the-five-workplace/issues/155), [#161](https://github.com/bassam1998new-ops/the-five-workplace/issues/161).
-
-### Normal day
-
-![Agents · Welcome, Normal day, 1 of 1](../screens/agents/agents-welcome--normal.jpg)
-
-### Night
-
-![Agents · Welcome, Night, 1 of 1](../screens/agents/agents-welcome--night.jpg)

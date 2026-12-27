@@ -133,6 +133,9 @@
    ],
    "marketing": [
     "signin.html"
+   ],
+   "ios": [
+    "26.8"
    ]
   },
   {
@@ -214,13 +217,15 @@
     "4.9",
     "4.10",
     "4.11",
-    "4.12"
+    "4.12",
+    "19.5"
    ],
    "agents": [],
    "android": [
     "19.3",
     "19.6",
-    "19.7"
+    "19.7",
+    "25.18"
    ],
    "marketing": []
   },
@@ -348,7 +353,8 @@
     "settings-me-desk"
    ],
    "designed": [
-    "3.6"
+    "3.6",
+    "19.7"
    ],
    "agents": [],
    "android": [
@@ -384,23 +390,32 @@
   {
    "id": "HOME-4",
    "area": "HOME",
-   "name": "The tour",
+   "name": "First steps with Dina",
    "who": "A new person",
-   "goal": "Learn the place by using it.",
+   "goal": "Learn the place by doing the first real things in it.",
    "rules": [
-    "Dina shows the real page, one short step at a time. It can be closed at any step and started again from Help."
+    "The guide starts on Home, about three seconds after the page opens. It never starts on another page.",
+    "Each step is a real thing done on the real button, such as inviting someone. Doing it earns a badge.",
+    "The steps fit the person: an owner, a team lead and a member each get their own.",
+    "Any step can be skipped. After Skip, \"Tour with Dina\" in the profile brings it back at the same step.",
+    "The part to press is lit with the product's own glow. Nothing is drawn around it."
    ],
    "stories": [
-    77
+    77,
+    289,
+    295
    ],
    "journeys": [],
    "everyday": [
     "home-tour"
    ],
-   "designed": [],
+   "designed": [
+    "18.12"
+   ],
    "agents": [],
    "android": [
-    "3.10"
+    "3.10",
+    "25.21"
    ],
    "marketing": []
   },
@@ -668,7 +683,8 @@
     38,
     39,
     101,
-    102
+    102,
+    307
    ],
    "journeys": [],
    "everyday": [
@@ -1098,7 +1114,7 @@
    "who": "Everyone",
    "goal": "Always know the next thing, who does it and by when.",
    "rules": [
-    "Board, list, tiles and focus are views of the same tasks.",
+    "One task is open and large, the week is under it, and \"Waiting on others\" is beside it. Dragging a task to a day changes its due day.",
     "States follow one path. With a reviewer, \"Mark done\" becomes \"Send for review\", and only the reviewer finishes it.",
     "A move that is not allowed springs back and says why.",
     "A blocked task says what it waits for, and tells the person when it is free.",
@@ -1109,7 +1125,8 @@
     63,
     65,
     105,
-    108
+    108,
+    306
    ],
    "journeys": [
     "J-15"
@@ -1210,7 +1227,8 @@
     "17.18",
     "18.14",
     "18.15",
-    "21.3"
+    "21.3",
+    "25.17"
    ],
    "marketing": []
   },
@@ -1221,11 +1239,11 @@
    "who": "Owner, admins, leads; each person for their own",
    "goal": "Answer a question about the team with real numbers.",
    "rules": [
-    "Ready reports, and a short builder for one's own.",
+    "One page answers \"How is this going?\" for the company, a team, a person, a project or an agent, over the days that were picked.",
     "A report shows only what its reader may see.",
     "Every number opens the work behind it.",
     "In the first week the page says when reports fill in. It never shows made-up numbers.",
-    "People can ask Dina for a report in plain words."
+    "People can ask about the work in plain words, and send a report now or on a schedule."
    ],
    "stories": [
     65,
@@ -1261,7 +1279,8 @@
    "stories": [
     106,
     131,
-    132
+    132,
+    303
    ],
    "journeys": [
     "J-26"
@@ -1289,7 +1308,9 @@
     "Dina reads only what the person asking may read.",
     "She shows what she is reading, and says where an answer comes from.",
     "The person can stop her. What she wrote so far stays.",
-    "When Dina is not available, the same calm card shows everywhere and the typed text is kept."
+    "When Dina is not available, the same calm card shows everywhere and the typed text is kept.",
+    "Quick settings and past chats open beside the chat, without leaving it.",
+    "A call with Dina is a bar on top of the same chat, and her answers are live cards that can be used at once."
    ],
    "stories": [
     69,
@@ -1305,7 +1326,9 @@
     136,
     137,
     138,
-    247
+    247,
+    293,
+    297
    ],
    "journeys": [
     "J-23",
@@ -1319,13 +1342,18 @@
    "designed": [
     "10.6",
     "10.10",
-    "10.11"
+    "10.11",
+    "10.30",
+    "10.31"
    ],
    "agents": [],
    "android": [
     "10.51",
     "17.22",
-    "18.25"
+    "18.25",
+    "10.55",
+    "10.56",
+    "10.60"
    ],
    "marketing": [
     "dina.html"
@@ -1414,7 +1442,9 @@
     "10.15"
    ],
    "agents": [],
-   "android": [],
+   "android": [
+    "10.62"
+   ],
    "marketing": []
   },
   {
@@ -1488,7 +1518,9 @@
     "10.20"
    ],
    "agents": [],
-   "android": [],
+   "android": [
+    "10.57"
+   ],
    "marketing": []
   },
   {
@@ -1582,10 +1614,12 @@
    "area": "AGENT",
    "name": "Meet the AI team",
    "who": "Owner, admins",
-   "goal": "Start with the right agents in a few minutes.",
+   "goal": "Hire the first agents and see one finish real work.",
    "rules": [
-    "The owner picks jobs, and Workplace suggests a team for them. \"Look around first\" is always possible.",
-    "Nothing starts working before the owner says so."
+    "Dina introduces herself as the manager of the AI team and walks the owner through the real Agents page.",
+    "A new company starts with no agents and no tasks. The owner chooses each one.",
+    "\"Not now\" leaves a short list of steps that opens the walk again.",
+    "Nothing starts working, posts or messages anyone before a person says yes."
    ],
    "stories": [
     107,
@@ -1593,11 +1627,11 @@
     157,
     161,
     247,
-    251
+    251,
+    294
    ],
    "journeys": [],
    "everyday": [
-    "agents-welcome",
     "main-agent"
    ],
    "designed": [],
@@ -1605,7 +1639,9 @@
     "First start"
    ],
    "android": [
-    "10.39"
+    "10.39",
+    "25.19",
+    "25.20"
    ],
    "marketing": [
     "agents.html"
@@ -1618,8 +1654,8 @@
    "who": "Members and up",
    "goal": "Hand work over as clearly as to a colleague.",
    "rules": [
-    "The agent asks what it needs to know before it starts, and shows its plan.",
-    "A ready recipe can start common work.",
+    "The agent asks when it needs an answer, and the task shows where it waits.",
+    "A person picks one of their tasks or writes a new one, then says who does it and when, and sees the cost.",
     "Dina can split big work and choose the agents. The person sees who does what."
    ],
    "stories": [
@@ -1653,7 +1689,8 @@
    "stories": [
     156,
     163,
-    165
+    165,
+    304
    ],
    "journeys": [],
    "everyday": [
@@ -1704,7 +1741,8 @@
     "10.37",
     "17.21",
     "18.1",
-    "18.2"
+    "18.2",
+    "10.54"
    ],
    "marketing": [],
    "requests": [
@@ -1722,7 +1760,8 @@
     "Files that agents made are kept with the task they came from."
    ],
    "stories": [
-    164
+    164,
+    305
    ],
    "journeys": [],
    "everyday": [
@@ -1748,7 +1787,7 @@
    "goal": "Shape each agent: its job, tools, brain and manners.",
    "rules": [
     "Each agent has a role, instructions, tools, a brain and a budget.",
-    "A test drive shows how it answers before the change goes live.",
+    "\"Try it\" shows what the agent reads, uses and asks before it gets real work.",
     "People who may not change it see the same page, calm and without buttons."
    ],
    "stories": [
@@ -1775,12 +1814,12 @@
   {
    "id": "AGENT-7",
    "area": "AGENT",
-   "name": "Levels and kudos",
+   "name": "Levels and badges",
    "who": "Everyone",
    "goal": "Good work is seen.",
    "rules": [
-    "Every number comes from real work: approved tasks, checks that passed and kudos from people. None is made up.",
-    "A higher level opens more freedom. \"Ask for big things\" and \"Just do it\" open only at their level."
+    "Every number comes from real work: approved tasks and checks that passed. None is made up.",
+    "A higher level opens more freedom: \"Asks first\", \"Big things\", then \"Alone\"."
    ],
    "stories": [
     159
@@ -1865,7 +1904,6 @@
    "goal": "Say what agents may do alone.",
    "rules": [
     "Each rule is one sentence: when this happens, do that. Words can be clicked and changed.",
-    "Before a rule is kept, \"Try it\" shows what it would have done on the last three tasks.",
     "One rule cannot be switched off: before anything is sent, a person is asked."
    ],
    "stories": [
@@ -1923,22 +1961,28 @@
    "goal": "Talk to agents where the team talks.",
    "rules": [
     "Each agent has its own chat. All agents share one, so people can follow along.",
-    "The list of steps stays in the agent's own chat and never fills a team channel."
+    "Asked in Dina's chat, Dina gives the work to the right agent, checks it and brings it back in the same chat.",
+    "The list of steps stays in the agent's own chat and never fills a team channel.",
+    "An agent never posts or messages anyone without a person's yes."
    ],
    "stories": [
     69,
-    107
+    107,
+    292
    ],
    "journeys": [],
    "everyday": [
     "chat-agent-nova"
    ],
-   "designed": [],
+   "designed": [
+    "10.29"
+   ],
    "agents": [
     "Chat and all"
    ],
    "android": [
-    "10.31"
+    "10.31",
+    "10.59"
    ],
    "marketing": []
   },
@@ -2188,7 +2232,10 @@
     "1.3"
    ],
    "agents": [],
-   "android": [],
+   "android": [
+    "25.3",
+    "25.4"
+   ],
    "marketing": []
   },
   {
@@ -2224,7 +2271,10 @@
     "18.5"
    ],
    "agents": [],
-   "android": [],
+   "android": [
+    "25.1",
+    "25.2"
+   ],
    "marketing": []
   },
   {
@@ -2297,18 +2347,24 @@
    "goal": "Buy more AI, or several apps together.",
    "rules": [
     "Packs are used only after the monthly credits. An unused pack can be given back within the time the page says.",
-    "The bundle shows the saving in clear sums. Leaving it with one app keeps the others."
+    "The bundle shows the saving in clear sums. Leaving it with one app keeps the others.",
+    "A new company can take Workplace and The Five HR in one setup and pay once. If one app does not open, the other still does.",
+    "Two apps have one bill, one card and one date. Turning one off says what closes and what goes on."
    ],
    "stories": [
     18,
     113,
-    122
+    122,
+    290
    ],
    "journeys": [],
    "everyday": [],
    "designed": [
     "2.13",
-    "2.14"
+    "2.14",
+    "19.2",
+    "19.3",
+    "19.9"
    ],
    "agents": [],
    "android": [],
@@ -2508,7 +2564,14 @@
     "20.4",
     "20.5",
     "20.6",
-    "20.9"
+    "20.9",
+    "23.1",
+    "23.2",
+    "23.3",
+    "23.4",
+    "23.5",
+    "23.6",
+    "23.7"
    ],
    "marketing": []
   },
@@ -2523,7 +2586,8 @@
     "An empty list says that all is done."
    ],
    "stories": [
-    110
+    110,
+    300
    ],
    "journeys": [],
    "everyday": [],
@@ -2602,7 +2666,11 @@
     "11.4"
    ],
    "agents": [],
-   "android": [],
+   "android": [
+    "24.1",
+    "24.2",
+    "24.3"
+   ],
    "marketing": []
   },
   {
@@ -2613,11 +2681,13 @@
    "goal": "Protect the company without an expert.",
    "rules": [
     "Two-step sign-in can be asked of admins or of everyone. The page says who still has to set it up.",
-    "Support can look in only when the owner allows it, for a limited time, and never at messages. Everybody in charge sees it."
+    "Support can look in only when the owner allows it, for a limited time, and never at messages. Everybody in charge sees it.",
+    "The iPhone app can ask for Face ID, and hides its content in the app switcher."
    ],
    "stories": [
     20,
-    248
+    248,
+    298
    ],
    "journeys": [],
    "everyday": [
@@ -2630,6 +2700,10 @@
    "android": [],
    "marketing": [
     "security.html"
+   ],
+   "ios": [
+    "26.1",
+    "26.2"
    ]
   },
   {
@@ -2682,7 +2756,10 @@
    "android": [
     "18.23"
    ],
-   "marketing": []
+   "marketing": [],
+   "ios": [
+    "26.7"
+   ]
   },
   {
    "id": "SAFE-4",
@@ -2695,7 +2772,8 @@
     "A backup owner can ask to take over, and the owner has time to say no."
    ],
    "stories": [
-    20
+    20,
+    301
    ],
    "journeys": [],
    "everyday": [],
@@ -2738,7 +2816,8 @@
    "agents": [],
    "android": [
     "17.23",
-    "18.22"
+    "18.22",
+    "10.58"
    ],
    "marketing": []
   },
@@ -2835,7 +2914,10 @@
     "18.11"
    ],
    "agents": [],
-   "android": [],
+   "android": [
+    "25.5",
+    "25.10"
+   ],
    "marketing": [
     "apps.html"
    ]
@@ -2872,18 +2954,22 @@
    "area": "SUITE",
    "name": "The working day",
    "who": "Employees of a company with HR",
-   "goal": "Check in once, in either app.",
+   "goal": "Check in and out once, from Workplace or from the phone.",
    "rules": [
     "Check in is attendance. The task timer is something else, and the two are never mixed.",
-    "Checked in here or on HR: both apps show the same.",
-    "Forgetting to check out, being late, and HR not answering each have clear words.",
-    "Without The Five HR these parts are not there at all."
+    "Every check in and check out is proven: a live face check, or the code at the office door.",
+    "It asks where the person works today: home, office or somewhere else.",
+    "HR turns check in on and answers requests about it. Team leads never approve attendance.",
+    "When the camera, the place or the internet fails, there is another way, and the time is kept.",
+    "Checked in here or on HR: both apps show the same. Without The Five HR these parts are not there at all."
    ],
    "stories": [
     24,
     25,
     97,
-    257
+    257,
+    291,
+    296
    ],
    "journeys": [],
    "everyday": [
@@ -2895,7 +2981,10 @@
    "agents": [],
    "android": [
     "14.2",
-    "21.10"
+    "21.10",
+    "25.6",
+    "25.8",
+    "25.12"
    ],
    "marketing": []
   },
@@ -2913,7 +3002,8 @@
    "stories": [
     24,
     97,
-    257
+    257,
+    302
    ],
    "journeys": [
     "J-17"
@@ -2926,12 +3016,14 @@
    ],
    "designed": [
     "12.13",
-    "18.9"
+    "18.9",
+    "19.8"
    ],
    "agents": [],
    "android": [
     "14.1",
-    "20.7"
+    "20.7",
+    "25.7"
    ],
    "marketing": []
   },
@@ -2965,7 +3057,16 @@
    ],
    "agents": [],
    "android": [
-    "14.3"
+    "14.3",
+    "14.4",
+    "14.5",
+    "14.6",
+    "25.9",
+    "25.11",
+    "25.13",
+    "25.14",
+    "25.15",
+    "25.16"
    ],
    "marketing": []
   },
@@ -3033,6 +3134,7 @@
    "goal": "Every feature in the hand, made for each phone.",
    "rules": [
     "Android and iPhone each have their own design. One is never turned into the other.",
+    "iPhone also has Siri, Spotlight, sharing into Workplace and scanning a paper.",
     "The app opens with what it already has, also without a connection, and sends later what was done.",
     "What is done on the phone shows on the computer.",
     "Paying inside the phone apps waits for the owner. The screens are built as drawn, and no payment is connected."
@@ -3060,14 +3162,21 @@
     255,
     256,
     257,
-    258
+    258,
+    299
    ],
    "journeys": [],
    "everyday": [],
    "designed": [],
    "agents": [],
    "android": [],
-   "marketing": []
+   "marketing": [],
+   "ios": [
+    "26.3",
+    "26.4",
+    "26.5",
+    "26.6"
+   ]
   },
   {
    "id": "OPS-1",

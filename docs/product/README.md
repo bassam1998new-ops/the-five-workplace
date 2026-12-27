@@ -27,26 +27,26 @@ What The Five Workplace is, every feature in it, and how each one must work. It 
 
 | Area | What it is for | Features | Screens | States |
 |---|---|---|---|---|
-| [Getting in](start.md) | From the first click to a working day, with nothing typed twice. | 5 | 58 | 341 |
-| [Home and the shell](home.md) | One calm place to start the day, and the same frame around every page. | 6 | 42 | 227 |
-| [The office](office.md) | A place to be together: see who is in, walk over and talk. | 6 | 39 | 255 |
-| [Chat](chat.md) | Fast conversation that turns into decisions and work. | 6 | 34 | 240 |
-| [Calls and meetings](call.md) | Talk face to face in one press, and leave with notes. | 6 | 36 | 298 |
-| [Work](work.md) | Projects, tasks, calendar and time that always agree with each other. | 6 | 63 | 462 |
-| [Dina](dina.md) | An assistant that knows the work and always asks before changing something. | 10 | 45 | 389 |
-| [AI agents](agent.md) | A team of AI workers that people lead like colleagues. | 12 | 66 | 504 |
-| [People, teams and guests](people.md) | The right people, with the right access, in one list for all apps. | 5 | 40 | 290 |
-| [Plans and billing](plan.md) | Simple prices, clear sums and no surprise. | 6 | 45 | 395 |
-| [Places](place.md) | When a company has more people than its plan allows, nobody is lost. | 4 | 32 | 270 |
-| [Alerts and Needs you](alert.md) | Hear what matters, once, in the right place. | 4 | 32 | 259 |
-| [Security, data and monitoring](safe.md) | The company and each person stay in control. | 7 | 42 | 333 |
-| [Together with The Five HR](suite.md) | Two apps that feel like one to the people who work in them. | 5 | 33 | 218 |
-| [Phones and computers](device.md) | The same Workplace, made for the device in hand. | 3 | 11 | 74 |
+| [Getting in](start.md) | From the first click to a working day, with nothing typed twice. | 5 | 89 | 561 |
+| [Home and the shell](home.md) | One calm place to start the day, and the same frame around every page. | 6 | 64 | 388 |
+| [The office](office.md) | A place to be together: see who is in, walk over and talk. | 6 | 57 | 382 |
+| [Chat](chat.md) | Fast conversation that turns into decisions and work. | 6 | 54 | 393 |
+| [Calls and meetings](call.md) | Talk face to face in one press, and leave with notes. | 6 | 55 | 466 |
+| [Work](work.md) | Projects, tasks, calendar and time that always agree with each other. | 6 | 99 | 770 |
+| [Dina](dina.md) | An assistant that knows the work and always asks before changing something. | 10 | 77 | 732 |
+| [AI agents](agent.md) | A team of AI workers that people lead like colleagues. | 12 | 105 | 966 |
+| [People, teams and guests](people.md) | The right people, with the right access, in one list for all apps. | 5 | 57 | 447 |
+| [Plans and billing](plan.md) | Simple prices, clear sums and no surprise. | 6 | 75 | 706 |
+| [Places](place.md) | When a company has more people than its plan allows, nobody is lost. | 4 | 48 | 417 |
+| [Alerts and Needs you](alert.md) | Hear what matters, once, in the right place. | 4 | 66 | 587 |
+| [Security, data and monitoring](safe.md) | The company and each person stay in control. | 7 | 66 | 529 |
+| [Together with The Five HR](suite.md) | Two apps that feel like one to the people who work in them. | 5 | 72 | 875 |
+| [Phones and computers](device.md) | The same Workplace, made for the device in hand. | 3 | 20 | 118 |
 | [The Five console](ops.md) | Our own team runs the AI and the launch safely. | 5 | 15 | 134 |
-| [Marketing site and legal](site.md) | A visitor understands Workplace in a minute and starts for free. | 4 | 14 | 30 |
-| **All** | | **100** | **647** | **4719** |
+| [Marketing site and legal](site.md) | A visitor understands Workplace in a minute and starts for free. | 4 | 17 | 37 |
+| **All** | | **100** | **1036** | **8508** |
 
-Screens count the computer, Android and the marketing site. iPhone joins when the owner freezes it.
+Screens count the computer, Android, iPhone and the marketing site.
 
 ## Feature list
 
@@ -67,7 +67,7 @@ Screens count the computer, Android and the marketing site. iPhone joins when th
 | [HOME-1 The shell](home.md#home-1) | Everyone | The same menu, top bar and day bar on every page. |
 | [HOME-2 Home: my day](home.md#home-2) | Everyone | See what matters today and start on it. |
 | [HOME-3 Notes and pinboard](home.md#home-3) | Everyone | Write a thought down on any page and find it again. |
-| [HOME-4 The tour](home.md#home-4) | A new person | Learn the place by using it. |
+| [HOME-4 First steps with Dina](home.md#home-4) | A new person | Learn the place by doing the first real things in it. |
 | [HOME-5 Offline and saving](home.md#home-5) | Everyone | Never lose work, and always know what is saved. |
 | [HOME-6 Shared parts, language and access](home.md#home-6) | Everyone | One look, Day and Night, English and Arabic, with or without a mouse. |
 
@@ -134,13 +134,13 @@ Screens count the computer, Android and the marketing site. iPhone joins when th
 
 | Feature | For | What it gives |
 |---|---|---|
-| [AGENT-1 Meet the AI team](agent.md#agent-1) | Owner, admins | Start with the right agents in a few minutes. |
+| [AGENT-1 Meet the AI team](agent.md#agent-1) | Owner, admins | Hire the first agents and see one finish real work. |
 | [AGENT-2 Give a task to an agent](agent.md#agent-2) | Members and up | Hand work over as clearly as to a colleague. |
 | [AGENT-3 Watch the work live](agent.md#agent-3) | Members and up | See what each agent does, and step in at any time. |
 | [AGENT-4 Check and approve](agent.md#agent-4) | The person who gave the task | Nothing counts as done until a person agrees. |
 | [AGENT-5 Tasks, schedule and library](agent.md#agent-5) | Members and up | Find everything agents did, do and will do. |
 | [AGENT-6 The agents' team page](agent.md#agent-6) | Everyone looks; owner and admins change | Shape each agent: its job, tools, brain and manners. |
-| [AGENT-7 Levels and kudos](agent.md#agent-7) | Everyone | Good work is seen. |
+| [AGENT-7 Levels and badges](agent.md#agent-7) | Everyone | Good work is seen. |
 | [AGENT-8 Toolbox: skills, memory and brains](agent.md#agent-8) | Owner, admins | Give agents what they need to know. |
 | [AGENT-9 Connect other tools](agent.md#agent-9) | Owner, admins; each person for their own account | Let agents work in Google, Slack, Notion and more. |
 | [AGENT-10 Rules for agents](agent.md#agent-10) | Owner, admins | Say what agents may do alone. |
@@ -204,7 +204,7 @@ Screens count the computer, Android and the marketing site. iPhone joins when th
 |---|---|---|
 | [SUITE-1 The Five apps](suite.md#suite-1) | Owner | Turn an app on for the same company. |
 | [SUITE-2 Come from The Five HR](suite.md#suite-2) | A company that has HR | Workplace opens with the people already in it. |
-| [SUITE-3 The working day](suite.md#suite-3) | Employees of a company with HR | Check in once, in either app. |
+| [SUITE-3 The working day](suite.md#suite-3) | Employees of a company with HR | Check in and out once, from Workplace or from the phone. |
 | [SUITE-4 Time off](suite.md#suite-4) | Employees and their managers | Ask, answer and plan around it. |
 | [SUITE-5 People and pay from HR](suite.md#suite-5) | Employees | Changes in HR arrive by themselves. |
 

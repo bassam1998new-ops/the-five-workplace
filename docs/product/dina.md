@@ -15,16 +15,19 @@ An assistant that knows the work and always asks before changing something. Back
 2. She shows what she is reading, and says where an answer comes from.
 3. The person can stop her. What she wrote so far stays.
 4. When Dina is not available, the same calm card shows everywhere and the typed text is kept.
+5. Quick settings and past chats open beside the chat, without leaving it.
+6. A call with Dina is a bar on top of the same chat, and her answers are live cards that can be used at once.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
-- Computer: [Ask Dina](../../prototype/screens/dina.md#dina-main) (6) · [Ask from search](../../prototype/screens/dina.md#dina-search) (6) · [Ask Dina](../../prototype/screens/main.md#main-dina) (6) · [10.6 Out of credits, and Dina not available](../../prototype/designed/10.md#s10-6) (15) · [10.10 Dina's answer: writing, stopped, failed](../../prototype/designed/10.md#s10-10) (8) · [10.11 This question will use a lot](../../prototype/designed/10.md#s10-11) (3)
-- Android: [10.6 Out of credits, and Dina not available](../../prototype/android/pages/10.md#s10-6) (19) · [10.10 Dina's answer: writing, stopped, failed](../../prototype/android/pages/10.md#s10-10) (12) · [10.11 This question will use a lot](../../prototype/android/pages/10.md#s10-11) (3) · [10.51 Dina’s work and privacy](../../prototype/android/pages/10.md#s10-51) (6) · [17.22 Chat with Dina](../../prototype/android/pages/17.md#s17-22) (6) · [18.25 Talk to Dina](../../prototype/android/pages/18.md#s18-25) (5)
+- Computer: [Ask Dina](../../prototype/screens/dina.md#dina-main) (6) · [Ask from search](../../prototype/screens/dina.md#dina-search) (6) · [Ask Dina](../../prototype/screens/main.md#main-dina) (6) · [10.6 Out of credits, and Dina not available](../../prototype/designed/10.md#s10-6) (15) · [10.10 Dina's answer: writing, stopped, failed](../../prototype/designed/10.md#s10-10) (8) · [10.11 This question will use a lot](../../prototype/designed/10.md#s10-11) (3) · [10.30 Dina: quick settings and past chats](../../prototype/designed/10.md#s10-30) (4) · [10.31 Dina: call bar and live cards](../../prototype/designed/10.md#s10-31) (7)
+- Android: [10.6 Out of credits, and Dina not available](../../prototype/android/pages/10.md#s10-6) (19) · [10.10 Dina's answer: writing, stopped, failed](../../prototype/android/pages/10.md#s10-10) (12) · [10.11 This question will use a lot](../../prototype/android/pages/10.md#s10-11) (3) · [10.51 Dina’s work and privacy](../../prototype/android/pages/10.md#s10-51) (6) · [17.22 Chat with Dina](../../prototype/android/pages/17.md#s17-22) (6) · [18.25 Talk to Dina](../../prototype/android/pages/18.md#s18-25) (5) · [10.55 Chat with Dina](../../prototype/android/pages/10.md#s10-55) (20) · [10.56 Past chats with Dina](../../prototype/android/pages/10.md#s10-56) (8) · [10.60 Dina, quick settings](../../prototype/android/pages/10.md#s10-60) (7)
+- iPhone: [10.6 Out of credits, and Dina not available](../../prototype/ios/pages/10.md#s10-6) (19) · [10.10 Dina's answer: writing, stopped, failed](../../prototype/ios/pages/10.md#s10-10) (12) · [10.11 This question will use a lot](../../prototype/ios/pages/10.md#s10-11) (3) · [10.51 Dina’s work and privacy](../../prototype/ios/pages/10.md#s10-51) (6) · [17.22 Chat with Dina](../../prototype/ios/pages/17.md#s17-22) (6) · [18.25 Talk to Dina](../../prototype/ios/pages/18.md#s18-25) (5) · [10.55 Chat with Dina](../../prototype/ios/pages/10.md#s10-55) (20) · [10.56 Past chats with Dina](../../prototype/ios/pages/10.md#s10-56) (8) · [10.60 Dina, quick settings](../../prototype/ios/pages/10.md#s10-60) (7)
 - Marketing site: [Dina](../../prototype/marketing/SCREENS.md) (2)
 
-**Stories:** [WP-54 #69](https://github.com/bassam1998new-ops/the-five-workplace/issues/69) · [WP-55 #70](https://github.com/bassam1998new-ops/the-five-workplace/issues/70) · [WP-57 #72](https://github.com/bassam1998new-ops/the-five-workplace/issues/72) · [WP-85 #88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) · [WP-55-b #106](https://github.com/bassam1998new-ops/the-five-workplace/issues/106) · [WP-100 #117](https://github.com/bassam1998new-ops/the-five-workplace/issues/117) · [#119](https://github.com/bassam1998new-ops/the-five-workplace/issues/119) · [WP-104-b #122](https://github.com/bassam1998new-ops/the-five-workplace/issues/122) · [WP-111 #129](https://github.com/bassam1998new-ops/the-five-workplace/issues/129) · [WP-115 #134](https://github.com/bassam1998new-ops/the-five-workplace/issues/134) · [WP-117 #136](https://github.com/bassam1998new-ops/the-five-workplace/issues/136) · [WP-118 #137](https://github.com/bassam1998new-ops/the-five-workplace/issues/137) · [WP-119 #138](https://github.com/bassam1998new-ops/the-five-workplace/issues/138) · [WP-152 #247](https://github.com/bassam1998new-ops/the-five-workplace/issues/247)
+**Stories:** [WP-54 #69](https://github.com/bassam1998new-ops/the-five-workplace/issues/69) · [WP-55 #70](https://github.com/bassam1998new-ops/the-five-workplace/issues/70) · [WP-57 #72](https://github.com/bassam1998new-ops/the-five-workplace/issues/72) · [WP-85 #88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) · [WP-55-b #106](https://github.com/bassam1998new-ops/the-five-workplace/issues/106) · [WP-100 #117](https://github.com/bassam1998new-ops/the-five-workplace/issues/117) · [#119](https://github.com/bassam1998new-ops/the-five-workplace/issues/119) · [WP-104-b #122](https://github.com/bassam1998new-ops/the-five-workplace/issues/122) · [WP-111 #129](https://github.com/bassam1998new-ops/the-five-workplace/issues/129) · [WP-115 #134](https://github.com/bassam1998new-ops/the-five-workplace/issues/134) · [WP-117 #136](https://github.com/bassam1998new-ops/the-five-workplace/issues/136) · [WP-118 #137](https://github.com/bassam1998new-ops/the-five-workplace/issues/137) · [WP-119 #138](https://github.com/bassam1998new-ops/the-five-workplace/issues/138) · [WP-152 #247](https://github.com/bassam1998new-ops/the-five-workplace/issues/247) · [WP-168 #293](https://github.com/bassam1998new-ops/the-five-workplace/issues/293) · [WP-172 #297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297)
 
-**Phone stories:** [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174)
+**Phone stories:** [WP-146 #170](https://github.com/bassam1998new-ops/the-five-workplace/issues/170) · [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174)
 
 **Checked with:** J-23, J-28 in [journeys](../testing/journeys.md)
 
@@ -45,6 +48,7 @@ An assistant that knows the work and always asks before changing something. Back
 
 - Computer: [10.12 Dina's cards: Watch, Remember, Change](../../prototype/designed/10.md#s10-12) (10) · [10.13 When a Dina card can not be done](../../prototype/designed/10.md#s10-13) (9)
 - Android: [10.12 Dina's cards: Watch, Remember, Change](../../prototype/android/pages/10.md#s10-12) (14) · [10.13 When a Dina card can not be done](../../prototype/android/pages/10.md#s10-13) (13)
+- iPhone: [10.12 Dina's cards: Watch, Remember, Change](../../prototype/ios/pages/10.md#s10-12) (14) · [10.13 When a Dina card can not be done](../../prototype/ios/pages/10.md#s10-13) (13)
 
 **Stories:** [WP-55 #70](https://github.com/bassam1998new-ops/the-five-workplace/issues/70) · [WP-56 #71](https://github.com/bassam1998new-ops/the-five-workplace/issues/71) · [WP-114 #133](https://github.com/bassam1998new-ops/the-five-workplace/issues/133) · [WP-119 #138](https://github.com/bassam1998new-ops/the-five-workplace/issues/138)
 
@@ -66,6 +70,7 @@ An assistant that knows the work and always asks before changing something. Back
 
 - Computer: [10.18 Small Dina tools: working and failed](../../prototype/designed/10.md#s10-18) (11)
 - Android: [10.18 Small Dina tools: working and failed](../../prototype/android/pages/10.md#s10-18) (15)
+- iPhone: [10.18 Small Dina tools: working and failed](../../prototype/ios/pages/10.md#s10-18) (15)
 
 **Stories:** [WP-55-b #106](https://github.com/bassam1998new-ops/the-five-workplace/issues/106) · [WP-111 #129](https://github.com/bassam1998new-ops/the-five-workplace/issues/129) · [#130](https://github.com/bassam1998new-ops/the-five-workplace/issues/130) · [WP-118 #137](https://github.com/bassam1998new-ops/the-five-workplace/issues/137) · [WP-119 #138](https://github.com/bassam1998new-ops/the-five-workplace/issues/138)
 
@@ -85,9 +90,12 @@ An assistant that knows the work and always asks before changing something. Back
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [Overview](../../prototype/screens/dina.md#dina-overview) (6) · [10.15 Overview: waiting, failed, watching](../../prototype/designed/10.md#s10-15) (3)
-- Android: [10.15 Overview: waiting, failed, watching](../../prototype/android/pages/10.md#s10-15) (7)
+- Android: [10.15 Overview: waiting, failed, watching](../../prototype/android/pages/10.md#s10-15) (7) · [10.62 A big goal for Dina](../../prototype/android/pages/10.md#s10-62) (17)
+- iPhone: [10.15 Overview: waiting, failed, watching](../../prototype/ios/pages/10.md#s10-15) (7) · [10.62 A big goal for Dina](../../prototype/ios/pages/10.md#s10-62) (17)
 
 **Stories:** [WP-55 #70](https://github.com/bassam1998new-ops/the-five-workplace/issues/70) · [WP-105 #123](https://github.com/bassam1998new-ops/the-five-workplace/issues/123) · [WP-114 #133](https://github.com/bassam1998new-ops/the-five-workplace/issues/133)
+
+**Phone stories:** [WP-172 #297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297)
 
 <a id="dina-5"></a>
 
@@ -105,6 +113,7 @@ An assistant that knows the work and always asks before changing something. Back
 
 - Computer: [My Dina](../../prototype/screens/settings.md#settings-me-dina) (6) · [10.14 What Dina remembers](../../prototype/designed/10.md#s10-14) (5)
 - Android: [10.14 What Dina remembers](../../prototype/android/pages/10.md#s10-14) (8)
+- iPhone: [10.14 What Dina remembers](../../prototype/ios/pages/10.md#s10-14) (8)
 
 **Stories:** [WP-56 #71](https://github.com/bassam1998new-ops/the-five-workplace/issues/71) · [WP-55-b #106](https://github.com/bassam1998new-ops/the-five-workplace/issues/106)
 
@@ -123,6 +132,7 @@ An assistant that knows the work and always asks before changing something. Back
 
 - Computer: [10.19 Front desk: short answers](../../prototype/designed/10.md#s10-19) (4)
 - Android: [10.19 Front desk: short answers](../../prototype/android/pages/10.md#s10-19) (4)
+- iPhone: [10.19 Front desk: short answers](../../prototype/ios/pages/10.md#s10-19) (4)
 
 **Stories:** [WP-115 #134](https://github.com/bassam1998new-ops/the-five-workplace/issues/134)
 
@@ -142,9 +152,12 @@ An assistant that knows the work and always asks before changing something. Back
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [10.20 Call Dina](../../prototype/designed/10.md#s10-20) (14)
-- Android: [10.20 Call Dina](../../prototype/android/pages/10.md#s10-20) (14)
+- Android: [10.20 Call Dina](../../prototype/android/pages/10.md#s10-20) (14) · [10.57 Talk to Dina](../../prototype/android/pages/10.md#s10-57) (12)
+- iPhone: [10.20 Call Dina](../../prototype/ios/pages/10.md#s10-20) (14) · [10.57 Talk to Dina](../../prototype/ios/pages/10.md#s10-57) (12)
 
 **Stories:** [WP-116 #135](https://github.com/bassam1998new-ops/the-five-workplace/issues/135)
+
+**Phone stories:** [WP-172 #297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297)
 
 **Checked with:** J-30 in [journeys](../testing/journeys.md)
 
@@ -166,6 +179,7 @@ An assistant that knows the work and always asks before changing something. Back
 
 - Computer: [Usage](../../prototype/screens/settings.md#settings-usage) (6) · [10.1 My week](../../prototype/designed/10.md#s10-1) (9) · [10.2 Ask for more credits](../../prototype/designed/10.md#s10-2) (11) · [10.3 Credit requests inbox](../../prototype/designed/10.md#s10-3) (9) · [10.4 Who gets how much](../../prototype/designed/10.md#s10-4) (10) · [10.5 Company AI key](../../prototype/designed/10.md#s10-5) (11) · [10.8 Alerts on AI use](../../prototype/designed/10.md#s10-8) (3) · [10.9 AI notices: bell and email](../../prototype/designed/10.md#s10-9) (6)
 - Android: [10.1 My week](../../prototype/android/pages/10.md#s10-1) (12) · [10.2 Ask for more credits](../../prototype/android/pages/10.md#s10-2) (11) · [10.3 Credit requests inbox](../../prototype/android/pages/10.md#s10-3) (11) · [10.4 Who gets how much](../../prototype/android/pages/10.md#s10-4) (12) · [10.5 Company AI key](../../prototype/android/pages/10.md#s10-5) (15) · [10.8 Alerts on AI use](../../prototype/android/pages/10.md#s10-8) (7) · [10.9 AI notices: bell and email](../../prototype/android/pages/10.md#s10-9) (10)
+- iPhone: [10.1 My week](../../prototype/ios/pages/10.md#s10-1) (12) · [10.2 Ask for more credits](../../prototype/ios/pages/10.md#s10-2) (11) · [10.3 Credit requests inbox](../../prototype/ios/pages/10.md#s10-3) (11) · [10.4 Who gets how much](../../prototype/ios/pages/10.md#s10-4) (12) · [10.5 Company AI key](../../prototype/ios/pages/10.md#s10-5) (15) · [10.8 Alerts on AI use](../../prototype/ios/pages/10.md#s10-8) (7) · [10.9 AI notices: bell and email](../../prototype/ios/pages/10.md#s10-9) (10)
 
 **Stories:** [WP-6 #18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) · [WP-34 #48](https://github.com/bassam1998new-ops/the-five-workplace/issues/48) · [WP-57 #72](https://github.com/bassam1998new-ops/the-five-workplace/issues/72) · [WP-58 #73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73) · [WP-34-b #103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103) · [WP-55-b #106](https://github.com/bassam1998new-ops/the-five-workplace/issues/106) · [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-104 #121](https://github.com/bassam1998new-ops/the-five-workplace/issues/121) · [WP-104-b #122](https://github.com/bassam1998new-ops/the-five-workplace/issues/122) · [WP-113 #131](https://github.com/bassam1998new-ops/the-five-workplace/issues/131) · [WP-114 #133](https://github.com/bassam1998new-ops/the-five-workplace/issues/133)
 

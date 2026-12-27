@@ -51,10 +51,10 @@ function kids(a, b) {
   for (const n of [...b.childNodes]) {
     skip(); const k = keyOf(n); let m = null;
     if (k) m = map[k] && map[k].nodeName === n.nodeName ? map[k] : null; else { const i = free.findIndex((f) => !used.has(f) && f.nodeName === n.nodeName && (f.nodeType !== 1 || (f.classList[0] || '') === (n.classList[0] || ''))); if (i >= 0) m = free[i]; }
-    if (m) { used.add(m); if (m !== cur) a.insertBefore(m, cur); else cur = cur.nextSibling; morph(m, n); } else a.insertBefore(n, cur);
+    if (m) { used.add(m); m._mv = 0; if (m !== cur && cur && m.contains(document.activeElement)) { while (cur !== m) { const x = cur; cur = cur.nextSibling; x._mv = 1; a.append(x); } } if (m !== cur) a.insertBefore(m, cur); else cur = cur.nextSibling; morph(m, n); } else a.insertBefore(n, cur);
   }
   for (const n of old) if (!used.has(n)) {
-    if (keyOf(n) && n.offsetHeight > 8 && !still && !n.closest('[data-cut]')) { n._bye = true; n.style.overflow = 'hidden'; n.style.pointerEvents = 'none'; const h = n.offsetHeight; n.animate([{ height: h + 'px', opacity: 1 }, { height: 0, opacity: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0, marginBottom: 0 }], { duration: 260, easing: 'cubic-bezier(.3,0,.2,1)' }).onfinish = () => n.remove(); setTimeout(() => n.remove(), 400); } else n.remove();
+    if (!n._mv && keyOf(n) && n.offsetHeight > 8 && !still && !n.closest('[data-cut]')) { n._bye = true; n.style.overflow = 'hidden'; n.style.pointerEvents = 'none'; const h = n.offsetHeight; n.animate([{ height: h + 'px', opacity: 1 }, { height: 0, opacity: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0, marginBottom: 0 }], { duration: 260, easing: 'cubic-bezier(.3,0,.2,1)' }).onfinish = () => n.remove(); setTimeout(() => n.remove(), 400); } else n.remove();
   }
 }
 function paint(el, html) { const t = document.createElement('template'); t.innerHTML = html.trim(); if (!el.firstChild) { el.append(t.content); return; } const w = document.createElement('div'); w.append(t.content); kids(el, w); }

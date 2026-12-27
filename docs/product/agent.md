@@ -7,20 +7,23 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 ## AGENT-1 Meet the AI team
 
-**For:** Owner, admins. **Why:** Start with the right agents in a few minutes.
+**For:** Owner, admins. **Why:** Hire the first agents and see one finish real work.
 
 **How it must work**
 
-1. The owner picks jobs, and Workplace suggests a team for them. "Look around first" is always possible.
-2. Nothing starts working before the owner says so.
+1. Dina introduces herself as the manager of the AI team and walks the owner through the real Agents page.
+2. A new company starts with no agents and no tasks. The owner chooses each one.
+3. "Not now" leaves a short list of steps that opens the walk again.
+4. Nothing starts working, posts or messages anyone before a person says yes.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
-- Computer: [Agents · Welcome](../../prototype/screens/agents.md#agents-welcome) (2) · [Hire an agent](../../prototype/screens/main.md#main-agent) (2) · [First start](../../prototype/agents-more.md#first-start) (4)
-- Android: [10.39 A new agent](../../prototype/android/pages/10.md#s10-39) (9)
+- Computer: [Hire an agent](../../prototype/screens/main.md#main-agent) (2) · [First start](../../prototype/agents-more.md#first-start) (19)
+- Android: [10.39 A new agent](../../prototype/android/pages/10.md#s10-39) (20) · [25.19 Agents, for Yousef](../../prototype/android/pages/25.md#s25-19) (4) · [25.20 Omar starts his AI agents](../../prototype/android/pages/25.md#s25-20) (40)
+- iPhone: [10.39 A new agent](../../prototype/ios/pages/10.md#s10-39) (20) · [25.19 Agents, for Yousef](../../prototype/ios/pages/25.md#s25-19) (4) · [25.20 Omar starts his AI agents](../../prototype/ios/pages/25.md#s25-20) (40)
 - Marketing site: [Agents](../../prototype/marketing/SCREENS.md) (2)
 
-**Stories:** [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-132 #155](https://github.com/bassam1998new-ops/the-five-workplace/issues/155) · [WP-134 #157](https://github.com/bassam1998new-ops/the-five-workplace/issues/157) · [WP-138 #161](https://github.com/bassam1998new-ops/the-five-workplace/issues/161) · [WP-152 #247](https://github.com/bassam1998new-ops/the-five-workplace/issues/247) · [WP-156 #251](https://github.com/bassam1998new-ops/the-five-workplace/issues/251)
+**Stories:** [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-132 #155](https://github.com/bassam1998new-ops/the-five-workplace/issues/155) · [WP-134 #157](https://github.com/bassam1998new-ops/the-five-workplace/issues/157) · [WP-138 #161](https://github.com/bassam1998new-ops/the-five-workplace/issues/161) · [WP-152 #247](https://github.com/bassam1998new-ops/the-five-workplace/issues/247) · [WP-156 #251](https://github.com/bassam1998new-ops/the-five-workplace/issues/251) · [WP-169 #294](https://github.com/bassam1998new-ops/the-five-workplace/issues/294)
 
 **Phone stories:** [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
 
@@ -32,14 +35,15 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 **How it must work**
 
-1. The agent asks what it needs to know before it starts, and shows its plan.
-2. A ready recipe can start common work.
+1. The agent asks when it needs an answer, and the task shows where it waits.
+2. A person picks one of their tasks or writes a new one, then says who does it and when, and sees the cost.
 3. Dina can split big work and choose the agents. The person sees who does what.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [Agents · Start a task](../../prototype/screens/agents.md#agents-start) (2)
 - Android: [18.3 Give a task to an agent](../../prototype/android/pages/18.md#s18-3) (5) · [18.4 Answer an agent](../../prototype/android/pages/18.md#s18-4) (4)
+- iPhone: [18.3 Give a task to an agent](../../prototype/ios/pages/18.md#s18-3) (5) · [18.4 Answer an agent](../../prototype/ios/pages/18.md#s18-4) (4)
 
 **Stories:** [WP-54 #69](https://github.com/bassam1998new-ops/the-five-workplace/issues/69) · [WP-134 #157](https://github.com/bassam1998new-ops/the-five-workplace/issues/157) · [WP-142 #165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165)
 
@@ -60,11 +64,12 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [Agents · Office](../../prototype/screens/agents.md#agents-office) (8) · [Agents · Agent room](../../prototype/screens/agents.md#agents-room) (2) · [Live and teamwork](../../prototype/agents-more.md#live-and-teamwork) (11) · [While they work](../../prototype/agents-more.md#while-they-work) (16) · [Busy day](../../prototype/agents-more.md#busy-day) (7)
-- Android: [10.30 The agents’ office](../../prototype/android/pages/10.md#s10-30) (13) · [10.32 Live work](../../prototype/android/pages/10.md#s10-32) (8) · [10.33 Look in while it works](../../prototype/android/pages/10.md#s10-33) (8) · [10.34 When a step fails](../../prototype/android/pages/10.md#s10-34) (5) · [17.7 Agents](../../prototype/android/pages/17.md#s17-7) (7) · [17.20 Watch an agent work](../../prototype/android/pages/17.md#s17-20) (8) · [18.5 Take work back from an agent](../../prototype/android/pages/18.md#s18-5) (3) · [21.4 An agent at work](../../prototype/android/pages/21.md#s21-4) (7)
+- Android: [10.30 The agents’ office](../../prototype/android/pages/10.md#s10-30) (11) · [10.32 Live work](../../prototype/android/pages/10.md#s10-32) (8) · [10.33 Look in while it works](../../prototype/android/pages/10.md#s10-33) (8) · [10.34 When a step fails](../../prototype/android/pages/10.md#s10-34) (5) · [17.7 Agents](../../prototype/android/pages/17.md#s17-7) (7) · [17.20 Watch an agent work](../../prototype/android/pages/17.md#s17-20) (8) · [18.5 Take work back from an agent](../../prototype/android/pages/18.md#s18-5) (3) · [21.4 An agent at work](../../prototype/android/pages/21.md#s21-4) (7)
+- iPhone: [10.30 The agents’ office](../../prototype/ios/pages/10.md#s10-30) (11) · [10.32 Live work](../../prototype/ios/pages/10.md#s10-32) (8) · [10.33 Look in while it works](../../prototype/ios/pages/10.md#s10-33) (8) · [10.34 When a step fails](../../prototype/ios/pages/10.md#s10-34) (5) · [17.7 Agents](../../prototype/ios/pages/17.md#s17-7) (7) · [17.20 Watch an agent work](../../prototype/ios/pages/17.md#s17-20) (8) · [18.5 Take work back from an agent](../../prototype/ios/pages/18.md#s18-5) (3) · [21.4 An agent at work](../../prototype/ios/pages/21.md#s21-4) (7)
 
-**Stories:** [WP-133 #156](https://github.com/bassam1998new-ops/the-five-workplace/issues/156) · [WP-140 #163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163) · [WP-142 #165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165)
+**Stories:** [WP-133 #156](https://github.com/bassam1998new-ops/the-five-workplace/issues/156) · [WP-140 #163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163) · [WP-142 #165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165) · [WP-179 #304](https://github.com/bassam1998new-ops/the-five-workplace/issues/304)
 
-**Phone stories:** [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) · [WP-163 #258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258)
+**Phone stories:** [WP-146 #170](https://github.com/bassam1998new-ops/the-five-workplace/issues/170) · [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) · [WP-163 #258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258)
 
 <a id="agent-4"></a>
 
@@ -81,12 +86,13 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [Reviews](../../prototype/agents-more.md#reviews) (6)
-- Android: [10.37 Reviews](../../prototype/android/pages/10.md#s10-37) (8) · [17.21 Check finished work](../../prototype/android/pages/17.md#s17-21) (8) · [18.1 Approve an agent’s work](../../prototype/android/pages/18.md#s18-1) (5) · [18.2 Send work back](../../prototype/android/pages/18.md#s18-2) (4)
+- Android: [10.37 Reviews](../../prototype/android/pages/10.md#s10-37) (8) · [17.21 Check finished work](../../prototype/android/pages/17.md#s17-21) (8) · [18.1 Approve an agent’s work](../../prototype/android/pages/18.md#s18-1) (5) · [18.2 Send work back](../../prototype/android/pages/18.md#s18-2) (4) · [10.54 Check an agent’s work](../../prototype/android/pages/10.md#s10-54) (19)
+- iPhone: [10.37 Reviews](../../prototype/ios/pages/10.md#s10-37) (8) · [17.21 Check finished work](../../prototype/ios/pages/17.md#s17-21) (8) · [18.1 Approve an agent’s work](../../prototype/ios/pages/18.md#s18-1) (5) · [18.2 Send work back](../../prototype/ios/pages/18.md#s18-2) (4) · [10.54 Check an agent’s work](../../prototype/ios/pages/10.md#s10-54) (19)
 - Request 10.30 is not drawn, or only partly: [what waits](../design-requests/10-dina-and-agents.md#d10-30)
 
 **Stories:** [WP-134 #157](https://github.com/bassam1998new-ops/the-five-workplace/issues/157) · [WP-139 #162](https://github.com/bassam1998new-ops/the-five-workplace/issues/162) · [WP-140 #163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163)
 
-**Phone stories:** [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
+**Phone stories:** [WP-146 #170](https://github.com/bassam1998new-ops/the-five-workplace/issues/170) · [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
 
 <a id="agent-5"></a>
 
@@ -103,8 +109,9 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 - Computer: [Agents · Tasks](../../prototype/screens/agents.md#agents-tasks) (6) · [Agents · Files](../../prototype/screens/agents.md#agents-files) (6) · [Scheduled](../../prototype/agents-more.md#scheduled) (7) · [Library](../../prototype/agents-more.md#library) (10)
 - Android: [10.35 Scheduled](../../prototype/android/pages/10.md#s10-35) (11) · [10.36 Library](../../prototype/android/pages/10.md#s10-36) (11)
+- iPhone: [10.35 Scheduled](../../prototype/ios/pages/10.md#s10-35) (11) · [10.36 Library](../../prototype/ios/pages/10.md#s10-36) (11)
 
-**Stories:** [WP-141 #164](https://github.com/bassam1998new-ops/the-five-workplace/issues/164)
+**Stories:** [WP-141 #164](https://github.com/bassam1998new-ops/the-five-workplace/issues/164) · [WP-180 #305](https://github.com/bassam1998new-ops/the-five-workplace/issues/305)
 
 **Phone stories:** [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
 
@@ -117,29 +124,30 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 **How it must work**
 
 1. Each agent has a role, instructions, tools, a brain and a budget.
-2. A test drive shows how it answers before the change goes live.
+2. "Try it" shows what the agent reads, uses and asks before it gets real work.
 3. People who may not change it see the same page, calm and without buttons.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [Agents · Team](../../prototype/screens/agents.md#agents-team) (6) · [Agent](../../prototype/agents-more.md#agent) (9)
 - Android: [10.38 Team and one agent](../../prototype/android/pages/10.md#s10-38) (17) · [17.19 An agent](../../prototype/android/pages/17.md#s17-19) (8)
+- iPhone: [10.38 Team and one agent](../../prototype/ios/pages/10.md#s10-38) (17) · [17.19 An agent](../../prototype/ios/pages/17.md#s17-19) (8)
 - Request 10.29 is not drawn, or only partly: [what waits](../design-requests/10-dina-and-agents.md#d10-29)
 
 **Stories:** [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-135 #158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158)
 
-**Phone stories:** [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
+**Phone stories:** [WP-146 #170](https://github.com/bassam1998new-ops/the-five-workplace/issues/170) · [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
 
 <a id="agent-7"></a>
 
-## AGENT-7 Levels and kudos
+## AGENT-7 Levels and badges
 
 **For:** Everyone. **Why:** Good work is seen.
 
 **How it must work**
 
-1. Every number comes from real work: approved tasks, checks that passed and kudos from people. None is made up.
-2. A higher level opens more freedom. "Ask for big things" and "Just do it" open only at their level.
+1. Every number comes from real work: approved tasks and checks that passed. None is made up.
+2. A higher level opens more freedom: "Asks first", "Big things", then "Alone".
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
@@ -162,6 +170,7 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 - Computer: [Agents · Toolbox](../../prototype/screens/agents.md#agents-toolbox) (6) · [Read and edit](../../prototype/agents-more.md#read-and-edit) (4) · [Brain key](../../prototype/agents-more.md#brain-key) (7)
 - Android: [10.40 Toolbox](../../prototype/android/pages/10.md#s10-40) (14) · [10.42 Your own brain](../../prototype/android/pages/10.md#s10-42) (6)
+- iPhone: [10.40 Toolbox](../../prototype/ios/pages/10.md#s10-40) (14) · [10.42 Your own brain](../../prototype/ios/pages/10.md#s10-42) (6)
 
 **Stories:** [WP-58 #73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73) · [WP-59 #74](https://github.com/bassam1998new-ops/the-five-workplace/issues/74) · [WP-137 #160](https://github.com/bassam1998new-ops/the-five-workplace/issues/160) · [WP-138 #161](https://github.com/bassam1998new-ops/the-five-workplace/issues/161)
 
@@ -184,6 +193,7 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 - Computer: [Connections](../../prototype/screens/settings.md#settings-connections) (6) · [Connections](../../prototype/agents-more.md#connections) (9) · [Composio](../../prototype/agents-more.md#composio) (11) · [An app](../../prototype/agents-more.md#an-app) (10)
 - Android: [10.41 Connect an app](../../prototype/android/pages/10.md#s10-41) (14)
+- iPhone: [10.41 Connect an app](../../prototype/ios/pages/10.md#s10-41) (14)
 - Request 10.32 is not drawn, or only partly: [what waits](../design-requests/10-dina-and-agents.md#d10-32)
 
 **Stories:** [WP-58 #73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73) · [WP-138 #161](https://github.com/bassam1998new-ops/the-five-workplace/issues/161)
@@ -199,8 +209,7 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 **How it must work**
 
 1. Each rule is one sentence: when this happens, do that. Words can be clicked and changed.
-2. Before a rule is kept, "Try it" shows what it would have done on the last three tasks.
-3. One rule cannot be switched off: before anything is sent, a person is asked.
+2. One rule cannot be switched off: before anything is sent, a person is asked.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
@@ -226,6 +235,7 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 - Computer: [10.21 Let this agent in?](../../prototype/designed/10.md#s10-21) (10) · [10.22 Agents list for the owner and admins](../../prototype/designed/10.md#s10-22) (10) · [10.23 Connect an agent: what can go wrong](../../prototype/designed/10.md#s10-23) (8) · [10.24 Connect an agent on my computer](../../prototype/designed/10.md#s10-24) (5) · [10.25 Share a channel or a project with an agent](../../prototype/designed/10.md#s10-25) (7) · [10.26 My agent's page](../../prototype/designed/10.md#s10-26) (8) · [10.27 Agent asks for one more yes](../../prototype/designed/10.md#s10-27) (8) · [10.28 Agent posts and drafts in chat](../../prototype/designed/10.md#s10-28) (10)
 - Android: [10.21 Let this agent in?](../../prototype/android/pages/10.md#s10-21) (10) · [10.22 Agents list for the owner and admins](../../prototype/android/pages/10.md#s10-22) (12) · [10.23 Connect an agent: what can go wrong](../../prototype/android/pages/10.md#s10-23) (8) · [10.24 Connect an agent on my computer](../../prototype/android/pages/10.md#s10-24) (5) · [10.25 Share a channel or a project with an agent](../../prototype/android/pages/10.md#s10-25) (11) · [10.26 My agent's page](../../prototype/android/pages/10.md#s10-26) (8) · [10.27 Agent asks for one more yes](../../prototype/android/pages/10.md#s10-27) (8) · [10.28 Agent posts and drafts in chat](../../prototype/android/pages/10.md#s10-28) (14)
+- iPhone: [10.21 Let this agent in?](../../prototype/ios/pages/10.md#s10-21) (10) · [10.22 Agents list for the owner and admins](../../prototype/ios/pages/10.md#s10-22) (12) · [10.23 Connect an agent: what can go wrong](../../prototype/ios/pages/10.md#s10-23) (8) · [10.24 Connect an agent on my computer](../../prototype/ios/pages/10.md#s10-24) (5) · [10.25 Share a channel or a project with an agent](../../prototype/ios/pages/10.md#s10-25) (11) · [10.26 My agent's page](../../prototype/ios/pages/10.md#s10-26) (8) · [10.27 Agent asks for one more yes](../../prototype/ios/pages/10.md#s10-27) (8) · [10.28 Agent posts and drafts in chat](../../prototype/ios/pages/10.md#s10-28) (14)
 
 **Stories:** [WP-58 #73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73) · [WP-59 #74](https://github.com/bassam1998new-ops/the-five-workplace/issues/74) · [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-135 #158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158)
 
@@ -238,13 +248,16 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 **How it must work**
 
 1. Each agent has its own chat. All agents share one, so people can follow along.
-2. The list of steps stays in the agent's own chat and never fills a team channel.
+2. Asked in Dina's chat, Dina gives the work to the right agent, checks it and brings it back in the same chat.
+3. The list of steps stays in the agent's own chat and never fills a team channel.
+4. An agent never posts or messages anyone without a person's yes.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
-- Computer: [Agent channel](../../prototype/screens/chat.md#chat-agent-nova) (2) · [Chat and all](../../prototype/agents-more.md#chat-and-all) (4)
-- Android: [10.31 Crew, the chat of all agents](../../prototype/android/pages/10.md#s10-31) (8)
+- Computer: [Agent channel](../../prototype/screens/chat.md#chat-agent-nova) (2) · [10.29 Dina and the agents in one chat](../../prototype/designed/10.md#s10-29) (10) · [Chat and all](../../prototype/agents-more.md#chat-and-all) (4)
+- Android: [10.31 Crew, the chat of all agents](../../prototype/android/pages/10.md#s10-31) (8) · [10.59 Dina with the agents](../../prototype/android/pages/10.md#s10-59) (14)
+- iPhone: [10.31 Crew, the chat of all agents](../../prototype/ios/pages/10.md#s10-31) (8) · [10.59 Dina with the agents](../../prototype/ios/pages/10.md#s10-59) (14)
 
-**Stories:** [WP-54 #69](https://github.com/bassam1998new-ops/the-five-workplace/issues/69) · [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107)
+**Stories:** [WP-54 #69](https://github.com/bassam1998new-ops/the-five-workplace/issues/69) · [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-167 #292](https://github.com/bassam1998new-ops/the-five-workplace/issues/292)
 
-**Phone stories:** [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
+**Phone stories:** [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) · [WP-172 #297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297)

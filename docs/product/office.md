@@ -21,6 +21,7 @@ A place to be together: see who is in, walk over and talk. Back to the [product 
 
 - Computer: [Walk the floor](../../prototype/screens/main.md#main-main) (6) · [Office · Join Office](../../prototype/screens/main.md#main-join) (2) · [Office options](../../prototype/screens/main.md#main-options) (6) · [Office](../../prototype/screens/settings.md#settings-office) (6) · [7.2 Office is loading, empty, or can’t open](../../prototype/designed/07.md#s7-2) (7) · [7.3 Office connection messages](../../prototype/designed/07.md#s7-3) (7)
 - Android: [7.2 Office is loading, empty, or can’t open](../../prototype/android/pages/07.md#s7-2) (7) · [7.3 Office connection messages](../../prototype/android/pages/07.md#s7-3) (7) · [7.14 Many people in the office](../../prototype/android/pages/07.md#s7-14) (11)
+- iPhone: [7.2 Office is loading, empty, or can’t open](../../prototype/ios/pages/07.md#s7-2) (7) · [7.3 Office connection messages](../../prototype/ios/pages/07.md#s7-3) (7) · [7.14 Many people in the office](../../prototype/ios/pages/07.md#s7-14) (11)
 - Marketing site: [Office](../../prototype/marketing/SCREENS.md) (2)
 
 **Stories:** [WP-25 #27](https://github.com/bassam1998new-ops/the-five-workplace/issues/27) · [OFF-3 #31](https://github.com/bassam1998new-ops/the-five-workplace/issues/31) · [OFF-4 #32](https://github.com/bassam1998new-ops/the-five-workplace/issues/32) · [OFF-5 #33](https://github.com/bassam1998new-ops/the-five-workplace/issues/33) · [OFF-6 #34](https://github.com/bassam1998new-ops/the-five-workplace/issues/34) · [OFF-8 #36](https://github.com/bassam1998new-ops/the-five-workplace/issues/36) · [OFF-9 #37](https://github.com/bassam1998new-ops/the-five-workplace/issues/37) · [OFF-12 #40](https://github.com/bassam1998new-ops/the-five-workplace/issues/40) · [OFF-3-b #98](https://github.com/bassam1998new-ops/the-five-workplace/issues/98) · [OFF-8-b #100](https://github.com/bassam1998new-ops/the-five-workplace/issues/100) · [OFF-11-b #102](https://github.com/bassam1998new-ops/the-five-workplace/issues/102) · [WP-152 #247](https://github.com/bassam1998new-ops/the-five-workplace/issues/247) · [WP-155 #250](https://github.com/bassam1998new-ops/the-five-workplace/issues/250) · [WP-156 #251](https://github.com/bassam1998new-ops/the-five-workplace/issues/251)
@@ -45,6 +46,7 @@ A place to be together: see who is in, walk over and talk. Back to the [product 
 
 - Computer: [7.12 Talking to people near you](../../prototype/designed/07.md#s7-12) (6)
 - Android: [7.12 Talking to people near you](../../prototype/android/pages/07.md#s7-12) (6)
+- iPhone: [7.12 Talking to people near you](../../prototype/ios/pages/07.md#s7-12) (6)
 
 **Stories:** [OFF-8 #36](https://github.com/bassam1998new-ops/the-five-workplace/issues/36) · [WP-41 #55](https://github.com/bassam1998new-ops/the-five-workplace/issues/55) · [OFF-8-b #100](https://github.com/bassam1998new-ops/the-five-workplace/issues/100)
 
@@ -67,10 +69,11 @@ A place to be together: see who is in, walk over and talk. Back to the [product 
 
 - Computer: [Meeting room](../../prototype/screens/main.md#main-meeting) (6) · [7.5 Knock on a room](../../prototype/designed/07.md#s7-5) (9) · [7.6 Who can enter this room](../../prototype/designed/07.md#s7-6) (8) · [7.7 Room booking](../../prototype/designed/07.md#s7-7) (9)
 - Android: [7.5 Knock on a room](../../prototype/android/pages/07.md#s7-5) (9) · [7.6 Who can enter a room](../../prototype/android/pages/07.md#s7-6) (8) · [7.7 Book a room](../../prototype/android/pages/07.md#s7-7) (9) · [17.17 Book a room](../../prototype/android/pages/17.md#s17-17) (6) · [18.16 Book a room](../../prototype/android/pages/18.md#s18-16) (5) · [21.9 Your room booking](../../prototype/android/pages/21.md#s21-9) (5) · [21.12 Waiting at a door](../../prototype/android/pages/21.md#s21-12) (5)
+- iPhone: [7.5 Knock on a room](../../prototype/ios/pages/07.md#s7-5) (9) · [7.6 Who can enter a room](../../prototype/ios/pages/07.md#s7-6) (8) · [7.7 Book a room](../../prototype/ios/pages/07.md#s7-7) (9) · [17.17 Book a room](../../prototype/ios/pages/17.md#s17-17) (6) · [18.16 Book a room](../../prototype/ios/pages/18.md#s18-16) (5) · [21.9 Your room booking](../../prototype/ios/pages/21.md#s21-9) (5) · [21.12 Waiting at a door](../../prototype/ios/pages/21.md#s21-12) (5)
 
 **Stories:** [WP-25 #27](https://github.com/bassam1998new-ops/the-five-workplace/issues/27) · [WP-26 #28](https://github.com/bassam1998new-ops/the-five-workplace/issues/28) · [WP-43 #57](https://github.com/bassam1998new-ops/the-five-workplace/issues/57) · [OFF-11-b #102](https://github.com/bassam1998new-ops/the-five-workplace/issues/102)
 
-**Phone stories:** [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-158 #253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) · [WP-163 #258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258)
+**Phone stories:** [WP-146 #170](https://github.com/bassam1998new-ops/the-five-workplace/issues/170) · [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-158 #253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) · [WP-163 #258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258)
 
 <a id="office-4"></a>
 
@@ -88,6 +91,7 @@ A place to be together: see who is in, walk over and talk. Back to the [product 
 
 - Computer: [Status](../../prototype/screens/chat.md#chat-account) (6) · [Profile card](../../prototype/screens/main.md#main-profile) (2) · [Profile](../../prototype/screens/settings.md#settings-me) (6) · [7.11 Edit profile: skin tone and top](../../prototype/designed/07.md#s7-11) (5)
 - Android: [7.11 My look: skin tone and top](../../prototype/android/pages/07.md#s7-11) (5) · [18.21 Change my status](../../prototype/android/pages/18.md#s18-21) (3) · [21.11 Focus time](../../prototype/android/pages/21.md#s21-11) (5)
+- iPhone: [7.11 My look: skin tone and top](../../prototype/ios/pages/07.md#s7-11) (5) · [18.21 Change my status](../../prototype/ios/pages/18.md#s18-21) (3) · [21.11 Focus time](../../prototype/ios/pages/21.md#s21-11) (5)
 
 **Stories:** [WP-23 #26](https://github.com/bassam1998new-ops/the-five-workplace/issues/26) · [OFF-7 #35](https://github.com/bassam1998new-ops/the-five-workplace/issues/35) · [OFF-7-b #99](https://github.com/bassam1998new-ops/the-five-workplace/issues/99)
 
@@ -108,6 +112,7 @@ A place to be together: see who is in, walk over and talk. Back to the [product 
 
 - Computer: [7.4 The office as a list](../../prototype/designed/07.md#s7-4) (7)
 - Android: [7.4 The office as a list](../../prototype/android/pages/07.md#s7-4) (8)
+- iPhone: [7.4 The office as a list](../../prototype/ios/pages/07.md#s7-4) (8)
 
 **Stories:** [WP-26 #28](https://github.com/bassam1998new-ops/the-five-workplace/issues/28)
 
@@ -130,5 +135,6 @@ A place to be together: see who is in, walk over and talk. Back to the [product 
 
 - Computer: [Decorate](../../prototype/screens/main.md#main-decorate) (6) · [7.8 Edit the floor](../../prototype/designed/07.md#s7-8) (8) · [7.9 Draw rooms and areas](../../prototype/designed/07.md#s7-9) (8) · [7.10 Publish the floor, change the template](../../prototype/designed/07.md#s7-10) (6)
 - Android: [7.8 Edit the floor](../../prototype/android/pages/07.md#s7-8) (10) · [7.9 Draw rooms and areas](../../prototype/android/pages/07.md#s7-9) (12) · [7.10 Publish the floor, change the template](../../prototype/android/pages/07.md#s7-10) (6)
+- iPhone: [7.8 Edit the floor](../../prototype/ios/pages/07.md#s7-8) (10) · [7.9 Draw rooms and areas](../../prototype/ios/pages/07.md#s7-9) (12) · [7.10 Publish the floor, change the template](../../prototype/ios/pages/07.md#s7-10) (6)
 
-**Stories:** [OFF-10 #38](https://github.com/bassam1998new-ops/the-five-workplace/issues/38) · [OFF-11 #39](https://github.com/bassam1998new-ops/the-five-workplace/issues/39) · [OFF-9-b #101](https://github.com/bassam1998new-ops/the-five-workplace/issues/101) · [OFF-11-b #102](https://github.com/bassam1998new-ops/the-five-workplace/issues/102)
+**Stories:** [OFF-10 #38](https://github.com/bassam1998new-ops/the-five-workplace/issues/38) · [OFF-11 #39](https://github.com/bassam1998new-ops/the-five-workplace/issues/39) · [OFF-9-b #101](https://github.com/bassam1998new-ops/the-five-workplace/issues/101) · [OFF-11-b #102](https://github.com/bassam1998new-ops/the-five-workplace/issues/102) · [WP-182 #307](https://github.com/bassam1998new-ops/the-five-workplace/issues/307)
