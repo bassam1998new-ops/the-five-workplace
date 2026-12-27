@@ -182,3 +182,9 @@ WP-160,Story,E9 Native phone apps,"Native people, guests, teams and places",L8,1
 WP-161,Story,E9 Native phone apps,"Native settings, plan, credits, safety and privacy",L8,14,8,WP-80,Full detail in issue #256,Full detail in issue #256
 WP-162,Story,E9 Native phone apps,"Native time off, attendance and pay",L8,14,5,WP-80,Full detail in issue #257,Full detail in issue #257
 WP-163,Story,E9 Native phone apps,"Native live bars and lock screen",L8,14,5,WP-80,Full detail in issue #258,Full detail in issue #258
+WP-184,Story,E1 Platform foundations,"Know when something breaks: errors, outside checks, speed and Slack alerts",L1,2,5,"",Full detail in issue #317,Full detail in issue #317
+WP-185,Story,E1 Platform foundations,"Sentry problems become tickets by themselves, with a first look by AI",L1,3,5,"WP-184",Full detail in issue #318,Full detail in issue #318
+WP-186,Story,E10 Launch and removal,"One inbox for every customer question, with an AI draft and a Slack note",L1,6,8,"WP-8, WP-154, WP-184, WP-100",Full detail in issue #319,Full detail in issue #319
+WP-187,Story,E10 Launch and removal,"Help chat: an AI that answers from the Help page and hands over to a person",L6,7,8,"WP-100, WP-101, WP-57, WP-153, WP-186",Full detail in issue #320,Full detail in issue #320
+WP-188,Story,E10 Launch and removal,"Status page that still works when we are down",L1,6,3,"WP-184",Full detail in issue #321,Full detail in issue #321
+WP-189,Story,E1 Platform foundations,"Every part stays up to date: weekly updates and a practised way back",L1,3,3,"",Full detail in issue #322,Full detail in issue #322

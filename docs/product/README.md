@@ -42,9 +42,9 @@ What The Five Workplace is, every feature in it, and how each one must work. It 
 | [Security, data and monitoring](safe.md) | The company and each person stay in control. | 7 | 66 | 529 |
 | [Together with The Five HR](suite.md) | Two apps that feel like one to the people who work in them. | 5 | 72 | 875 |
 | [Phones and computers](device.md) | The same Workplace, made for the device in hand. | 3 | 20 | 118 |
-| [The Five console](ops.md) | Our own team runs the AI and the launch safely. | 5 | 15 | 134 |
+| [The Five console](ops.md) | Our own team runs the AI and the launch safely. | 7 | 15 | 134 |
 | [Marketing site and legal](site.md) | A visitor understands Workplace in a minute and starts for free. | 4 | 17 | 37 |
-| **All** | | **100** | **1036** | **8490** |
+| **All** | | **102** | **1036** | **8490** |
 
 Screens count the computer, Android, iPhone and the marketing site.
 
@@ -225,6 +225,8 @@ Screens count the computer, Android, iPhone and the marketing site.
 | [OPS-3 Models, prompts and tools](ops.md#ops-3) | The Five team | Change the brain without breaking the answers. |
 | [OPS-4 Switches and launch](ops.md#ops-4) | The Five team | Stop anything at once, and start with care. |
 | [OPS-5 Jobs, runs and quality](ops.md#ops-5) | The Five team | Find a problem before a customer does. |
+| [OPS-6 Help chat and tickets](ops.md#ops-6) | Customers, visitors and The Five team | A true answer in seconds, or a person who answers. |
+| [OPS-7 Status page](ops.md#ops-7) | Everyone | See in one look if Workplace works. |
 
 ### Marketing site and legal
 
@@ -241,6 +243,7 @@ These stories carry all features. They have no design of their own.
 
 - **Data and platform:** [WP-1 #13](https://github.com/bassam1998new-ops/the-five-workplace/issues/13) · [WP-2 #14](https://github.com/bassam1998new-ops/the-five-workplace/issues/14) · [WP-7 #19](https://github.com/bassam1998new-ops/the-five-workplace/issues/19) · [WP-9 #21](https://github.com/bassam1998new-ops/the-five-workplace/issues/21) · [OFF-2 #30](https://github.com/bassam1998new-ops/the-five-workplace/issues/30) · [WP-95 #52](https://github.com/bassam1998new-ops/the-five-workplace/issues/52) · [WP-38 #53](https://github.com/bassam1998new-ops/the-five-workplace/issues/53) · [WP-94 #94](https://github.com/bassam1998new-ops/the-five-workplace/issues/94) · [#145](https://github.com/bassam1998new-ops/the-five-workplace/issues/145) · [#146](https://github.com/bassam1998new-ops/the-five-workplace/issues/146)
 - **Checks and tests:** [WP-3 #15](https://github.com/bassam1998new-ops/the-five-workplace/issues/15) · [OFF-13 #41](https://github.com/bassam1998new-ops/the-five-workplace/issues/41) · [WP-37 #51](https://github.com/bassam1998new-ops/the-five-workplace/issues/51) · [WP-46 #60](https://github.com/bassam1998new-ops/the-five-workplace/issues/60) · [WP-90 #90](https://github.com/bassam1998new-ops/the-five-workplace/issues/90) · [QA-1 #114](https://github.com/bassam1998new-ops/the-five-workplace/issues/114) · [QA-2 #115](https://github.com/bassam1998new-ops/the-five-workplace/issues/115) · [QA-3 #116](https://github.com/bassam1998new-ops/the-five-workplace/issues/116)
+- **Running the product:** [WP-184 #317](https://github.com/bassam1998new-ops/the-five-workplace/issues/317) · [WP-185 #318](https://github.com/bassam1998new-ops/the-five-workplace/issues/318) · [WP-189 #322](https://github.com/bassam1998new-ops/the-five-workplace/issues/322)
 - **Office engine:** [OFF-1 #29](https://github.com/bassam1998new-ops/the-five-workplace/issues/29) · [OFF-14 #42](https://github.com/bassam1998new-ops/the-five-workplace/issues/42) · [OFF-15 #43](https://github.com/bassam1998new-ops/the-five-workplace/issues/43)
 - **AI behind the screens:** [#120](https://github.com/bassam1998new-ops/the-five-workplace/issues/120)
 - **Removing the old Workplace:** [WP-92 #92](https://github.com/bassam1998new-ops/the-five-workplace/issues/92) · [WP-93 #93](https://github.com/bassam1998new-ops/the-five-workplace/issues/93)

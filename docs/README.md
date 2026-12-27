@@ -24,6 +24,7 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 | Backlog (import file) | [backlog.csv](backlog.csv) |
 | Research: native vs cross-platform phone apps | [research/native-vs-cross-platform-phone-apps.md](research/native-vs-cross-platform-phone-apps.md) |
 | Phone apps: the two apps, their design, the order and who builds what | [phone-apps.md](phone-apps.md) |
+| Running the product: help for customers, tickets, Slack, watching, updates, being found, and where project knowledge lives | [operations.md](operations.md) |
 | Rules for agents working on Workplace (one file, for parallel builder agents) | [AGENTS.md](../AGENTS.md) |
 | How a working day starts and stops, and the lessons learned so far | [LESSONS.md](LESSONS.md) |
 | Setup stories for this repo (WP-124 to WP-127) | [setup-stories.md](setup-stories.md) |

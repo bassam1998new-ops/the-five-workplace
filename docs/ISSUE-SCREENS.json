@@ -5236,5 +5236,65 @@
   "android": [],
   "ios": [],
   "marketing": []
+ },
+ {
+  "number": 317,
+  "title": "[WP-184] Know when something breaks: errors, outside checks, speed and Slack alerts",
+  "type": "story",
+  "screens": [],
+  "issue": 317,
+  "must_match": [
+   "No screen: backend only"
+  ]
+ },
+ {
+  "number": 318,
+  "title": "[WP-185] Sentry problems become tickets by themselves, with a first look by AI",
+  "type": "story",
+  "screens": [],
+  "issue": 318,
+  "must_match": [
+   "No screen: backend only"
+  ]
+ },
+ {
+  "number": 319,
+  "title": "[WP-186] One inbox for every customer question, with an AI draft and a Slack note",
+  "type": "story",
+  "screens": [],
+  "issue": 319,
+  "must_match": [
+   "Not drawn yet"
+  ]
+ },
+ {
+  "number": 320,
+  "title": "[WP-187] Help chat: an AI that answers from the Help page and hands over to a person",
+  "type": "story",
+  "screens": [],
+  "issue": 320,
+  "must_match": [
+   "Not drawn yet"
+  ]
+ },
+ {
+  "number": 321,
+  "title": "[WP-188] Status page that still works when we are down",
+  "type": "story",
+  "screens": [],
+  "issue": 321,
+  "must_match": [
+   "Not drawn yet"
+  ]
+ },
+ {
+  "number": 322,
+  "title": "[WP-189] Every part stays up to date: weekly updates and a practised way back",
+  "type": "story",
+  "screens": [],
+  "issue": 322,
+  "must_match": [
+   "No screen: backend only"
+  ]
  }
 ]
