@@ -61,6 +61,7 @@ The first four stories of each app need nothing from the server. The rest wait f
 | 2 | Colours, text and parts | [#168](https://github.com/bassam1998new-ops/the-five-workplace/issues/168) | [#172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172) | The step above |
 | 3 | Tabs, moving between pages, links, sheets, offline | [#169](https://github.com/bassam1998new-ops/the-five-workplace/issues/169) | [#173](https://github.com/bassam1998new-ops/the-five-workplace/issues/173) | The step above |
 | 4 | The main pages, ready for their data | [#170](https://github.com/bassam1998new-ops/the-five-workplace/issues/170) | [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) | The step above |
+| | Test versions on TestFlight and Google Play, beside steps 1 to 4 | [#308](https://github.com/bassam1998new-ops/the-five-workplace/issues/308) | same | The step "Project", and the store accounts |
 | 5 | Sign in, company, generated client | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) | same | The API ([#14](https://github.com/bassam1998new-ops/the-five-workplace/issues/14), [#16](https://github.com/bassam1998new-ops/the-five-workplace/issues/16), [#21](https://github.com/bassam1998new-ops/the-five-workplace/issues/21)) |
 | 6 | Chat, then threads and files | [#84](https://github.com/bassam1998new-ops/the-five-workplace/issues/84), [#111](https://github.com/bassam1998new-ops/the-five-workplace/issues/111) | same | The chat API |
 | 7 | Alerts | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) | same | The alerts API, and push keys from the owner |
@@ -80,6 +81,8 @@ The first four stories of each app need nothing from the server. The rest wait f
 | 21 | Face ID lock | [#298](https://github.com/bassam1998new-ops/the-five-workplace/issues/298) | not on Android | Sign in |
 | 22 | Siri, search, sharing and scanning | [#299](https://github.com/bassam1998new-ops/the-five-workplace/issues/299) | not on Android | Chat, files, tasks |
 | 23 | The stores | [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) | same | Everything above |
+
+**iPhone versions.** What goes into each version, 0.1 to 1.1: [#309](https://github.com/bassam1998new-ops/the-five-workplace/issues/309).
 
 **Small tasks.** Each story has a part "Android tasks, in this order": one line is one pull request, with links to its screens. All Android and iPhone screens are in those lists; the iPhone has its own part, "iPhone tasks, in this order". A builder ticks a line when it is merged and matches its pictures.
 
