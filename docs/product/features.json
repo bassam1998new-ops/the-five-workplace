@@ -3316,6 +3316,52 @@
    "marketing": []
   },
   {
+   "id": "OPS-6",
+   "area": "OPS",
+   "name": "Help chat and tickets",
+   "who": "Customers, visitors and The Five team",
+   "goal": "A true answer in seconds, or a person who answers.",
+   "rules": [
+    "The chat, the inbox and a ticket are not drawn yet. The design agent draws them before a builder starts those screens.",
+    "The chat says it is an AI, answers only from the Help page and the public prices, and shows its source. It never guesses.",
+    "It never opens an account and never changes anything.",
+    "A person is always one press away, and nothing is typed twice.",
+    "Every question gets a number. AI writes a suggested answer, a person sends it.",
+    "Questions of customers never go to GitHub, and Slack shows only the number, the group and the level."
+   ],
+   "stories": [
+    319,
+    320
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
+   "id": "OPS-7",
+   "area": "OPS",
+   "name": "Status page",
+   "who": "Everyone",
+   "goal": "See in one look if Workplace works.",
+   "rules": [
+    "Its look is not drawn yet.",
+    "It works when our own servers do not.",
+    "It changes by itself, and says what is affected in plain words."
+   ],
+   "stories": [
+    321
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [],
+   "agents": [],
+   "android": [],
+   "marketing": []
+  },
+  {
    "id": "SITE-1",
    "area": "SITE",
    "name": "The site",
@@ -3441,6 +3487,11 @@
    114,
    115,
    116
+  ],
+  "Running the product": [
+   317,
+   318,
+   322
   ],
   "Office engine": [
    29,

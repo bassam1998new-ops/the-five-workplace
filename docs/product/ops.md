@@ -86,3 +86,42 @@ Our own team runs the AI and the launch safely. Back to the [product map](README
 - Computer: [16.8 Jobs](../../prototype/designed/16.md#s16-8) (11) · [16.9 Dashboards](../../prototype/designed/16.md#s16-9) (8) · [16.10 Runs, alerts and our own companies](../../prototype/designed/16.md#s16-10) (11) · [16.11 Review, failure kinds and judge check](../../prototype/designed/16.md#s16-11) (9) · [16.14 Weekly report, to do and provider bills](../../prototype/designed/16.md#s16-14) (11)
 
 **Stories:** [WP-105 #123](https://github.com/bassam1998new-ops/the-five-workplace/issues/123) · [WP-106 #124](https://github.com/bassam1998new-ops/the-five-workplace/issues/124) · [WP-107 #125](https://github.com/bassam1998new-ops/the-five-workplace/issues/125) · [WP-108 #126](https://github.com/bassam1998new-ops/the-five-workplace/issues/126) · [WP-109 #127](https://github.com/bassam1998new-ops/the-five-workplace/issues/127) · [WP-110 #128](https://github.com/bassam1998new-ops/the-five-workplace/issues/128) · [WP-122 #141](https://github.com/bassam1998new-ops/the-five-workplace/issues/141)
+
+<a id="ops-6"></a>
+
+## OPS-6 Help chat and tickets
+
+**For:** Customers, visitors and The Five team. **Why:** A true answer in seconds, or a person who answers.
+
+**How it must work**
+
+1. The chat, the inbox and a ticket are not drawn yet. The design agent draws them before a builder starts those screens.
+2. The chat says it is an AI, answers only from the Help page and the public prices, and shows its source. It never guesses.
+3. It never opens an account and never changes anything.
+4. A person is always one press away, and nothing is typed twice.
+5. Every question gets a number. AI writes a suggested answer, a person sends it.
+6. Questions of customers never go to GitHub, and Slack shows only the number, the group and the level.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- No drawing of its own. A new look is never chosen by the builder.
+
+**Stories:** [WP-186 #319](https://github.com/bassam1998new-ops/the-five-workplace/issues/319) · [WP-187 #320](https://github.com/bassam1998new-ops/the-five-workplace/issues/320)
+
+<a id="ops-7"></a>
+
+## OPS-7 Status page
+
+**For:** Everyone. **Why:** See in one look if Workplace works.
+
+**How it must work**
+
+1. Its look is not drawn yet.
+2. It works when our own servers do not.
+3. It changes by itself, and says what is affected in plain words.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- No drawing of its own. A new look is never chosen by the builder.
+
+**Stories:** [WP-188 #321](https://github.com/bassam1998new-ops/the-five-workplace/issues/321)

@@ -5,7 +5,7 @@
 | From | Workplace team (product line The Five Workplace) |
 | To | HR team (owner of schema `core` and `lib/core`, HR v5 plan section 8 "S1.8 Shared core") |
 | Tracking issue | [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) |
-| Status | Open. Every state below was read again in HR's code on 26 Dec 2026 (the-five-hr `staging` at `b6917586a0`). A read-only look at the production database the same day shows the same: `hr` is the only app in it. The staging database was not looked at. **A6 and A7 block Workplace sign-up, roles and access.** Items H1 to H5 added 21 Dec 2026 for the own repo: sent to the HR team on bassam1998new-ops/the-five-hr#2247 |
+| Status | Open. Every state below was read again in HR's code on 26 Dec 2026 (the-five-hr `staging` at `b6917586a0`). A read-only look at the production database the same day shows the same: `hr` is the only app in it. The staging database was not looked at. **A6 and A7 block Workplace sign-up, roles and access.** Items H1 to H5 added 21 Dec 2026 for the own repo: sent to the HR team on bassam1998new-ops/the-five-hr#2247. D5, D6, D7, F3 and F4 were put on the same list on 27 Dec 2026, so both repos now hold the same items |
 | Repos | Workplace: `bassam1998new-ops/the-five-workplace` (own repo since 21 Dec 2026, owner decision Q32). HR and the shared core: `bassam1998new-ops/the-five-hr` |
 | Read against | the-five-hr `staging` at `a8d623f3`, migration `supabase/migrations/20261215112136_hr_v5_core_schema.sql` and `lib/core/public.ts` |
 
@@ -43,15 +43,15 @@ So the Workplace team does **not** build the core. It uses it. This page says ex
 | C1 | Invites for any app, not only HR | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) (HR only) | Delivered 16 Dec for any app in the list; Workplace is not in the list now (A6), and signed-in users cannot call it (A7) | WP Sprint 2 |
 | D1 | Turn an app off and the 90-day purge | none | Delivered 16 Dec ([#2296](https://github.com/bassam1998new-ops/the-five-hr/pull/2296)); works for Workplace after A6 and A7 | WP Sprint 3 |
 | D2 | Workplace plan versions with a people limit | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) item 3 (HR only) | Open. HR's two questions of 16 Dec are answered in D2 below | WP Sprint 3 |
-| D5 | Too many people for the plan: who keeps a place, who waits, and the way back | none | Open, no answer yet (added 23 Dec) | WP Sprint 4 |
-| D6 | One bill for two apps | none | Open, no answer yet (added 27 Dec) | WP Sprint 6 |
-| D7 | Give the company to someone else, and the backup owner | none | Open, no answer yet (added 27 Dec) | WP Sprint 7 |
+| D5 | Too many people for the plan: who keeps a place, who waits, and the way back | none | Open. On HR\'s list since 27 Dec 2026, no answer yet | WP Sprint 4 |
+| D6 | One bill for two apps | none | Open. On HR\'s list since 27 Dec 2026, no answer yet | WP Sprint 6 |
+| D7 | Give the company to someone else, and the backup owner | none | Open. On HR\'s list since 27 Dec 2026, no answer yet | WP Sprint 7 |
 | E1 | Event payloads and JSON Schemas for `core.*` events | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) (events written) | Schemas delivered 16 Dec; three are missing, see E1 | WP Sprint 3 |
 | E2 | Event delivery worker over `core.event_deliveries` | none | Delivered 16 Dec ([#2299](https://github.com/bassam1998new-ops/the-five-hr/pull/2299)) | WP Sprint 4 |
 | F1 | `hr_api.leave_today` view and `hr.leave.*` events | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) | Delivered 16 Dec; the events are still there, the view `hr_api.leave_today` was **removed 22 Dec**, see A6 | WP Sprint 6 |
 | F2 | HR imports approved Workplace timesheets for payroll | none | Owner said yes on 16 Dec (only when a company uses HR and Workplace together). Not built | WP Sprint 6 |
-| F3 | Check in from Workplace | none | Open, no answer yet (added 27 Dec) | WP Sprint 7 |
-| F4 | Requests, documents and my details from Workplace | none | Open, no answer yet (added 27 Dec) | WP Sprint 7 |
+| F3 | Check in from Workplace | none | Open. On HR\'s list since 27 Dec 2026, no answer yet | WP Sprint 7 |
+| F4 | Requests, documents and my details from Workplace | none | Open. On HR\'s list since 27 Dec 2026, no answer yet | WP Sprint 7 |
 | G1 | Merge two companies (`core.merge_orgs`) | none | Not planned; after general availability | WP Sprint 13 |
 | H1 | Publish `@thefive/core-client` by git tag | none | Open: no package and no tag in the HR repo | WP Sprint 1 |
 | H2 | Migration order rule and `core.contract_version()` | none | Open: `core.contract_version()` does not exist | WP Sprint 1 |
