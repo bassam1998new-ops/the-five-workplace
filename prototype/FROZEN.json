@@ -7,7 +7,7 @@
    "folder": "project"
   },
   "android": {
-   "version": "27 Dec 2026, fourth",
+   "version": "27 Dec 2026, fifth",
    "frozen": "2026-12-27",
    "folder": "android"
   },
@@ -18,7 +18,7 @@
    "openPoint": "The film at the top of the Office page is replaced later by the owner."
   },
   "iphone": {
-   "version": "27 Dec 2026, first",
+   "version": "27 Dec 2026, second",
    "frozen": "2026-12-27",
    "folder": "ios"
   }

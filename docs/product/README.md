@@ -28,7 +28,7 @@ What The Five Workplace is, every feature in it, and how each one must work. It 
 | Area | What it is for | Features | Screens | States |
 |---|---|---|---|---|
 | [Getting in](start.md) | From the first click to a working day, with nothing typed twice. | 5 | 89 | 561 |
-| [Home and the shell](home.md) | One calm place to start the day, and the same frame around every page. | 6 | 64 | 388 |
+| [Home and the shell](home.md) | One calm place to start the day, and the same frame around every page. | 6 | 64 | 386 |
 | [The office](office.md) | A place to be together: see who is in, walk over and talk. | 6 | 57 | 382 |
 | [Chat](chat.md) | Fast conversation that turns into decisions and work. | 6 | 54 | 393 |
 | [Calls and meetings](call.md) | Talk face to face in one press, and leave with notes. | 6 | 55 | 466 |
@@ -36,7 +36,7 @@ What The Five Workplace is, every feature in it, and how each one must work. It 
 | [Dina](dina.md) | An assistant that knows the work and always asks before changing something. | 10 | 77 | 732 |
 | [AI agents](agent.md) | A team of AI workers that people lead like colleagues. | 12 | 105 | 966 |
 | [People, teams and guests](people.md) | The right people, with the right access, in one list for all apps. | 5 | 57 | 447 |
-| [Plans and billing](plan.md) | Simple prices, clear sums and no surprise. | 6 | 75 | 706 |
+| [Plans and billing](plan.md) | Simple prices, clear sums and no surprise. | 6 | 75 | 690 |
 | [Places](place.md) | When a company has more people than its plan allows, nobody is lost. | 4 | 48 | 417 |
 | [Alerts and Needs you](alert.md) | Hear what matters, once, in the right place. | 4 | 66 | 587 |
 | [Security, data and monitoring](safe.md) | The company and each person stay in control. | 7 | 66 | 529 |
@@ -44,7 +44,7 @@ What The Five Workplace is, every feature in it, and how each one must work. It 
 | [Phones and computers](device.md) | The same Workplace, made for the device in hand. | 3 | 20 | 118 |
 | [The Five console](ops.md) | Our own team runs the AI and the launch safely. | 5 | 15 | 134 |
 | [Marketing site and legal](site.md) | A visitor understands Workplace in a minute and starts for free. | 4 | 17 | 37 |
-| **All** | | **100** | **1036** | **8508** |
+| **All** | | **100** | **1036** | **8490** |
 
 Screens count the computer, Android, iPhone and the marketing site.
 

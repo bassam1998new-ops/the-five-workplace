@@ -1981,7 +1981,7 @@ Workplace is sold globally, so the rules follow the strictest common ground (GDP
 | Time tracker | Yes | Yes | Yes |
 | Monitoring captures | Taken by the desktop app only | No | Never taken on a phone; seeing and deleting them as frozen (Android group 13) |
 | Dina | Yes | Yes | Yes |
-| Admin settings | Yes | Read only | Yes, as frozen (Android groups 1, 2, 5, 10, 12, 13). Paying is an [open point](phone-apps.md#one-open-point-paying-inside-the-phone-apps) |
+| Admin settings | Yes | Read only | Yes, as frozen (Android groups 1, 2, 5, 10, 12, 13). Paying opens the web app ([how](phone-apps.md#paying-from-the-phone)) |
 
 **Cost controls for two native codebases** (from the research): API clients generated from the OpenAPI spec for Swift and Kotlin; business rules kept in Postgres RPCs, not in the apps; the calling layer built as a self-contained module per platform; features built on one platform first and ported with AI help, checked by shared acceptance tests and screenshot comparison. The research report on native vs cross-platform is stored with the project files.
 

@@ -18,8 +18,8 @@ Same people, same words for the same thing, same colours and same data in both. 
 
 | App | Design | State |
 |---|---|---|
-| Android | [prototype/android/](../prototype/android/), [every screen and state with its picture](../prototype/android/SCREENS.md): 330 screens in 3,063 states | **Frozen** (owner, 27 Dec 2026) |
-| iPhone | [prototype/ios/](../prototype/ios/), [every screen and state with its picture](../prototype/ios/SCREENS.md): 338 screens in 3,081 states | **Frozen** (owner, 27 Dec 2026) |
+| Android | [prototype/android/](../prototype/android/), [every screen and state with its picture](../prototype/android/SCREENS.md): 330 screens in 3,054 states | **Frozen** (owner, 27 Dec 2026) |
+| iPhone | [prototype/ios/](../prototype/ios/), [every screen and state with its picture](../prototype/ios/SCREENS.md): 338 screens in 3,072 states | **Frozen** (owner, 27 Dec 2026) |
 
 **Hard rule:** build and wire the frozen design exactly the same ([the rule](../AGENTS.md#hard-rule-build-the-prototype-as-it-is)). The state list beside the phone belongs to the prototype, not to the app. Which screens each story builds: [Frozen screens per story](ISSUE-SCREENS.md#frozen-screens-per-story).
 
@@ -34,7 +34,7 @@ On 25 Dec 2026 the owner said yes to what the prototypes show beyond the first s
 | Reports, making a meeting, booking a room | [#253](https://github.com/bassam1998new-ops/the-five-workplace/issues/253) |
 | Giving an agent a task, watching it, checking its result | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | People, guests, teams and places | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255) |
-| Settings, plan, credits, safety and privacy. Paying: see "One open point" below | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
+| Settings, plan, credits, safety and privacy. Paying: see "Paying from the phone" below | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | Time off, attendance and pay, when the company also has HR | [#257](https://github.com/bassam1998new-ops/the-five-workplace/issues/257) |
 | Live bars and the lock screen, and widgets on iPhone | [#258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258) |
 
@@ -47,9 +47,9 @@ On 25 Dec 2026 the owner said yes to what the prototypes show beyond the first s
 
 `pnpm wp:tokens` writes [`shared-colours.json`](../lib/wp/design/generated/shared-colours.json). A check in each phone repo reads that file from `main` here and fails when a soft colour differs. To change a brand colour (owner only): change `tokens.json`, merge it here, then change both phone theme files.
 
-## One open point: paying inside the phone apps
+## Paying from the phone
 
-The frozen phone designs show plans, prices, cards and buying credits (group 2, for example [2.1 Plans](../prototype/android/pages/02.md#s2-1)). An older release rule on [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) hides all of that on phones, because of the App Store and Google Play payment rules. The owner decides before the first store release. Until then: build the frozen screens exactly as drawn, and connect no payment on phones.
+Owner, 27 Dec 2026: "no it opens webapp but show all details in the app". The phones show plans, prices, tax, bills and cards in full. Every pay button is "Pay on the web": it opens the web app at the chosen plan, already signed in. When the person comes back, the app asks the server whether it was paid ([2.10](../prototype/android/pages/02.md#s2-10)). Changing a card happens on the web too. Before version 1.0, check the store rules about a button that leads to paying outside the app ([#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89)).
 
 ## Order
 
@@ -61,7 +61,7 @@ The first four stories of each app need nothing from the server. The rest wait f
 | 2 | Colours, text and parts | [#168](https://github.com/bassam1998new-ops/the-five-workplace/issues/168) | [#172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172) | The step above |
 | 3 | Tabs, moving between pages, links, sheets, offline | [#169](https://github.com/bassam1998new-ops/the-five-workplace/issues/169) | [#173](https://github.com/bassam1998new-ops/the-five-workplace/issues/173) | The step above |
 | 4 | The main pages, ready for their data | [#170](https://github.com/bassam1998new-ops/the-five-workplace/issues/170) | [#174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) | The step above |
-| | Test versions on TestFlight and Google Play, beside steps 1 to 4 | [#308](https://github.com/bassam1998new-ops/the-five-workplace/issues/308) | same | The step "Project", and the store accounts |
+| | Staging builds on several simulators and emulators, beside steps 1 to 4 | [#308](https://github.com/bassam1998new-ops/the-five-workplace/issues/308) | same | The step "Project" |
 | 5 | Sign in, company, generated client | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83) | same | The API ([#14](https://github.com/bassam1998new-ops/the-five-workplace/issues/14), [#16](https://github.com/bassam1998new-ops/the-five-workplace/issues/16), [#21](https://github.com/bassam1998new-ops/the-five-workplace/issues/21)) |
 | 6 | Chat, then threads and files | [#84](https://github.com/bassam1998new-ops/the-five-workplace/issues/84), [#111](https://github.com/bassam1998new-ops/the-five-workplace/issues/111) | same | The chat API |
 | 7 | Alerts | [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) | same | The alerts API, and push keys from the owner |
@@ -105,5 +105,4 @@ The first four stories of each app need nothing from the server. The rest wait f
 
 ## What only the owner can give
 
-- Apple and Google Play developer accounts and signing, before [#85](https://github.com/bassam1998new-ops/the-five-workplace/issues/85) and [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89).
-- The decision on paying inside the phone apps (see the open point on this page).
+- Apple and Google Play developer accounts and signing, before version 1.0 ([#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89)).

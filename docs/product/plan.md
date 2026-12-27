@@ -83,13 +83,14 @@ Simple prices, clear sums and no surprise. Back to the [product map](README.md).
 1. Card details go to the payment company. Workplace never sees them.
 2. A refused card says what to do next, and nothing stops the same day.
 3. Every bill can be opened, downloaded and sent, in English and Arabic.
-4. Emails and bell rows go only to the owner and the billing people.
+4. On the phones every price, bill and card is shown, and "Pay on the web" opens the web app, signed in, at the same plan. Back in the app it checks and says paid or not paid yet.
+5. Emails and bell rows go only to the owner and the billing people.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [Billing overview](../../prototype/screens/settings.md#settings-billing) (6) · [Payments](../../prototype/screens/settings.md#settings-payments) (6) · [1.1 Payment did not go through](../../prototype/designed/01.md#s1-1) (9) · [2.10 Add a card and billing details](../../prototype/designed/02.md#s2-10) (14) · [2.15 Bills and receipts](../../prototype/designed/02.md#s2-15) (10) · [2.16 Billing emails and bell rows](../../prototype/designed/02.md#s2-16) (9)
-- Android: [1.1 Payment did not go through](../../prototype/android/pages/01.md#s1-1) (9) · [2.10 Add a card and billing details](../../prototype/android/pages/02.md#s2-10) (18) · [2.15 Bills and receipts](../../prototype/android/pages/02.md#s2-15) (13) · [2.16 Billing emails and bell rows](../../prototype/android/pages/02.md#s2-16) (9) · [10.50 Company rules](../../prototype/android/pages/10.md#s10-50) (10) · [20.8 Plan and safety](../../prototype/android/pages/20.md#s20-8) (13)
-- iPhone: [1.1 Payment did not go through](../../prototype/ios/pages/01.md#s1-1) (9) · [2.10 Add a card and billing details](../../prototype/ios/pages/02.md#s2-10) (18) · [2.15 Bills and receipts](../../prototype/ios/pages/02.md#s2-15) (13) · [2.16 Billing emails and bell rows](../../prototype/ios/pages/02.md#s2-16) (9) · [10.50 Company rules](../../prototype/ios/pages/10.md#s10-50) (10) · [20.8 Plan and safety](../../prototype/ios/pages/20.md#s20-8) (13)
+- Android: [1.1 Payment did not go through](../../prototype/android/pages/01.md#s1-1) (8) · [2.10 Card, billing details and paying](../../prototype/android/pages/02.md#s2-10) (13) · [2.15 Bills and receipts](../../prototype/android/pages/02.md#s2-15) (13) · [2.16 Billing emails and bell rows](../../prototype/android/pages/02.md#s2-16) (9) · [10.50 Company rules](../../prototype/android/pages/10.md#s10-50) (10) · [20.8 Plan and safety](../../prototype/android/pages/20.md#s20-8) (13)
+- iPhone: [1.1 Payment did not go through](../../prototype/ios/pages/01.md#s1-1) (8) · [2.10 Card, billing details and paying](../../prototype/ios/pages/02.md#s2-10) (13) · [2.15 Bills and receipts](../../prototype/ios/pages/02.md#s2-15) (13) · [2.16 Billing emails and bell rows](../../prototype/ios/pages/02.md#s2-16) (9) · [10.50 Company rules](../../prototype/ios/pages/10.md#s10-50) (10) · [20.8 Plan and safety](../../prototype/ios/pages/20.md#s20-8) (13)
 
 **Stories:** [WP-6 #18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) · [WP-34-b #103](https://github.com/bassam1998new-ops/the-five-workplace/issues/103) · [WP-60-b #108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108) · [WPC-1-b #113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) · [WP-129 #152](https://github.com/bassam1998new-ops/the-five-workplace/issues/152)
 
@@ -109,8 +110,8 @@ Simple prices, clear sums and no surprise. Back to the [product map](README.md).
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [2.11 Billing people](../../prototype/designed/02.md#s2-11) (8) · [2.12 A billing person buys a new product](../../prototype/designed/02.md#s2-12) (7)
-- Android: [2.11 Billing people](../../prototype/android/pages/02.md#s2-11) (12) · [2.12 A billing person buys a new product](../../prototype/android/pages/02.md#s2-12) (11)
-- iPhone: [2.11 Billing people](../../prototype/ios/pages/02.md#s2-11) (12) · [2.12 A billing person buys a new product](../../prototype/ios/pages/02.md#s2-12) (11)
+- Android: [2.11 Billing people](../../prototype/android/pages/02.md#s2-11) (12) · [2.12 A billing person buys a new product](../../prototype/android/pages/02.md#s2-12) (10)
+- iPhone: [2.11 Billing people](../../prototype/ios/pages/02.md#s2-11) (12) · [2.12 A billing person buys a new product](../../prototype/ios/pages/02.md#s2-12) (10)
 
 **Stories:** [WP-4 #16](https://github.com/bassam1998new-ops/the-five-workplace/issues/16) · [WP-6 #18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) · [WPC-1-b #113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113)
 
@@ -130,7 +131,7 @@ Simple prices, clear sums and no surprise. Back to the [product map](README.md).
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [2.13 Credit packs](../../prototype/designed/02.md#s2-13) (12) · [2.14 The bundle](../../prototype/designed/02.md#s2-14) (8) · [19.2 Setup: pay for the plan](../../prototype/designed/19.md#s19-2) (7) · [19.3 Setup: when it goes wrong](../../prototype/designed/19.md#s19-3) (2) · [19.9 One bill for two apps](../../prototype/designed/19.md#s19-9) (7)
-- Android: [2.13 Credit packs](../../prototype/android/pages/02.md#s2-13) (16) · [2.14 The bundle](../../prototype/android/pages/02.md#s2-14) (12)
-- iPhone: [2.13 Credit packs](../../prototype/ios/pages/02.md#s2-13) (16) · [2.14 The bundle](../../prototype/ios/pages/02.md#s2-14) (12)
+- Android: [2.13 Credit packs](../../prototype/android/pages/02.md#s2-13) (15) · [2.14 The bundle](../../prototype/android/pages/02.md#s2-14) (12)
+- iPhone: [2.13 Credit packs](../../prototype/ios/pages/02.md#s2-13) (15) · [2.14 The bundle](../../prototype/ios/pages/02.md#s2-14) (12)
 
 **Stories:** [WP-6 #18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18) · [WPC-1-b #113](https://github.com/bassam1998new-ops/the-five-workplace/issues/113) · [WP-104-b #122](https://github.com/bassam1998new-ops/the-five-workplace/issues/122) · [WP-165 #290](https://github.com/bassam1998new-ops/the-five-workplace/issues/290)

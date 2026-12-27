@@ -1,6 +1,6 @@
 # Android: every screen and state
 
-330 screens in 3063 states, from the frozen Android prototype.
+330 screens in 3054 states, from the frozen Android prototype.
 
 Open any state with its link: `android/index.html#<number>:<state>`, for example `android/index.html#17.1:off`. For scripts: [../tools/android.json](../tools/android.json).
 
@@ -10,7 +10,7 @@ Android and iPhone use the same numbers for the same thing. Numbers 1 to 13 and 
 
 | Screen | States | Issues |
 |---|---|---|
-| [1.1 Payment did not go through](pages/01.md#s1-1) | 9 | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255) |
+| [1.1 Payment did not go through](pages/01.md#s1-1) | 8 | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255) |
 | [1.2 Choose who keeps a place](pages/01.md#s1-2) | 14 | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255) |
 | [1.3 Cancel or smaller plan with too many people](pages/01.md#s1-3) | 12 | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255) |
 | [1.4 Reminders to Karim](pages/01.md#s1-4) | 11 | [#255](https://github.com/bassam1998new-ops/the-five-workplace/issues/255) |
@@ -42,10 +42,10 @@ Android and iPhone use the same numbers for the same thing. Numbers 1 to 13 and 
 | [2.7 Cancel the plan](pages/02.md#s2-7) | 10 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.8 Not in your plan](pages/02.md#s2-8) | 11 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.9 A call with more people than the plan allows](pages/02.md#s2-9) | 10 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
-| [2.10 Add a card and billing details](pages/02.md#s2-10) | 18 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
+| [2.10 Card, billing details and paying](pages/02.md#s2-10) | 13 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.11 Billing people](pages/02.md#s2-11) | 12 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
-| [2.12 A billing person buys a new product](pages/02.md#s2-12) | 11 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
-| [2.13 Credit packs](pages/02.md#s2-13) | 16 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
+| [2.12 A billing person buys a new product](pages/02.md#s2-12) | 10 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
+| [2.13 Credit packs](pages/02.md#s2-13) | 15 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.14 The bundle](pages/02.md#s2-14) | 12 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.15 Bills and receipts](pages/02.md#s2-15) | 13 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 | [2.16 Billing emails and bell rows](pages/02.md#s2-16) | 9 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
@@ -63,7 +63,7 @@ Android and iPhone use the same numbers for the same thing. Numbers 1 to 13 and 
 | [3.6 Home blocks: loading, problem, layout not saved](pages/03.md#s3-6) | 3 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
 | [3.7 Choosing: date, time, list, person, picture](pages/03.md#s3-7) | 10 | [#172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172) |
 | [3.8 What connects](pages/03.md#s3-8) | 4 | [#172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172) |
-| [3.9 Forms: what can be wrong](pages/03.md#s3-9) | 9 | [#172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172) |
+| [3.9 Forms: what can be wrong](pages/03.md#s3-9) | 8 | [#172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172) |
 | [3.10 The tour](pages/03.md#s3-10) | 5 | [#173](https://github.com/bassam1998new-ops/the-five-workplace/issues/173) |
 
 ## 4. Signing in and joining a company
