@@ -17,12 +17,28 @@ impl Batch {
             bottom + height / 2.,
             at.y,
         ));
+        self.merge(mesh);
+    }
+
+    fn merge(&mut self, mesh: Mesh) {
         if let Some(previous) = &mut self.0 {
             if let Err(error) = previous.merge(&mesh) {
                 error!("Cannot combine floor geometry: {error}");
             }
         } else {
             self.0 = Some(mesh);
+        }
+    }
+
+    fn add_foundation(&mut self, at: Vec2, size: Vec2) {
+        // The floor covers the top and all office cameras stay above the underside.
+        let centre = Vec3::new(at.x, -0.22, at.y);
+        for (axis, span, width) in [(Vec3::X, size.x, size.y), (Vec3::Z, size.y, size.x)] {
+            for normal in [axis, -axis] {
+                let offset = centre + normal * (span / 2.);
+                let pose = Transform::from_translation(offset).looking_to(-normal, Vec3::Y);
+                self.merge(Mesh::from(Rectangle::new(width, 0.24)).transformed_by(pose));
+            }
         }
     }
 
@@ -76,7 +92,7 @@ pub(super) fn build(world: &mut World) {
         let at = piece.anchor + size / 2.;
         match piece.part {
             Part::Floor => {
-                foundation.add(at, size - Vec2::splat(0.12), -0.34, 0.24);
+                foundation.add_foundation(at, size - Vec2::splat(0.12));
                 floors.add(at, size, -0.12, 0.115);
                 // The Blender wood tile alternates 20 cm boards. Extend whole
                 // runs across the floor to avoid a mesh per square metre.
