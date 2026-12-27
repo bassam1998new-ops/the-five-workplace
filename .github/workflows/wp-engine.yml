@@ -41,7 +41,7 @@ jobs:
           cargo nextest run -p office-client --locked
           cargo build -p office-client --bin office-client-dev --locked
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends xvfb xauth mesa-vulkan-drivers
+          sudo apt-get install -y --no-install-recommends xvfb xauth libxkbcommon-x11-0 mesa-vulkan-drivers
           for mode in threed simple; do
             echo "Linux software smoke only ($mode), not reference hardware"
             timeout 180s xvfb-run -a target/debug/office-client-dev --layout fixtures/layouts/northwind-hq.v1.json --avatars 50 --bench 3 --mode "$mode" |& tee "$mode.log"
