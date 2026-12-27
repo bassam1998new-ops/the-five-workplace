@@ -19,6 +19,49 @@ defaults:
     working-directory: engine
 
 jobs:
+  prepare-client:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pinned Rust
+        run: rustup toolchain install
+      - name: Format the changed crates and resolve locked versions
+        run: |
+          cargo fmt -p office-client -p office-protocol
+          cargo tree -p office-client --depth 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: client-draft
+          path: |
+            engine/Cargo.lock
+            engine/crates/office-client/src
+            engine/crates/office-client/tests
+            engine/crates/office-protocol/src
+          retention-days: 1
+          if-no-files-found: error
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: engine
+          save-if: false
+      - name: Check the new client code
+        run: cargo clippy -p office-client -p office-protocol --all-targets --locked --message-format=short -- -D warnings
+
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
+        with:
+          tool: nextest@0.9.154
+      - name: Exercise the office client and run a native software-renderer smoke test
+        run: |
+          cargo nextest run -p office-client --locked
+          cargo build -p office-client --bin office-client-dev --locked
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth mesa-vulkan-drivers
+          for mode in threed simple; do
+            echo "Linux software smoke only ($mode), not reference hardware"
+            timeout 180s xvfb-run -a target/debug/office-client-dev --layout fixtures/layouts/northwind-hq.v1.json --avatars 50 --bench 3 --mode "$mode" |& tee "$mode.log"
+            grep -E 'Office benchmark .*draw_calls=[1-9][0-9]* triangles=[1-9]' "$mode.log"
+          done
+
   engine-test:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

@@ -7,6 +7,7 @@ compile_error!(
 );
 
 pub mod camera;
+pub mod diagnostics;
 mod config;
 pub mod layout;
 pub mod look;
@@ -19,6 +20,7 @@ use bevy::{
     prelude::{PluginGroup, Window, WindowPlugin, default},
 };
 pub use camera::{CameraCommand, CameraCommandEvent, CameraMode, CameraModeChanged, FloorClicked};
+pub use diagnostics::{FrameStats,FirstFrameDrawn};
 pub use config::{ClientConfig, Theme};
 use layout::LayoutPlugin;
 
@@ -58,7 +60,7 @@ pub fn build_app(cfg: ClientConfig) -> App {
         .add_plugins((defaults, OfficeClientPlugin));
     match layout {
         Ok(plugin) => {
-            app.add_plugins((plugin, camera::CameraPlugin, look::LookPlugin, layout::KitPlugin));
+            app.add_plugins((plugin, camera::CameraPlugin, look::LookPlugin, layout::KitPlugin,diagnostics::DiagnosticsPlugin));
         }
         Err(reason) => {
             bevy::log::error!("Cannot open floor: {reason}");
