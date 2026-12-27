@@ -76,3 +76,13 @@ jobs:
         run: |
           git ls-files --error-unmatch assets/office/src/export/export-lock.json
           git diff --exit-code assets/office/src/export/export-lock.json
+      - name: Render the catalogue and show floor joins
+        run: |
+          cd assets/office
+          "$BLENDER" --background --factory-startup --disable-autoexec --python-exit-code 1 \
+            --python tools/blender/render_preview.py -- --in src/kit --out build/previews
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: office-kit-previews
+          path: assets/office/build/previews/*.png
+          if-no-files-found: error
