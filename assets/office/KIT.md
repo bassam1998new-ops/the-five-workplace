@@ -61,6 +61,8 @@ An item is at most 40,000 triangles and 1,048,576 bytes. `tri_budget` and `byte_
 
 An orthographic camera, turned 45 degrees and looking 30 degrees down. It is the prototype's own projection: `.world.iso` in `prototype/project/Main.dc.html` draws the floor with `scale(1,.5) rotate(45deg)`, a 2:1 floor, and sin 30 degrees is 0.5.
 
+The `office-kit-previews` artifact of the `wp-kit` workflow contains a 512 × 512 PNG for each item and a contact sheet in catalogue order. Each floor also has a `-3x3.png` picture. The nine copies sit exactly one catalogue footprint apart so repeated edges, gaps and bevels are visible. Review both views before accepting a floor.
+
 ## Checks
 
 - `pnpm office:kit:lint` compares the catalogue, the scripts, the built files and the lock, and measures each raw `.glb` against its footprint.
