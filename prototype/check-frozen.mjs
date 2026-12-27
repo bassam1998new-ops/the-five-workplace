@@ -1,4 +1,4 @@
-// The desktop, Android and marketing prototypes are frozen: only the owner changes them.
+// The desktop, Android, iPhone and marketing prototypes are frozen: only the owner changes them.
 //   node prototype/check-frozen.mjs            fails when a frozen file differs from FROZEN.sha256
 //   node prototype/check-frozen.mjs --update   writes FROZEN.sha256 for a new version that the owner approved
 import { createHash } from 'node:crypto';
@@ -8,9 +8,9 @@ import { fileURLToPath } from 'node:url';
 const HERE = fileURLToPath(new URL('./', import.meta.url));
 const LIST = `${HERE}FROZEN.sha256`;
 // Pictures, lists and notes about a prototype are ours and may change; the prototype itself may not.
-const OURS = /^(android\/(screens|pages)\/|android\/(SCREENS|BUILD-NOTES)\.md$|marketing\/screens\/|marketing\/SCREENS\.md$)/;
+const OURS = /^((android|ios)\/(screens|pages)\/|(android|ios)\/(SCREENS|BUILD-NOTES)\.md$|marketing\/screens\/|marketing\/SCREENS\.md$)/;
 const files = Object.fromEntries(
-  ['project', '_blob', 'android', 'marketing']
+  ['project', '_blob', 'android', 'ios', 'marketing']
     .flatMap((folder) => fs.readdirSync(HERE + folder, { recursive: true, withFileTypes: true }))
     .filter((entry) => entry.isFile())
     .map((entry) => `${entry.parentPath}/${entry.name}`.replaceAll('//', '/').slice(HERE.length))

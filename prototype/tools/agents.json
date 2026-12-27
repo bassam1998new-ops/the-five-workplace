@@ -3,9 +3,24 @@
   "group": "First start",
   "states": [
    "start",
-   "start-helpers",
+   "start-level",
+   "start-places",
+   "start-hire",
+   "start-role",
+   "start-hired",
    "start-job",
-   "start-working"
+   "start-job-open",
+   "start-who",
+   "start-watch",
+   "start-wait",
+   "start-check",
+   "start-freedom",
+   "start-apps",
+   "start-weekly",
+   "start-credits",
+   "start-own-ai",
+   "start-ready",
+   "start-later"
   ]
  },
  {

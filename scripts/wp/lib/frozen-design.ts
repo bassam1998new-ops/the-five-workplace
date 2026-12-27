@@ -12,7 +12,9 @@ export interface FrozenScreen {
   readonly page: string;
 }
 
-type Links = Readonly<Partial<Record<"designed" | "agents" | "android" | "marketing", readonly string[]>>>;
+type Links = Readonly<
+  Partial<Record<"designed" | "agents" | "android" | "ios" | "marketing", readonly string[]>>
+>;
 
 interface NumberedScreen {
   readonly id: string;
@@ -57,6 +59,7 @@ export function frozenScreens(): Map<string, FrozenScreen> {
       page: `prototype/agents-more.md#${group.toLowerCase().replaceAll(" ", "-")}`,
     })),
     ...numbered("android", "prototype/tools/android.json", "prototype/android/pages"),
+    ...numbered("ios", "prototype/tools/ios.json", "prototype/ios/pages"),
     ...marketing.map(({ file, title }) => ({
       key: `marketing ${file}`,
       title,
@@ -72,6 +75,7 @@ export function linkedKeys(links: Links): string[] {
     ...(links.designed ?? []).map((id) => `desktop ${id}`),
     ...(links.agents ?? []).map((id) => `agents ${id}`),
     ...(links.android ?? []).map((id) => `android ${id}`),
+    ...(links.ios ?? []).map((id) => `ios ${id}`),
     ...(links.marketing ?? []).map((id) => `marketing ${id}`),
   ];
 }

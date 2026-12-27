@@ -9,7 +9,7 @@ on:
       kinds:
         description: Which pictures to take, as a JSON list
         type: string
-        default: '["screens", "popups", "agents", "designed", "android"]'
+        default: '["screens", "popups", "agents", "designed", "android", "ios"]'
       only:
         description: Only these screens, as a pattern, such as ^(2.1|13.4)$ (empty means all)
         type: string

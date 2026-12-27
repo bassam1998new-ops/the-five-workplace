@@ -39,5 +39,5 @@ export const serve = (port = 0) =>
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { url } = await serve(Number(process.argv[2]) || 8790);
-  console.log(`Desktop app     ${url}project/Hub.dc.html\nAndroid app     ${url}android/index.html\nMarketing site  ${url}marketing/index.html\nPress Ctrl+C to stop.`);
+  console.log(`Desktop app     ${url}project/Hub.dc.html\nAndroid app     ${url}android/index.html\niPhone app      ${url}ios/index.html\nMarketing site  ${url}marketing/index.html\nPress Ctrl+C to stop.`);
 }

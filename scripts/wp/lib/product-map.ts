@@ -14,6 +14,8 @@ export interface Feature {
   readonly agents: readonly string[];
   /** Only the phone's own screens. A number that the desktop has too comes along by itself. */
   readonly android: readonly string[];
+  /** Only what the iPhone has and Android does not. A number that Android has too comes along by itself. */
+  readonly ios?: readonly string[];
   readonly marketing: readonly string[];
   /** Design requests that wait for a drawing. */
   readonly requests?: readonly string[];
@@ -26,15 +28,22 @@ export interface ProductMap {
   readonly prototypeOnly: Readonly<Record<string, string>>;
 }
 
-/** Groups 1 to 13 and 15 mean the same on the desktop and on Android (prototype/android/SCREENS.md). */
+/** Groups 1 to 13 and 15 mean the same on the desktop and on the phones, up to 10.28 (prototype/android/SCREENS.md). */
 function onBoth(id: string): boolean {
-  const group = Number(id.split(".")[0]);
-  return group <= 13 || group === 15;
+  const [group = 0, number = 0] = id.split(".").map(Number);
+  return (group <= 13 && !(group === 10 && number > 28)) || group === 15;
 }
 
 export function featureScreens(feature: Feature, screens: ReadonlyMap<string, FrozenScreen>): string[] {
   const shared = feature.designed.filter((id) => onBoth(id) && screens.has(`android ${id}`));
-  return [...feature.everyday, ...linkedKeys({ ...feature, android: [...shared, ...feature.android] })];
+  const android = [...shared, ...feature.android];
+  const ios = [...feature.designed.filter(onBoth), ...feature.android].filter((id) =>
+    screens.has(`ios ${id}`),
+  );
+  return [
+    ...feature.everyday,
+    ...linkedKeys({ ...feature, android, ios: [...new Set([...ios, ...(feature.ios ?? [])])] }),
+  ];
 }
 
 function ownerProblems(map: ProductMap, screens: ReadonlyMap<string, FrozenScreen>): string[] {

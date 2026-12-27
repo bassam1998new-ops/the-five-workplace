@@ -15,8 +15,9 @@ type Screens = ReadonlyMap<string, FrozenScreen>;
 type Stories = ReadonlyMap<number, FrozenStory>;
 
 const PRODUCTS: readonly (readonly [string, (key: string) => boolean])[] = [
-  ["Computer", (key) => !/^(android|marketing) /u.test(key)],
+  ["Computer", (key) => !/^(android|ios|marketing) /u.test(key)],
   ["Android", (key) => key.startsWith("android ")],
+  ["iPhone", (key) => key.startsWith("ios ")],
   ["Marketing site", (key) => key.startsWith("marketing ")],
 ];
 
@@ -37,7 +38,7 @@ function storyLink(issue: number, stories: Stories): string {
 function screenLink(key: string, screens: Screens): string {
   const screen = screens.get(key);
   if (screen === undefined) return key;
-  const number = /^(?:desktop|android) (.+)$/u.exec(key)?.[1];
+  const number = /^(?:desktop|android|ios) (.+)$/u.exec(key)?.[1];
   const name = number === undefined ? screen.title : `${number} ${screen.title}`;
   return `[${name}](../../${screen.page}) (${String(screen.states.length)})`;
 }
@@ -54,7 +55,8 @@ function featureSection(feature: Feature, screens: Screens, stories: Stories): s
   const phone = [...stories]
     .filter(
       ([issue, story]) =>
-        !feature.stories.includes(issue) && feature.android.some((id) => story.screens.has(`android ${id}`)),
+        !feature.stories.includes(issue) &&
+        feature.android.some((id) => story.screens.has(`android ${id}`) || story.screens.has(`ios ${id}`)),
     )
     .map(([issue]) => issue);
   return [
@@ -134,7 +136,7 @@ function indexPage(map: ProductMap, screens: Screens, stories: Stories): string 
     "|---|---|---|---|---|",
     ...rows,
     `| **All** | | **${String(map.features.length)}** | **${String(all.length)}** | **${String(stateCount(all, screens))}** |\n`,
-    "Screens count the computer, Android and the marketing site. iPhone joins when the owner freezes it.\n",
+    "Screens count the computer, Android, iPhone and the marketing site.\n",
     "## Feature list",
     ...lists,
     "\n## Work without a screen\n",
