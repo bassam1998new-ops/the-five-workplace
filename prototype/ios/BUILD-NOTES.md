@@ -24,6 +24,7 @@ The content is the same as on Android. `assets/` holds it, `ui/` draws it the iP
 | Titles | Large title on the tabs, title in the middle on pages | `ui/ios.css` |
 | Back | Swipe from the left edge, the page follows the finger. Back goes back at once, also with the keyboard open | `ui/ios.js` |
 | Sheets | A tall sheet sits in front and the page steps back. Its buttons stay in sight | `ui/ios.js` |
+| Lowest system | iOS 17. iOS 18 and newer work too (owner, 27 Dec 2026). Older phones see 11.8 `ios` | `assets/screens.js` |
 | Shapes | People are round, things are rounded squares | `ui/ios.js` |
 | Choosing | Segmented control, more than five sections: the rest under the last one. Two filters are two pull-down buttons. Time is picked on a wheel | `ui/ios.js` |
 | Questions from the phone | iOS alerts, in Apple's words (microphone, camera, photos, notifications, Bluetooth) | `assets/screens.js`, `ui/ios.js` |
@@ -104,6 +105,9 @@ File: `checkin.js`. They never share a card, a number or a word.
 - People who waited come in as soon as the payment works, and stopped work goes on.
 - The Five HR is offered to owners only.
 - Prices are in dollars. Egypt has its own price in EGP. The company's country decides.
+- **Paying opens the web app** (owner, 27 Dec 2026). The app shows every plan, price, VAT, bill and card. Every pay button is "Pay on the web". It opens the web app, signed in and at the same plan. File: `pay.js`.
+- 2.10 is the path: `go` opens the web app, `wait` is the moment the person is back and the app asks the server, then the success screen of the place they came from, or `nofin` "Not paid yet".
+- Cards and billing details can be read in the app. Changing them opens the web app. No card number is ever typed on the phone.
 - **Not decided:** the prices of credit packs and of The Five Finance are samples.
 
 ## Dina (10.55 to 10.60, 10.62)
@@ -334,7 +338,7 @@ All of these are in the list beside the phone, groups 17 to 21. The app itself h
 - Dates: 25 screens were written as if today was late December. They now fit Friday 20 November 2026. The rule is in `.kit/web/build.py`.
 
 ## Round 21 (25 Dec): forms
-- New file `assets/form.js`: one set of rules for every form. Before, no form of the settings, billing and sign-in screens checked anything: an empty card could pay.
+- New file `assets/form.js`: one set of rules for every form. Before, no form of the settings, billing and sign-in screens checked anything: an empty form could be sent.
 - The fault is written under its field: empty, email, card, date, code, password, number, more than is left. Typing clears it.
 - New password: the three rules tick while you type.
 - Delete personal data, Delete account, Turn off Workplace and Turn on monitoring wait for the typed words. Before, Delete worked without the word and two others never woke up.
