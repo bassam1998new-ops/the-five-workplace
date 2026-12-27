@@ -109,16 +109,21 @@ it("shows the name saved earlier in this tab and carries it to /start", () => {
   submit(typeName("  Acme Labs  "), "Acme Labs");
 });
 
-it("keeps both forms on a page in step and submits the name from the last call panel", () => {
+function renderBothForms(): { top: HTMLInputElement; bottom: HTMLInputElement } {
   render(
     <>
       <CompanyName id="co-top" />
       <LastCall heading="Open your office today" />
     </>,
   );
+  return {
+    top: screen.getByLabelText<HTMLInputElement>("Company name", { selector: "#co-top" }),
+    bottom: screen.getByLabelText<HTMLInputElement>("Company name", { selector: "#co-end" }),
+  };
+}
 
-  const top = screen.getByLabelText<HTMLInputElement>("Company name", { selector: "#co-top" });
-  const bottom = screen.getByLabelText<HTMLInputElement>("Company name", { selector: "#co-end" });
+it("keeps both forms on a page in step and submits the name from the last call panel", () => {
+  const { top, bottom } = renderBothForms();
 
   fireEvent.change(top, { target: { value: "  Acme Labs  " } });
   expect(bottom.value).toBe("  Acme Labs  ");
@@ -133,15 +138,7 @@ it("keeps both forms on a page in step and submits the name from the last call p
 });
 
 it("shows what is typed in the last call form in the top form too", () => {
-  render(
-    <>
-      <CompanyName id="co-top" />
-      <LastCall heading="Open your office today" />
-    </>,
-  );
-
-  const top = screen.getByLabelText<HTMLInputElement>("Company name", { selector: "#co-top" });
-  const bottom = screen.getByLabelText<HTMLInputElement>("Company name", { selector: "#co-end" });
+  const { top, bottom } = renderBothForms();
 
   fireEvent.change(bottom, { target: { value: "Acme Labs" } });
   expect(top.value).toBe("Acme Labs");
