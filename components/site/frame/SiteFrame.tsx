@@ -19,6 +19,6 @@ export function SiteFrame({ children }: Children): ReactElement {
   );
 }
 
-export function SiteMain({ children }: Children): ReactElement {
-  return <main className={styles["main"]}>{children}</main>;
+export function SiteMain({ children, className }: Children & { readonly className?: string }): ReactElement {
+  return <main className={[styles["main"], className].filter(Boolean).join(" ")}>{children}</main>;
 }
