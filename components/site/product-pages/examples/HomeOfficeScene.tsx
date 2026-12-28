@@ -1,7 +1,8 @@
 "use client";
 
-import type { ReactElement, ReactNode } from "react";
+import { useLayoutEffect, type ReactElement, type ReactNode } from "react";
 import { illustrationStyle } from "../style";
+import { fitHomeBubble } from "./fit-home-bubble";
 import { useCycle } from "./use-cycle";
 
 const LINES = [
@@ -21,6 +22,29 @@ export function HomeOfficeScene({ children }: { readonly children: ReactNode }):
   const { ref, index, playing } = useCycle(DELAYS);
   const current = LINES[index] ?? LINES[0];
   const previous = LINES[(index + LINES.length - 1) % LINES.length] ?? LINES[0];
+
+  useLayoutEffect(() => {
+    const scene = ref.current;
+    const home = scene?.closest<HTMLElement>("#home");
+    if (!scene || !home) return;
+    let active = true;
+
+    const fit = (): void => {
+      if (!active) return;
+      for (const bubble of scene.querySelectorAll<HTMLElement>(".say2")) {
+        fitHomeBubble(bubble, home, window.innerWidth);
+      }
+    };
+
+    fit();
+    window.addEventListener("resize", fit);
+    void document.fonts?.ready.then(fit);
+    return () => {
+      active = false;
+      window.removeEventListener("resize", fit);
+    };
+  }, [index, ref]);
+
   return (
     <div ref={ref} className="hq" id="big" data-playing={playing}>
       {children}

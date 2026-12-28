@@ -79,6 +79,13 @@
   text-wrap: pretty;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 .quiet {
   background: var(--half);
   color: var(--fg);
@@ -119,6 +126,10 @@
 
   .content {
     width: auto;
+  }
+
+  .actions {
+    flex-direction: column;
   }
 }
 

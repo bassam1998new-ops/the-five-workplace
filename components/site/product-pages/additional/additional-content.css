@@ -10,8 +10,8 @@
   white-space: nowrap;
   border: 0;
 }
-:where(.site-product-content) .plain {
-  padding-top: 136px;
+main.site-product-content > section.plain {
+  padding-block-start: 136px;
 }
 :where(.site-product-content) .mut {
   color: var(--soft);

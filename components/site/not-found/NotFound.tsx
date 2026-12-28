@@ -25,7 +25,7 @@ export function NotFound(): ReactElement {
         <div className={styles["content"]}>
           <h1 className={styles["heading"]}>This room is empty</h1>
           <p className={styles["lead"]}>The page has moved or never had a desk here.</p>
-          <div>
+          <div className={styles["actions"]}>
             <Link className={buttonStyles["button"]} href="/">
               Back to the front desk
             </Link>
