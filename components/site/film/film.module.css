@@ -92,9 +92,9 @@
   /* A 640 pixel wide part of the film, from --x and --y. They are a point inside the film itself, so they stay left and top in Arabic too. */
   .card .video {
     position: absolute;
-    top: calc(var(--y) / 640 * -100%);
-    left: calc(var(--x) / 640 * -100%);
-    width: calc(1440 / 640 * 100%);
+    top: calc(var(--y) / var(--crop, 640) * -100%);
+    left: calc(var(--x) / var(--crop, 640) * -100%);
+    width: calc(1440 / var(--crop, 640) * 100%);
     max-width: none;
     height: auto;
   }
@@ -112,6 +112,7 @@
   .card[data-film="reports"] {
     --x: 75;
     --y: 60;
+    --crop: 800;
   }
 }
 
