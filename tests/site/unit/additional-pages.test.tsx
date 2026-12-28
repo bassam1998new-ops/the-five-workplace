@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
@@ -20,6 +20,7 @@ import {
   WelcomeBackScreen,
   WelcomeOfficeScreen,
 } from "../../../components/site/product-pages/additional/FlowScreens";
+import { SuiteMenu } from "../../../components/site/header/MenuPanels";
 import { SITE_PATHS } from "../../../components/site/product-pages/additional/site-routes";
 import { contactTopic } from "../../../components/site/product-pages/additional/forms";
 
@@ -101,6 +102,26 @@ it("preserves Finance and Sales contact links and validates without sending", ()
   fireEvent.click(screen.getByRole("button", { name: "Send message" }));
   expect(screen.getByRole("alert").textContent).toContain("Your message was not sent.");
   expect(screen.queryByText("We have your message")).toBeNull();
+});
+it("switches actual Finance and Sales topic anchors on the mounted Contact page", async () => {
+  window.history.replaceState({}, "", "/contact#finance");
+  const close = vi.fn();
+  render(
+    <>
+      <SuiteMenu id="suite" open onClose={close} />
+      <Contact />
+    </>,
+  );
+  const message = screen.getByLabelText<HTMLTextAreaElement>("Message");
+  expect(message.value).toBe("Tell me when The Five Finance is ready.");
+  fireEvent.click(screen.getByRole("link", { name: /The Five Sales Soon/ }));
+  await waitFor(() => expect(message.value).toBe("Tell me when The Five Sales is ready."));
+  expect(window.location.hash).toBe("#sales");
+  expect(close).toHaveBeenCalledOnce();
+  fireEvent.click(screen.getByRole("link", { name: /The Five Finance Soon/ }));
+  await waitFor(() => expect(message.value).toBe("Tell me when The Five Finance is ready."));
+  expect(window.location.hash).toBe("#finance");
+  expect(close).toHaveBeenCalledTimes(2);
 });
 it("prefills company name, validates and never advances without a verified code send", () => {
   window.sessionStorage.setItem("co", "Sample Co");

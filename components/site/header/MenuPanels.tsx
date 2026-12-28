@@ -43,7 +43,7 @@ function SuiteCard({ product, order, onClose }: SuiteCardProps): ReactElement {
     </>
   );
 
-  if (product.external) {
+  if (product.external || product.href === "/contact#finance" || product.href === "/contact#sales") {
     return (
       <a href={product.href} style={cardStyle} onClick={onClose}>
         {content}
