@@ -34,6 +34,10 @@ export function OfficeQuestions(): ReactElement {
           <p>{"No. The office opens in the browser on any computer."}</p>
         </details>
         <details>
+          <summary>{"How many people can join a call?"}</summary>
+          <p>{"Up to 4 on Free, and any number on the paid plans."}</p>
+        </details>
+        <details>
           <summary>{"Can a client visit our office?"}</summary>
           <p>
             {

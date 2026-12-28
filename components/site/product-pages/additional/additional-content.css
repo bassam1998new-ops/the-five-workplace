@@ -1,0 +1,481 @@
+/* Additional frozen marketing pages. Scope every rule to the marketing main. */
+:where(.site-product-content) .site-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+:where(.site-product-content) .plain {
+  padding-top: 136px;
+}
+:where(.site-product-content) .mut {
+  color: var(--soft);
+}
+:where(.site-product-content) .pricing-intro,
+:where(.site-product-content) .compare-intro {
+  padding-bottom: clamp(56px, 7vw, 100px);
+}
+:where(.site-product-content) .pricing-intro h1 {
+  max-width: 11em;
+}
+:where(.site-product-content) .compare-intro h1 {
+  max-width: 12em;
+}
+:where(.site-product-content) .pricing-intro .lead {
+  margin: 20px 0 44px;
+}
+:where(.site-product-content) .compare-intro .lead {
+  margin: 20px 0 40px;
+}
+:where(.site-product-content) .plans {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  padding-top: 6px;
+}
+:where(.site-product-content) .gc {
+  position: relative;
+  display: grid;
+  animation: wp-site-plan-in 0.8s ease-out both;
+  animation-delay: calc(var(--k) * 0.08s);
+}
+@keyframes wp-site-plan-in {
+  from {
+    transform: translateY(26px);
+  }
+}
+:where(.site-product-content) .gc-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  background: var(--g);
+  filter: blur(42px);
+  opacity: 0.62;
+  pointer-events: none;
+  animation: wp-site-plan-glow 3s ease-in-out infinite;
+  animation-delay: calc(var(--k) * -0.8s);
+}
+@keyframes wp-site-plan-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+:where(.site-product-content) .gc-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  border: 7px solid transparent;
+  border-radius: 30px;
+  padding: 24px 22px;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    var(--g) border-box;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+:where(.site-product-content) .gc:hover .gc-card {
+  transform: translateY(-4px);
+}
+:where(.site-product-content) .gc h3 {
+  font-size: 22px;
+}
+:where(.site-product-content) .gc small {
+  font-size: 14px;
+  color: var(--soft);
+  line-height: 1.5;
+  min-height: 3em;
+}
+:where(.site-product-content) .gc .amt {
+  font:
+    700 clamp(32px, 3vw, 40px)/1.05 "Inter Tight",
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin: 20px 0 4px;
+  white-space: nowrap;
+}
+:where(.site-product-content) .gc ul {
+  margin: 20px 0 24px;
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+:where(.site-product-content) .gc li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 9px;
+}
+:where(.site-product-content) .gc li svg {
+  width: 20px;
+  height: 20px;
+}
+:where(.site-product-content) .gc .b {
+  margin-top: auto;
+  background: var(--btn);
+  color: var(--onbtn);
+}
+:where(.site-product-content) .plans-link {
+  margin-top: 26px;
+}
+:where(.site-product-content) .table-section > h2 {
+  margin-bottom: 32px;
+}
+:where(.site-product-content) .tb {
+  overflow-x: auto;
+  border-radius: 28px;
+  background: var(--well);
+  padding: 8px 26px;
+}
+:where(.site-product-content) .tb table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  font-size: 16px;
+}
+:where(.site-product-content) .tb :is(th, td) {
+  text-align: start;
+  padding: 16px 18px 16px 0;
+  vertical-align: top;
+  font-weight: 400;
+}
+:where(.site-product-content) .tb thead th {
+  font:
+    600 20px/1.2 "Inter Tight",
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+:where(.site-product-content) .tb tbody th {
+  font-weight: 600;
+  width: 28%;
+}
+:where(.site-product-content) .tb tbody tr {
+  border-top: 1px solid var(--line);
+}
+:where(.site-product-content) .tb.n5 table {
+  min-width: 760px;
+}
+:where(.site-product-content) .table-note {
+  margin-top: 18px;
+  font-size: 15px;
+}
+:where(.site-product-content) .tm4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+:where(.site-product-content) .tm4 > article {
+  background: var(--c);
+  border-radius: clamp(24px, 2.8vw, 36px);
+  padding: clamp(22px, 2.8vw, 38px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  gap: 20px;
+  align-items: center;
+}
+:where(.site-product-content) .tm4 img {
+  height: 150px;
+  width: 100%;
+  object-fit: contain;
+}
+:where(.site-product-content) .tm4 h3 {
+  font-size: clamp(21px, 1.9vw, 26px);
+  margin: 6px 0 10px;
+}
+:where(.site-product-content) .tm4 small {
+  font-size: 15px;
+  font-weight: 600;
+}
+:where(.site-product-content) .tm4 p {
+  font-size: 16px;
+}
+:where(.site-product-content) .section-bottom {
+  padding-bottom: clamp(72px, 9vw, 136px);
+}
+:where(.site-product-content) #roles {
+  scroll-margin-top: 100px;
+}
+:where(.site-product-content) .legal {
+  max-width: 760px;
+}
+:where(.site-product-content) .legal h1 {
+  font-size: clamp(40px, 5vw, 64px);
+}
+:where(.site-product-content) .legal h2 {
+  font-size: 26px;
+  margin: 38px 0 8px;
+}
+:where(.site-product-content) .legal p {
+  color: var(--soft);
+}
+:where(.site-product-content) .legal .legal-draft {
+  margin-top: 14px;
+}
+:where(.site-product-content) .about-essay {
+  max-width: 900px;
+}
+:where(.site-product-content) .about-essay h2 {
+  font-size: clamp(32px, 4vw, 54px);
+  margin: 0 0 26px;
+}
+:where(.site-product-content) .about-essay p {
+  font-size: 20px;
+}
+:where(.site-product-content) .about-essay p + p {
+  margin-top: 18px;
+}
+:where(.site-product-content) .find {
+  position: relative;
+  max-width: 520px;
+  margin-top: 24px;
+}
+:where(.site-product-content) .kinds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 72px;
+}
+:where(.site-product-content) .kinds h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+:where(.site-product-content) .solo {
+  min-height: 100dvh;
+  background: var(--c);
+  color: var(--fg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: clip;
+  margin-bottom: calc(var(--gap) * -1);
+}
+:where(.site-product-content) .solo .l {
+  padding: clamp(120px, 17vh, 190px) clamp(20px, 5vw, 80px) 60px max(20px, calc((100vw - 1240px) / 2));
+}
+:where(.site-product-content) .solo h1 {
+  font-size: clamp(34px, 4vw, 54px);
+}
+:where(.site-product-content) .solo .lead {
+  margin: 16px 0 26px;
+}
+:where(.site-product-content) .solo .p {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+:where(.site-product-content) .solo .p > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 26%);
+  mask: linear-gradient(90deg, #0000, #000 26%);
+}
+:where(.site-product-content) .fm {
+  display: grid;
+  gap: 16px;
+  max-width: 520px;
+}
+:where(.site-product-content) .fm label {
+  font-weight: 600;
+  display: grid;
+  gap: 7px;
+}
+:where(.site-product-content) .fm :is(input, textarea) {
+  border: 0;
+  border-radius: 22px;
+  background: var(--card);
+  height: 60px;
+  padding: 0 22px;
+  font:
+    400 17px/1.5 Poppins,
+    system-ui,
+    sans-serif;
+  width: 100%;
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  color: var(--fg);
+}
+:where(.site-product-content) .fm textarea {
+  min-height: 150px;
+  padding: 18px 22px;
+  resize: vertical;
+}
+:where(.site-product-content) .fm :is(input, textarea):focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 20%, transparent);
+}
+:where(.site-product-content) .fm .b {
+  justify-self: start;
+}
+:where(.site-product-content) .err {
+  color: #9c1c14;
+  font-weight: 600;
+  min-height: 26px;
+}
+:where(.site-product-content) .dots {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 26px;
+}
+:where(.site-product-content) .dots i {
+  width: 34px;
+  height: 8px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--fg) 16%, transparent);
+  transition: background 0.4s;
+}
+:where(.site-product-content) .dots .on {
+  background: var(--fg);
+}
+:where(.site-product-content) .solo .arch {
+  position: relative;
+  justify-self: center;
+  width: min(430px, 92%);
+  aspect-ratio: 430/500;
+  border-radius: 999px 999px 0 0;
+  background: #fbf3df;
+  border: 16px solid #e3b99a;
+  border-bottom: 0;
+  box-shadow: inset 26px 10px 40px -8px #c98f6a59;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+:where(.site-product-content) .solo .arch img {
+  width: 84%;
+  margin-bottom: -2%;
+}
+:where(.site-product-content) .solo .sign {
+  position: absolute;
+  top: 14%;
+  inset-inline: 7%;
+  margin-inline: auto;
+  width: fit-content;
+  padding: 13px 26px;
+  border-radius: 18px;
+  background: #d3cdf6;
+  color: #111;
+  font:
+    700 clamp(20px, 2.2vw, 28px)/1.15 "Inter Tight",
+    sans-serif;
+  letter-spacing: -0.02em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-shadow:
+    0 8px 0 -2px #b5adea,
+    0 16px 26px -8px #7a5a2066;
+  z-index: 1;
+}
+:where(.site-product-content) .code {
+  display: flex;
+  gap: 8px;
+}
+:where(.site-product-content) .code input {
+  width: min(58px, calc((100% - 40px) / 6));
+  padding: 0;
+  text-align: center;
+  font:
+    600 26px/1 "Inter Tight",
+    sans-serif;
+}
+:where(.site-product-content) .lnk {
+  border: 0;
+  background: none;
+  padding: 10px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (max-width: 1000px) {
+  :where(.site-product-content) .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  :where(.site-product-content) .tm4,
+  :where(.site-product-content) .kinds,
+  :where(.site-product-content) .solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.site-product-content) .tm4 > article {
+    grid-template-columns: minmax(0, 1fr) 92px;
+  }
+  :where(.site-product-content) .tm4 img {
+    height: 100px;
+  }
+  :where(.site-product-content) .kinds {
+    gap: 36px;
+  }
+  :where(.site-product-content) .solo .l {
+    padding: 112px 20px 30px;
+  }
+  :where(.site-product-content) .solo .p {
+    min-height: 340px;
+  }
+  :where(.site-product-content) .solo .p > img {
+    -webkit-mask: linear-gradient(#0000, #000 24%);
+    mask: linear-gradient(#0000, #000 24%);
+  }
+}
+@media (max-width: 760px) {
+  :where(.site-product-content) .tb {
+    padding: 4px 16px;
+  }
+  :where(.site-product-content) .tb table,
+  :where(.site-product-content) .tb.n5 table {
+    font-size: 14.5px;
+    min-width: 540px;
+  }
+  :where(.site-product-content) .tb :is(th, td) {
+    padding: 13px 12px 13px 0;
+  }
+  :where(.site-product-content) .tb thead th {
+    font-size: 16px;
+  }
+}
+@media (max-width: 600px) {
+  :where(.site-product-content) .plans {
+    gap: 12px;
+  }
+  :where(.site-product-content) .gc-card {
+    padding: 18px 20px;
+  }
+  :where(.site-product-content) .gc .amt {
+    margin-top: 8px;
+  }
+  :where(.site-product-content) .gc ul {
+    margin: 12px 0 16px;
+    gap: 6px;
+  }
+}
+@media (max-width: 560px) {
+  :where(.site-product-content) .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.site-product-content) .gc small {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.site-product-content) .gc,
+  :where(.site-product-content) .gc-glow {
+    animation: none;
+  }
+  :where(.site-product-content) .gc:hover .gc-card {
+    transform: none;
+  }
+}
+
+:where(.site-product-content) .prices-faq {
+  padding-top: clamp(72px, 9vw, 136px);
+}

@@ -11,6 +11,7 @@ export function OfficeFacts(): ReactElement {
           { title: "Status with a time", text: "Say when you are back, and it clears itself." },
           { title: "Day and night look", text: "Switch the whole office with one click." },
           { title: "Screen sharing", text: "Show a screen while faces stay on the side." },
+          { title: "Recordings, soon", text: "Keep a call to watch later, on Pro and Business." },
         ]}
       />
     </section>

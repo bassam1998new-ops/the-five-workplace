@@ -9,6 +9,7 @@ import { EveningWork } from "./EveningWork";
 import { MakeAndPhone } from "./MakeAndPhone";
 import { ConnectedSuite } from "./ConnectedSuite";
 import { InControl } from "./InControl";
+import { HomePricing } from "../additional/PlanCards";
 import { HomeQuestions } from "./HomeQuestions";
 
 export function IndexPage(): ReactElement {
@@ -23,6 +24,7 @@ export function IndexPage(): ReactElement {
       <MakeAndPhone />
       <ConnectedSuite />
       <InControl />
+      <HomePricing />
       <HomeQuestions />
     </ProductPage>
   );

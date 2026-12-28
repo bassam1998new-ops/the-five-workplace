@@ -1,0 +1,22 @@
+/** The frozen site's nineteen real page paths; the twentieth board is the 404. */
+export const SITE_PATHS = [
+  "/",
+  "/office",
+  "/chat",
+  "/work",
+  "/dina",
+  "/agents",
+  "/reports",
+  "/apps",
+  "/prices",
+  "/compare",
+  "/teams",
+  "/security",
+  "/about",
+  "/help",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/start",
+  "/signin",
+] as const;

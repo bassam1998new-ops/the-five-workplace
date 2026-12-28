@@ -1,0 +1,93 @@
+"use client";
+import { useRef, useState, type ReactElement, type SubmitEvent } from "react";
+import { useCompanyName } from "../../company-name";
+import { saveCompanyName } from "../../company-name/store";
+import { ProductPicture } from "../ProductPicture";
+import { illustrationStyle } from "../style";
+import { MarketingSurface } from "./MarketingParts";
+import { officeProblem } from "./forms";
+
+export function OfficeDoor({ company }: { readonly company: string }): ReactElement {
+  return (
+    <div className="arch">
+      <div className="sign">{company.trim() || "Your company"}</div>
+      <ProductPicture
+        file="dina-wave.webp"
+        width={520}
+        height={520}
+        alt="Dina waves from an open doorway"
+        eager
+        sizes="430px"
+      />
+    </div>
+  );
+}
+export function OfficeSteps({ step }: { readonly step: 0 | 1 | 2 }): ReactElement {
+  return (
+    <div className="dots" aria-label={`Step ${step + 1} of 3`} role="img">
+      {[0, 1, 2].map((index) => (
+        <i key={index} className={index <= step ? "on" : undefined} />
+      ))}
+    </div>
+  );
+}
+export function StartPage(): ReactElement {
+  const company = useCompanyName();
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const fields = { company: useRef<HTMLInputElement>(null), email: useRef<HTMLInputElement>(null) };
+  function submit(event: SubmitEvent<HTMLFormElement>): void {
+    event.preventDefault();
+    const problem = officeProblem(company, email);
+    if (problem) {
+      setError(problem.message);
+      fields[problem.field].current?.focus();
+      return;
+    }
+    setError("Sign-up is not connected yet. No code was sent.");
+  }
+  return (
+    <MarketingSurface>
+      <section className="solo" style={illustrationStyle({ "--c": "#F3CF76" })}>
+        <div className="l">
+          <OfficeSteps step={0} />
+          <h1>Put your name above the door</h1>
+          <p className="lead">Free, with the full product.</p>
+          <form className="fm" noValidate method="post" onSubmit={submit}>
+            <label>
+              Company name
+              <input
+                id="n-co"
+                ref={fields.company}
+                maxLength={28}
+                autoComplete="organization"
+                value={company}
+                onChange={(event) => saveCompanyName(event.target.value)}
+              />
+            </label>
+            <label>
+              Work email
+              <input
+                id="n-e"
+                ref={fields.email}
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+              />
+            </label>
+            <button className="b" type="submit">
+              Continue
+            </button>
+            <p className="err" role="alert">
+              {error}
+            </p>
+          </form>
+        </div>
+        <div className="p">
+          <OfficeDoor company={company} />
+        </div>
+      </section>
+    </MarketingSurface>
+  );
+}

@@ -43,34 +43,30 @@ function headings(document: Document): string[] {
   return [...document.querySelectorAll("main h1, main h2, main h3")].map((node) => node.textContent.trim());
 }
 
-it.each(PAGES)(
-  "renders the $name title and frozen non-plan headings on the server",
-  ({ build, name, meta }) => {
-    const source = frozen(name);
-    const result = built(build);
-    const original = headings(source)
-      .filter(
-        (heading) =>
-          name !== "index" ||
-          !["One price for the whole company", "Free", "Team", "Pro", "Business"].includes(heading),
-      )
-      .filter((heading) => name !== "office" || heading !== "Recordings, soon");
-    const actual = headings(result).filter(
-      (heading) => name !== "reports" || !heading.includes("16 this week"),
-    );
-    expect(actual).toEqual(original);
-    expect(result.querySelectorAll("main")).toHaveLength(1);
-    expect(meta.title).toBe(source.title);
-    expect(meta.description).toBe(source.querySelector('meta[name="description"]')?.getAttribute("content"));
-    expect(meta.robots).toEqual({ index: false, follow: false });
-  },
-);
+it.each(PAGES)("renders the $name title and all frozen headings on the server", ({ build, name, meta }) => {
+  const source = frozen(name);
+  const result = built(build);
+  const original = headings(source);
+  const actual = headings(result).filter(
+    (heading) => name !== "reports" || !heading.includes("16 this week"),
+  );
+  expect(actual).toEqual(original);
+  expect(result.querySelectorAll("main")).toHaveLength(1);
+  expect(meta.title).toBe(source.title);
+  expect(meta.description).toBe(source.querySelector('meta[name="description"]')?.getAttribute("content"));
+  expect(meta.robots).toEqual({ index: false, follow: false });
+});
 
-it("does not fabricate plan prices or app-store availability in the preview", () => {
+it("uses the approved plans and does not invent app-store availability", () => {
   const home = built(Home);
-  expect(home.querySelector(".plans")).toBeNull();
+  expect([...home.querySelectorAll(".plans .amt")].map((node) => node.textContent)).toEqual([
+    "$0",
+    "$179",
+    "$599",
+    "Let’s talk",
+  ]);
   const office = built(Office);
-  expect(office.body.textContent).not.toContain("Up to 4 on Free");
+  expect(office.body.textContent).toContain("Up to 4 on Free, and any number on the paid plans.");
   const apps = built(Apps);
   expect(
     [...apps.querySelectorAll("a")].some((link) => /apps\.apple\.com|play\.google\.com/u.test(link.href)),
