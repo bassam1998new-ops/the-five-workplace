@@ -379,7 +379,7 @@
   }
 }
 :where(.site-product-content) .dgrid .pic {
-  width: calc(100% + 40px + (100vw - min(1240px, 100vw - 40px)) / 2);
+  width: calc(100% + 40px + max(50vw - 620px, 20px));
   margin-left: -40px;
   -webkit-mask: linear-gradient(90deg, #0000, #000 16%), linear-gradient(#0000, #000 18%, #000 88%, #0000);
   mask: linear-gradient(90deg, #0000, #000 16%), linear-gradient(#0000, #000 18%, #000 88%, #0000);
