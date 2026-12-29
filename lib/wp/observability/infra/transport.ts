@@ -1,4 +1,4 @@
-import type { MarketingDocument, ServerError } from "../domain/events.ts";
+import { redactTelemetryFailure, type MarketingDocument, type ServerError } from "../domain/events.ts";
 import type { ObservabilityConfig } from "./config.ts";
 
 export type Delivery = "accepted" | "not_configured" | "rejected" | "unconfirmed";
@@ -61,8 +61,8 @@ export async function sendServerError(
       requestInit({ "Content-Type": "application/x-sentry-envelope" }, envelope),
     );
     return result.ok ? "accepted" : "rejected";
-  } catch (_error: unknown) {
-    return "unconfirmed";
+  } catch (error: unknown) {
+    return redactTelemetryFailure(error, "unconfirmed");
   }
 }
 
@@ -117,7 +117,7 @@ export async function sendDocumentCount(
     if (!response.ok) return "rejected";
     const reply: unknown = await response.json();
     return acknowledged(reply, send.eventId) ? "accepted" : "rejected";
-  } catch (_error: unknown) {
-    return "unconfirmed";
+  } catch (error: unknown) {
+    return redactTelemetryFailure(error, "unconfirmed");
   }
 }

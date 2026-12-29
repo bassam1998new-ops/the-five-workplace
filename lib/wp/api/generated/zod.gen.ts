@@ -19,7 +19,15 @@ export const zPage = z.object({
 export const zHealth = z.object({
     status: z.literal('ok'),
     version: z.string(),
-    time: z.iso.datetime()
+    time: z.iso.datetime(),
+    parts: z.array(z.object({
+        name: z.enum([
+            'sentry_configured',
+            'posthog_configured',
+            'ga4_consent_ready'
+        ]),
+        ok: z.boolean()
+    })).optional()
 });
 
 export const zIdempotencyKey = z.uuid();

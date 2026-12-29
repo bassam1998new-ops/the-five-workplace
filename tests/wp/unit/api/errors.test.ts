@@ -73,33 +73,57 @@ describe("the error envelope", () => {
 });
 
 describe("the failure log", () => {
+  const release = "a".repeat(40);
+  const requestIdHash = "19fe5033f99b463e7215b40f97020f8692810bbdef293e782b81553fbdf54a22";
+
   afterEach(() => {
+    vi.unstubAllEnvs();
     vi.restoreAllMocks();
   });
 
-  function logged(error: unknown): string {
+  async function logged(error: unknown): Promise<string> {
+    vi.stubEnv("NODE_ENV", "test");
+    vi.stubEnv("WP_GIT_SHA", release);
     const written = vi.spyOn(process.stderr, "write").mockReturnValue(true);
-    reportFailure({ requestId: "the-id", operationId: "getHealth", error });
-    return String(written.mock.calls[0]?.[0]);
+    await reportFailure({ requestId: "the-id", operationId: "getHealth", error });
+    expect(written).toHaveBeenCalledOnce();
+    const line = written.mock.calls[0]?.[0];
+    if (typeof line !== "string") throw new TypeError("Expected a structured text error log");
+    return line;
   }
 
-  it("names the error and where it was thrown, never its message", () => {
-    const line = logged(new TypeError("password=hunter2\nsecond line"));
-
-    expect(JSON.parse(line)).toMatchObject({
+  function expectLog(line: string, name: string): void {
+    const actual: unknown = JSON.parse(line);
+    if (
+      typeof actual !== "object" ||
+      actual === null ||
+      !("time" in actual) ||
+      typeof actual.time !== "string"
+    ) {
+      throw new TypeError("Expected a structured log with an ISO timestamp");
+    }
+    expect(new Date(actual.time).toISOString()).toBe(actual.time);
+    expect(actual).toEqual({
       level: "error",
-      request_id: "the-id",
-      operation_id: "getHealth",
-      name: "TypeError",
+      event: "wp_server_error",
+      surface: "api",
+      location: "getHealth",
+      name,
+      request_id_hash: requestIdHash,
+      release,
+      time: actual.time,
     });
-    expect(line).toContain("errors.test.ts");
-    expect(line).not.toMatch(/hunter2|second line/u);
+  }
+
+  it("names the error and admitted operation without raw request identity, stack, or message", async () => {
+    const line = await logged(new TypeError("password=hunter2\nsecond line"));
+    expectLog(line, "TypeError");
+    expect(line).not.toMatch(/the-id|errors\.test\.ts|stack|hunter2|second line/u);
   });
 
-  it("keeps only the SQLSTATE of a database error", () => {
-    const line = logged(raise("Key (email)=(someone@example.com) exists", "23505"));
-
-    expect(JSON.parse(line)).toMatchObject({ name: "object", sqlstate: "23505" });
-    expect(line).not.toContain("example.com");
+  it("classifies arbitrary database errors without exposing SQLSTATE, code, or private details", async () => {
+    const line = await logged(raise("Key (email)=(someone@example.com) exists", "23505"));
+    expectLog(line, "UnknownError");
+    expect(line).not.toMatch(/the-id|stack|sqlstate|23505|"code"|email|example\.com/u);
   });
 });

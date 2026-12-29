@@ -65,7 +65,7 @@ export function readConfig(input: ObservabilityEnvironment): ObservabilityConfig
 export function runtimeEnvironment(): ObservabilityEnvironment {
   const env = process.env;
   return {
-    nodeEnv: env["NODE_ENV"] ?? "",
+    nodeEnv: env.NODE_ENV,
     release: env["WP_GIT_SHA"] ?? "",
     environment: env["WP_OBSERVABILITY_ENVIRONMENT"] ?? "",
     sentryDsn: env["WP_SENTRY_DSN"] ?? "",

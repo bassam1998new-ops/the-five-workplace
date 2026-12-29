@@ -1,4 +1,4 @@
-export type ErrorSurface = "api" | "marketing" | "workplace" | "server";
+type ErrorSurface = "api" | "marketing" | "workplace" | "server";
 
 const ERROR_NAMES = [
   "Error",
@@ -15,15 +15,25 @@ const ERROR_NAMES = [
 
 type SafeErrorName = (typeof ERROR_NAMES)[number] | "UnknownError";
 
+type RedactedFailure = "UnknownError" | "unconfirmed" | undefined;
+
+/** Normalize a caught telemetry failure to its explicit safe outcome, without opening untrusted error values. */
+export function redactTelemetryFailure<Outcome extends RedactedFailure>(
+  _caught: unknown,
+  safeOutcome: Outcome,
+): Outcome {
+  return safeOutcome;
+}
+
 export function safeErrorName(error: unknown): SafeErrorName {
   try {
     if (!(error instanceof Error)) return "UnknownError";
     const actual = error.name;
     const name = ERROR_NAMES.find((candidate) => candidate === actual);
     return name ?? "UnknownError";
-  } catch (_error: unknown) {
+  } catch (error: unknown) {
     // Errors can be proxies or have hostile accessors; never propagate them to telemetry.
-    return "UnknownError";
+    return redactTelemetryFailure(error, "UnknownError");
   }
 }
 

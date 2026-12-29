@@ -45,7 +45,7 @@ interface DatabaseError {
   readonly message: string;
 }
 
-export function isDatabaseError(error: unknown): error is DatabaseError {
+function isDatabaseError(error: unknown): error is DatabaseError {
   if (typeof error !== "object" || error === null) return false;
   const { code, message } = error as Record<string, unknown>;
   return typeof code === "string" && /^[0-9A-Z]{5}$/u.test(code) && typeof message === "string";

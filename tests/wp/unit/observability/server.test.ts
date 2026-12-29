@@ -1,6 +1,10 @@
 import { randomUUID, randomUUIDv7 } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
-import { isDocumentNavigation, safeErrorName } from "../../../../lib/wp/observability/domain/events";
+import {
+  isDocumentNavigation,
+  redactTelemetryFailure,
+  safeErrorName,
+} from "../../../../lib/wp/observability/domain/events";
 import { minuteBudget } from "../../../../lib/wp/observability/infra/budget";
 import { readConfig, type ObservabilityEnvironment } from "../../../../lib/wp/observability/infra/config";
 import { createObservability } from "../../../../lib/wp/observability/infra/runtime";
@@ -32,6 +36,12 @@ function fixture(environment = enabled) {
     transmission: (time) => ({ now: time.toISOString(), eventId: EVENT, requestId: randomUUID() }),
   });
   return { runtime, transport, write };
+}
+
+function requestBody(options: RequestInit | undefined): string {
+  const body = options?.body;
+  if (typeof body !== "string") throw new TypeError("Expected a text request body");
+  return body;
 }
 
 function navigation(extra: Record<string, string> = {}): Headers {
@@ -103,6 +113,17 @@ describe("scrubbed server errors", () => {
     expect(safeErrorName(new TypeError(PRIVATE))).toBe("TypeError");
   });
 
+  it("normalizes caught telemetry failures without opening hostile thrown values", () => {
+    const inspect = vi.fn(() => {
+      throw new Error(PRIVATE);
+    });
+    const hostile = new Proxy({}, { get: inspect, getPrototypeOf: inspect });
+    expect(redactTelemetryFailure(hostile, "UnknownError")).toBe("UnknownError");
+    expect(redactTelemetryFailure(hostile, "unconfirmed")).toBe("unconfirmed");
+    redactTelemetryFailure(hostile, undefined);
+    expect(inspect).not.toHaveBeenCalled();
+  });
+
   it("emits exactly one scrubbed envelope with no original message, stack, or request id", async () => {
     const { runtime, transport, write } = fixture();
     transport.mockResolvedValue(new Response(null, { status: 200 }));
@@ -116,7 +137,7 @@ describe("scrubbed server errors", () => {
     expect(endpoint).toBe("https://o1.ingest.sentry.io/api/12/envelope/");
     expect(options?.redirect).toBe("error");
     expect(options?.signal).toBeInstanceOf(AbortSignal);
-    const [header, item, payload] = String(options?.body).trimEnd().split("\n");
+    const [header, item, payload] = requestBody(options).trimEnd().split("\n");
     expect(JSON.parse(header ?? "")).toMatchObject({ dsn: DSN, event_id: EVENT.replaceAll("-", "") });
     expect(JSON.parse(item ?? "")).toEqual({
       type: "event",
@@ -129,13 +150,15 @@ describe("scrubbed server errors", () => {
       fingerprint: ["api", "other_api_operation", "TypeError"],
       tags: { surface: "api", location: "other_api_operation" },
     });
-    const combined = String(options?.body) + JSON.stringify(write.mock.calls);
+    const combined = requestBody(options) + JSON.stringify(write.mock.calls);
     expect(combined).not.toContain(PRIVATE);
     expect(combined).not.toContain(requestId);
     expect(combined).not.toContain("private-operation-name");
     expect(combined).not.toContain("stack");
   });
+});
 
+describe("server error delivery failures", () => {
   it("never retries or exposes raw provider errors", async () => {
     const { runtime, transport, write } = fixture();
     transport.mockRejectedValue(new Error(PRIVATE));
@@ -188,7 +211,9 @@ describe("document counts", () => {
     expect(transport).not.toHaveBeenCalled();
     expect(write).not.toHaveBeenCalled();
   });
+});
 
+describe("anonymous document delivery", () => {
   it("sends one anonymous event with only the static path and provider privacy options", async () => {
     const { runtime, transport, write } = fixture();
     transport.mockResolvedValue(Response.json({ results: { [EVENT]: { result: "ok" } } }));
@@ -204,7 +229,7 @@ describe("document counts", () => {
     const [endpoint, options] = transport.mock.calls[0] ?? [];
     expect(endpoint).toBe("https://eu.i.posthog.com/i/v1/analytics/events");
     expect(new Headers(options?.headers).get("authorization")).toBe(`Bearer ${TOKEN}`);
-    expect(JSON.parse(String(options?.body))).toEqual({
+    expect(JSON.parse(requestBody(options))).toEqual({
       created_at: NOW.toISOString(),
       batch: [
         {
@@ -217,7 +242,7 @@ describe("document counts", () => {
         },
       ],
     });
-    const combined = String(options?.body) + JSON.stringify(write.mock.calls);
+    const combined = requestBody(options) + JSON.stringify(write.mock.calls);
     expect(combined).not.toContain(PRIVATE);
     expect(combined).not.toContain(TOKEN);
     expect(write).toHaveBeenCalledOnce();
@@ -230,7 +255,9 @@ describe("document counts", () => {
     expect(transport).toHaveBeenCalledOnce();
     expect(JSON.stringify(write.mock.calls)).toContain("rejected");
   });
+});
 
+describe("document count availability and limits", () => {
   it("records local counts without a token but not in development", async () => {
     const without = fixture({ nodeEnv: "production", release: RELEASE });
     await without.runtime.document("GET", "/resources", navigation());

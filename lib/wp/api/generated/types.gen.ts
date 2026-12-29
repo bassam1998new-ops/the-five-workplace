@@ -50,6 +50,12 @@ export interface components {
             version: string;
             /** Format: date-time */
             time: string;
+            /** @description Local configuration readiness only, not external provider health. */
+            parts?: {
+                /** @enum {string} */
+                name: "sentry_configured" | "posthog_configured" | "ga4_consent_ready";
+                ok: boolean;
+            }[];
         };
     };
     responses: {

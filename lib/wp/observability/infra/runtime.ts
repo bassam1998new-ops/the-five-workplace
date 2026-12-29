@@ -2,6 +2,7 @@ import { createHash, randomUUID, randomUUIDv7 } from "node:crypto";
 import { isPublicMarketingPath } from "../../shared/site-routes.ts";
 import {
   isDocumentNavigation,
+  redactTelemetryFailure,
   safeErrorName,
   type MarketingDocument,
   type ServerError,
@@ -70,8 +71,9 @@ function requestRecord(error: unknown, routePath: string): ServerError {
 function writeSafe(write: Write, level: Level, fields: Record<string, string | null>): void {
   try {
     write(level, JSON.stringify({ level, ...fields }) + "\n");
-  } catch (_error: unknown) {
+  } catch (error: unknown) {
     // Telemetry must never replace a product failure or change a response.
+    redactTelemetryFailure(error, undefined);
     return;
   }
 }

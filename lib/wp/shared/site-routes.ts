@@ -194,7 +194,7 @@ export const SITE_PATHS: readonly string[] = Object.entries(MARKETING_ROUTES)
 
 export const PRIVATE_SITE_PATHS = ["/api", "/wp", "/signin", "/start"] as const;
 
-export function isPrivateSitePath(path: string): boolean {
+function isPrivateSitePath(path: string): boolean {
   return PRIVATE_SITE_PATHS.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 }
 
