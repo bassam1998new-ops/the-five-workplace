@@ -6,7 +6,7 @@ export function PhoneScreens(): ReactElement {
   return (
     <section className="ph pan">
       <div className="w pd">
-        <ul className={`ph3 ${splitGrid["splitIntro"]}`}>
+        <ul className={`ph3 ${String(splitGrid["splitIntro"])}`}>
           <li>
             <ProductPicture
               file="p-today.webp"
