@@ -192,6 +192,8 @@ Bad: `const freePlanPeopleLimit = 20;` or `if (company.plan === "Team")`. Good: 
 
 The `lint` check catches the common cases in product code (`app/`, `components/`, `lib/`): a number assigned to a name about prices, people, seats, credits, limits, quotas, allowances, grace, trials, discounts, tax, plans, hours, minutes or days, and a plan name typed as text. It cannot catch every disguise, so this rule still applies where the check is silent.
 
+**Frozen marketing beta exception (owner, 29 Dec 2026).** Keep the approved prototype's display-only plan labels and prices in `components/site/product-pages/additional/plan-content.ts` and `editorial-content.ts`. These are static editorial comparisons and illustrations for the no-index beta marketing preview, not authoritative offers, plan settings, checkout amounts, entitlements or billing logic. The exact existing plan-label literals have individually justified line-level lint exceptions; no other code or values are exempt. Do not use this display copy in the signed-in product or to choose a plan, calculate a charge, or grant access. Real plan selection, purchases and limits still require the admin-controlled settings reader. Public launch pricing remains a separate owner decision.
+
 ## Automatic checks
 
 The checks run in CI (`.github/workflows/ci.yml`) on every pull request to `main`, on every push to `main` and by hand; the same tools run on your machine through the git hooks. A failed check shows red on the pull request. It locks nobody out; you do not merge until it is green.

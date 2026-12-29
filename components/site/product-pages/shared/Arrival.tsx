@@ -76,9 +76,9 @@ function ArrivalPicture(): ReactElement {
           key={icon}
           style={illustrationStyle({
             "--k": index,
-            left: `${mark.left}%`,
-            top: `${mark.top}%`,
-            width: `${mark.width}%`,
+            left: `${String(mark.left)}%`,
+            top: `${String(mark.top)}%`,
+            width: `${String(mark.width)}%`,
           })}
         >
           <SiteDrawing name={icon} />

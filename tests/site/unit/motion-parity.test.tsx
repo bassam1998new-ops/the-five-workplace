@@ -33,15 +33,17 @@ function stubPlayback(reduced = false) {
   vi.useFakeTimers();
   return {
     targets: () => [...observed.keys()],
-    report: (isIntersecting: boolean) =>
+    report: (isIntersecting: boolean) => {
       act(() => {
         for (const callback of observed.values()) callback([{ isIntersecting }]);
-      }),
-    reduce: (next: boolean) =>
+      });
+    },
+    reduce: (next: boolean) => {
       act(() => {
         media.matches = next;
         media.dispatchEvent(new Event("change"));
-      }),
+      });
+    },
   };
 }
 

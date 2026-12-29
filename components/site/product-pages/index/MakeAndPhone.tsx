@@ -35,9 +35,9 @@ function FloorPreview(): ReactElement {
           className="it"
           style={illustrationStyle({
             "--k": index,
-            left: `${left}%`,
-            top: `${top}%`,
-            width: `${span}%`,
+            left: `${String(left)}%`,
+            top: `${String(top)}%`,
+            width: `${String(span)}%`,
             zIndex: top,
           })}
         >

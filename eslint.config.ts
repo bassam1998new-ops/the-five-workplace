@@ -55,11 +55,14 @@ const ELEMENTS = [
   { type: "wp-ui", pattern: "lib/wp/*/ui", capture: ["context"] },
   { type: "wp-api", pattern: "lib/wp/api" },
   { type: "wp-routes", pattern: "app/api" },
+  { type: "site-presentation", pattern: "app/\\(site\\)" },
+  { type: "site-presentation", pattern: "components/site" },
   { type: "wp-presentation", pattern: "app/wp" },
   { type: "wp-presentation", pattern: "components/wp" },
   { type: "wp-presentation", pattern: "app" },
 ];
 const FILES = [
+  { pattern: "**/app/not-found.tsx", category: "site-root-not-found" },
   { pattern: "lib/wp/*/ports.ts", category: "wp-ports", capture: ["context"] },
   { pattern: "lib/wp/*/index.ts", category: "wp-public", capture: ["context"] },
   { pattern: "lib/wp/*/*/*.test.ts", category: "wp-test", capture: ["context"] },
@@ -135,8 +138,18 @@ const layerPolicies = [
     ],
   },
   {
+    from: { element: { type: "site-presentation" } },
+    allow: toElements("site-presentation", "wp-design"),
+    disallow: { to: external(...IO_SDKS) },
+  },
+  {
     from: { element: { type: "wp-presentation" } },
     allow: [toElements("wp-presentation", "wp-ui", "wp-shared", "wp-design"), toPublic],
+    disallow: { to: external(...IO_SDKS) },
+  },
+  {
+    from: { file: { categories: "site-root-not-found" } },
+    allow: toElements("site-presentation", "wp-design"),
     disallow: { to: external(...IO_SDKS) },
   },
   {

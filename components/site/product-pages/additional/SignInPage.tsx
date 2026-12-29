@@ -34,7 +34,9 @@ export function SignInPage(): ReactElement {
                 type="email"
                 autoComplete="email"
                 value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                }}
               />
             </label>
             <button className="b" type="submit">

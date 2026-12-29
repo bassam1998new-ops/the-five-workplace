@@ -26,7 +26,9 @@ function TaskTurn({ task, playing }: { readonly task: Task; readonly playing: bo
       setLength(typed);
       if (typed === phrase.length) window.clearInterval(timer);
     }, 45);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+    };
   }, [phrase, playing]);
 
   const complete = !playing || length === phrase.length;
@@ -53,7 +55,7 @@ export function TaskExample(): ReactElement {
   const task = TASKS[index] ?? TASKS[0];
   return (
     <div ref={ref} className="task-example" data-playing={playing} role="group" aria-label="Illustrated task">
-      <TaskTurn key={`${task[0]}:${playing}`} task={task} playing={playing} />
+      <TaskTurn key={`${task[0]}:${String(playing)}`} task={task} playing={playing} />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 // Approved frozen marketing copy, shared by Home and Prices. This is display copy, not billing policy.
 export const PLANS = [
   {
+    // eslint-disable-next-line no-restricted-syntax -- Owner-approved frozen beta marketing display copy, not a plan setting.
     name: "Free",
     amount: "$0",
     lines: ["with no end date"],
@@ -15,6 +16,7 @@ export const PLANS = [
     gradient: "linear-gradient(137deg,#34D399 0%,#C8F5DC 45%,#A3E635 100%)",
   },
   {
+    // eslint-disable-next-line no-restricted-syntax -- Owner-approved frozen beta marketing display copy, not a plan setting.
     name: "Team",
     amount: "$179",
     lines: ["a month for up to 50 people", "$149 a month if you pay yearly"],
@@ -29,6 +31,7 @@ export const PLANS = [
     gradient: "linear-gradient(137deg,#FB7185 0%,#FFD0C2 45%,#FDBA74 100%)",
   },
   {
+    // eslint-disable-next-line no-restricted-syntax -- Owner-approved frozen beta marketing display copy, not a plan setting.
     name: "Pro",
     amount: "$599",
     lines: ["a month for up to 150 people", "$499 a month if you pay yearly"],
@@ -44,6 +47,7 @@ export const PLANS = [
     gradient: "linear-gradient(137deg,#8B7CF6 0%,#E0D7FF 45%,#C084FC 100%)",
   },
   {
+    // eslint-disable-next-line no-restricted-syntax -- Owner-approved frozen beta marketing display copy, not a plan setting.
     name: "Business",
     amount: "Let’s talk",
     lines: ["for more than 150 people"],
@@ -55,6 +59,7 @@ export const PLANS = [
 ] as const;
 
 export const PLAN_TABLE = {
+  // eslint-disable-next-line no-restricted-syntax -- Owner-approved frozen beta marketing display copy, not a plan setting.
   columns: ["Feature", "Free", "Team", "Pro", "Business"],
   rows: [
     ["People", "20", "50", "150", "More than 150"],

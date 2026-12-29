@@ -65,6 +65,18 @@ export const CASES: readonly SelfTestCase[] = [
     "lint",
     "wp-presentation may not import @supabase/supabase-js",
   ),
+  good("boundaries/app/(site)/page.ts", "lint"),
+  good("boundaries/app/not-found.tsx", "lint"),
+  bad(
+    "boundaries/app/(site)/imports-infra.ts",
+    "lint",
+    "site-presentation may not import ../../lib/wp/chat/infra/message-repo.ts",
+  ),
+  bad(
+    "boundaries/components/site/imports-supabase.ts",
+    "lint",
+    "site-presentation may not import @supabase/supabase-js",
+  ),
   bad("core-import.ts", "lint", "[no-restricted-imports]"),
   bad("conditional-hook.tsx", "lint", "[react-hooks/rules-of-hooks]"),
   bad("plain-img.tsx", "lint", "[@next/next/no-img-element]"),

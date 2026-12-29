@@ -38,7 +38,7 @@ export function HomeOfficeScene({ children }: { readonly children: ReactNode }):
 
     fit();
     window.addEventListener("resize", fit);
-    void document.fonts?.ready.then(fit);
+    if (typeof FontFaceSet !== "undefined") void document.fonts.ready.then(fit);
     return () => {
       active = false;
       window.removeEventListener("resize", fit);
@@ -53,7 +53,10 @@ export function HomeOfficeScene({ children }: { readonly children: ReactNode }):
           key={line.name}
           className={`say2${i === 0 ? " previous-bubble" : ""}`}
           data-s={line.side}
-          style={illustrationStyle({ left: `clamp(14%, ${line.x}%, 86%)`, top: `${line.y}%` })}
+          style={illustrationStyle({
+            left: `clamp(14%, ${String(line.x)}%, 86%)`,
+            top: `${String(line.y)}%`,
+          })}
         >
           <small>{line.name}</small>
           {line.words}

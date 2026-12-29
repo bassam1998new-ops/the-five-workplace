@@ -10,5 +10,5 @@ export function fitHomeBubble(bubble: HTMLElement, home: HTMLElement, viewportWi
   const left = Math.max(box.left, 0);
   const right = Math.min(box.right, viewportWidth);
   const over = Math.max(0, middle + halfWidth - right + 12) - Math.max(0, left + 12 - middle + halfWidth);
-  if (over !== 0) bubble.style.marginLeft = `${-over}px`;
+  if (over !== 0) bubble.style.marginLeft = `${String(-over)}px`;
 }

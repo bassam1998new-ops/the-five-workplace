@@ -86,7 +86,9 @@ describe("playing", () => {
     calm.set(false);
     expect(play).toHaveBeenCalledTimes(1);
   });
+});
 
+describe("data-saving and playback refusal", () => {
   it("keeps the poster when the data-saving media query is on", () => {
     const calm = Object.assign(new EventTarget(), { matches: false });
     const data = Object.assign(new EventTarget(), { matches: true });

@@ -13,7 +13,10 @@ export function contactTopic(hash: string): string {
   }
 }
 
-export type FormProblem<Field extends string> = { readonly field: Field; readonly message: string };
+export interface FormProblem<Field extends string> {
+  readonly field: Field;
+  readonly message: string;
+}
 export function contactProblem(
   name: string,
   email: string,

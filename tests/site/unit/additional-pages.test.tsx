@@ -2,6 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
+import { z } from "zod";
 import { afterEach, expect, it, vi } from "vitest";
 import Prices, { metadata as prices } from "../../../app/(site)/prices/page";
 import Compare, { metadata as compare } from "../../../app/(site)/compare/page";
@@ -115,11 +116,15 @@ it("switches actual Finance and Sales topic anchors on the mounted Contact page"
   const message = screen.getByLabelText<HTMLTextAreaElement>("Message");
   expect(message.value).toBe("Tell me when The Five Finance is ready.");
   fireEvent.click(screen.getByRole("link", { name: /The Five Sales Soon/ }));
-  await waitFor(() => expect(message.value).toBe("Tell me when The Five Sales is ready."));
+  await waitFor(() => {
+    expect(message.value).toBe("Tell me when The Five Sales is ready.");
+  });
   expect(window.location.hash).toBe("#sales");
   expect(close).toHaveBeenCalledOnce();
   fireEvent.click(screen.getByRole("link", { name: /The Five Finance Soon/ }));
-  await waitFor(() => expect(message.value).toBe("Tell me when The Five Finance is ready."));
+  await waitFor(() => {
+    expect(message.value).toBe("Tell me when The Five Finance is ready.");
+  });
   expect(window.location.hash).toBe("#finance");
   expect(close).toHaveBeenCalledTimes(2);
 });
@@ -152,8 +157,7 @@ it("the code and invitation designs emit input only to their supplied verified-f
     />,
   );
   fireEvent.paste(screen.getByLabelText("Digit 1"), { clipboardData: { getData: () => "123456" } });
-  expect(verify).toHaveBeenCalledOnce();
-  expect(verify).toHaveBeenCalledWith("123456");
+  expect(verify).toHaveBeenCalledExactlyOnceWith("123456");
   cleanup();
   const submit = vi.fn();
   const later = vi.fn();
@@ -188,8 +192,13 @@ it("includes nineteen real page routes and reserves the twentieth board for 404"
 });
 it("publishes only the approved structured FAQ words in the source preview", () => {
   const result = doc(renderToStaticMarkup(<Help />));
-  const data = JSON.parse(result.querySelector('script[type="application/ld+json"]')?.textContent ?? "null");
+  const raw: unknown = JSON.parse(
+    result.querySelector('script[type="application/ld+json"]')?.textContent ?? "null",
+  );
+  const data = z
+    .object({ "@type": z.string(), mainEntity: z.array(z.object({ name: z.string() })) })
+    .parse(raw);
   expect(data["@type"]).toBe("FAQPage");
   expect(data.mainEntity).toHaveLength(13);
-  expect(data.mainEntity[0].name).toBe("How do I open an office?");
+  expect(data.mainEntity[0]?.name).toBe("How do I open an office?");
 });

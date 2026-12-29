@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactElement,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { illustrationStyle } from "../style";
 import { fitHomeBubble } from "./fit-home-bubble";
 import { usePlayback } from "./use-cycle";
@@ -94,20 +102,28 @@ function useWalk(playing: boolean): WalkFrame {
     };
     function arrive(index: number): void {
       show({ index, phase: "arrived" });
-      timer = window.setTimeout(() => walk((index + 1) % STOPS.length), stopAt(index).duration);
+      timer = window.setTimeout(() => {
+        walk((index + 1) % STOPS.length);
+      }, stopAt(index).duration);
     }
     function walk(index: number): void {
       show({ index, phase: "walking" });
-      timer = window.setTimeout(() => arrive(index), travelDuration(index));
+      timer = window.setTimeout(() => {
+        arrive(index);
+      }, travelDuration(index));
     }
 
     if (latest.current.phase === "initial") {
       // The initial location must paint before its first transition can begin.
       paint = window.requestAnimationFrame(() => {
-        paint = window.requestAnimationFrame(() => walk(0));
+        paint = window.requestAnimationFrame(() => {
+          walk(0);
+        });
       });
     } else {
-      timer = window.setTimeout(() => arrive(latest.current.index), 0);
+      timer = window.setTimeout(() => {
+        arrive(latest.current.index);
+      }, 0);
     }
 
     return () => {
@@ -131,16 +147,7 @@ function Walker(): ReactElement {
   );
 }
 
-export function OfficeWalkExample({ children }: { readonly children: ReactNode }): ReactElement {
-  const { ref, playing } = usePlayback();
-  const { index, phase } = useWalk(playing);
-  const stop = stopAt(index);
-  const initial = playing && phase === "initial";
-  const moving = playing && phase === "walking";
-  const showBubble = !playing || phase === "arrived";
-  const position = initial ? INITIAL_POSITION : stop;
-  const duration = initial ? 0 : travelDuration(index);
-
+function useBubbleFit(ref: RefObject<HTMLDivElement | null>, index: number, showBubble: boolean): void {
   useLayoutEffect(() => {
     const scene = ref.current;
     const map = scene?.querySelector<HTMLElement>(".map");
@@ -156,13 +163,26 @@ export function OfficeWalkExample({ children }: { readonly children: ReactNode }
     fit();
     window.addEventListener("resize", fit);
     map.addEventListener("transitionend", afterPan);
-    void document.fonts?.ready.then(fit);
+    if (typeof FontFaceSet !== "undefined") void document.fonts.ready.then(fit);
     return () => {
       active = false;
       window.removeEventListener("resize", fit);
       map.removeEventListener("transitionend", afterPan);
     };
   }, [index, ref, showBubble]);
+}
+
+export function OfficeWalkExample({ children }: { readonly children: ReactNode }): ReactElement {
+  const { ref, playing } = usePlayback();
+  const { index, phase } = useWalk(playing);
+  const stop = stopAt(index);
+  const initial = playing && phase === "initial";
+  const moving = playing && phase === "walking";
+  const showBubble = !playing || phase === "arrived";
+  const position = initial ? INITIAL_POSITION : stop;
+  const duration = initial ? 0 : travelDuration(index);
+
+  useBubbleFit(ref, index, showBubble);
 
   return (
     <div
@@ -170,8 +190,8 @@ export function OfficeWalkExample({ children }: { readonly children: ReactNode }
       className="wk"
       data-playing={playing}
       style={illustrationStyle({
-        "--px": `-${Math.min(47.3, Math.max(0, x(position.x) - 26))}%`,
-        "--pd": `${Math.min(800, duration * 0.8)}ms`,
+        "--px": `-${String(Math.min(47.3, Math.max(0, x(position.x) - 26)))}%`,
+        "--pd": `${String(Math.min(800, duration * 0.8))}ms`,
       })}
     >
       <div className="map">
@@ -179,9 +199,9 @@ export function OfficeWalkExample({ children }: { readonly children: ReactNode }
         <div
           className={moving ? "me go" : "me"}
           style={illustrationStyle({
-            left: `${x(position.x)}%`,
-            top: `${y(position.y)}%`,
-            "--t": `${duration}ms`,
+            left: `${String(x(position.x))}%`,
+            top: `${String(y(position.y))}%`,
+            "--t": `${String(duration)}ms`,
           })}
         >
           <Walker />
@@ -191,7 +211,7 @@ export function OfficeWalkExample({ children }: { readonly children: ReactNode }
           <div
             className="tk2"
             key={stop.name}
-            style={illustrationStyle({ left: `${x(stop.bx)}%`, top: `${y(stop.by)}%` })}
+            style={illustrationStyle({ left: `${String(x(stop.bx))}%`, top: `${String(y(stop.by))}%` })}
           >
             <b>{stop.name}</b>
             {stop.words}

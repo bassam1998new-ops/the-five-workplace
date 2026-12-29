@@ -20,7 +20,7 @@ export function Availability(): ReactElement {
             alt=""
             sizes="(max-width: 860px) 45vw, 360px"
           />
-          <h3>{"Free"}</h3>
+          <h3>Free</h3>
           <p>{"Anyone can call or walk in. Messages arrive at once."}</p>
         </li>
         <li style={illustrationStyle({ "--c": "#D3CDF0" })}>

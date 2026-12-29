@@ -70,7 +70,10 @@ export function ReportExample(): ReactElement {
           {report.rows.map(([name, value]) => (
             <div key={name}>
               <span>{name}</span>
-              <i aria-hidden="true" style={illustrationStyle({ "--w": `${(value / scale) * 100}%` })} />
+              <i
+                aria-hidden="true"
+                style={illustrationStyle({ "--w": `${String((value / scale) * 100)}%` })}
+              />
               <b>
                 {value}
                 {report.suffix}

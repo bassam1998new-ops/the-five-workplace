@@ -5,7 +5,7 @@ import { NextPage } from "../../next-page";
 import { FAQData, MarketingSurface, PictureHero, type Question } from "./MarketingParts";
 import { HELP_GROUPS } from "./editorial-content";
 
-export function matchingQuestions(query: string) {
+function matchingQuestions(query: string) {
   const words = query.trim().toLocaleLowerCase("en").split(/\s+/u).filter(Boolean);
   return HELP_GROUPS.map((group) => ({
     ...group,
@@ -42,7 +42,9 @@ export function HelpPage(): ReactElement {
             autoComplete="off"
             placeholder="Search the answers"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+            }}
           />
         </div>
       </PictureHero>
@@ -52,7 +54,7 @@ export function HelpPage(): ReactElement {
         </p>
         <div className="kinds">
           {groups.map((group) => (
-            <section key={`${group.title}:${searching}`}>
+            <section key={`${group.title}:${String(searching)}`}>
               <h2>{group.title}</h2>
               {group.questions.map(({ question, answer }) => (
                 <details key={`${question}:${query}`} open={searching}>

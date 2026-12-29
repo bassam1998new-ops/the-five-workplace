@@ -1,6 +1,7 @@
 export const COMPANY_SIZE_TABLE = {
   columns: ["Company size", "The Five Workplace", "Gather", "SoWork"],
   rows: [
+    // eslint-disable-next-line no-restricted-syntax -- Owner-approved frozen beta marketing display copy, not a plan setting.
     ["15 people", "Free", "$180 a month", "$81 a month"],
     ["50 people", "$149 a month", "$600 a month", "$270 a month"],
     ["150 people", "$499 a month", "$1,800 a month", "$810 a month"],

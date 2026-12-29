@@ -21,35 +21,33 @@ interface CodeProps {
   readonly onChangeEmail: () => void;
   readonly onResend?: () => void;
 }
-export function VerificationScreen({
-  email,
-  signup,
-  status,
-  onVerify,
-  onChangeEmail,
-  onResend,
-}: CodeProps): ReactElement {
+function applyDigits(digits: string[], value: string, index: number) {
+  const chars = value
+    .replace(/[^0-9]/gu, "")
+    .slice(0, 6 - index)
+    .split("");
+  const next = digits.slice();
+  if (!chars.length) {
+    next[index] = "";
+  } else {
+    chars.forEach((digit, offset) => {
+      next[index + offset] = digit;
+    });
+  }
+  return { next, count: chars.length };
+}
+
+function VerificationDigits({ onVerify }: Pick<CodeProps, "onVerify">): ReactElement {
   const [digits, setDigits] = useState(() => Array<string>(6).fill(""));
-  const fields = useRef<Array<HTMLInputElement | null>>([]);
+  const fields = useRef<(HTMLInputElement | null)[]>([]);
   function apply(value: string, index: number): void {
-    const chars = value
-      .replace(/[^0-9]/gu, "")
-      .slice(0, 6 - index)
-      .split("");
-    const next = digits.slice();
-    if (!chars.length) {
-      next[index] = "";
-    } else {
-      chars.forEach((digit, offset) => {
-        next[index + offset] = digit;
-      });
-    }
+    const { next, count } = applyDigits(digits, value, index);
     setDigits(next);
     const complete = next.every(Boolean);
     if (complete) {
       onVerify(next.join(""));
-    } else if (chars.length) {
-      fields.current[Math.min(index + chars.length, 5)]?.focus();
+    } else if (count) {
+      fields.current[Math.min(index + count, 5)]?.focus();
     }
   }
   function paste(event: ClipboardEvent<HTMLInputElement>, index: number): void {
@@ -60,6 +58,41 @@ export function VerificationScreen({
     if (event.key === "Backspace" && !digits[index] && index > 0) fields.current[index - 1]?.focus();
   }
   return (
+    <div className="code" role="group" aria-label="Six-digit code">
+      {digits.map((digit, index) => (
+        <input
+          key={`otp-${String(index + 1)}`}
+          ref={(node) => {
+            fields.current[index] = node;
+          }}
+          id={`otp-${String(index + 1)}`}
+          inputMode="numeric"
+          aria-label={`Digit ${String(index + 1)}`}
+          autoComplete={index === 0 ? "one-time-code" : "off"}
+          value={digit}
+          onChange={(event) => {
+            apply(event.target.value, index);
+          }}
+          onPaste={(event) => {
+            paste(event, index);
+          }}
+          onKeyDown={(event) => {
+            key(event, index);
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+export function VerificationScreen({
+  email,
+  signup,
+  status,
+  onVerify,
+  onChangeEmail,
+  onResend,
+}: CodeProps): ReactElement {
+  return (
     <>
       <h1>{signup ? "Check your email" : "Enter the code"}</h1>
       <p className="lead">
@@ -67,24 +100,7 @@ export function VerificationScreen({
         {email}
       </p>
       <div className="fm">
-        <div className="code" role="group" aria-label="Six-digit code">
-          {digits.map((digit, index) => (
-            <input
-              key={`otp-${index + 1}`}
-              ref={(node) => {
-                fields.current[index] = node;
-              }}
-              id={`otp-${index + 1}`}
-              inputMode="numeric"
-              aria-label={`Digit ${index + 1}`}
-              autoComplete={index === 0 ? "one-time-code" : "off"}
-              value={digit}
-              onChange={(event) => apply(event.target.value, index)}
-              onPaste={(event) => paste(event, index)}
-              onKeyDown={(event) => key(event, index)}
-            />
-          ))}
-        </div>
+        <VerificationDigits onVerify={onVerify} />
         <p role="status">{status}</p>
       </div>
       {!signup && onResend && (
@@ -109,7 +125,7 @@ interface InviteProps {
 export function InviteColleaguesScreen({ error, onInvites, onLater }: InviteProps): ReactElement {
   const [emails, setEmails] = useState(() => Array<string>(3).fill(""));
   const [problem, setProblem] = useState("");
-  const fields = useRef<Array<HTMLInputElement | null>>([]);
+  const fields = useRef<(HTMLInputElement | null)[]>([]);
   function submit(event: SubmitEvent<HTMLFormElement>): void {
     event.preventDefault();
     const bad = emails.findIndex((email) => email.trim() && !validEmail(email));
@@ -127,19 +143,19 @@ export function InviteColleaguesScreen({ error, onInvites, onLater }: InviteProp
       <p className="lead">They get an email with a link to the front door.</p>
       <form className="fm" noValidate method="post" onSubmit={submit}>
         {emails.map((email, index) => (
-          <label key={`colleague-${index + 1}`}>
+          <label key={`colleague-${String(index + 1)}`}>
             Colleague {index + 1}
             <input
-              id={`t-${index + 1}`}
+              id={`t-${String(index + 1)}`}
               type="email"
               autoComplete="off"
               ref={(node) => {
                 fields.current[index] = node;
               }}
               value={email}
-              onChange={(event) =>
-                setEmails((current) => current.map((value, i) => (i === index ? event.target.value : value)))
-              }
+              onChange={(event) => {
+                setEmails((current) => current.map((value, i) => (i === index ? event.target.value : value)));
+              }}
             />
           </label>
         ))}
@@ -212,7 +228,10 @@ export function WelcomeOfficeScreen({
         <div
           className="say2"
           key={index}
-          style={illustrationStyle({ left: `clamp(14%, ${current.x}%, 86%)`, top: `${current.y}%` })}
+          style={illustrationStyle({
+            left: `clamp(14%, ${String(current.x)}%, 86%)`,
+            top: `${String(current.y)}%`,
+          })}
         >
           <small>{current.name}</small>
           {index === 4 && inviteCount > 0 ? "We keep these desks for the people you invited." : current.words}

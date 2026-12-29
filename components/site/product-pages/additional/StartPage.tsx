@@ -24,30 +24,70 @@ export function OfficeDoor({ company }: { readonly company: string }): ReactElem
     </div>
   );
 }
-export function OfficeSteps({ step }: { readonly step: 0 | 1 | 2 }): ReactElement {
+function OfficeSteps({ step }: { readonly step: 0 | 1 | 2 }): ReactElement {
   return (
-    <div className="dots" aria-label={`Step ${step + 1} of 3`} role="img">
+    <div className="dots" aria-label={`Step ${String(step + 1)} of 3`} role="img">
       {[0, 1, 2].map((index) => (
         <i key={index} className={index <= step ? "on" : undefined} />
       ))}
     </div>
   );
 }
-export function StartPage(): ReactElement {
-  const company = useCompanyName();
+function StartForm({ company }: { readonly company: string }): ReactElement {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
-  const fields = { company: useRef<HTMLInputElement>(null), email: useRef<HTMLInputElement>(null) };
+  const companyField = useRef<HTMLInputElement>(null);
+  const emailField = useRef<HTMLInputElement>(null);
   function submit(event: SubmitEvent<HTMLFormElement>): void {
     event.preventDefault();
     const problem = officeProblem(company, email);
     if (problem) {
       setError(problem.message);
-      fields[problem.field].current?.focus();
+      (problem.field === "company" ? companyField : emailField).current?.focus();
       return;
     }
     setError("Sign-up is not connected yet. No code was sent.");
   }
+  return (
+    <form className="fm" noValidate method="post" onSubmit={submit}>
+      <label>
+        Company name
+        <input
+          id="n-co"
+          ref={companyField}
+          maxLength={28}
+          autoComplete="organization"
+          value={company}
+          onChange={(event) => {
+            saveCompanyName(event.target.value);
+          }}
+        />
+      </label>
+      <label>
+        Work email
+        <input
+          id="n-e"
+          ref={emailField}
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(event) => {
+            setEmail(event.target.value);
+          }}
+        />
+      </label>
+      <button className="b" type="submit">
+        Continue
+      </button>
+      <p className="err" role="alert">
+        {error}
+      </p>
+    </form>
+  );
+}
+
+export function StartPage(): ReactElement {
+  const company = useCompanyName();
   return (
     <MarketingSurface>
       <section className="solo" style={illustrationStyle({ "--c": "#F3CF76" })}>
@@ -55,36 +95,7 @@ export function StartPage(): ReactElement {
           <OfficeSteps step={0} />
           <h1>Put your name above the door</h1>
           <p className="lead">Free, with the full product.</p>
-          <form className="fm" noValidate method="post" onSubmit={submit}>
-            <label>
-              Company name
-              <input
-                id="n-co"
-                ref={fields.company}
-                maxLength={28}
-                autoComplete="organization"
-                value={company}
-                onChange={(event) => saveCompanyName(event.target.value)}
-              />
-            </label>
-            <label>
-              Work email
-              <input
-                id="n-e"
-                ref={fields.email}
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-              />
-            </label>
-            <button className="b" type="submit">
-              Continue
-            </button>
-            <p className="err" role="alert">
-              {error}
-            </p>
-          </form>
+          <StartForm company={company} />
         </div>
         <div className="p">
           <OfficeDoor company={company} />
