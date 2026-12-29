@@ -30,10 +30,10 @@ export const distributedTeams: TeamSolution = {
   path: "/solutions/distributed-teams",
   link: "See a distributed team's day",
   title: "Three places. One working day.",
-  lead: "One team, not one time zone. A fictional day in Workplace's planned beta experience.",
+  lead: "One team, not one time zone. A fictional day in Workplace.",
   seoTitle: "Workplace for distributed teams | The Five Workplace",
   description:
-    "A fictional day for a team across cities, illustrating Workplace's planned virtual office, local-time calendar and shared work.",
+    "A fictional day for a team across cities, illustrating Workplace's virtual office, local-time calendar and shared work.",
   colour: "#B3CEE2",
   picture: {
     file: "a-homes.webp",
@@ -44,7 +44,7 @@ export const distributedTeams: TeamSolution = {
   stages: [
     {
       title: "Morning. Find the people you need.",
-      text: "Nour starts at home and needs a quick design answer. Rather than call the whole team, she looks for the people who are available, with a shared floor or a list. In the planned office, Focus is a person's own signal to be left alone. It is not proof that they are not working.",
+      text: "Nour starts at home and needs a quick design answer. Rather than call the whole team, she looks for the people who are available, with a shared floor or a list. In Workplace, Focus is a person's own signal to be left alone. It is not proof that they are not working.",
       colour: "#F3CF76",
       picture: {
         file: "big.webp",
@@ -55,7 +55,7 @@ export const distributedTeams: TeamSolution = {
     },
     {
       title: "Midday. Agree on a time.",
-      text: "The design review involves colleagues in Cairo and Dubai. In the calendar design, an event can have a room and appears in each person's local time. The team chooses a time together and checks people's answers instead of assuming everybody is free.",
+      text: "The design review involves colleagues in Cairo and Dubai. In the calendar, an event can have a room and appears in each person's local time. The team chooses a time together and checks people's answers instead of assuming everybody is free.",
       colour: "#D3CDF0",
       picture: {
         file: "s-cal.webp",
@@ -66,7 +66,7 @@ export const distributedTeams: TeamSolution = {
     },
     {
       title: "Later. Leave something to pick up.",
-      text: "A colleague starting later needs the result, not another meeting. The team leaves a decision in its conversation and turns the next piece of work into a task with an owner. The planned task and chat design keeps the decision connected to the work that follows.",
+      text: "A colleague starting later needs the result, not another meeting. The team leaves a decision in its conversation and turns the next piece of work into a task with an owner. Tasks and chat keep the decision connected to the work that follows.",
       colour: "#CBE9D3",
       picture: {
         file: "a-chat.webp",
@@ -92,10 +92,10 @@ export const productTeams: TeamSolution = {
   path: "/solutions/product-teams",
   link: "See a product team's day",
   title: "From a question to a finished task.",
-  lead: "Design and engineering share a decision, a task and a review in this fictional beta preview.",
+  lead: "Design and engineering share a decision, a task and a review in this fictional day.",
   seoTitle: "Workplace for product teams | The Five Workplace",
   description:
-    "A fictional product delivery story showing the planned Workplace conversation, task ownership, blocked work and reviewer decisions.",
+    "A fictional product delivery story showing Workplace conversations, task ownership, blocked work and reviewer decisions.",
   colour: "#D3CDF0",
   picture: {
     file: "a-work.webp",
@@ -106,7 +106,7 @@ export const productTeams: TeamSolution = {
   stages: [
     {
       title: "Morning. Make the question specific.",
-      text: "Maya and Karim are deciding how a new screen should handle a missing result. They meet, agree what the screen needs to say, and leave the decision with its original conversation. The planned chat design lets a message become a decision or task, instead of burying the answer in another thread.",
+      text: "Maya and Karim are deciding how a new screen should handle a missing result. They meet, agree what the screen needs to say, and leave the decision with its original conversation. Workplace chat lets a message become a decision or task, instead of burying the answer in another thread.",
       colour: "#B3CEE2",
       picture: {
         file: "a-chat.webp",
@@ -117,7 +117,7 @@ export const productTeams: TeamSolution = {
     },
     {
       title: "Afternoon. Give the work an owner.",
-      text: "Karim takes the agreed change and sets a due day. A dependency is still missing, so the work is marked as blocked rather than finished. The planned project board shows the stages and owners, and the task explains what it is waiting for.",
+      text: "Karim takes the agreed change and sets a due day. A dependency is still missing, so the work is marked as blocked rather than finished. The project board shows the stages and owners, and the task explains what it is waiting for.",
       colour: "#F3CF76",
       picture: {
         file: "s-work.webp",
@@ -128,7 +128,7 @@ export const productTeams: TeamSolution = {
     },
     {
       title: "Review. Check the actual result.",
-      text: "When the dependency arrives and the change is ready, Karim sends it for review. Maya checks the agreed behavior. In the planned task flow, a task that has a reviewer is not finished by the person submitting it; the reviewer makes that decision.",
+      text: "When the dependency arrives and the change is ready, Karim sends it for review. Maya checks the agreed behavior. In Workplace, a task that has a reviewer is not finished by the person submitting it; the reviewer makes that decision.",
       colour: "#CBE9D3",
       picture: {
         file: "s-teams.webp",
@@ -154,10 +154,10 @@ export const supportTeams: TeamSolution = {
   path: "/solutions/support-teams",
   link: "See a support team's day",
   title: "Leave fewer questions waiting.",
-  lead: "Follow a fictional support team from a new question to a checked reply in the planned beta experience.",
+  lead: "Follow a fictional support team from a new question to a checked reply in Workplace.",
   seoTitle: "Workplace for support teams | The Five Workplace",
   description:
-    "A fictional support team uses the planned shared conversation, source-aware Dina help and human review of drafted replies.",
+    "A fictional support team uses a shared conversation, source-aware Dina help and human review of drafted replies.",
   colour: "#CBE9D3",
   picture: {
     file: "a-help.webp",
@@ -168,7 +168,7 @@ export const supportTeams: TeamSolution = {
   stages: [
     {
       title: "Morning. Give the question a home.",
-      text: "A customer asks when a project will be ready. Leila brings the question to the team's appropriate conversation and asks who has the latest information. The planned shared spaces and tasks give the team a place to record who will follow up, without making the visitor a company member.",
+      text: "A customer asks when a project will be ready. Leila brings the question to the team's appropriate conversation and asks who has the latest information. Shared spaces and tasks give the team a place to record who will follow up, without making the visitor a company member.",
       colour: "#EFC4AE",
       picture: {
         file: "a-chat.webp",
@@ -179,7 +179,7 @@ export const supportTeams: TeamSolution = {
     },
     {
       title: "Find out. Keep the source.",
-      text: "Leila asks Dina to help prepare an answer. The planned assistant reads only what Leila may read and shows where the answer comes from. If the work is still missing a decision, the team needs that decision before making a promise to a customer.",
+      text: "Leila asks Dina to help prepare an answer. Dina reads only what Leila may read and shows where the answer comes from. If the work is still missing a decision, the team needs that decision before making a promise to a customer.",
       colour: "#D3CDF0",
       picture: {
         file: "eve.webp",
@@ -190,7 +190,7 @@ export const supportTeams: TeamSolution = {
     },
     {
       title: "Reply. A person checks what leaves.",
-      text: "The draft is ready for Leila to read. The planned agent review shows the actual message or file and who will see it before asking for approval. Leila can request a correction if the answer is wrong. A ready draft is not a sent reply.",
+      text: "The draft is ready for Leila to read. Agent review shows the actual message or file and who will see it before asking for approval. Leila can request a correction if the answer is wrong. A ready draft is not a sent reply.",
       colour: "#F3CF76",
       picture: {
         file: "a-work.webp",

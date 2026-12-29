@@ -89,10 +89,12 @@ describe("the additional resource library", () => {
 });
 
 describe("original actionable content", () => {
-  it("includes a complete planning checklist and a meeting-only visitor boundary", () => {
+  it("includes a complete planning checklist and a specific-link visitor boundary", () => {
     const doc = documentOf(renderToStaticMarkup(<OfficeGuide />));
     expect(doc.querySelectorAll("main table tbody tr")).toHaveLength(5);
-    expect(doc.querySelector("main table")?.textContent).toContain("Only the agreed meeting");
+    expect(doc.querySelector("main table")?.textContent).toContain(
+      "Only the agreed meeting or explicitly shared item",
+    );
     expect(doc.querySelector("main article")?.textContent).toContain(
       "Do not make a green dot a measure of productivity",
     );

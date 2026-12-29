@@ -46,14 +46,33 @@ function headings(document: Document): string[] {
 it.each(PAGES)("renders the $name title and all frozen headings on the server", ({ build, name, meta }) => {
   const source = frozen(name);
   const result = built(build);
-  const original = headings(source);
+  const corrections: Readonly<Record<string, string>> = {
+    Free: "Available",
+    "In a meeting": "In a call",
+    Guests: "Shared links",
+    "Your week fills in its own hours": "Start with suggested hours",
+    "Teams from HR": "Your Workplace team",
+    "Ask her anything about the company": "Ask about the work you can see",
+  };
+  const original = headings(source).map((heading) =>
+    ["office", "work", "dina"].includes(name) ? (corrections[heading] ?? heading) : heading,
+  );
   const actual = headings(result).filter(
     (heading) => name !== "reports" || !heading.includes("16 this week"),
   );
   expect(actual).toEqual(original);
   expect(result.querySelectorAll("main")).toHaveLength(1);
   expect(meta.title).toBe(source.title);
-  expect(meta.description).toBe(source.querySelector('meta[name="description"]')?.getAttribute("content"));
+  const descriptions: Readonly<Record<string, string>> = {
+    office:
+      "See who is free, walk to their desk and talk. Rooms, calls, screen sharing and meeting links in one virtual office.",
+    dina: "Dina writes meeting notes for participants, answers from the work you may access and prepares follow-up. Nothing is sent until a person approves.",
+    agents:
+      "Choose AI agents for your office and set what they can see and do. Each agent has a desk, a job and a limit.",
+  };
+  expect(meta.description).toBe(
+    descriptions[name] ?? source.querySelector('meta[name="description"]')?.getAttribute("content"),
+  );
   expect(meta.robots).toEqual({ index: false, follow: false });
 });
 

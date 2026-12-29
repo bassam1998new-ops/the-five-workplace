@@ -11,12 +11,18 @@ export function InControl(): ReactElement {
       <SectionHeading title="You stay in charge" />
       <FactGrid
         facts={[
-          { title: "Agents ask first", text: "They send, publish or change nothing unless you allow it." },
+          {
+            title: "Agents ask first",
+            text: "They ask for a person’s approval before sending anything. You can review the work and its destination.",
+          },
           {
             title: "Every step is on record",
             text: "See what an agent did, when it did it and what it cost.",
           },
-          { title: "Your data stays yours", text: "The owner can export it at any time." },
+          {
+            title: "Your data stays yours",
+            text: "Owners can export company data excluding private messages. People can export their own data.",
+          },
         ]}
       />
       <p style={illustrationStyle({ marginTop: "26px" })}>

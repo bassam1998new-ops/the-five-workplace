@@ -8,7 +8,7 @@ export const officeSoundGuide: HelpGuide = {
   title: "Who can hear me in the office?",
   seoTitle: "Understand office sound and microphone access | The Five Workplace",
   description:
-    "How nearby sound, room access and Focus are planned to work in Workplace, with practical microphone checks.",
+    "Understand nearby sound, room access and Focus in Workplace, with practical microphone checks.",
   picture: {
     file: "big.webp",
     width: 2400,
@@ -18,14 +18,14 @@ export const officeSoundGuide: HelpGuide = {
   colour: "#CBE9D3",
   introduction: [
     "The office is designed for the little conversations that happen when people work near each other. Walking over to someone and joining a meeting are different ways to talk.",
-    "This guide explains the planned Workplace experience during beta. It is not a claim that every calling feature is available today.",
+    "Check who can hear you, how room access works and what your microphone is doing.",
   ],
   sections: [
     {
       anchor: "nearby-sound",
       title: "Nearby sound",
       paragraphs: [
-        "In the office design, sound follows distance. Close, Normal and Far describe how far a person hears. The Nearby panel and the line showing whether others can hear you are more useful than guessing from the picture of the floor.",
+        "In the office, sound follows distance. Close, Normal and Far describe how far a person hears. The Nearby panel and the line showing whether others can hear you are more useful than guessing from the picture of the floor.",
         "A room is also a place to meet. Before talking about a private matter, check who is in the room and who can hear you. Do not treat distance, quiet or an empty-looking floor as a privacy guarantee.",
       ],
     },
@@ -33,7 +33,7 @@ export const officeSoundGuide: HelpGuide = {
       anchor: "focus-and-rooms",
       title: "Focus is not a locked door",
       paragraphs: [
-        "Available, Focus and Away describe a person's availability. In the planned design, In a call follows the call itself, and Focus lets ordinary alerts wait.",
+        "Available, Focus and Away describe a person's availability. In a call follows the call itself, and Focus lets ordinary alerts wait.",
         "A locked room is different: someone outside can ask to come in. A knock can include a short note, and someone inside can answer it. A status is not a change to who may enter a room.",
       ],
       checklist: {
@@ -49,12 +49,12 @@ export const officeSoundGuide: HelpGuide = {
       anchor: "microphone-checks",
       title: "If the microphone does not work",
       paragraphs: [
-        "A blocked microphone is different from a quiet office. If your device or browser shows a permission warning, start there. Workplace's planned call flow includes a device check and an option to go on without the microphone or camera.",
+        "A blocked microphone is different from a quiet office. If your device or browser shows a permission warning, start there. Workplace’s call flow includes a device check and an option to go on without the microphone or camera.",
       ],
       items: [
         "Check whether you intended your microphone to be muted. Only turn it on when you are ready to speak.",
         "If the browser or device blocked the microphone, review its permission for the site or app. Do not grant microphone access to an unrelated site.",
-        "Check that another app is not using an unavailable device, and make sure the person's voice is not being sent to a disconnected headset.",
+        "Check that the right microphone and speaker or headset are selected. Reconnect the headset if needed.",
         "If you still cannot talk, use a message rather than repeatedly connecting and disconnecting.",
       ],
     },
@@ -69,11 +69,12 @@ export const meetingAccessGuide: HelpGuide = {
   path: "/help/meeting-access",
   topic: "Office and calls",
   cardTitle: "A meeting link is not a company invitation",
-  summary: "Know what a visitor needs for a call and why that is different from joining a company.",
+  summary:
+    "Know what a visitor needs for a meeting or an explicitly shared item, and why that is different from joining a company.",
   title: "A meeting link is not a company invitation.",
   seoTitle: "Meeting links and company invitations | The Five Workplace",
   description:
-    "Understand the difference between joining a Workplace meeting and taking part in a company's workspace.",
+    "Understand meeting links, explicitly shared items and the difference between sharing a link and joining a company.",
   picture: {
     file: "a-help.webp",
     width: 1800,
@@ -82,16 +83,16 @@ export const meetingAccessGuide: HelpGuide = {
   },
   colour: "#EFC4AE",
   introduction: [
-    "A customer may need to join a meeting without becoming part of your team. A new colleague may need ongoing company access. Those are two different invitations.",
-    "This guide describes the planned beta experience and the meeting-only visitor boundary. It does not grant access, create an account or promise a live invitation flow.",
+    "A customer may need to join a meeting or open a specific shared item. A new colleague may need ongoing company access. These are different ways to share.",
+    "A sharing link is for an invited meeting or an explicitly shared item. It does not make the recipient a company member.",
   ],
   sections: [
     {
       anchor: "meeting-or-membership",
       title: "Choose the right kind of invitation",
       paragraphs: [
-        "An outside participant who follows a meeting link is a visitor to that meeting, not a member of the company. A company invitation is a separate decision about ongoing access to Workplace.",
-        "For a shared project, decide whether the person actually needs company access. Do not invite someone to the company just because they need to attend one meeting.",
+        "A person who follows a meeting link joins that meeting, not the company. A link to an explicitly shared item is for that item. A company invitation is a separate decision about ongoing access to Workplace.",
+        "Decide whether someone actually needs company access. Do not invite them into the company just because they need one meeting or an explicitly shared item.",
       ],
       checklist: {
         columns: ["Example", "What they need"],
@@ -99,7 +100,7 @@ export const meetingAccessGuide: HelpGuide = {
           ["A customer joining a review", "A link for that meeting."],
           [
             "A new colleague starting work",
-            "A company invitation through the appropriate authorised person.",
+            "A company invitation from someone authorised to invite members.",
           ],
           [
             "A contractor turning up to one call",
@@ -118,7 +119,7 @@ export const meetingAccessGuide: HelpGuide = {
         "Keep unrelated company information out of the call and anything you share on screen.",
       ],
       paragraphs: [
-        "The meeting design shows who is inside and checks microphone and camera before joining. Check that it is the right meeting before entering or speaking.",
+        "The meeting shows who is inside and checks microphone and camera before joining. Check that it is the right meeting before entering or speaking.",
       ],
     },
     {
@@ -126,7 +127,7 @@ export const meetingAccessGuide: HelpGuide = {
       title: "If someone cannot get in",
       paragraphs: [
         "Check the intended meeting, the invitation and whether the host knows that person is joining. Do not share your login, a verification code or another person's invitation just to get someone through a door.",
-        "If the person needs ongoing access rather than a single meeting, ask the appropriate company administrator to review that need. A meeting link cannot settle questions about company roles, billing or other product access.",
+        "If the person needs ongoing access rather than a single meeting or shared item, ask the appropriate company administrator to review that need. A sharing link does not change company roles, billing permission or other product access.",
       ],
     },
   ],
@@ -154,14 +155,14 @@ export const agentReviewsGuide: HelpGuide = {
   colour: "#F3CF76",
   introduction: [
     "Giving an agent a task and approving its result are different decisions. A finished draft can still need a correction, and permission to write something is not permission to send it.",
-    "The review steps below describe Workplace's planned beta experience, not a claim about which agent connections or approval actions are available today.",
+    "Check both the work and its destination before you approve it.",
   ],
   sections: [
     {
       anchor: "needs-you",
       title: "Work that needs you",
       paragraphs: [
-        "The agent review design puts finished work in Needs you. The person who gave the task can approve it or send it back with a reason. Look at the result itself, not only a message saying the work is finished.",
+        "Finished work waits in Needs you. The person who gave the task can approve it or send it back with a reason. Look at the result itself, not only a message saying the work is finished.",
         "Compare it with the original request: the scope, evidence, actual changes and anything left unresolved. If the task was to prepare a draft, a draft may be the whole result.",
       ],
     },
@@ -169,7 +170,7 @@ export const agentReviewsGuide: HelpGuide = {
       anchor: "before-anything-leaves",
       title: "Before anything leaves the company",
       paragraphs: [
-        "The planned review shows the actual text or file and who will see it before asking for a person's yes. It is not enough to approve a title if you have not checked the contents and destination.",
+        "The review shows the actual text or file and who will see it before asking for a person's yes. It is not enough to approve a title if you have not checked the contents and destination.",
       ],
       items: [
         "Read what will leave, including relevant attachments.",
@@ -182,8 +183,8 @@ export const agentReviewsGuide: HelpGuide = {
       anchor: "permissions-and-corrections",
       title: "A review is not a new permission",
       paragraphs: [
-        "Connected agents are designed to work within the access of their person. Reviewing one result does not turn a connected agent into a company administrator or give it a wider source of information.",
-        "If work returns with missing evidence, state what needs to change. Review the corrected result rather than assuming that a previous yes applies to a new file, recipient or action. The planned approval flow leaves a record of each yes.",
+        "Connected agents work within the access of their person. Reviewing one result does not turn a connected agent into a company administrator or give it a wider source of information.",
+        "If work returns with missing evidence, state what needs to change. Review the corrected result rather than assuming that a previous yes applies to a new file, recipient or action. The approval record shows each yes.",
       ],
     },
   ],

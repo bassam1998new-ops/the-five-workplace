@@ -12,7 +12,7 @@ export function EveningWork(): ReactElement {
       <div className="w">
         <SectionHeading
           title="You go home. The agents keep working."
-          lead="Give an agent a task before you leave. In the morning the result is waiting, and you decide what goes out."
+          lead="Give an agent a task before you leave. Review the result when it is ready, and decide what goes out."
           rise={false}
         />
       </div>

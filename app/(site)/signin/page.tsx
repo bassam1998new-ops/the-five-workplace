@@ -4,7 +4,7 @@ import { SignInPage } from "../../../components/site/product-pages/additional/Si
 
 export const metadata = marketingMetadata(
   "Sign in | The Five Workplace",
-  "Sign in to your office with a code sent to your work email.",
+  "Sign in to your office with your Five account and personal or work email.",
 );
 
 export default function Page(): ReactElement {

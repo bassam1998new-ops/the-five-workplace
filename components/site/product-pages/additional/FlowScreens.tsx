@@ -185,7 +185,12 @@ export function WelcomeBackScreen({ deskHref }: { readonly deskHref: string }): 
 }
 const ARRIVAL_DELAYS = [3000, 3000, 3000, 3000, 3000] as const;
 const WELCOME_LINES = [
-  { name: "Dina", x: 21.6, y: 50, words: "Welcome! This is your front desk. Guests come in here." },
+  {
+    name: "Dina",
+    x: 21.6,
+    y: 50,
+    words: "Welcome! This is your front desk. Share a meeting or an explicitly chosen item by link.",
+  },
   { name: "Dina", x: 33.6, y: 75, words: "This desk is yours." },
   { name: "Atlas", x: 29.2, y: 41, words: "Hi, I do the research. Give me a first task." },
   { name: "Dina", x: 53, y: 42, words: "You meet in here. I take the notes." },
@@ -212,7 +217,7 @@ export function WelcomeOfficeScreen({
     <section className="home in">
       <div className="w">
         <h1 tabIndex={-1}>Welcome to {company}</h1>
-        <p className="lead">{invites[inviteCount]}Your agents have already sat down.</p>
+        <p className="lead">{invites[inviteCount]}Choose the agents you need when you are ready.</p>
         <Link className="b" href={deskHref}>
           Go to my desk
         </Link>

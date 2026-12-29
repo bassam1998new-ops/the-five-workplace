@@ -79,19 +79,22 @@ export const PLAN_TABLE = {
 export const PLAN_QUESTIONS = [
   {
     question: "What happens when we outgrow Free?",
-    answer: "You choose the Team plan. Nobody loses access while you decide.",
+    answer:
+      "When you reach a Free limit, the owner reviews the available plans before deciding whether to upgrade.",
   },
   {
     question: "What if we use all our credits?",
     answer:
-      "Chat, calls and projects go on as before. Dina and the agents wait until next month, or you add more.",
+      "Review your available credits before AI work starts. An authorised billing person can add credits, and your plan shows when monthly credits renew.",
   },
   {
     question: "Can we go back to Free?",
-    answer: "Yes. You see exactly what changes, and you choose who stays, before you confirm.",
+    answer:
+      "Yes. Downgrades take effect at the next bill. The owner reviews what changes and chooses who keeps a place if needed before confirming.",
   },
   {
     question: "Do guests count?",
-    answer: "A guest sees only what you share. They do not take a place in your team.",
+    answer:
+      "A guest is someone using a link to a meeting or an explicitly shared item, not a member of the company. A sharing link does not give a company member seat.",
   },
 ] as const;

@@ -40,7 +40,7 @@ export function ProductHighlights(): ReactElement {
     <section className="w">
       <SectionHeading
         title="Everything the company does, in one place"
-        lead="The same people, the same files and the same day in every room."
+        lead="Your conversations, work and files in one Workplace, within the access your team has chosen."
       />
       <div className="shows">
         {HIGHLIGHTS.map(({ film, colour, href, title, text, action, wide }) => (

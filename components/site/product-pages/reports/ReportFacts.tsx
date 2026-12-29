@@ -19,7 +19,7 @@ export function ReportFacts(): ReactElement {
           { title: "Your own numbers", text: "Each person sees their own week. Leads see their team." },
           {
             title: "No secret tracking",
-            text: "Activity tracking is off by default. People are asked first.",
+            text: "Monitoring is off by default. People are informed and accept the notice; activity capture is limited to their own task timer.",
           },
         ]}
       />

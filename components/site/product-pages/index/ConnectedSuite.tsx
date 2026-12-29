@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactElement } from "react";
 import { ProductPicture } from "../ProductPicture";
 import { Rise } from "../../rise";
@@ -9,9 +10,12 @@ export function ConnectedSuite(): ReactElement {
         <h2>{"Better together with HR and Finance"}</h2>
         <p className="lead">
           {
-            "Workplace runs on its own. Add The Five HR or The Five Finance and they share the same people and records."
+            "Workplace runs on its own. Use one Five account for the products you choose, with separate permissions and company access."
           }
         </p>
+        <Link className="go2" href="/workplace-hr">
+          See how Workplace and HR work together →
+        </Link>
       </Rise>
       <ProductPicture
         file="islands.webp"
@@ -23,15 +27,15 @@ export function ConnectedSuite(): ReactElement {
       <div className="w three">
         <div>
           <h3>{"The Five HR"}</h3>
-          <p>{"A new hire gets a desk, the right channels and a first week."}</p>
+          <p>{"People, leave, hiring and payroll."}</p>
         </div>
         <div>
           <h3>{"The Five Workplace"}</h3>
-          <p>{"Leave shows in the office, on the calendar and in the project plan."}</p>
+          <p>{"Office, chat, meetings, projects and agents."}</p>
         </div>
         <div>
           <h3>{"The Five Finance"}</h3>
-          <p>{"Project hours are ready when it is time to send the invoice."}</p>
+          <p>{"Invoices, expenses and reports."}</p>
         </div>
       </div>
     </section>

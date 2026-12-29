@@ -15,7 +15,7 @@ export function PhoneFacts(): ReactElement {
             title: "Talk instead of typing",
             text: "Hold the button and Dina writes the message or the task.",
           },
-          { title: "Alerts you choose", text: "Only people and projects you picked can buzz the phone." },
+          { title: "Alerts you choose", text: "Choose the people and projects that can notify you." },
         ]}
       />
     </section>

@@ -64,7 +64,7 @@ function StartForm({ company }: { readonly company: string }): ReactElement {
         />
       </label>
       <label>
-        Work email
+        Email address (personal or work)
         <input
           id="n-e"
           ref={emailField}
@@ -94,7 +94,7 @@ export function StartPage(): ReactElement {
         <div className="l">
           <OfficeSteps step={0} />
           <h1>Put your name above the door</h1>
-          <p className="lead">Free, with the full product.</p>
+          <p className="lead">Start with Free. Choose a plan as your team grows.</p>
           <StartForm company={company} />
         </div>
         <div className="p">

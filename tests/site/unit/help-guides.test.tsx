@@ -38,8 +38,7 @@ describe("the additional Help guides", () => {
     expect(doc.querySelector("main h1")?.textContent).toBe(title);
     expect(meta.robots).toEqual({ index: false, follow: false });
     expect(meta.description).toBeTruthy();
-    expect(doc.querySelector("main header")?.textContent).toContain("planned");
-    expect(doc.querySelector("main header")?.textContent).toContain("beta");
+    expect(doc.querySelector("main header")?.textContent).not.toContain("planned beta");
     expect(doc.querySelectorAll("main form, main input, main button")).toHaveLength(0);
     expect(doc.querySelector("main img")?.getAttribute("alt")).toBeTruthy();
     expect(doc.querySelector('nav[aria-label="Help"] a[href="/help"]')).not.toBeNull();
@@ -81,7 +80,8 @@ describe("the additional Help guides", () => {
     expect(screen.queryByText("How do I leave?")).toBeNull();
     fireEvent.change(input, { target: { value: "zzzzzzz" } });
     expect(screen.getByText(/No answer with those words/u)).toBeTruthy();
-    expect(nav.querySelectorAll("a")).toHaveLength(3);
+    expect(nav.querySelectorAll("a")).toHaveLength(4);
+    expect(nav.querySelectorAll('a[href="/workplace-hr"]')).toHaveLength(1);
     fireEvent.change(input, { target: { value: "" } });
     expect(screen.getByText("How do I leave?")).toBeTruthy();
   });
@@ -102,7 +102,10 @@ describe("the additional Help guide boundaries", () => {
 
   it("keeps a meeting visitor out of company membership and never asks for a login or code", () => {
     const doc = documentOf(renderToStaticMarkup(<MeetingAccess />));
-    expect(doc.querySelector("#meeting-or-membership")?.textContent).toContain("not a member of the company");
+    expect(doc.querySelector("#meeting-or-membership")?.textContent).toContain("not the company");
+    expect(doc.querySelector("#meeting-or-membership")?.textContent).toContain(
+      "A link to an explicitly shared item is for that item.",
+    );
     expect(doc.querySelectorAll("#meeting-or-membership tbody tr")).toHaveLength(3);
     expect(doc.querySelector("#access-problems")?.textContent).toContain(
       "Do not share your login, a verification code",

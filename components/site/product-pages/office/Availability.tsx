@@ -9,7 +9,7 @@ export function Availability(): ReactElement {
     <section className="w">
       <SectionHeading
         title="Show when you are free and when you are in focus"
-        lead="Your status tells the office who can call, what waits and whether your door is open."
+        lead="Your status shows when you are free. Room access is separate."
       />
       <Rise as="ul" className="moods">
         <li style={illustrationStyle({ "--c": "#CBE9D3" })}>
@@ -20,8 +20,8 @@ export function Availability(): ReactElement {
             alt=""
             sizes="(max-width: 860px) 45vw, 360px"
           />
-          <h3>Free</h3>
-          <p>{"Anyone can call or walk in. Messages arrive at once."}</p>
+          <h3>Available</h3>
+          <p>{"People know you are open to a conversation."}</p>
         </li>
         <li style={illustrationStyle({ "--c": "#D3CDF0" })}>
           <ProductPicture
@@ -32,7 +32,7 @@ export function Availability(): ReactElement {
             sizes="(max-width: 860px) 45vw, 360px"
           />
           <h3>{"In focus"}</h3>
-          <p>{"Messages wait. Only people you picked can call."}</p>
+          <p>{"Ordinary alerts wait until you are back."}</p>
         </li>
         <li style={illustrationStyle({ "--c": "#F3CF76" })}>
           <ProductPicture
@@ -42,8 +42,8 @@ export function Availability(): ReactElement {
             alt=""
             sizes="(max-width: 860px) 45vw, 360px"
           />
-          <h3>{"In a meeting"}</h3>
-          <p>{"The door is locked. People can knock."}</p>
+          <h3>{"In a call"}</h3>
+          <p>{"Your status changes automatically during a call."}</p>
         </li>
         <li style={illustrationStyle({ "--c": "#EFC4AE" })}>
           <ProductPicture

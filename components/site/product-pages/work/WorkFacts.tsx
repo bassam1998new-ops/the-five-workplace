@@ -11,8 +11,11 @@ export function WorkFacts(): ReactElement {
           { title: "Board or list", text: "The same project, the way you like to look at it." },
           { title: "Timer", text: "Start it on a task and the hours go to the right project." },
           { title: "Repeat", text: "Weekly tasks come back on their own." },
-          { title: "Private projects", text: "Only the people you add know it exists." },
-          { title: "Teams from HR", text: "People and teams stay up to date with The Five HR." },
+          {
+            title: "Private projects",
+            text: "Members see the projects they are part of. The owner sees all company projects.",
+          },
+          { title: "Your Workplace team", text: "Manage your people and access separately from HR." },
         ]}
       />
     </section>

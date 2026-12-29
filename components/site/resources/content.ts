@@ -82,7 +82,7 @@ export const virtualOfficeGuide: Guide = {
     {
       title: "4. Decide what visitors can see",
       paragraphs: [
-        "Before sharing a meeting link, agree who is invited and what access they need. Meeting participation is different from company membership. Keep private team information and unrelated work out of a visitor’s reach.",
+        "Before sharing a meeting or item link, agree who needs that specific access. Sharing a link is different from company membership. Keep private team information and unrelated work out of a visitor’s reach.",
         "Use the same principle when people leave a project or team: review which access they still need instead of assuming the original invitation lasts forever.",
       ],
     },
@@ -105,13 +105,16 @@ export const virtualOfficeGuide: Guide = {
           ["What deserves a meeting?", "A decision needing several people, not routine status updates."],
           ["What stays after the meeting?", "A short decision, its owner and the next step."],
           ["How do we respect focus?", "State availability; don’t assume an immediate reply."],
-          ["What may a visitor access?", "Only the agreed meeting, not the team’s wider workspace."],
+          [
+            "What may a visitor access?",
+            "Only the agreed meeting or explicitly shared item, not the team’s wider workspace.",
+          ],
         ],
       },
     },
   ],
   related: [
-    { href: "/office", label: "Explore the virtual office concept" },
+    { href: "/office", label: "Explore the virtual office" },
     { href: "/resources/team-handover-template", label: "Read the handover template" },
   ],
 };
@@ -198,8 +201,8 @@ export const handoverGuide: Guide = {
     },
   ],
   related: [
-    { href: "/work", label: "Explore the work concept" },
-    { href: "/chat", label: "Explore the chat concept" },
+    { href: "/work", label: "Explore work" },
+    { href: "/chat", label: "Explore chat" },
     { href: "/resources/ai-agent-task-brief", label: "Read how to brief an AI agent" },
   ],
 };
@@ -284,8 +287,8 @@ export const agentBriefGuide: Guide = {
     },
   ],
   related: [
-    { href: "/agents", label: "Explore the agents concept" },
-    { href: "/dina", label: "Explore the Dina concept" },
+    { href: "/agents", label: "Explore agents" },
+    { href: "/dina", label: "Explore Dina" },
     { href: "/resources/team-handover-template", label: "Read the handover template" },
   ],
 };

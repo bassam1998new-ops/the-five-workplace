@@ -4,7 +4,7 @@ import { SecurityPage } from "../../../components/site/product-pages/additional/
 
 export const metadata = marketingMetadata(
   "Security, roles and access | The Five Workplace",
-  "Decide who comes in, what they see and what they can change. Roles, guests, agent limits, sign-in and data export.",
+  "Decide who comes in, what they see and what they can change. Company roles, shared links, agent limits, sign-in and data export.",
 );
 
 export default function Page(): ReactElement {

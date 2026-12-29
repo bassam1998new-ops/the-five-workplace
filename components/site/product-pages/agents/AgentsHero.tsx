@@ -5,7 +5,7 @@ export function AgentsHero(): ReactElement {
   return (
     <ProductFilmHero
       title="Colleagues that work while you sleep"
-      lead="Atlas does research, Forge writes code, Nova does marketing and Sage answers support. Each has a desk, a job and a limit."
+      lead="Choose the agents that suit your team: Atlas for research, Forge for code, Nova for marketing and Sage for support. Each has a job and a limit."
       action="Connect your first agent"
       colour="#D3CDF0"
       film="agents"

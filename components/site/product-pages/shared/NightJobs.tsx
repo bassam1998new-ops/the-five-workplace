@@ -20,11 +20,11 @@ const JOBS = [
     file: "hero-forge.webp",
     title: "Forge built the new phone menu",
     details: "Code, 3 files",
-    status: "Ready to go live",
+    status: "Ready for review",
   },
   {
     file: "hero-sage.webp",
-    title: "Sage answered the open support questions",
+    title: "Sage drafted replies to the open support questions",
     details: "Support, 9 replies",
     status: "Ready to send",
   },

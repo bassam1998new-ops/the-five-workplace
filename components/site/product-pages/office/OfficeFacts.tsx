@@ -6,7 +6,10 @@ export function OfficeFacts(): ReactElement {
     <section className="band w">
       <FactGrid
         facts={[
-          { title: "Guests", text: "Invite a client to one room, with an end date." },
+          {
+            title: "Shared links",
+            text: "Share a meeting or an explicitly chosen item by link, without adding a company member.",
+          },
           { title: "List view", text: "The whole office as a plain list, for days you prefer to read." },
           { title: "Status with a time", text: "Say when you are back, and it clears itself." },
           { title: "Day and night look", text: "Switch the whole office with one click." },

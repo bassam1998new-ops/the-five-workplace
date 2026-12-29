@@ -28,7 +28,7 @@ export const COMPARISON_TABLE = {
     ],
     [
       "HR and finance",
-      "Works with The Five HR and The Five Finance",
+      "Separate products, one Five account",
       "Not on its price page",
       "Not on its price page",
     ],
@@ -36,16 +36,14 @@ export const COMPARISON_TABLE = {
 } as const;
 
 export const ROLES_TABLE = {
-  columns: ["Action", "Owner", "Admin", "Team lead", "Member", "Guest"],
+  columns: ["Action", "Owner", "Admin", "Team lead", "Member"],
   rows: [
-    ["Use office, chat and work", "Yes", "Yes", "Yes", "Yes", "Only picked places"],
-    ["Use Dina", "Yes", "Yes", "Yes", "Yes", "No"],
-    ["Invite members", "Yes", "Yes", "Own team", "No", "No"],
-    ["Invite guests", "Yes", "Yes", "Own team", "Own places", "No"],
-    ["Change company settings", "Yes", "Yes", "No", "No", "No"],
-    ["Pay and change the plan", "Yes", "No", "No", "No", "No"],
-    ["Turn apps on or off", "Yes", "No", "No", "No", "No"],
-    ["Export company data", "Yes", "No", "No", "No", "No"],
+    ["Use office, chat and work", "Yes", "Yes", "Yes", "Yes"],
+    ["Use Dina", "Yes", "Yes", "Yes", "Yes"],
+    ["Invite members", "Yes", "Yes", "Own team", "No"],
+    ["Change company settings", "Yes", "Yes", "No", "No"],
+    ["Change or cancel a plan", "Yes", "No", "No", "No"],
+    ["Export company data", "Yes", "No", "No", "No"],
   ],
 } as const;
 
@@ -55,16 +53,17 @@ export const HELP_GROUPS = [
     questions: [
       {
         question: "How do I open an office?",
-        answer: "Press Start free, name your company and confirm your email. Your office opens at once.",
+        answer:
+          "Choose Start free, name your company and confirm your email. Set up the office and choose who gets access.",
       },
       {
         question: "How do I invite people?",
         answer:
-          "In the planned Workplace setup, people with invite access invite colleagues through Teams. A meeting link is for a meeting, not company membership. People are not added automatically from The Five HR.",
+          "If you have permission to invite people, invite colleagues through Teams. Sharing a link to a meeting or an explicitly shared item is not a company invitation. People are not added automatically from The Five HR.",
       },
       {
         question: "Can I try it alone first?",
-        answer: "Yes. Dina is there from the first minute, and you can invite the team when you are ready.",
+        answer: "Yes. Start with your office and choose agents and teammates when you are ready.",
       },
     ],
   },
@@ -74,7 +73,7 @@ export const HELP_GROUPS = [
       {
         question: "Who can hear me?",
         answer:
-          "People standing next to you, and everyone in your room. Their names show in the Nearby panel.",
+          "When your microphone is on, people nearby or in the same room may hear you. Check the Nearby panel and microphone indicator.",
       },
       {
         question: "How do I stop people from interrupting?",
@@ -113,7 +112,8 @@ export const HELP_GROUPS = [
     questions: [
       {
         question: "How do I change the plan?",
-        answer: "The owner opens Settings, then Plan. The new plan starts straight away.",
+        answer:
+          "The owner reviews and confirms plan changes. Upgrades take effect after payment; downgrades and cancellations take effect at the next bill. Authorised billing people can pay.",
       },
       {
         question: "I did not get my code",
@@ -121,7 +121,8 @@ export const HELP_GROUPS = [
       },
       {
         question: "How do I leave?",
-        answer: "The owner can export the company’s data, then close the office in Settings.",
+        answer:
+          "Company owners manage office closure and can export company data, excluding private messages. Each person can export their own data.",
       },
     ],
   },
@@ -138,11 +139,11 @@ export const PRIVACY_SECTIONS = [
   },
   {
     title: "Who can see it",
-    text: "People in your company, as far as their role allows. Guests see only the places shared with them.",
+    text: "Company access follows permissions. A shared link is for its specific meeting or explicitly shared item, not company membership or unrelated data.",
   },
   {
     title: "Dina and agents",
-    text: "They read what the person asking them can read, plus what an owner shares. They do not read private chats of other people.",
+    text: "They read only the data the requesting person may access, within the agent’s authorised scope. They do not read other people’s private chats.",
   },
   {
     title: "Activity tracking",
@@ -154,14 +155,14 @@ export const PRIVACY_SECTIONS = [
   },
   {
     title: "Export and delete",
-    text: "The owner can export the company’s data and close the office. Write to us from the contact page to delete a personal account.",
+    text: "Company exports exclude private messages. Each person can export their own data. Personal account deletion is separate from closing a company office.",
   },
 ] as const;
 
 export const TERMS_SECTIONS = [
   {
     title: "Your office",
-    text: "The person who opens an office is its owner and decides who may join it.",
+    text: "Company ownership and billing permission are separate. Company access follows authorised permissions.",
   },
   {
     title: "Your content",
@@ -169,7 +170,7 @@ export const TERMS_SECTIONS = [
   },
   {
     title: "Plans and paying",
-    text: "Paid plans are billed each month for the whole company. You can change or stop a plan, and you see what changes before you confirm.",
+    text: "Paid plans are priced for the whole company with monthly or yearly billing, according to the chosen plan. You see what changes before confirming a plan change.",
   },
   {
     title: "Credits",
@@ -185,6 +186,6 @@ export const TERMS_SECTIONS = [
   },
   {
     title: "Closing",
-    text: "The owner can close the office at any time and export the data first.",
+    text: "The owner manages office closure and company export. Company exports exclude private messages.",
   },
 ] as const;

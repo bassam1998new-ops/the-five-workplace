@@ -21,7 +21,7 @@ export function SolutionPage({ solution }: { readonly solution: TeamSolution }):
       <section className="w band" aria-label="A fictional working day" dir="ltr">
         <SectionHeading
           title="A fictional working day"
-          lead="These example scenes explain the planned Workplace experience, not a live workspace or customer story."
+          lead="These fictional examples show how the team can work together; they are not customer stories."
         />
         {solution.stages.map((stage, index) => (
           <SplitFeature key={stage.title} {...stage} flipped={index % 2 === 1} />

@@ -8,7 +8,7 @@ export function AboutPage(): ReactElement {
     <ProductPage lastCall="Come and see the office">
       <PictureHero
         title="Work is people first"
-        lead="We make the place they meet, the records they need and the money that keeps it running."
+        lead="We build products for the places people work, the teams they belong to and the business behind them."
         colour="#B3CEE2"
         offset="31vw"
         pictureWidth="72vw"
@@ -24,8 +24,8 @@ export function AboutPage(): ReactElement {
         <div className="legal about-essay">
           <h2>Small companies should not need nine tools and someone to connect them</h2>
           <p>
-            One person joins, and HR, the office and payroll should all know it. So we make three products
-            that share the same people and the same records. Use one, or all three.
+            Workplace, HR and Finance are separate products, with one Five account. Choose the tools your
+            company needs and decide what to connect.
           </p>
           <p>
             We built Workplace because remote days got quiet. You could see everyone’s tasks and nobody’s

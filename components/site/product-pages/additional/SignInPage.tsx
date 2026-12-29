@@ -24,10 +24,10 @@ export function SignInPage(): ReactElement {
       <section className="solo" style={illustrationStyle({ "--c": "#D3CDF0" })}>
         <div className="l">
           <h1>Good to see you</h1>
-          <p className="lead">We send a code to your work email.</p>
+          <p className="lead">Sign in with your Five account. Use your personal or work email.</p>
           <form className="fm" noValidate method="post" onSubmit={submit}>
             <label>
-              Work email
+              Email address (personal or work)
               <input
                 id="s-e"
                 ref={field}

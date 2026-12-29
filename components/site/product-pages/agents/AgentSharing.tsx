@@ -17,7 +17,7 @@ export function AgentSharing(): ReactElement {
       />
       <SplitFeature
         title="Share a project, not the company"
-        text="An outside agent reads only the channels and projects you pick. Stop sharing with one press."
+        text="Choose the channels and projects an outside agent may read, within your own access. Stop sharing with one press."
         colour="#B3CEE2"
         picture={{
           file: "c-share.webp",

@@ -6,7 +6,7 @@ export function DinaFeatures(): ReactElement {
     <section className="w">
       <SplitFeature
         title="The whole meeting, in words"
-        text="Who said what and when, in English and Arabic. Search it, copy it, or open the short version with the decisions and tasks."
+        text="Who said what and when, in English and Arabic. The people who took part can search it, copy it or open the short version with decisions and tasks."
         colour="#B3CEE2"
         picture={{
           file: "c-notes.webp",

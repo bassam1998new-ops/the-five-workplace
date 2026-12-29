@@ -17,7 +17,7 @@ export function HomeQuestions(): ReactElement {
           <summary>{"Can an agent send something without asking?"}</summary>
           <p>
             {
-              "Only if you allow it. Agents ask before they send, publish or change anything, and you can see every step they took."
+              "No. Agents can prepare work, but a person approves anything before it is sent. Dina shows proposed changes before making them."
             }
           </p>
         </details>
@@ -33,7 +33,7 @@ export function HomeQuestions(): ReactElement {
           <summary>{"Do we need The Five HR or The Five Finance?"}</summary>
           <p>
             {
-              "No. Workplace runs on its own. If you use the others, people, leave and hours are already connected."
+              "No. Workplace runs on its own. Use the same Five account for different products, with separate company access and authorised connections."
             }
           </p>
         </details>

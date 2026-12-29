@@ -53,10 +53,10 @@ describe("the additional team solutions", () => {
       expect(doc.querySelectorAll("main")).toHaveLength(1);
       expect(doc.querySelectorAll("main h1")).toHaveLength(1);
       expect(doc.querySelector("main h1")?.textContent).toBe(title);
-      expect(doc.querySelector("main header")?.textContent).toMatch(/fictional.*beta/u);
+      expect(doc.querySelector("main header")?.textContent).toContain("fictional");
       expect(
         doc.querySelector('main > section[aria-label="A fictional working day"]')?.textContent,
-      ).toContain("not a live workspace or customer story");
+      ).toContain("they are not customer stories");
       expect(doc.querySelectorAll('main > section[aria-label="A fictional working day"] .duo')).toHaveLength(
         3,
       );
@@ -84,7 +84,7 @@ describe("the additional team solutions", () => {
     expect(new Set(pages.map(({ meta }) => meta.description)).size).toBe(3);
   });
 
-  it("describes the actual planned collaboration boundaries, rather than invented results", () => {
+  it("describes the actual collaboration boundaries, rather than invented results", () => {
     const remote = documentOf(renderToStaticMarkup(<Distributed />));
     expect(remote.querySelector("main")?.textContent).toContain("Focus is a person's own signal");
     expect(remote.querySelector("main")?.textContent).toContain("each person's local time");
@@ -123,8 +123,8 @@ function answers(doc: Document) {
   }));
 }
 
-describe("the three owner-directed frozen copy corrections", () => {
-  it("preserves all four existing team cards except the meeting boundary and exactly three story links", () => {
+describe("the owner-directed frozen Teams copy corrections", () => {
+  it("preserves all four existing team cards with the exact approved launch copy and three story links", () => {
     const frozen = documentOf(readFileSync("prototype/marketing/teams.html", "utf8"));
     const actual = documentOf(renderToStaticMarkup(<Teams />));
     const expected = teamCards(frozen);
@@ -135,14 +135,26 @@ describe("the three owner-directed frozen copy corrections", () => {
           case "Agency":
             return {
               ...card,
-              text: "Clients can join a meeting by link, without joining the company. Hours go to the right project and on to the invoice.",
+              text: "Share a meeting or a specific item with a client by link, without adding a company member. Keep project hours with the right project.",
             };
           case "Product team":
-            return { ...card, hrefs: ["/solutions/product-teams"] };
+            return {
+              ...card,
+              text: "A review room and one board from idea to done. Give Forge a small fix to prepare, then review the result.",
+              hrefs: ["/solutions/product-teams"],
+            };
           case "Support team":
-            return { ...card, hrefs: ["/solutions/support-teams"] };
+            return {
+              ...card,
+              text: "Ask Dina to watch the channel for urgent messages. Sage drafts the replies and a person approves what is sent.",
+              hrefs: ["/solutions/support-teams"],
+            };
           case "More than one city":
-            return { ...card, hrefs: ["/solutions/distributed-teams"] };
+            return {
+              ...card,
+              text: "Local time is on the calendar. Leave decisions and next steps for colleagues working in other time zones.",
+              hrefs: ["/solutions/distributed-teams"],
+            };
           case undefined:
           default:
             return card;
@@ -151,7 +163,7 @@ describe("the three owner-directed frozen copy corrections", () => {
     );
   });
 
-  it("changes the one automatic HR data claim, preserving all other Teams facts", () => {
+  it("changes the automatic HR and leave claim, preserving all other Teams facts", () => {
     const frozen = documentOf(readFileSync("prototype/marketing/teams.html", "utf8"));
     const actual = documentOf(renderToStaticMarkup(<Teams />));
     const expected = facts(frozen);
@@ -161,24 +173,37 @@ describe("the three owner-directed frozen copy corrections", () => {
         fact.title === "People come from HR"
           ? {
               title: "One account, separate products",
-              text: "The Five account is planned to be shared, but Workplace membership is separate. People are not added automatically from HR.",
+              text: "One Five account, separate products and company access. People are not added automatically from HR.",
             }
-          : fact,
+          : fact.title === "Leave is on the map"
+            ? { ...fact, text: "Know when teammates are away and when they are back." }
+            : fact,
       ),
     );
   });
 });
 
-describe("the three owner-directed frozen copy corrections: Help", () => {
-  it("replaces the one old invitation answer in both visible FAQ and actual structured data", () => {
+describe("the owner-directed frozen Help copy corrections", () => {
+  it("replaces only the approved FAQ answers in both visible copy and actual structured data", () => {
     const frozen = documentOf(readFileSync("prototype/marketing/help.html", "utf8"));
     const actual = documentOf(renderToStaticMarkup(<Help />));
+    const corrections: Readonly<Record<string, string>> = {
+      "How do I open an office?":
+        "Choose Start free, name your company and confirm your email. Set up the office and choose who gets access.",
+      "How do I invite people?":
+        "If you have permission to invite people, invite colleagues through Teams. Sharing a link to a meeting or an explicitly shared item is not a company invitation. People are not added automatically from The Five HR.",
+      "Can I try it alone first?":
+        "Yes. Start with your office and choose agents and teammates when you are ready.",
+      "Who can hear me?":
+        "When your microphone is on, people nearby or in the same room may hear you. Check the Nearby panel and microphone indicator.",
+      "How do I change the plan?":
+        "The owner reviews and confirms plan changes. Upgrades take effect after payment; downgrades and cancellations take effect at the next bill. Authorised billing people can pay.",
+      "How do I leave?":
+        "Company owners manage office closure and can export company data, excluding private messages. Each person can export their own data.",
+    };
     const expected = answers(frozen).map(({ question, answer }) => ({
       question,
-      answer:
-        question === "How do I invite people?"
-          ? "In the planned Workplace setup, people with invite access invite colleagues through Teams. A meeting link is for a meeting, not company membership. People are not added automatically from The Five HR."
-          : answer,
+      answer: corrections[question ?? ""] ?? answer,
     }));
     expect(expected).toHaveLength(13);
     expect(answers(actual)).toEqual(expected);

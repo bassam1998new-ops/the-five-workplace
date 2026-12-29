@@ -14,7 +14,7 @@ const TEAM_TYPES = [
   {
     kind: "Agency",
     title: "A room for every client",
-    text: "Clients can join a meeting by link, without joining the company. Hours go to the right project and on to the invoice.",
+    text: "Share a meeting or a specific item with a client by link, without adding a company member. Keep project hours with the right project.",
     colour: "#F3CF76",
     picture: { file: "f-board.webp", width: 337, height: 403, alt: "" },
   },
@@ -22,7 +22,7 @@ const TEAM_TYPES = [
     kind: "Product team",
     story: productTeams,
     title: "Design and engineering at one table",
-    text: "A review room where people drop in, and one board from idea to done. Forge takes the small fixes overnight.",
+    text: "A review room and one board from idea to done. Give Forge a small fix to prepare, then review the result.",
     colour: "#D3CDF0",
     picture: { file: "f-desk.webp", width: 411, height: 377, alt: "" },
   },
@@ -30,7 +30,7 @@ const TEAM_TYPES = [
     kind: "Support team",
     story: supportTeams,
     title: "The front desk is never empty",
-    text: "Dina watches the channel for urgent messages. Sage writes the replies and a person sends them.",
+    text: "Ask Dina to watch the channel for urgent messages. Sage drafts the replies and a person approves what is sent.",
     colour: "#CBE9D3",
     picture: { file: "f-booth.webp", width: 260, height: 405, alt: "" },
   },
@@ -38,7 +38,7 @@ const TEAM_TYPES = [
     kind: "More than one city",
     story: distributedTeams,
     title: "Cairo and Dubai on one floor",
-    text: "Local time is on every card, and meetings are written down for those who were asleep.",
+    text: "Local time is on the calendar. Leave decisions and next steps for colleagues working in other time zones.",
     colour: "#B3CEE2",
     picture: { file: "f-table.webp", width: 457, height: 345, alt: "" },
   },
@@ -101,9 +101,9 @@ export function TeamsPage(): ReactElement {
           facts={[
             {
               title: "One account, separate products",
-              text: "The Five account is planned to be shared, but Workplace membership is separate. People are not added automatically from HR.",
+              text: "One Five account, separate products and company access. People are not added automatically from HR.",
             },
-            { title: "Leave is on the map", text: "An empty desk says who covers and when they are back." },
+            { title: "Leave is on the map", text: "Know when teammates are away and when they are back." },
             {
               title: "Leads run their own team",
               text: "They invite, plan and approve hours for their people only.",

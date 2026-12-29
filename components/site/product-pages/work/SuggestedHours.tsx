@@ -7,7 +7,7 @@ export function SuggestedHours(): ReactElement {
   return (
     <section className="band w">
       <Rise className="wide">
-        <h2 style={illustrationStyle({ maxWidth: "15em" })}>{"Your week fills in its own hours"}</h2>
+        <h2 style={illustrationStyle({ maxWidth: "15em" })}>{"Start with suggested hours"}</h2>
         <p className="lead mut" style={illustrationStyle({ marginTop: "16px" })}>
           {
             "Meetings and tasks become suggested hours. Keep them, change them, or throw them out, then close the week."

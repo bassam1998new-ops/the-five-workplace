@@ -25,23 +25,23 @@ export function OfficeQuestions(): ReactElement {
           <summary>{"Can people hear me all the time?"}</summary>
           <p>
             {
-              "No. Only people beside you or in the same room can hear you, and only when your microphone is on. In a locked room, nobody outside hears anything."
+              "No. Nearby sound follows distance and room access when your microphone is on. Check Nearby and your microphone indicator before speaking."
             }
           </p>
         </details>
         <details>
           <summary>{"Do we need to install anything?"}</summary>
-          <p>{"No. The office opens in the browser on any computer."}</p>
+          <p>{"No separate desktop installation is needed. The web office opens in a compatible browser."}</p>
         </details>
         <details>
           <summary>{"How many people can join a call?"}</summary>
           <p>{"Up to 4 on Free, and any number on the paid plans."}</p>
         </details>
         <details>
-          <summary>{"Can a client visit our office?"}</summary>
+          <summary>{"Can a client join a meeting?"}</summary>
           <p>
             {
-              "Yes. Invite a guest to one room and choose the day the invitation ends. Guests see only that room."
+              "Yes. Share a meeting link or a link to an explicitly shared item. The link is for that meeting or item, not company membership or a role."
             }
           </p>
         </details>

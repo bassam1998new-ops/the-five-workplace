@@ -7,7 +7,7 @@ export function HelpGuideLinks(): ReactElement {
   return (
     <nav className={["band w", styles["more"]].filter(Boolean).join(" ")} aria-label="Help guides" dir="ltr">
       <h2>Read the help guides</h2>
-      <p className="lead">A closer look at the planned Workplace experience.</p>
+      <p className="lead">A closer look at how Workplace works.</p>
       <ul className={styles["grid"]}>
         {helpGuides.map(({ path, cardTitle, summary }) => (
           <li className={styles["cardItem"]} key={path}>
@@ -23,6 +23,9 @@ export function HelpGuideLinks(): ReactElement {
           </li>
         ))}
       </ul>
+      <p>
+        Using The Five HR too? <Link href="/workplace-hr">See how Workplace and HR work together.</Link>
+      </p>
     </nav>
   );
 }

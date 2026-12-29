@@ -8,7 +8,7 @@ export function WorkflowFeature(): ReactElement {
     <section className="band w">
       <SectionHeading
         title="Say the rule once"
-        lead="“When a client emails, give Omar a task and tell #sales.” Dina builds the workflow, and you can see each time it ran."
+        lead="Example: “When a client emails, prepare a task for Omar.” Review the workflow and permissions before turning it on, then see each time it runs."
       />
       <Rise className="one">
         <ProductPicture

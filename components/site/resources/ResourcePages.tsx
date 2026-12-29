@@ -56,10 +56,10 @@ export function ResourcesPage(): ReactElement {
         </Rise>
       </section>
       <section className={["w section-bottom", styles["more"]].filter(Boolean).join(" ")} dir="ltr">
-        <h2>Explore the ideas behind Workplace</h2>
+        <h2>Explore Workplace</h2>
         <p>
           See the <Link href="/office">office</Link>, <Link href="/work">work</Link> and{" "}
-          <Link href="/agents">AI agent</Link> concepts, or find an answer in <Link href="/help">Help</Link>.
+          <Link href="/agents">AI agent</Link> features, or find an answer in <Link href="/help">Help</Link>.
         </p>
       </section>
     </MarketingSurface>

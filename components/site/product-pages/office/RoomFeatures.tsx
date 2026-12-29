@@ -17,7 +17,7 @@ export function RoomFeatures(): ReactElement {
       />
       <SplitFeature
         title="Lock a meeting room, and people knock"
-        text="Anyone can see that a meeting is on and who is inside. To join, they knock and leave a short note."
+        text="See the room’s availability and knock with a short note to ask to join."
         colour="#D3CDF0"
         picture={{
           file: "c-knock.webp",

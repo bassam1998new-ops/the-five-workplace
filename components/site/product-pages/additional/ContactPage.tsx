@@ -66,7 +66,7 @@ function ContactForm(): ReactElement {
         />
       </label>
       <label>
-        Work email
+        Email address (personal or work)
         <input
           ref={emailField}
           id="c-e"

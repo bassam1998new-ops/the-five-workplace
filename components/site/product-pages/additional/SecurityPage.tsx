@@ -24,22 +24,35 @@ export function SecurityPage(): ReactElement {
       <section className="band w" id="roles">
         <SectionHeading title="What each role can do" />
         <MarketingTable label="What each role can do" data={ROLES_TABLE} wide />
+        <p className="mut table-note">
+          Authorised billing people can pay for products and complete purchase setup without HR permission or
+          a Workplace member seat. Paying does not grant access to company records.
+        </p>
       </section>
       <section className="w section-bottom">
         <FactGrid
           facts={[
             {
               title: "Sign-in",
-              text: "A code to your email, with a second step if you want one. Company sign-in (SSO) comes with Pro.",
+              text: "Use your Five account. Companies can require a second sign-in step. Company sign-in (SSO) comes with Pro and Business.",
             },
-            { title: "Guests", text: "A guest gets one room or one project, and an end date." },
-            { title: "Agents", text: "Each has its own access, a spending limit and a full history." },
+            {
+              title: "Shared links",
+              text: "Share a meeting or an explicitly chosen item by link. This is not a company invitation or a member role.",
+            },
+            {
+              title: "Agents",
+              text: "Each agent works within its authorised access and spending limit. A person approves anything before it is sent.",
+            },
             { title: "Audit log", text: "Who changed what and when, on Pro and Business." },
             {
               title: "Activity tracking",
-              text: "Off by default. People are asked first and see their own data.",
+              text: "Off by default. People are informed and accept the notice; activity capture is limited to their own task timer.",
             },
-            { title: "Your data", text: "The owner can export it at any time." },
+            {
+              title: "Your data",
+              text: "Owners can export company data excluding private messages. Each person can export their own data.",
+            },
           ]}
         />
       </section>

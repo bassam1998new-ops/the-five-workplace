@@ -177,12 +177,13 @@ it("opens The Five menu, switches cleanly between menus, and closes on link clic
 
   const suiteLinks = within(prodPanel).getAllByRole("link");
   expect(suiteLinks.map((link) => link.getAttribute("href"))).toEqual([
+    "/workplace-hr",
     "https://thefive.space",
     "/",
     "/contact#finance",
     "/contact#sales",
   ]);
-  expect(suiteLinks[1]?.getAttribute("aria-current")).toBe("true");
+  expect(suiteLinks[2]?.getAttribute("aria-current")).toBe("true");
 
   fireEvent.click(productButton);
   expect(prodPanel.hidden).toBe(true);

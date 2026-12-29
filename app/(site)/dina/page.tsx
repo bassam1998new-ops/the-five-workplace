@@ -4,7 +4,7 @@ import { DinaPage } from "../../../components/site/product-pages/dina/Page";
 
 export const metadata = marketingMetadata(
   "Dina, the AI assistant for your team | The Five Workplace",
-  "Dina writes the meeting notes, answers questions about your company and prepares the follow-up. Nothing is sent until you say yes.",
+  "Dina writes meeting notes for participants, answers from the work you may access and prepares follow-up. Nothing is sent until a person approves.",
 );
 
 export default function Page(): ReactElement {

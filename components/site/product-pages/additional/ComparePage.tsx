@@ -10,19 +10,22 @@ export function ComparePage(): ReactElement {
       <section className="w plain band compare-intro">
         <h1>Pay for the office, not for each chair</h1>
         <p className="lead mut">
-          Other online offices charge for each person. Ours has one price for everyone, so hiring does not
-          change the bill until the next plan.
+          Some virtual offices charge for each person. Workplace plans are priced for the company, up to each
+          plan’s people limit.
         </p>
         <MarketingTable data={COMPANY_SIZE_TABLE} label="Company size comparison" boldFirst />
         <p className="mut table-note">
-          All prices are for paying yearly. Gather is $12 and SoWork is $5.40 for each person.
+          Illustrative monthly equivalents using published annual-billing rates:{" "}
+          <a href="https://www.gather.town/pricing">Gather Essential</a> $12 and{" "}
+          <a href="https://www.sowork.com/pricing">SoWork Basic</a> $5.40 per member. Larger companies may
+          require custom or Enterprise quotes. These examples are not supplier quotes.
         </p>
       </section>
       <section className="w table-section">
         <h2>Side by side</h2>
         <MarketingTable data={COMPARISON_TABLE} label="Side by side" />
         <p className="mut table-note">
-          Gather and SoWork prices come from their own price pages, December 2026. They may have changed
+          Gather and SoWork prices come from their published price pages, December 2026. They may have changed
           since.
         </p>
       </section>

@@ -54,9 +54,21 @@ it.each(pages)("renders the exact $name title, description and frozen headings",
   expect(result.querySelectorAll("main")).toHaveLength(1);
   expect(result.querySelectorAll("main h1")).toHaveLength(1);
   expect(meta.title).toBe(frozen.title);
-  expect(meta.description).toBe(frozen.querySelector('meta[name="description"]')?.getAttribute("content"));
+  const descriptions: Readonly<Record<string, string>> = {
+    security:
+      "Decide who comes in, what they see and what they can change. Company roles, shared links, agent limits, sign-in and data export.",
+    start: "Set up your virtual office with a company name, a plan and the people you choose to invite.",
+    signin: "Sign in to your office with your Five account and personal or work email.",
+  };
+  expect(meta.description).toBe(
+    descriptions[name] ?? frozen.querySelector('meta[name="description"]')?.getAttribute("content"),
+  );
   const original = headings(frozen).map((heading) =>
-    name === "teams" && heading === "People come from HR" ? "One account, separate products" : heading,
+    name === "teams" && heading === "People come from HR"
+      ? "One account, separate products"
+      : name === "security" && heading === "Guests"
+        ? "Shared links"
+        : heading,
   );
   if (name === "help") {
     original.splice(
@@ -72,7 +84,7 @@ it.each(pages)("renders the exact $name title, description and frozen headings",
     name === "start" ? ["Put your name above the door"] : name === "signin" ? ["Good to see you"] : original,
   );
 });
-it("preserves all frozen table cells exactly, including the competitor disclosure", () => {
+it("preserves frozen pricing and comparison cells except the approved product and role corrections", () => {
   for (const { name, Page } of pages.filter((page) =>
     ["prices", "compare", "security"].includes(page.name),
   )) {
@@ -82,7 +94,26 @@ it("preserves all frozen table cells exactly, including the competitor disclosur
       [...document.querySelectorAll("main table tr")].map((row) =>
         [...row.querySelectorAll("td,th")].map((cell) => cell.textContent.trim()),
       );
-    expect(cells(result)).toEqual(cells(frozen));
+    let expected = cells(frozen);
+    if (name === "compare") {
+      expected = expected.map((row) =>
+        row.map((cell) =>
+          cell === "Works with The Five HR and The Five Finance"
+            ? "Separate products, one Five account"
+            : cell,
+        ),
+      );
+    }
+    if (name === "security") {
+      expected = expected
+        .filter((row) => row[0] !== "Invite guests" && row[0] !== "Turn apps on or off")
+        .map((row) =>
+          row
+            .slice(0, -1)
+            .map((cell) => (cell === "Pay and change the plan" ? "Change or cancel a plan" : cell)),
+        );
+    }
+    expect(cells(result)).toEqual(expected);
   }
   expect(renderToStaticMarkup(<Compare />)).toContain("They may have changed since.");
 });
@@ -110,7 +141,9 @@ it("preserves Finance and Sales contact links and validates without sending", ()
   fireEvent.click(screen.getByRole("button", { name: "Send message" }));
   expect(screen.getByRole("alert").textContent).toContain("Tell us your name.");
   fireEvent.change(screen.getByLabelText("Your name"), { target: { value: "Sample visitor" } });
-  fireEvent.change(screen.getByLabelText("Work email"), { target: { value: "sample@example.test" } });
+  fireEvent.change(screen.getByLabelText("Email address (personal or work)"), {
+    target: { value: "sample@example.test" },
+  });
   fireEvent.change(screen.getByLabelText("Message"), { target: { value: "A question" } });
   fireEvent.click(screen.getByRole("button", { name: "Send message" }));
   expect(screen.getByRole("alert").textContent).toContain("Your message was not sent.");
@@ -144,14 +177,18 @@ it("prefills company name, validates and never advances without a verified code 
   window.sessionStorage.setItem("co", "Sample Co");
   render(<Start />);
   expect(screen.getByLabelText<HTMLInputElement>("Company name").value).toBe("Sample Co");
-  fireEvent.change(screen.getByLabelText("Work email"), { target: { value: "sample@example.test" } });
+  fireEvent.change(screen.getByLabelText("Email address (personal or work)"), {
+    target: { value: "sample@example.test" },
+  });
   fireEvent.click(screen.getByRole("button", { name: "Continue" }));
   expect(screen.getByRole("alert").textContent).toContain("No code was sent.");
   expect(screen.queryByText("Check your email")).toBeNull();
 });
 it("sign-in displays the actual unavailable response rather than a fake authentication step", () => {
   render(<SignIn />);
-  fireEvent.change(screen.getByLabelText("Work email"), { target: { value: "sample@example.test" } });
+  fireEvent.change(screen.getByLabelText("Email address (personal or work)"), {
+    target: { value: "sample@example.test" },
+  });
   fireEvent.click(screen.getByRole("button", { name: "Send the code" }));
   expect(screen.getByRole("alert").textContent).toContain("No code was sent.");
   expect(screen.queryByText("Welcome back")).toBeNull();

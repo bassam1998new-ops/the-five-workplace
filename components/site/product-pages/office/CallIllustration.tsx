@@ -49,7 +49,7 @@ export function CallIllustration(): ReactElement {
     <section className="band w">
       <SectionHeading
         title="Video calls and screen sharing in the same office"
-        lead="Share a screen, raise a hand, and let Dina take the notes. When the call ends, the summary is in the chat."
+        lead="Share a screen, raise a hand, and let Dina take the notes. After the call, the notes are shared with the people who took part."
       />
       <Rise
         className="call"
