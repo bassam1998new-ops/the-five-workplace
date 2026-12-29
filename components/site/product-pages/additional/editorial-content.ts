@@ -60,7 +60,7 @@ export const HELP_GROUPS = [
       {
         question: "How do I invite people?",
         answer:
-          "Open Teams and press Add people, or share the invite link. If you use The Five HR, they are already on the list.",
+          "In the planned Workplace setup, people with invite access invite colleagues through Teams. A meeting link is for a meeting, not company membership. People are not added automatically from The Five HR.",
       },
       {
         question: "Can I try it alone first?",

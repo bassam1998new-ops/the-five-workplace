@@ -55,7 +55,9 @@ it.each(pages)("renders the exact $name title, description and frozen headings",
   expect(result.querySelectorAll("main h1")).toHaveLength(1);
   expect(meta.title).toBe(frozen.title);
   expect(meta.description).toBe(frozen.querySelector('meta[name="description"]')?.getAttribute("content"));
-  const original = headings(frozen);
+  const original = headings(frozen).map((heading) =>
+    name === "teams" && heading === "People come from HR" ? "One account, separate products" : heading,
+  );
   if (name === "help") {
     original.splice(
       original.length - 1,
