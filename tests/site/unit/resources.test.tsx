@@ -11,7 +11,7 @@ import { Footer } from "../../../components/site/footer";
 import { SITE_PATHS } from "../../../components/site/product-pages/additional/site-routes";
 import { RESOURCE_PATHS } from "../../../components/site/resources/content";
 
-const documentOf = (markup: string): Document => new DOMParser().parseFromString(markup, "text/html");
+import { documentOf, editorialPage, expectedEditorialPage, routeCoverage } from "./marketing-observations";
 
 const pages = [
   {
@@ -46,13 +46,8 @@ describe("the additional resource library", () => {
   it.each(pages)(
     "renders the complete read-only $path with actual beta metadata",
     ({ Page, meta, title }) => {
-      const doc = documentOf(renderToStaticMarkup(<Page />));
-      expect(doc.querySelectorAll("main")).toHaveLength(1);
-      expect(doc.querySelectorAll("main h1")).toHaveLength(1);
-      expect(doc.querySelector("main h1")?.textContent).toBe(title);
-      expect(meta.description).toBeTruthy();
-      expect(meta.robots).toEqual({ index: false, follow: false });
-      expect(doc.querySelectorAll("main form, main input, main button")).toHaveLength(0);
+      const { document: doc, observed } = editorialPage(<Page />, meta);
+      expect(observed).toEqual(expectedEditorialPage(title));
       expect(
         [...doc.querySelectorAll("main img")].every((image) => Boolean(image.getAttribute("alt")?.trim())),
       ).toBe(true);
@@ -65,9 +60,7 @@ describe("the additional resource library", () => {
   it("keeps the frozen nineteen pages separate and all four editorial paths unique", () => {
     expect(SITE_PATHS).toHaveLength(19);
     expect(RESOURCE_PATHS).toEqual(pages.map(({ path }) => path));
-    expect(knownPaths.size).toBe(23);
-    expect(new Set(pages.map(({ meta }) => meta.title)).size).toBe(4);
-    expect(new Set(pages.map(({ meta }) => meta.description)).size).toBe(4);
+    expect(routeCoverage(knownPaths, pages)).toEqual({ paths: 23, titles: 4, descriptions: 4 });
   });
 
   it("makes the resource index and each real guide reachable from the site's Help navigation", () => {

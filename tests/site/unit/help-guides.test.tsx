@@ -10,7 +10,13 @@ import { HELP_GUIDE_PATHS } from "../../../components/site/help/content";
 import { SITE_PATHS } from "../../../components/site/product-pages/additional/site-routes";
 import { RESOURCE_PATHS } from "../../../components/site/resources/content";
 
-const documentOf = (markup: string): Document => new DOMParser().parseFromString(markup, "text/html");
+import {
+  documentOf,
+  editorialPage,
+  expectedEditorialPage,
+  filterHelpAnswers,
+  routeCoverage,
+} from "./marketing-observations";
 
 const pages = [
   { Page: OfficeSound, meta: sound, path: "/help/office-sound", title: "Who can hear me in the office?" },
@@ -32,14 +38,9 @@ const knownPaths = new Set<string>([...SITE_PATHS, ...RESOURCE_PATHS, ...HELP_GU
 
 describe("the additional Help guides", () => {
   it.each(pages)("renders a complete read-only $path with working section links", ({ Page, meta, title }) => {
-    const doc = documentOf(renderToStaticMarkup(<Page />));
-    expect(doc.querySelectorAll("main")).toHaveLength(1);
-    expect(doc.querySelectorAll("main h1")).toHaveLength(1);
-    expect(doc.querySelector("main h1")?.textContent).toBe(title);
-    expect(meta.robots).toEqual({ index: false, follow: false });
-    expect(meta.description).toBeTruthy();
+    const { document: doc, observed } = editorialPage(<Page />, meta);
+    expect(observed).toEqual(expectedEditorialPage(title));
     expect(doc.querySelector("main header")?.textContent).not.toContain("planned beta");
-    expect(doc.querySelectorAll("main form, main input, main button")).toHaveLength(0);
     expect(doc.querySelector("main img")?.getAttribute("alt")).toBeTruthy();
     expect(doc.querySelector('nav[aria-label="Help"] a[href="/help"]')).not.toBeNull();
     expect(doc.querySelector('nav[aria-label="Read next"] a[href="/help"]')).not.toBeNull();
@@ -63,9 +64,7 @@ describe("the additional Help guides", () => {
     expect(SITE_PATHS).toHaveLength(19);
     expect(RESOURCE_PATHS).toHaveLength(4);
     expect(HELP_GUIDE_PATHS).toEqual(pages.map(({ path }) => path));
-    expect(knownPaths.size).toBe(26);
-    expect(new Set(pages.map(({ meta }) => meta.title)).size).toBe(3);
-    expect(new Set(pages.map(({ meta }) => meta.description)).size).toBe(3);
+    expect(routeCoverage(knownPaths, pages)).toEqual({ paths: 26, titles: 3, descriptions: 3 });
   });
 
   it("exposes every article from Help while preserving search of the frozen answers", () => {
@@ -74,12 +73,8 @@ describe("the additional Help guides", () => {
     for (const { path } of pages) {
       expect(nav.querySelectorAll(`a[href="${path}"]`)).toHaveLength(1);
     }
-    const input = screen.getByRole("searchbox", { name: "Search the answers" });
-    fireEvent.change(input, { target: { value: "call Free" } });
-    expect(screen.getByText("How many people fit in a call?")).toBeTruthy();
-    expect(screen.queryByText("How do I leave?")).toBeNull();
-    fireEvent.change(input, { target: { value: "zzzzzzz" } });
-    expect(screen.getByText(/No answer with those words/u)).toBeTruthy();
+    const { input, observed } = filterHelpAnswers();
+    expect(observed).toEqual({ matchingCall: true, unrelatedLeave: null, noAnswer: true });
     expect(nav.querySelectorAll("a")).toHaveLength(4);
     expect(nav.querySelectorAll('a[href="/workplace-hr"]')).toHaveLength(1);
     fireEvent.change(input, { target: { value: "" } });

@@ -12,10 +12,9 @@ import { HELP_GUIDE_PATHS } from "../../../components/site/help/content";
 import { RESOURCE_PATHS } from "../../../components/site/resources/content";
 import { SOLUTION_PATHS } from "../../../components/site/solutions/content";
 import { SITE_PATHS } from "../../../components/site/product-pages/additional/site-routes";
+import { documentOf, editorialPage, expectedEditorialPage, routeCoverage } from "./marketing-observations";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
-
-const documentOf = (markup: string): Document => new DOMParser().parseFromString(markup, "text/html");
 
 const pages = [
   {
@@ -49,10 +48,8 @@ describe("the additional team solutions", () => {
   it.each(pages)(
     "renders a full fictional $path with local concept and Teams links",
     ({ Page, title, meta }) => {
-      const doc = documentOf(renderToStaticMarkup(<Page />));
-      expect(doc.querySelectorAll("main")).toHaveLength(1);
-      expect(doc.querySelectorAll("main h1")).toHaveLength(1);
-      expect(doc.querySelector("main h1")?.textContent).toBe(title);
+      const { document: doc, observed } = editorialPage(<Page />, meta);
+      expect(observed).toEqual(expectedEditorialPage(title));
       expect(doc.querySelector("main header")?.textContent).toContain("fictional");
       expect(
         doc.querySelector('main > section[aria-label="A fictional working day"]')?.textContent,
@@ -61,13 +58,10 @@ describe("the additional team solutions", () => {
         3,
       );
       expect(doc.querySelectorAll("main .fa > div")).toHaveLength(3);
-      expect(doc.querySelectorAll("main form, main input, main button")).toHaveLength(0);
       expect(doc.querySelectorAll("main img")).toHaveLength(4);
       expect([...doc.querySelectorAll("main img")].every((img) => Boolean(img.getAttribute("alt")))).toBe(
         true,
       );
-      expect(meta.robots).toEqual({ index: false, follow: false });
-      expect(meta.description).toBeTruthy();
       expect(doc.querySelectorAll('main a[href="/teams"]')).toHaveLength(2);
       const links = [...doc.querySelectorAll("main a[href]")].map((link) => link.getAttribute("href") ?? "");
       expect(links.every((href) => knownPaths.has(href))).toBe(true);
@@ -79,9 +73,7 @@ describe("the additional team solutions", () => {
     expect(RESOURCE_PATHS).toHaveLength(4);
     expect(HELP_GUIDE_PATHS).toHaveLength(3);
     expect(SOLUTION_PATHS).toEqual(pages.map(({ path }) => path));
-    expect(knownPaths.size).toBe(29);
-    expect(new Set(pages.map(({ meta }) => meta.title)).size).toBe(3);
-    expect(new Set(pages.map(({ meta }) => meta.description)).size).toBe(3);
+    expect(routeCoverage(knownPaths, pages)).toEqual({ paths: 29, titles: 3, descriptions: 3 });
   });
 
   it("describes the actual collaboration boundaries, rather than invented results", () => {

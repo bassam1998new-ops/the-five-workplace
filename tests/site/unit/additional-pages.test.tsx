@@ -24,6 +24,7 @@ import {
 import { SuiteMenu } from "../../../components/site/header/MenuPanels";
 import { SITE_PATHS } from "../../../components/site/product-pages/additional/site-routes";
 import { contactTopic } from "../../../components/site/product-pages/additional/forms";
+import { filterHelpAnswers } from "./marketing-observations";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 afterEach(() => {
@@ -127,12 +128,8 @@ it("keeps legal drafts out of force and exposes the approved content", () => {
 });
 it("searches exact FAQ copy and restores all answers when cleared", () => {
   render(<Help />);
-  const input = screen.getByRole("searchbox", { name: "Search the answers" });
-  fireEvent.change(input, { target: { value: "call Free" } });
-  expect(screen.getByText("How many people fit in a call?")).toBeTruthy();
-  expect(screen.queryByText("How do I leave?")).toBeNull();
-  fireEvent.change(input, { target: { value: "zzzzzzz" } });
-  expect(screen.getByText(/No answer with those words/)).toBeTruthy();
+  const { input, observed } = filterHelpAnswers();
+  expect(observed).toEqual({ matchingCall: true, unrelatedLeave: null, noAnswer: true });
   fireEvent.change(input, { target: { value: "" } });
   expect(screen.getByText("How do I leave?")).toBeTruthy();
 });
