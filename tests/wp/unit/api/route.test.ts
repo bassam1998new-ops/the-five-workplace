@@ -116,6 +116,8 @@ describe("a route's answer", () => {
     expect(text).toContain("WP_INTERNAL");
     expect(text).not.toContain("select");
     expect(written).toHaveBeenCalledOnce();
+    expect(String(written.mock.calls[0]?.[0])).not.toContain("select");
+    expect(String(written.mock.calls[0]?.[0])).not.toContain("stack");
   });
 
   it("throws in tests when the answer does not match the contract, and sends it in production", async () => {

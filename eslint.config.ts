@@ -62,6 +62,10 @@ const ELEMENTS = [
   { type: "wp-presentation", pattern: "app" },
 ];
 const FILES = [
+  { pattern: "lib/wp/observability/infra/runtime.ts", category: "wp-observability-runtime" },
+  { pattern: "lib/wp/api/report.ts", category: "wp-api-error-report" },
+  { pattern: "proxy.ts", category: "wp-observability-entry" },
+  { pattern: "instrumentation.ts", category: "wp-observability-entry" },
   { pattern: "**/app/not-found.tsx", category: "site-root-not-found" },
   { pattern: "lib/wp/shared/site-routes.ts", category: "site-route-contract" },
   { pattern: "lib/wp/*/ports.ts", category: "wp-ports", capture: ["context"] },
@@ -160,6 +164,14 @@ const layerPolicies = [
     from: { element: { type: "wp-api" } },
     allow: toElements("wp-api", "wp-shared"),
     disallow: { to: external(...IO_SDKS) },
+  },
+  {
+    from: { file: { categories: "wp-api-error-report" } },
+    allow: { to: { file: { categories: "wp-observability-runtime" } } },
+  },
+  {
+    from: { file: { categories: "wp-observability-entry" } },
+    allow: { to: { file: { categories: "wp-observability-runtime" } } },
   },
   {
     from: { element: { type: "wp-routes" } },

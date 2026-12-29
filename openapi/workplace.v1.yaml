@@ -138,6 +138,18 @@ components:
         time:
           type: string
           format: date-time
+        parts:
+          type: array
+          description: Local configuration readiness only, not external provider health.
+          items:
+            type: object
+            required: [name, ok]
+            properties:
+              name:
+                type: string
+                enum: [sentry_configured, posthog_configured, ga4_consent_ready]
+              ok:
+                type: boolean
   responses:
     BadRequest:
       description: The request failed validation.

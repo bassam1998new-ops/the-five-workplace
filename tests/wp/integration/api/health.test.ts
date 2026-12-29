@@ -11,6 +11,7 @@ const ask = () =>
 describe("GET /api/workplace/v1/health", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
+    vi.restoreAllMocks();
   });
 
   it("answers 200 with the commit it runs and a request id", async () => {
@@ -20,7 +21,14 @@ describe("GET /api/workplace/v1/health", () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get("x-request-id")).not.toBeNull();
-    expect(zGetHealthResponse.parse(await response.json()).version).toBe("0123456789abcdef");
+    expect(zGetHealthResponse.parse(await response.json())).toMatchObject({
+      version: "0123456789abcdef",
+      parts: [
+        { name: "sentry_configured", ok: false },
+        { name: "posthog_configured", ok: false },
+        { name: "ga4_consent_ready", ok: false },
+      ],
+    });
   });
 
   it("answers WP_INTERNAL in production when the image carries no commit", async () => {

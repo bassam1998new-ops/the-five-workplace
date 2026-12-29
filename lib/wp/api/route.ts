@@ -77,10 +77,15 @@ function successResponse(
   return new Response(text ?? null, { status, headers: sent });
 }
 
-function failureResponse(error: unknown, raised: RaisedStatuses, operationId: string, requestId: string) {
+async function failureResponse(
+  error: unknown,
+  raised: RaisedStatuses,
+  operationId: string,
+  requestId: string,
+): Promise<Response> {
   const known = error instanceof WpError ? error : raisedError(error, raised);
   if (known !== null && known.status < 500) return errorResponse(known, requestId);
-  reportFailure({ requestId, operationId, error });
+  await reportFailure({ requestId, operationId, error });
   return errorResponse(known ?? new WpError("WP_INTERNAL", 500), requestId);
 }
 

@@ -1,4 +1,4 @@
-import { defineRoute, serverVersion } from "../../../../../lib/wp/api";
+import { defineRoute, serverVersion, telemetryHealthParts } from "../../../../../lib/wp/api";
 
 export const GET = defineRoute({
   operationId: "getHealth",
@@ -6,6 +6,11 @@ export const GET = defineRoute({
   handler: () =>
     Promise.resolve({
       status: 200,
-      body: { status: "ok", version: serverVersion(), time: new Date().toISOString() },
+      body: {
+        status: "ok",
+        version: serverVersion(),
+        time: new Date().toISOString(),
+        parts: telemetryHealthParts(),
+      },
     }),
 });
