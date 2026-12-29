@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
+import splitGrid from "../split-intro-grid.module.css";
 import styles from "./header.module.css";
 import { PHONE_LINKS, PRODUCT_CARDS, SUITE_PRODUCTS, type SuiteProduct } from "./items";
 
@@ -106,7 +107,7 @@ export function SuiteMenu({ id, open, onClose }: MenuPanelProps): ReactElement {
   return (
     <div className={SUITE_MENU_CLASS} id={id} hidden={!open}>
       <div className={styles["menuCard"]} data-menu-card="">
-        <div className={styles["suiteIntro"]}>
+        <div className={`${styles["suiteIntro"]} ${splitGrid["splitIntro"]}`}>
           <h2>Everything your company needs, in one place</h2>
           <p>Add a product when you need it. Same login, same people, nothing typed twice.</p>
         </div>

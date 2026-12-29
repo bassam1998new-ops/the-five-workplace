@@ -1229,12 +1229,12 @@ main.site-product-content > section[style] {
   width: 100%;
   height: 100%;
   max-width: none;
-  -webkit-mask:
-    linear-gradient(#0000 2%, #000 17%, #000 92%, #0000),
-    linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000);
-  mask:
-    linear-gradient(#0000 2%, #000 17%, #000 92%, #0000),
-    linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000);
+  --site-edge-mask: linear-gradient(#0000 2%, #000 17%, #000 92%, #0000);
+}
+:where(.site-product-content) .hq > img,
+:where(.site-product-content) .swap {
+  -webkit-mask: var(--site-edge-mask), linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000);
+  mask: var(--site-edge-mask), linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000);
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -1513,14 +1513,7 @@ main.site-product-content > section[style] {
   position: relative;
   aspect-ratio: 16/9;
   margin-top: -6%;
-  -webkit-mask:
-    linear-gradient(#0000 3%, #000 17%, #000 91%, #0000),
-    linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000);
-  mask:
-    linear-gradient(#0000 3%, #000 17%, #000 91%, #0000),
-    linear-gradient(90deg, #0000, #000 4%, #000 96%, #0000);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  --site-edge-mask: linear-gradient(#0000 3%, #000 17%, #000 91%, #0000);
 }
 :where(.site-product-content) .swap img {
   position: absolute;
@@ -1790,12 +1783,6 @@ main.site-product-content > section[style] {
   font-weight: 500;
   color: #4c4b47;
 }
-:where(.site-product-content) .ph3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px clamp(20px, 6vw, 90px);
-  text-align: center;
-}
 :where(.site-product-content) .ph3 img {
   width: min(250px, 100%);
   margin: 0 auto 26px;
@@ -1810,9 +1797,6 @@ main.site-product-content > section[style] {
   font-size: 16px;
 }
 @media (max-width: 700px) {
-  :where(.site-product-content) .ph3 {
-    grid-template-columns: minmax(0, 1fr);
-  }
   :where(.site-product-content) .ph3 img {
     width: 210px;
   }
@@ -2026,13 +2010,6 @@ main.site-product-content > section[style] {
   inherits: true;
   initial-value: 0deg;
 }
-:where(.site-product-content) .ph3 {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 8px 40px;
-  align-items: end;
-  margin: 0 4px clamp(16px, 2vw, 26px);
-}
 :where(.site-product-content) .ph3 h2 {
   font-size: clamp(25px, 3vw, 42px);
   text-wrap: balance;
@@ -2042,22 +2019,9 @@ main.site-product-content > section[style] {
   line-height: 1.5;
   color: var(--soft);
 }
-@media (max-width: 1020px) {
-  :where(.site-product-content) .ph3 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 @media (max-width: 560px) {
   :where(.site-product-content) .ph3 p {
     font-size: 15px;
-  }
-}
-:where(.site-product-content) .ph3 {
-  text-align: start;
-}
-@media (max-width: 1020px) {
-  :where(.site-product-content) .ph3 {
-    text-align: center;
   }
 }
 :where(.site-product-content) .ph2.live {

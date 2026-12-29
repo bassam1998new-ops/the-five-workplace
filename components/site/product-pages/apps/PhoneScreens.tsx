@@ -1,11 +1,12 @@
 import type { ReactElement } from "react";
+import splitGrid from "../../split-intro-grid.module.css";
 import { ProductPicture } from "../ProductPicture";
 
 export function PhoneScreens(): ReactElement {
   return (
     <section className="ph pan">
       <div className="w pd">
-        <ul className="ph3">
+        <ul className={`ph3 ${splitGrid["splitIntro"]}`}>
           <li>
             <ProductPicture
               file="p-today.webp"
