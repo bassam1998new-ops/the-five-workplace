@@ -50,11 +50,32 @@ export interface MarketingDocument {
   readonly page: string;
 }
 
+/** Require an explicit acceptable HTML representation, never wildcard or zero-quality HTML. */
+function acceptsHtml(value: string | null): boolean {
+  // Browser navigation uses unquoted ranges; reject ambiguous quoted delimiters rather than misread quality.
+  if (value === null || value.includes('"')) return false;
+  const [html, ...duplicates] = value
+    .split(",")
+    .map((entry) => entry.split(";"))
+    .filter(([media]) => media?.trim().toLowerCase() === "text/html");
+  if (html === undefined || duplicates.length !== 0) return false;
+  const quality = html
+    .slice(1)
+    .map((part) => part.trim())
+    .filter((part) => part.split("=")[0]?.trim().toLowerCase() === "q");
+  if (quality.length === 0) return true;
+  if (quality.length !== 1) return false;
+  const match = /^q\s*=\s*(0(?:\.[0-9]{0,3})?|1(?:\.0{0,3})?)$/iu.exec(quality[0] ?? "");
+  return match !== null && Number(match[1]) > 0;
+}
+
 export function isDocumentNavigation(method: string, headers: Headers): boolean {
   if (method !== "GET") return false;
   if (headers.get("sec-fetch-dest") !== "document" || headers.get("sec-fetch-mode") !== "navigate") {
     return false;
   }
+  // Next can remove flight headers before proxy. Accept must independently admit HTML.
+  if (!acceptsHtml(headers.get("accept"))) return false;
   if (headers.has("rsc") || headers.has("next-router-prefetch") || headers.has("x-middleware-prefetch")) {
     return false;
   }

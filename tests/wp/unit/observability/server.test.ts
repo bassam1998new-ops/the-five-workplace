@@ -45,7 +45,12 @@ function requestBody(options: RequestInit | undefined): string {
 }
 
 function navigation(extra: Record<string, string> = {}): Headers {
-  return new Headers({ "sec-fetch-dest": "document", "sec-fetch-mode": "navigate", ...extra });
+  return new Headers({
+    accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "sec-fetch-dest": "document",
+    "sec-fetch-mode": "navigate",
+    ...extra,
+  });
 }
 
 describe("server telemetry configuration", () => {
@@ -175,6 +180,52 @@ describe("server error delivery failures", () => {
     expect(write).toHaveBeenCalledOnce();
     expect(JSON.stringify(write.mock.calls)).toContain("/workplace-hr");
     expect(JSON.stringify(write.mock.calls)).not.toContain(PRIVATE);
+  });
+});
+
+describe("HTML document navigation", () => {
+  it("requires an explicit unambiguous positive HTML quality", () => {
+    for (const accept of [
+      "text/html",
+      "TEXT/HTML; Q=0.8",
+      "text/html;q=1.000",
+      "application/json,text/html;q=0.001",
+    ]) {
+      expect(isDocumentNavigation("GET", navigation({ accept }))).toBe(true);
+    }
+    for (const accept of [
+      "",
+      "*/*",
+      "text/*",
+      "text/x-component",
+      "application/xhtml+xml",
+      "text/html;q=0,*/*;q=1",
+      "text/html;q=0.000",
+      "text/html;q=bogus",
+      "text/html;q=1.1",
+      "text/html;q=.5",
+      "text/html;q=0.5;q=0.6",
+      "text/html;q=0,text/html;q=1",
+      'text/html;foo="a,b";q=0',
+    ]) {
+      expect(isDocumentNavigation("GET", navigation({ accept }))).toBe(false);
+    }
+    const missing = navigation();
+    missing.delete("accept");
+    expect(isDocumentNavigation("GET", missing)).toBe(false);
+  });
+
+  it("never counts browser-shaped RSC or contradictory non-HTML requests after a flight header is stripped", async () => {
+    const { runtime, write, transport } = fixture();
+    await runtime.document(
+      "GET",
+      "/resources",
+      navigation({ accept: "*/*", "sec-fetch-dest": "empty", "sec-fetch-mode": "cors", rsc: "1" }),
+    );
+    await runtime.document("GET", "/resources", navigation({ accept: "text/x-component" }));
+    await runtime.document("GET", "/resources", navigation({ accept: "text/html;q=0,*/*;q=1" }));
+    expect(transport).not.toHaveBeenCalled();
+    expect(write).not.toHaveBeenCalled();
   });
 });
 
