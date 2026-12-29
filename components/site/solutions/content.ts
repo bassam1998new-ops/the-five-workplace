@@ -17,8 +17,6 @@ export interface TeamSolution {
   readonly link: string;
   readonly title: string;
   readonly lead: string;
-  readonly seoTitle: string;
-  readonly description: string;
   readonly colour: string;
   readonly picture: Picture;
   readonly stages: readonly [StoryStage, StoryStage, StoryStage];
@@ -31,9 +29,6 @@ export const distributedTeams: TeamSolution = {
   link: "See a distributed team's day",
   title: "Three places. One working day.",
   lead: "One team, not one time zone. A fictional day in Workplace.",
-  seoTitle: "Workplace for distributed teams | The Five Workplace",
-  description:
-    "A fictional day for a team across cities, illustrating Workplace's virtual office, local-time calendar and shared work.",
   colour: "#B3CEE2",
   picture: {
     file: "a-homes.webp",
@@ -93,9 +88,6 @@ export const productTeams: TeamSolution = {
   link: "See a product team's day",
   title: "From a question to a finished task.",
   lead: "Design and engineering share a decision, a task and a review in this fictional day.",
-  seoTitle: "Workplace for product teams | The Five Workplace",
-  description:
-    "A fictional product delivery story showing Workplace conversations, task ownership, blocked work and reviewer decisions.",
   colour: "#D3CDF0",
   picture: {
     file: "a-work.webp",
@@ -155,9 +147,6 @@ export const supportTeams: TeamSolution = {
   link: "See a support team's day",
   title: "Leave fewer questions waiting.",
   lead: "Follow a fictional support team from a new question to a checked reply in Workplace.",
-  seoTitle: "Workplace for support teams | The Five Workplace",
-  description:
-    "A fictional support team uses a shared conversation, source-aware Dina help and human review of drafted replies.",
   colour: "#CBE9D3",
   picture: {
     file: "a-help.webp",

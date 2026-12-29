@@ -63,6 +63,7 @@ const ELEMENTS = [
 ];
 const FILES = [
   { pattern: "**/app/not-found.tsx", category: "site-root-not-found" },
+  { pattern: "lib/wp/shared/site-routes.ts", category: "site-route-contract" },
   { pattern: "lib/wp/*/ports.ts", category: "wp-ports", capture: ["context"] },
   { pattern: "lib/wp/*/index.ts", category: "wp-public", capture: ["context"] },
   { pattern: "lib/wp/*/*/*.test.ts", category: "wp-test", capture: ["context"] },
@@ -139,7 +140,10 @@ const layerPolicies = [
   },
   {
     from: { element: { type: "site-presentation" } },
-    allow: toElements("site-presentation", "wp-design"),
+    allow: [
+      toElements("site-presentation", "wp-design"),
+      { to: { file: { categories: "site-route-contract" } } },
+    ],
     disallow: { to: external(...IO_SDKS) },
   },
   {

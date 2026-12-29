@@ -3,7 +3,7 @@ import { marketingMetadata } from "../../../../components/site/product-pages/met
 import { GuidePage } from "../../../../components/site/resources/ResourcePages";
 import { agentBriefGuide } from "../../../../components/site/resources/content";
 
-export const metadata = marketingMetadata(agentBriefGuide.seoTitle, agentBriefGuide.description);
+export const metadata = marketingMetadata("/resources/ai-agent-task-brief");
 
 export default function Page(): ReactElement {
   return <GuidePage guide={agentBriefGuide} />;

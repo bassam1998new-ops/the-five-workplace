@@ -17,12 +17,12 @@ function Video({ film }: { readonly film: FilmFiles }): ReactElement {
       muted
       loop
       playsInline
-      // Playing loads it, so someone who only gets the still picture never downloads the film.
+      // Source URLs are only attached after the visible-playback policy permits loading.
       preload="none"
       aria-label={film.label}
     >
-      {film.sources.map((source) => (
-        <source key={source.src} {...source} />
+      {film.sources.map(({ src, type, media }) => (
+        <source key={src} data-src={src} type={type} media={media} />
       ))}
     </video>
   );
