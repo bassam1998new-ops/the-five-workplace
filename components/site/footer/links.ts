@@ -35,6 +35,7 @@ export const COLUMNS: readonly FooterColumn[] = [
       { label: "Answers", href: "/help" },
       { label: "Contact", href: "/contact" },
       { label: "Security", href: "/security" },
+      { label: "Resources", href: "/resources" },
     ],
   },
   {

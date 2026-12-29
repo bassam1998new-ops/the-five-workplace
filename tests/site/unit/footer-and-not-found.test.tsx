@@ -30,11 +30,20 @@ const hrefsOf = (element: Element, selector: string): (string | null)[] =>
 const shapesOf = (element: Element): (string | null)[] =>
   [...element.querySelectorAll("path")].map((path) => path.getAttribute("d"));
 
-it("says what the drawn footer says and links where it links", () => {
+it("preserves the drawn footer exactly plus the approved Resources link", () => {
   vi.setSystemTime(new Date(2026, 5, 1));
   render(<Footer />);
   const built = screen.getByRole("contentinfo");
   const design = drawn("index.html", "footer");
+  const security = design.querySelector('a[href="security.html"]')?.parentElement;
+  if (security === undefined || security === null) throw new Error("Frozen Help column is missing");
+  // The only owner-approved extension to the original footer is one appended link.
+  const item = design.ownerDocument.createElement("li");
+  const resources = design.ownerDocument.createElement("a");
+  resources.setAttribute("href", "resources.html");
+  resources.textContent = "Resources";
+  item.append(resources);
+  security.after(item);
 
   expect(wordsOf(built)).toBe(wordsOf(design));
   expect(hrefsOf(built, "a")).toEqual(hrefsOf(design, "a:not(.stb)").map(addressOf));
