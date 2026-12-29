@@ -86,6 +86,47 @@ describe("playing", () => {
     calm.set(false);
     expect(play).toHaveBeenCalledTimes(1);
   });
+});
+
+describe("data-saving and playback refusal", () => {
+  it("keeps the poster when the data-saving media query is on", () => {
+    const calm = Object.assign(new EventTarget(), { matches: false });
+    const data = Object.assign(new EventTarget(), { matches: true });
+    vi.stubGlobal("matchMedia", (query: string) => (query.includes("reduced-data") ? data : calm));
+    const { report } = stubObserver();
+    render(<HeroFilm name="work" />);
+    report(true);
+    expect(play).not.toHaveBeenCalled();
+
+    data.matches = false;
+    data.dispatchEvent(new Event("change"));
+    expect(play).toHaveBeenCalledTimes(1);
+
+    data.matches = true;
+    data.dispatchEvent(new Event("change"));
+    expect(pause).toHaveBeenCalled();
+  });
+
+  it("does not start a film when the browser connection requests data saving", () => {
+    stubCalm(false);
+    const original = Object.getOwnPropertyDescriptor(navigator, "connection");
+    const connection = Object.assign(new EventTarget(), { saveData: true });
+    Object.defineProperty(navigator, "connection", { configurable: true, value: connection });
+    try {
+      const { report } = stubObserver();
+      const view = render(<HeroFilm name="work" />);
+      report(true);
+      expect(play).not.toHaveBeenCalled();
+      connection.saveData = false;
+      connection.dispatchEvent(new Event("change"));
+      expect(play).toHaveBeenCalledTimes(1);
+      view.unmount();
+      expect(pause).toHaveBeenCalled();
+    } finally {
+      if (original === undefined) Reflect.deleteProperty(navigator, "connection");
+      else Object.defineProperty(navigator, "connection", original);
+    }
+  });
 
   it("keeps the still picture when the browser refuses to play", async () => {
     stubCalm(false);

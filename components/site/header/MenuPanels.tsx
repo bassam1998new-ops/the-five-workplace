@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactElement, ReactNode } from "react";
+import splitGrid from "../split-intro-grid.module.css";
 import styles from "./header.module.css";
 import { PHONE_LINKS, PRODUCT_CARDS, SUITE_PRODUCTS, type SuiteProduct } from "./items";
 
@@ -43,7 +44,7 @@ function SuiteCard({ product, order, onClose }: SuiteCardProps): ReactElement {
     </>
   );
 
-  if (product.external) {
+  if (product.external || product.href === "/contact#finance" || product.href === "/contact#sales") {
     return (
       <a href={product.href} style={cardStyle} onClick={onClose}>
         {content}
@@ -106,9 +107,14 @@ export function SuiteMenu({ id, open, onClose }: MenuPanelProps): ReactElement {
   return (
     <div className={SUITE_MENU_CLASS} id={id} hidden={!open}>
       <div className={styles["menuCard"]} data-menu-card="">
-        <div className={styles["suiteIntro"]}>
+        <div className={`${String(styles["suiteIntro"])} ${String(splitGrid["splitIntro"])}`}>
           <h2>Everything your company needs, in one place</h2>
-          <p>Add a product when you need it. Same login, same people, nothing typed twice.</p>
+          <p>
+            One Five account. Choose the products you need; access stays separate.{" "}
+            <Link href="/workplace-hr" onClick={onClose}>
+              Workplace and HR together.
+            </Link>
+          </p>
         </div>
         <div className={styles["grid"]}>
           {SUITE_PRODUCTS.map((product, index) => (

@@ -1,0 +1,202 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 26px);
+}
+
+.cardItem {
+  display: flex;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: clamp(22px, 3vw, 30px);
+  background: var(--card);
+  text-decoration: none;
+  overflow: clip;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.cardPicture,
+.articlePicture {
+  background: var(--resource-colour);
+  overflow: clip;
+}
+
+.cardPicture img {
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.cardWords {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.eyebrow {
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cardWords h3 {
+  font-size: clamp(22px, 2vw, 28px);
+}
+
+.cardWords p,
+.more p {
+  color: var(--soft);
+  line-height: 1.55;
+}
+
+.read {
+  margin-block-start: auto;
+  padding-block-start: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.more {
+  display: grid;
+  gap: 16px;
+}
+
+.article {
+  max-width: 760px;
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(36px, 5vw, 56px);
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.guideHeader {
+  display: grid;
+  gap: 16px;
+}
+
+.guideHeader nav {
+  margin-block-end: 8px;
+  font-size: 15px;
+}
+
+.articlePicture {
+  margin-block-start: 10px;
+  border-radius: clamp(22px, 3vw, 30px);
+}
+
+.articlePicture img {
+  inline-size: 100%;
+}
+
+.section {
+  display: grid;
+  gap: 16px;
+  scroll-margin-block-start: 128px;
+}
+
+.contents,
+.template {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.contents h2 {
+  font-size: 22px;
+  margin-block-end: 14px;
+}
+
+.contents ul {
+  display: grid;
+  gap: 8px;
+}
+
+.contents a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.section h2,
+.related h2 {
+  font-size: clamp(25px, 3vw, 38px);
+}
+
+.section p {
+  line-height: 1.7;
+}
+
+.template {
+  display: grid;
+  gap: 14px;
+}
+
+.template dt {
+  font-weight: 600;
+}
+
+.template dd {
+  margin-block-start: 3px;
+  color: var(--soft);
+  line-height: 1.6;
+}
+
+.points {
+  display: grid;
+  gap: 10px;
+  list-style: disc;
+  padding-inline-start: 24px;
+}
+
+.related {
+  display: grid;
+  gap: 18px;
+  padding-block-start: 30px;
+  border-block-start: 1px solid var(--line);
+}
+
+.related ul {
+  display: grid;
+  gap: 12px;
+}
+
+.related a,
+.guideHeader a,
+.more a {
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1020px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

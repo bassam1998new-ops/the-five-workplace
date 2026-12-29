@@ -1,0 +1,65 @@
+.form,
+.form *,
+.form *::before,
+.form *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.form {
+  display: flex;
+  gap: 8px;
+  max-width: 520px;
+  padding: 7px;
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--fg);
+  outline: 1px solid #0000;
+  outline-offset: -1px;
+}
+
+.form:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 16%, #0000);
+}
+
+.label {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.input {
+  flex: 1;
+  height: 52px;
+  padding: 0 18px;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 17px;
+  outline: 0;
+}
+
+.input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+.button:focus-visible {
+  outline: 3px solid #5b57d6;
+  outline-offset: 3px;
+}
+
+@media (max-width: 460px) {
+  .form {
+    flex-wrap: wrap;
+    border-radius: 28px;
+  }
+
+  .input {
+    flex: 1 0 100%;
+  }
+
+  .button {
+    flex: 1;
+  }
+}

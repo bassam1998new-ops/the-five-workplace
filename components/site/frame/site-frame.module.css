@@ -1,0 +1,42 @@
+.frame,
+.frame *,
+.frame *::before,
+.frame *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.frame {
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    17px/1.55 Poppins,
+    system-ui,
+    sans-serif;
+}
+
+.main {
+  display: grid;
+  gap: var(--gap);
+  padding-block-end: var(--gap);
+}
+
+.main > * {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .frame {
+    --gap: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame *,
+  .frame *::before,
+  .frame *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
