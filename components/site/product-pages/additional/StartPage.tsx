@@ -10,7 +10,9 @@ import { officeProblem } from "./forms";
 export function OfficeDoor({ company }: { readonly company: string }): ReactElement {
   return (
     <div className="arch">
-      <div className="sign">{company.trim() || "Your company"}</div>
+      <div key={company} className="sign">
+        {company.trim() || "Your company"}
+      </div>
       <ProductPicture
         file="dina-wave.webp"
         width={520}

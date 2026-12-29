@@ -1,8 +1,9 @@
 "use client";
 
-import type { ReactElement, ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { illustrationStyle } from "../style";
-import { useCycle } from "./use-cycle";
+import { fitHomeBubble } from "./fit-home-bubble";
+import { usePlayback } from "./use-cycle";
 
 const STOPS = [
   {
@@ -63,7 +64,60 @@ const STOPS = [
 
 const x = (value: number): number => (((value - 361) * 2) / 1980) * 100;
 const y = (value: number): number => (((value - 72) * 2 - 150) / 1230) * 100;
-const DELAYS = STOPS.map(({ duration }) => duration + 800);
+const INITIAL_POSITION = { x: 770, y: 432 };
+const stopAt = (index: number): (typeof STOPS)[number] => STOPS[index] ?? STOPS[0];
+
+function travelDuration(index: number): number {
+  const stop = stopAt(index);
+  const previous = stopAt((index + STOPS.length - 1) % STOPS.length);
+  return Math.max(0.6, Math.hypot(stop.x - previous.x, stop.y - previous.y) / 170) * 1000;
+}
+
+interface WalkFrame {
+  readonly index: number;
+  readonly phase: "initial" | "walking" | "arrived";
+}
+
+const INITIAL_WALK: WalkFrame = { index: 0, phase: "initial" };
+
+function useWalk(playing: boolean): WalkFrame {
+  const latest = useRef(INITIAL_WALK);
+  const [frame, setFrame] = useState(INITIAL_WALK);
+
+  useEffect(() => {
+    if (!playing) return;
+    let timer: number | undefined;
+    let paint: number | undefined;
+    const show = (next: WalkFrame): void => {
+      latest.current = next;
+      setFrame(next);
+    };
+    function arrive(index: number): void {
+      show({ index, phase: "arrived" });
+      timer = window.setTimeout(() => walk((index + 1) % STOPS.length), stopAt(index).duration);
+    }
+    function walk(index: number): void {
+      show({ index, phase: "walking" });
+      timer = window.setTimeout(() => arrive(index), travelDuration(index));
+    }
+
+    if (latest.current.phase === "initial") {
+      // The initial location must paint before its first transition can begin.
+      paint = window.requestAnimationFrame(() => {
+        paint = window.requestAnimationFrame(() => walk(0));
+      });
+    } else {
+      timer = window.setTimeout(() => arrive(latest.current.index), 0);
+    }
+
+    return () => {
+      window.clearTimeout(timer);
+      if (paint !== undefined) window.cancelAnimationFrame(paint);
+    };
+  }, [playing]);
+
+  return frame;
+}
 
 function Walker(): ReactElement {
   return (
@@ -78,35 +132,71 @@ function Walker(): ReactElement {
 }
 
 export function OfficeWalkExample({ children }: { readonly children: ReactNode }): ReactElement {
-  const { ref, index, playing } = useCycle(DELAYS);
-  const stop = STOPS[index] ?? STOPS[0];
+  const { ref, playing } = usePlayback();
+  const { index, phase } = useWalk(playing);
+  const stop = stopAt(index);
+  const initial = playing && phase === "initial";
+  const moving = playing && phase === "walking";
+  const showBubble = !playing || phase === "arrived";
+  const position = initial ? INITIAL_POSITION : stop;
+  const duration = initial ? 0 : travelDuration(index);
+
+  useLayoutEffect(() => {
+    const scene = ref.current;
+    const map = scene?.querySelector<HTMLElement>(".map");
+    const bubble = map?.querySelector<HTMLElement>(".tk2");
+    if (!scene || !map || !bubble) return;
+    let active = true;
+    const fit = (): void => {
+      if (active) fitHomeBubble(bubble, scene, window.innerWidth);
+    };
+    const afterPan = (event: TransitionEvent): void => {
+      if (event.target === map) fit();
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    map.addEventListener("transitionend", afterPan);
+    void document.fonts?.ready.then(fit);
+    return () => {
+      active = false;
+      window.removeEventListener("resize", fit);
+      map.removeEventListener("transitionend", afterPan);
+    };
+  }, [index, ref, showBubble]);
+
   return (
     <div
       ref={ref}
       className="wk"
       data-playing={playing}
       style={illustrationStyle({
-        "--px": `-${Math.min(47.3, Math.max(0, x(stop.x) - 26))}%`,
-        "--pd": "800ms",
+        "--px": `-${Math.min(47.3, Math.max(0, x(position.x) - 26))}%`,
+        "--pd": `${Math.min(800, duration * 0.8)}ms`,
       })}
     >
       <div className="map">
         {children}
         <div
-          className="me"
-          style={illustrationStyle({ left: `${x(stop.x)}%`, top: `${y(stop.y)}%`, "--t": "800ms" })}
+          className={moving ? "me go" : "me"}
+          style={illustrationStyle({
+            left: `${x(position.x)}%`,
+            top: `${y(position.y)}%`,
+            "--t": `${duration}ms`,
+          })}
         >
           <Walker />
           <span>You</span>
         </div>
-        <div
-          className="tk2"
-          key={stop.name}
-          style={illustrationStyle({ left: `clamp(12%, ${x(stop.bx)}%, 88%)`, top: `${y(stop.by)}%` })}
-        >
-          <b>{stop.name}</b>
-          {stop.words}
-        </div>
+        {showBubble && (
+          <div
+            className="tk2"
+            key={stop.name}
+            style={illustrationStyle({ left: `${x(stop.bx)}%`, top: `${y(stop.by)}%` })}
+          >
+            <b>{stop.name}</b>
+            {stop.words}
+          </div>
+        )}
       </div>
     </div>
   );

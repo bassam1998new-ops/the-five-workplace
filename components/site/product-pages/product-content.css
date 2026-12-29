@@ -1,3 +1,8 @@
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.site-product-content) {
+    scroll-behavior: smooth;
+  }
+}
 :where(.site-product-content) * {
   box-sizing: border-box;
   min-width: 0;
@@ -1005,6 +1010,14 @@ main.site-product-content > section[style] {
   width: 100%;
   overflow: visible;
 }
+:where(.site-product-content) .wk .me.go svg {
+  animation: wp-site-step 0.34s infinite alternate ease-in-out;
+}
+@keyframes wp-site-step {
+  to {
+    transform: translateY(-9%) rotate(3deg);
+  }
+}
 :where(.site-product-content) .wk .me span {
   position: absolute;
   left: 50%;
@@ -1641,6 +1654,30 @@ main.site-product-content > section[style] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+:where(.site-product-content) .floor .g {
+  animation: wp-site-floors 20s infinite;
+}
+@keyframes wp-site-floors {
+  0%,
+  20% {
+    fill: #ebcba9;
+  }
+  25%,
+  45% {
+    fill: #d3cdf0;
+  }
+  50%,
+  70% {
+    fill: #f5db92;
+  }
+  75%,
+  95% {
+    fill: #b9d2e6;
+  }
+  100% {
+    fill: #ebcba9;
+  }
+}
 :where(.site-product-content) .it {
   cursor: default;
   animation: wp-site-drop2 10s calc(var(--k) * 0.28s) infinite;
@@ -1801,10 +1838,10 @@ main.site-product-content > section[style] {
     opacity: 0;
   }
 }
-:where(.site-product-content) #tk {
+:where(.site-product-content) .task-example {
   min-height: 206px;
 }
-:where(.site-product-content) #tk .res {
+:where(.site-product-content) .task-example .res {
   background: #fff;
 }
 :where(.site-product-content) .res[hidden] {
@@ -1838,6 +1875,9 @@ main.site-product-content > section[style] {
 :where(.site-product-content) .qs .on {
   opacity: 1;
   font-weight: 600;
+}
+:where(.site-product-content) .report-example .crd {
+  min-height: 310px;
 }
 @media (prefers-reduced-motion: reduce) {
   :where(.site-product-content) .it {
@@ -2281,36 +2321,8 @@ main.site-product-content > section[style] {
   animation: none !important;
   transition: none !important;
 }
-:where(.site-product-content) .task-example[data-playing="true"] .big-in span {
-  animation: wp-site-type-example 2.3s steps(36, end) both;
-}
-:where(.site-product-content) .task-example[data-playing="true"] .example-result {
-  animation: wp-site-example-ready 0.25s 2.3s both;
-}
-@keyframes wp-site-type-example {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0);
-  }
-}
-@keyframes wp-site-example-ready {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
 @media (max-width: 700px) {
   :where(.site-product-content) .previous-bubble {
     display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  :where(.site-product-content) .task-example[data-playing="true"] .big-in span,
-  :where(.site-product-content) .task-example[data-playing="true"] .example-result {
-    animation: none;
   }
 }

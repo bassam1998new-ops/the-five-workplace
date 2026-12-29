@@ -2,15 +2,17 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 
-interface Cycle {
+interface Playback {
   readonly ref: RefObject<HTMLDivElement | null>;
-  readonly index: number;
   readonly playing: boolean;
 }
 
-export function useCycle(delays: readonly number[]): Cycle {
+interface Cycle extends Playback {
+  readonly index: number;
+}
+
+export function usePlayback(): Playback {
   const ref = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
@@ -39,6 +41,13 @@ export function useCycle(delays: readonly number[]): Cycle {
       document.removeEventListener("visibilitychange", update);
     };
   }, []);
+
+  return { ref, playing };
+}
+
+export function useCycle(delays: readonly number[]): Cycle {
+  const { ref, playing } = usePlayback();
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
     const delay = delays[index];

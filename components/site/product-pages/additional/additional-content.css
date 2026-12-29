@@ -375,6 +375,15 @@ main.site-product-content > section.plain {
     0 16px 26px -8px #7a5a2066;
   z-index: 1;
 }
+:where(.site-product-content) .solo .sign {
+  animation: wp-site-sign-pop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+@keyframes wp-site-sign-pop {
+  from {
+    scale: 0.9;
+    rotate: -2deg;
+  }
+}
 :where(.site-product-content) .code {
   display: flex;
   gap: 8px;

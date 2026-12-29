@@ -50,7 +50,6 @@ export function ReportExample(): ReactElement {
   const scale = report.suffix === "%" ? 100 : Math.max(...report.rows.map((row) => row[1]));
   return (
     <div
-      ref={ref}
       className="try report-example"
       data-playing={playing}
       style={illustrationStyle({ "--c": "#F3CF76" })}
@@ -65,9 +64,9 @@ export function ReportExample(): ReactElement {
           ))}
         </ol>
       </div>
-      <div className="crd" key={report.question} role="group" aria-label="Illustrated report">
+      <div ref={ref} className="crd" role="group" aria-label="Illustrated report">
         <h3>{report.answer}</h3>
-        <div className="bars">
+        <div className="bars" key={report.question}>
           {report.rows.map(([name, value]) => (
             <div key={name}>
               <span>{name}</span>
