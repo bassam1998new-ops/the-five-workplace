@@ -2,7 +2,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import WorkplaceHR, { metadata } from "../../../app/(site)/workplace-hr/page";
-import Home from "../../../app/(site)/page";
+import Home, { metadata as homeMetadata } from "../../../app/(site)/page";
 import Office from "../../../app/(site)/office/page";
 import Security from "../../../app/(site)/security/page";
 import Prices from "../../../app/(site)/prices/page";
@@ -19,6 +19,19 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 const doc = (markup: string): Document => new DOMParser().parseFromString(markup, "text/html");
 
 describe("Workplace and HR marketing", () => {
+  it("resolves social share images to the permanent Workplace hostname without changing the indexing policy", () => {
+    for (const pageMetadata of [homeMetadata, metadata]) {
+      expect(pageMetadata.metadataBase).toEqual(new URL("https://workplace.thefive.space"));
+      expect(pageMetadata.openGraph).toMatchObject({
+        images: [{ url: "/site/media/share.jpg", width: 1200, height: 630 }],
+      });
+      expect(pageMetadata.twitter).toMatchObject({ images: ["/site/media/share.jpg"] });
+      expect(new URL("/site/media/share.jpg", pageMetadata.metadataBase ?? undefined).href).toBe(
+        "https://workplace.thefive.space/site/media/share.jpg",
+      );
+      expect(pageMetadata.robots).toEqual({ index: false, follow: false });
+    }
+  });
   it("renders the dedicated value-led page with three real scenarios and existing approved images", () => {
     const result = doc(renderToStaticMarkup(<WorkplaceHR />));
     expect(result.querySelectorAll("main")).toHaveLength(1);
@@ -82,6 +95,13 @@ describe("launch-copy decision boundaries", () => {
     expect(home.querySelector("main")?.textContent).toContain("a person approves anything before it is sent");
     expect(work.querySelector("main")?.textContent).toContain("The owner sees all company projects.");
     expect(security.querySelector("main")?.textContent).toContain("excluding private messages");
+    expect(security.querySelector("main")?.textContent).toContain(
+      "Paying does not give access to employee or Workplace work records, or a member seat.",
+    );
+    expect(home.querySelector("main")?.textContent).toContain("The full core Workplace product");
+    expect(compare.querySelector("main")?.textContent).toContain(
+      "The full core Workplace product, calls up to 4 people",
+    );
     expect(security.querySelector("main")?.textContent).toContain(
       "Companies can require a second sign-in step.",
     );

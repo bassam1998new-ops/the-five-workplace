@@ -6,7 +6,7 @@ export const PLANS = [
     amount: "$0",
     lines: ["with no end date"],
     benefits: [
-      "The full product",
+      "The full core Workplace product",
       "Calls for up to 4 people",
       "200 Dina credits a month",
       "5 meeting notes to try",

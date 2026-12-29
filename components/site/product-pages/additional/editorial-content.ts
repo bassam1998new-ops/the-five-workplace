@@ -16,7 +16,7 @@ export const COMPARISON_TABLE = {
     ["Try it", "Free plan, no end date", "30-day trial", "Free plan, or a 10-day trial of the paid ones"],
     [
       "Free plan",
-      "The full product, calls up to 4 people",
+      "The full core Workplace product, calls up to 4 people",
       "None listed",
       "Up to 10 members, meetings up to 30 minutes",
     ],

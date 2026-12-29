@@ -100,7 +100,9 @@ it("preserves frozen pricing and comparison cells except the approved product an
         row.map((cell) =>
           cell === "Works with The Five HR and The Five Finance"
             ? "Separate products, one Five account"
-            : cell,
+            : cell === "The full product, calls up to 4 people"
+              ? "The full core Workplace product, calls up to 4 people"
+              : cell,
         ),
       );
     }

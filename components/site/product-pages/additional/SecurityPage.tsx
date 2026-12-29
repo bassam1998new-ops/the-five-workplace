@@ -26,7 +26,8 @@ export function SecurityPage(): ReactElement {
         <MarketingTable label="What each role can do" data={ROLES_TABLE} wide />
         <p className="mut table-note">
           Authorised billing people can pay for products and complete purchase setup without HR permission or
-          a Workplace member seat. Paying does not grant access to company records.
+          a Workplace member seat. Paying does not give access to employee or Workplace work records, or a
+          member seat.
         </p>
       </section>
       <section className="w section-bottom">
