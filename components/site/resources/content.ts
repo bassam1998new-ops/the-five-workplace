@@ -6,6 +6,7 @@ interface Field {
 }
 
 interface GuideSection {
+  readonly anchor?: string;
   readonly title: string;
   readonly paragraphs?: readonly string[];
   readonly items?: readonly string[];
@@ -16,8 +17,8 @@ interface GuideSection {
   };
 }
 
-export interface Guide {
-  readonly path: `/resources/${string}`;
+export interface Guide<Path extends string = `/resources/${string}`> {
+  readonly path: Path;
   readonly topic: string;
   readonly cardTitle: string;
   readonly summary: string;
@@ -30,6 +31,10 @@ export interface Guide {
   readonly sections: readonly GuideSection[];
   readonly related: readonly { readonly href: string; readonly label: string }[];
 }
+
+export type HelpGuide = Omit<Guide<`/help/${string}`>, "sections"> & {
+  readonly sections: readonly (GuideSection & { readonly anchor: string })[];
+};
 
 export const virtualOfficeGuide: Guide = {
   path: "/resources/virtual-office-checklist",

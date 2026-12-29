@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState, type ReactElement } from "react";
+import { useState, type ReactElement, type ReactNode } from "react";
 import { NextPage } from "../../next-page";
 import { FAQData, MarketingSurface, PictureHero, type Question } from "./MarketingParts";
 import { HELP_GROUPS } from "./editorial-content";
@@ -15,7 +15,7 @@ function matchingQuestions(query: string) {
   })).filter((group) => group.questions.length > 0);
 }
 
-export function HelpPage(): ReactElement {
+export function HelpPage({ children }: { readonly children?: ReactNode }): ReactElement {
   const [query, setQuery] = useState("");
   const groups = matchingQuestions(query);
   const searching = query.trim().length > 0;
@@ -67,6 +67,7 @@ export function HelpPage(): ReactElement {
         </div>
         <FAQData questions={HELP_GROUPS.flatMap<Question>((group) => group.questions)} />
       </section>
+      {children}
       <NextPage href="/contact" title="Ask a person" colour="#EFC4AE" />
     </MarketingSurface>
   );

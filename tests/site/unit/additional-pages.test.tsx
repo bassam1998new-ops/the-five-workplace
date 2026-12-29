@@ -56,6 +56,16 @@ it.each(pages)("renders the exact $name title, description and frozen headings",
   expect(meta.title).toBe(frozen.title);
   expect(meta.description).toBe(frozen.querySelector('meta[name="description"]')?.getAttribute("content"));
   const original = headings(frozen);
+  if (name === "help") {
+    original.splice(
+      original.length - 1,
+      0,
+      "Read the help guides",
+      "Who can hear me in the office?",
+      "A meeting link is not a company invitation",
+      "What should I check before approving an agent's work?",
+    );
+  }
   expect(headings(result)).toEqual(
     name === "start" ? ["Put your name above the door"] : name === "signin" ? ["Good to see you"] : original,
   );

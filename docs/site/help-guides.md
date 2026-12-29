@@ -1,0 +1,11 @@
+# Additional Workplace help guides
+
+Following the owner's request on 29 December to build the missing public marketing screens in the frozen Workplace visual style, these three linked help detail pages add a product-oriented knowledge layer alongside the separate four editorial resource pages:
+
+- `/help/office-sound`: OFFICE-1 through OFFICE-4, CALL-1. Nearby sound, Focus versus room access and ordinary microphone troubleshooting.
+- `/help/meeting-access`: CALL-2 and the owner's newer decision that a visitor is a meeting-link participant, not a company membership type. No new account, role, permission or billing flow.
+- `/help/agent-reviews`: AGENT-4, AGENT-10, AGENT-11. Review actual output, destination and the limits of approval. The earlier AI task-brief resource is a separate task-preparation template.
+
+The existing `/help` frozen questions, search and no-result behavior, structured FAQ words, hero, next-page link and motion remain as before. An additive navigation section after the questions exposes the articles; the search remains labeled as a search of the existing answers. All new articles use the existing beta metadata, main frame, editorial layout, approved illustrations and responsive typography, and explicitly describe the planned experience rather than asserting current calling, invitation or agent deployment.
+
+Reference (checked 29 December): the public HR [Help Center](https://thefive.space/help) and [password reset article](https://thefive.space/help/topics/access/password-reset) show distinct topic/article navigation, a table of contents and troubleshooting. These Workplace guides use original copy and existing Workplace product requirements, not HR workflows or copy. No new backend, form submission, access, account/signup, pricing, legal, customer support tickets, cookies, tracking, search indexing, domain, flags or frozen design modifications are included. `SITE_PATHS` continues to represent only the nineteen frozen routes plus the separately tested not-found board; these additions and the prior resources are separately inventoried. The #250 article exclusion is superseded only for the owner's authorized new content clusters, not a general CMS or public launch.

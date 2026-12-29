@@ -104,6 +104,30 @@
 .section {
   display: grid;
   gap: 16px;
+  scroll-margin-block-start: 128px;
+}
+
+.contents,
+.template {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.contents h2 {
+  font-size: 22px;
+  margin-block-end: 14px;
+}
+
+.contents ul {
+  display: grid;
+  gap: 8px;
+}
+
+.contents a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .section h2,
@@ -118,10 +142,6 @@
 .template {
   display: grid;
   gap: 14px;
-  padding: clamp(20px, 3vw, 32px);
-  background: var(--well);
-  border: 1px solid var(--line);
-  border-radius: 24px;
 }
 
 .template dt {

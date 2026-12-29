@@ -5,7 +5,7 @@ import { ProductPicture } from "../product-pages/ProductPicture";
 import { SectionHeading } from "../product-pages/ProductParts";
 import { illustrationStyle } from "../product-pages/style";
 import { Rise } from "../rise";
-import { guides, type Guide } from "./content";
+import { guides, type Guide, type HelpGuide } from "./content";
 import styles from "./resources.module.css";
 
 function ResourceCard({ guide }: { readonly guide: Guide }): ReactElement {
@@ -85,7 +85,7 @@ function Fields({
 
 function ArticleSection({ section }: { readonly section: Guide["sections"][number] }): ReactElement {
   return (
-    <section className={styles["section"]}>
+    <section id={section.anchor} className={styles["section"]}>
       <h2>{section.title}</h2>
       {section.paragraphs?.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
@@ -103,13 +103,31 @@ function ArticleSection({ section }: { readonly section: Guide["sections"][numbe
   );
 }
 
-function GuideHeader({ guide }: { readonly guide: Guide }): ReactElement {
+type ArticleGuide = Guide | HelpGuide;
+
+const collections = {
+  resources: { label: "Resources", href: "/resources", back: "All guides", eyebrow: "Guide" },
+  help: { label: "Help", href: "/help", back: "Help and answers", eyebrow: "Help guide" },
+} as const;
+
+type Collection = keyof typeof collections;
+
+function GuideHeader({
+  guide,
+  collection,
+}: {
+  readonly guide: ArticleGuide;
+  readonly collection: Collection;
+}): ReactElement {
+  const navigation = collections[collection];
   return (
     <header className={styles["guideHeader"]}>
-      <nav aria-label="Resources">
-        <Link href="/resources">← All guides</Link>
+      <nav aria-label={navigation.label}>
+        <Link href={navigation.href}>← {navigation.back}</Link>
       </nav>
-      <p className={styles["eyebrow"]}>Guide · {guide.topic}</p>
+      <p className={styles["eyebrow"]}>
+        {navigation.eyebrow} · {guide.topic}
+      </p>
       <h1>{guide.title}</h1>
       {guide.introduction.map((paragraph) => (
         <p className="lead" key={paragraph}>
@@ -126,7 +144,13 @@ function GuideHeader({ guide }: { readonly guide: Guide }): ReactElement {
   );
 }
 
-function RelatedLinks({ guide }: { readonly guide: Guide }): ReactElement {
+function RelatedLinks({
+  guide,
+  collection,
+}: {
+  readonly guide: ArticleGuide;
+  readonly collection: Collection;
+}): ReactElement {
   return (
     <nav className={styles["related"]} aria-label="Read next">
       <h2>Next steps</h2>
@@ -136,9 +160,11 @@ function RelatedLinks({ guide }: { readonly guide: Guide }): ReactElement {
             <Link href={href}>{label}</Link>
           </li>
         ))}
-        <li>
-          <Link href="/resources">All guides</Link>
-        </li>
+        {collection === "resources" && (
+          <li>
+            <Link href="/resources">All guides</Link>
+          </li>
+        )}
         <li>
           <Link href="/help">Help and answers</Link>
         </li>
@@ -147,16 +173,37 @@ function RelatedLinks({ guide }: { readonly guide: Guide }): ReactElement {
   );
 }
 
-export function GuidePage({ guide }: { readonly guide: Guide }): ReactElement {
+function ArticleContents({ guide }: { readonly guide: HelpGuide }): ReactElement {
+  return (
+    <nav className={styles["contents"]} aria-label="On this page">
+      <h2>On this page</h2>
+      <ul>
+        {guide.sections.map(({ title, anchor }) => (
+          <li key={anchor}>
+            <Link href={`#${anchor}`}>{title}</Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+type GuidePageProps =
+  | { readonly guide: Guide; readonly collection?: "resources" }
+  | { readonly guide: HelpGuide; readonly collection: "help" };
+
+export function GuidePage(props: GuidePageProps): ReactElement {
+  const { guide, collection = "resources" } = props;
   return (
     <MarketingSurface>
       <section className="w plain band" dir="ltr">
         <article className={styles["article"]}>
-          <GuideHeader guide={guide} />
+          <GuideHeader guide={guide} collection={collection} />
+          {props.collection === "help" && <ArticleContents guide={props.guide} />}
           {guide.sections.map((section) => (
             <ArticleSection key={section.title} section={section} />
           ))}
-          <RelatedLinks guide={guide} />
+          <RelatedLinks guide={guide} collection={collection} />
         </article>
       </section>
     </MarketingSurface>
