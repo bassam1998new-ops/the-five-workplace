@@ -247,6 +247,6 @@ it("publishes only the approved structured FAQ words in the source preview", () 
     .object({ "@type": z.string(), mainEntity: z.array(z.object({ name: z.string() })) })
     .parse(raw);
   expect(data["@type"]).toBe("FAQPage");
-  expect(data.mainEntity).toHaveLength(13);
+  expect(data.mainEntity).toHaveLength(14);
   expect(data.mainEntity[0]?.name).toBe("How do I open an office?");
 });
