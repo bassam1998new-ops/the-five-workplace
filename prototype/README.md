@@ -2,7 +2,7 @@
 
 | Product | Online | Files | Every screen with its picture | State |
 | --- | --- | --- | --- | --- |
-| Desktop and web app | [open](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) | [project/](project/) | [SCREENS.md](SCREENS.md), [DESIGNED.md](DESIGNED.md), [agents-more.md](agents-more.md) | **Frozen** 30 Dec 2026, V393 |
+| Desktop and web app | [open](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) | [project/](project/) | [SCREENS.md](SCREENS.md), [DESIGNED.md](DESIGNED.md), [agents-more.md](agents-more.md) | **Frozen** 30 Dec 2026, V394 |
 | Android app | [open](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) | [android/index.html](android/index.html) | [android/SCREENS.md](android/SCREENS.md) | **Frozen** 27 Dec 2026, fifth version |
 | Marketing site | [open](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8) | [marketing/index.html](marketing/index.html) | [marketing/SCREENS.md](marketing/SCREENS.md) | **Frozen** 30 Dec 2026, except the film at the top of the Office page |
 | iPhone app | [open](https://claude.ai/artifact/ARQpLtkSYwHWkDbe5puE5e) | [ios/index.html](ios/index.html) | [ios/SCREENS.md](ios/SCREENS.md) | **Frozen** 27 Dec 2026, second version |
