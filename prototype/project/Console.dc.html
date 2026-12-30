@@ -423,7 +423,7 @@ S('20.4', 'Slack: what the team hears', 'Console', 'cust:New question|late:Waits
 });
 S('20.5', 'Status page', 'Home,Console', 'ok:Everything works|slow:One part is slow|down:Workplace is down|fixed:Fixed|plan:Planned work|past:What happened that day|old:No fresh data', (s) => {
   const N = [['App', 'home'], ['Chat', 'chat'], ['Office', 'map'], ['Calls', 'phone'], ['AI', 'dina'], ['Payments', 'card']], now = { slow: { 4: 1 }, down: { 0: 2, 1: 2, 2: 2, 3: 2, 4: 2 } }[s] || {};
-  const was = { 0: { 61: 2 }, 3: { 38: 1, 79: 1 }, 4: { 12: 1, 52: 1 }, 5: {} }, M = ['Working', 'Slow', 'Down', 'No fresh data'];
+  const was = { 0: { 28: 2 }, 3: { 77: 1 }, 4: { 50: 1 }, 5: {} }, M = ['Working', 'Slow', 'Down', 'No fresh data'];
   const day = (d) => { const x = new Date(2026, 10, 20 - (89 - d)); return x.getDate() + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][x.getMonth()]; };
   const H = { ok: ['Everything works', '', 'mint', 'check'], slow: ['AI is slow', 'Dina and the agents need longer to answer. Everything else works.', 'butter', 'clock'], down: ['Workplace is down', 'We are on it. Your work is safe.', 'coral', 'warn'], fixed: ['Everything works again', 'Workplace was down for 19 minutes, until 9:31. No work was lost.', 'mint', 'check'], plan: ['Short break on Sunday', '22 November, 6:00 to 6:30. Workplace is closed for those 30 minutes.', 'sky', 'cal'], old: ['We cannot see it right now', 'Our checks have not answered since 11:02.', 'cloud', 'info'] }[s];
   const inc = [['20 September', 'Workplace was down for 19 minutes', 'past'], ['12 October', 'AI was slow for 40 minutes'], ['8 November', 'Some calls dropped']];

@@ -311,6 +311,9 @@ Every number opens the page with all its states and pictures. Desktop numbers ar
 | [#303](https://github.com/bassam1998new-ops/the-five-workplace/issues/303) [WP-178] Workflows page: build "When this, then that" in your own words | [10.16](../prototype/designed/10.md#s10-16), [10.17](../prototype/designed/10.md#s10-17) | — | — | — |
 | [#304](https://github.com/bassam1998new-ops/the-five-workplace/issues/304) [WP-179] Look in on an agent: the live work window, the code preview and the steps | [Agents: Live and teamwork](../prototype/agents-more.md#live-and-teamwork), [Agents: While they work](../prototype/agents-more.md#while-they-work) | — | — | — |
 | [#305](https://github.com/bassam1998new-ops/the-five-workplace/issues/305) [WP-180] Agents: scheduled work, and handing work in for review | [Agents: Scheduled](../prototype/agents-more.md#scheduled), [Agents: Reviews](../prototype/agents-more.md#reviews) | — | — | — |
+| [#319](https://github.com/bassam1998new-ops/the-five-workplace/issues/319) [WP-186] One inbox for every customer question, with an AI draft and a Slack note | [20.2](../prototype/designed/20.md#s20-2), [20.3](../prototype/designed/20.md#s20-3), [20.4](../prototype/designed/20.md#s20-4) | — | — | [Contact](../prototype/marketing/contact.html) |
+| [#320](https://github.com/bassam1998new-ops/the-five-workplace/issues/320) [WP-187] Help chat: an AI that answers from the Help page and hands over to a person | [20.1](../prototype/designed/20.md#s20-1) | — | — | [Help](../prototype/marketing/help.html), [Contact](../prototype/marketing/contact.html), [Prices](../prototype/marketing/prices.html) |
+| [#321](https://github.com/bassam1998new-ops/the-five-workplace/issues/321) [WP-188] Status page that still works when we are down | [20.5](../prototype/designed/20.md#s20-5), [3.3](../prototype/designed/03.md#s3-3) | — | — | [Status](../prototype/marketing/status.html) |
 <!-- /frozen-screens -->
 
 ## Screens without a story
