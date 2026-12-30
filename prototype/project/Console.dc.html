@@ -246,18 +246,19 @@ const HA = [
   ['invite|add (a |new )?(people|person|someone|member)|colleague|team ?mate', 'How do I invite people?', 'Open Teams and press Add people, or share the invite link. If you use The Five HR, they are already on the list.', 'Getting started', ['Open Teams', '>Teams#']],
   ['who can hear|hear me|private', 'Who can hear me?', 'People standing next to you, and everyone in your room. Their names show in the Nearby panel.', 'Office and calls', ['Open the office', '>Main#']],
   ['interrupt|quiet|disturb|focus', 'How do I stop people from interrupting?', 'Set your status to In focus, or lock the room. People can still knock.', 'Office and calls', ['Open the office', '>Main#']],
-  ['how many|fit in a call|big call', 'How many people fit in a call?', '4 on Free. Any number on Team, Pro and Business.', 'Office and calls'],
-  ['floor|furniture|desk|rooms?\\b', 'How do I change the floor?', 'Open the office, press Edit the floor, and drag rooms and furniture. Press Save when it looks right.', 'Office and calls', ['Open the office', '>Main#']],
+  ['how many.*(call|meeting)|fit in a call|big call', 'How many people fit in a call?', '4 on Free. Any number on Team, Pro and Business.', 'Office and calls'],
+  ['floor|furniture|(change|edit|move|add).*(desk|room)', 'How do I change the floor?', 'Open the office, press Edit the floor, and drag rooms and furniture. Press Save when it looks right.', 'Office and calls', ['Open the office', '>Main#']],
   ['credits? go|see.*credit|cost of', 'Where do the credits go?', 'Each result shows what it cost. The month’s total is at the top of the Agents page.', 'Dina and agents', ['Open Agents', '>Agents#']],
-  ['run out|no credits|all our credits|credits?', 'What if we use all our credits?', 'Chat, calls and projects go on as before. Dina and the agents wait until next month, or you add more.', 'Paying'],
+  ['run out|no (more )?credits|all (our|my|the) credits|out of credits', 'What if we use all our credits?', 'Chat, calls and projects go on as before. Dina and the agents wait until next month, or you add more.', 'Paying'],
   ['own agent|connect|claude|chatgpt', 'How do I connect my own agent?', 'Open Agents, then Toolbox, and press Connect. You choose what it can read and do.', 'Dina and agents', ['Open Agents', '>Agents#']],
   ['on (her|your) own|without asking|send things', 'Will Dina send things on her own?', 'No. She shows you the message or the change and waits for your yes.', 'Dina and agents'],
   ['guest', 'Do guests count?', 'A guest sees only what you share. They do not take a place in your team.', 'Paying'],
   ['back to free|downgrade', 'Can we go back to Free?', 'Yes. You see exactly what changes, and you choose who stays, before you confirm.', 'Paying'],
-  ['outgrow|more than 20|full', 'What happens when we outgrow Free?', 'You choose the Team plan. Nobody loses access while you decide.', 'Paying'],
-  ['price|cost|how much|plan|upgrade', 'How do I change the plan?', 'Free is $0, Team is $179 a month and Pro is $599 a month, for the whole company. The owner changes it in Settings, then Plan. The new plan starts straight away.', 'Paying', ['See the plans', '>Settings#billing']],
-  ['leave|close the office|export|delete (our|the) (company|office)', 'How do I leave?', 'The owner can export the company’s data, then close the office in Settings.', 'Account'],
-  ['code', 'I did not get my code', 'Look in spam, then ask for a new one. Your company may also block unknown senders.', 'Account']];
+  ['outgrow|more than 20|(office|we) (is|are) full', 'What happens when we outgrow Free?', 'You choose the Team plan. Nobody loses access while you decide.', 'Paying'],
+  ['credit', 'What are Dina credits?', 'Dina and the agents use credits when they work. Each plan includes a monthly amount, and you see the cost of a task before it starts.', 'Dina and agents', ['Open Agents', '>Agents#']],
+  ['price|\\bcosts?\\b(?!.*credit)|how much (is|are|do|does)(?!.*credit)|(the|our|my|which|team|pro|free) plan|plans|upgrade', 'How do I change the plan?', 'Free is $0, Team is $179 a month and Pro is $599 a month, for the whole company. The owner changes it in Settings, then Plan. The new plan starts straight away.', 'Paying', ['See the plans', '>Settings#billing']],
+  ['how do (i|we) leave|leave (workplace|the five)|close (the|our|my) office|export|delete (our|the|my) (company|office)', 'How do I leave?', 'The owner can export the company’s data, then close the office in Settings.', 'Account'],
+  ['(my|no|the|a|get.*|verification) code', 'I did not get my code', 'Look in spam, then ask for a new one. Your company may also block unknown senders.', 'Account']];
 const h20txt = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const h20mask = (t) => t.replace(/(?:\d[ -]?){12,19}/g, '•••• ').replace(/(password|passcode)( is|:)? +\S+/i, '$1 ••••');
 const h20u = (t) => `<div class="hm me"><p>${h20txt(t)}</p></div>`;
@@ -273,7 +274,7 @@ const h20ans = (t, an) => {
   const a = HA.find((r) => new RegExp(r[0]).test(q));
   return a ? h20src(a, an) : h20per('I do not have an answer for this, and I will not guess. A person can answer you.', an);
 };
-const h20chips = () => `<div class="hq">${[0, 1, 4, 12].map((k) => `<button type="button" data-hq="${k}">${HA[k][1]}</button>`).join('')}</div>`;
+const h20chips = () => `<div class="hq">${[0, 1, 4, 13].map((k) => `<button type="button" data-hq="${k}">${HA[k][1]}</button>`).join('')}</div>`;
 const h20hi = () => h20d(`Hi ${h20me().n.split(' ')[0]}. I am Dina, an AI. Ask me how Workplace works.`) + h20chips();
 const h20win = (log, foot, top) => `<div class="fly bl h20" role="dialog" aria-label="Help"><div class="z"><header><img src="${PIC['dina-headset']}" alt=""><h3>Dina</h3>${tg('AI', 'lilac')}<span style="flex:1"></span><button type="button" class="x" data-hz aria-label="New chat">${i('edit')}</button><button type="button" class="x" data-go="x" aria-label="Close">${i('x')}</button></header>${top || ''}<div class="hlg" aria-live="polite">${log}</div>${foot}</div></div>`;
 const h20box = (v, off) => `<form class="h20f"><input aria-label="Your question" placeholder="Ask about Workplace" value="${v || ''}"${off ? ' disabled' : ''}><button aria-label="Send"${off ? ' disabled' : ''}>${i('up')}</button></form>`;
