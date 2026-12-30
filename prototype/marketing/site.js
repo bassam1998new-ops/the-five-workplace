@@ -103,3 +103,25 @@ const vo = new IntersectionObserver((a) => a.forEach((x) => { x.isIntersecting &
 vids.forEach((v) => vo.observe(v)); calm.onchange = () => vids.forEach((v) => may(v) ? v.play().catch(() => {}) : v.pause());
 const mo = new IntersectionObserver((a) => a.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); mo.unobserve(x.target); } }));
 $$('.mv').forEach((e) => mo.observe(e));
+
+/* help chat: only the words of our pages, else a person */
+on('hask', (o) => {
+  const P = $('#askp'), L = $('#ask-l'), I = $('#ask-i'), A = JSON.parse($('#ask-d').textContent);
+  const KEY = [['outgrow|more than 20', 'outgrow'], ['back to free|downgrade', 'back to Free'], ['guest', 'guests'], ['credits? go|see.*credit', 'Where do the credits'], ['credit', 'all our credits'], ['alone|try', 'alone first'], ['invite|add (a |new )?(people|person|member)|colleague', 'invite people'], ['hear', 'hear me'], ['interrupt|quiet|disturb|focus', 'interrupting'], ['how many|call', 'fit in a call'], ['floor|furniture|desk|room', 'change the floor'], ['on (her|its) own|without asking', 'on her own'], ['agent|connect', 'own agent'], ['leave|close|export|delete', 'How do I leave'], ['code', 'my code'], ['open an office|start|sign up', 'open an office'], ['plan|upgrade', 'change the plan']];
+  const say = (t, me) => { const p = document.createElement(me ? 'p' : 'div'); p.className = me ? 'me' : 'a'; p.textContent = t; L.append(p); L.scrollTop = L.scrollHeight; return p; };
+  const link = (d, t, h) => { const a = document.createElement('a'); a.href = h; a.textContent = t; d.append(a); return d; };
+  const hide = (t) => t.replace(/(?:\d[ -]?){12,19}/g, '•••• ').replace(/(password|passcode)( is|:)? +\S+/i, '$1 ••••');
+  const person2 = (d, q) => { link(d, 'Write to a person', 'contact.html'); $('a', d).onclick = () => keep.set('ask', q); };
+  const reply = (raw) => { const q = raw.toLowerCase(), h = hide(raw);
+    if (h !== raw) return person2(say('I hid that. Never write a card number or a password here. A person can help you with a payment.'), h);
+    if (/human|real person|a person|refund|charged|twice|refused|lost|hacked|stolen|locked out|can.?t sign|cannot sign/.test(q)) return person2(say('A person should look at this. Your question goes along.'), h);
+    if (/\bdown\b|not working|outage|slow/.test(q)) return link(say('You can see it on our status page.'), 'See the status', 'status.html');
+    if (/price|cost|how much/.test(q)) return link(say('Free is $0, Team is $179 a month and Pro is $599 a month, for the whole company.'), 'See the prices', 'prices.html');
+    const k = KEY.find((r) => new RegExp(r[0]).test(q)), a = A.find((r) => r[0] === raw) || (k && A.find((r) => r[0].includes(k[1])));
+    if (!a) return person2(say('I do not have an answer for this, and I will not guess. A person can answer you.'), h);
+    const s = document.createElement('small'); s.textContent = (a[2] === 'Prices' ? 'Prices page' : 'Help page, ' + a[2]); say(a[1]).append(s); };
+  let busy = 0; const ask = (t) => { t = t.trim(); if (!t || busy) return; busy = 1; $$('button', L).forEach((b) => b.remove()); say(hide(t), 1); I.value = ''; const d = document.createElement('div'); d.className = 'a dt'; d.innerHTML = '<i></i><i></i><i></i>'; L.append(d); L.scrollTop = L.scrollHeight; setTimeout(() => { d.remove(); reply(t); L.scrollTop = L.scrollHeight; busy = 0; I.focus({ preventScroll: true }); }, 800); };
+  const show = (v) => { P.hidden = !v; o.setAttribute('aria-expanded', v); if (!v) { o.focus(); return; } if (!L.children.length) { say('Hi. I am Dina, an AI. Ask me how Workplace works.'); ['How do I open an office?', 'Can I try it alone first?', 'Who can hear me?', 'What happens when we outgrow Free?'].forEach((q) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = () => ask(q); L.append(b); }); } I.focus({ preventScroll: true }); };
+  o.onclick = () => show(true); $('#ask-x').onclick = () => show(false); P.onkeydown = (e) => { if (e.key === 'Escape') show(false); }; $('#ask-f').onsubmit = (e) => { e.preventDefault(); ask(I.value); };
+});
+on('cf', () => { const q = keep.get('ask'), m = $('#c-m'); if (q && !m.value) { m.value = q; keep.set('ask', ''); } });
