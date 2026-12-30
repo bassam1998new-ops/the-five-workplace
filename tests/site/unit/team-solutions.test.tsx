@@ -197,7 +197,7 @@ describe("the owner-directed frozen Help copy corrections", () => {
       question,
       answer: corrections[question ?? ""] ?? answer,
     }));
-    expect(expected).toHaveLength(13);
+    expect(expected).toHaveLength(14);
     expect(answers(actual)).toEqual(expected);
     const raw: unknown = JSON.parse(
       actual.querySelector('script[type="application/ld+json"]')?.textContent ?? "null",
