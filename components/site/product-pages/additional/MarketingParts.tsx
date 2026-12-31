@@ -1,3 +1,4 @@
+import { JsonLd } from "../structured-data";
 import Link from "next/link";
 import type { ReactElement, ReactNode } from "react";
 import { SiteMain } from "../../frame";
@@ -132,7 +133,7 @@ export function FAQData({ questions }: { readonly questions: readonly Question[]
       acceptedAnswer: { "@type": "Answer", text: answer },
     })),
   };
-  return <script type="application/ld+json">{JSON.stringify(data).replaceAll("<", "\\u003c")}</script>;
+  return <JsonLd data={data} />;
 }
 
 export function LegalPage({

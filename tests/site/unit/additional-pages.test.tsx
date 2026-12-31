@@ -22,7 +22,7 @@ import {
   WelcomeOfficeScreen,
 } from "../../../components/site/product-pages/additional/FlowScreens";
 import { SuiteMenu } from "../../../components/site/header/MenuPanels";
-import { SITE_PATHS } from "../../../components/site/product-pages/additional/site-routes";
+import { SITE_PATHS } from "../../../lib/wp/shared/site-routes";
 import { contactTopic } from "../../../components/site/product-pages/additional/forms";
 import { filterHelpAnswers } from "./marketing-observations";
 

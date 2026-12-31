@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import type { ReactElement, ReactNode } from "react";
 import { ThemeRoot } from "../../components/wp/ui";
 import { THEME_COOKIE, themeFrom } from "../../lib/wp/design/theme";
 import { directionOf, localeFromAcceptLanguage } from "../../lib/wp/shared/i18n/locale";
 import "./wp.css";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function WorkplaceLayout({
   children,

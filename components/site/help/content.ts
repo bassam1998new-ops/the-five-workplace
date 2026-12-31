@@ -6,9 +6,6 @@ export const officeSoundGuide: HelpGuide = {
   cardTitle: "Who can hear me in the office?",
   summary: "Understand nearby sound, rooms, Focus and what to check if your voice does not get through.",
   title: "Who can hear me in the office?",
-  seoTitle: "Understand office sound and microphone access | The Five Workplace",
-  description:
-    "Understand nearby sound, room access and Focus in Workplace, with practical microphone checks.",
   picture: {
     file: "big.webp",
     width: 2400,
@@ -72,9 +69,6 @@ export const meetingAccessGuide: HelpGuide = {
   summary:
     "Know what a visitor needs for a meeting or an explicitly shared item, and why that is different from joining a company.",
   title: "A meeting link is not a company invitation.",
-  seoTitle: "Meeting links and company invitations | The Five Workplace",
-  description:
-    "Understand meeting links, explicitly shared items and the difference between sharing a link and joining a company.",
   picture: {
     file: "a-help.webp",
     width: 1800,
@@ -143,9 +137,6 @@ export const agentReviewsGuide: HelpGuide = {
   cardTitle: "What should I check before approving an agent's work?",
   summary: "Review what was made, where it will go, and whether the task needs a correction.",
   title: "Check an agent's work before you say yes.",
-  seoTitle: "Reviewing and approving AI agent work | The Five Workplace",
-  description:
-    "A Workplace help guide to reviewing completed agent work, checking exact recipients and asking for a correction.",
   picture: {
     file: "eve.webp",
     width: 2400,

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { PRIVATE_SITE_PATHS } from "./lib/wp/shared/site-routes";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -6,6 +7,13 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: import.meta.dirname,
   turbopack: { root: import.meta.dirname },
   poweredByHeader: false,
+  headers: () =>
+    Promise.resolve(
+      PRIVATE_SITE_PATHS.map((path) => ({
+        source: `${path}/:path*`,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
+    ),
 };
 
 export default nextConfig;

@@ -31,7 +31,7 @@ All use the actual frozen sections, shared header/footer/film/rise/next-page/com
 
 The forms validate inputs, maintain the company name in the same tab and route real site links. Finance and Sales contact links prefill the original requested topic. The prototype's synthetic code-send, sign-in, invitation and contact-success receipts are not sent or reproduced as real events. Account verification, invitation and welcome components contain the exact presentation with caller-provided confirmed state and callbacks, without a fake server. Actual valid submission reports no message/code was sent until the relevant real service exists. No payment, signup, sign-in, invitation or contact request is executed by this source preview.
 
-Metadata is title, description, original share image, and existing private-review robots policy. Help and Prices contain their exact FAQ structured data; the exact set of nineteen route paths is available for the canonical sitemap. The original app/API private-route policies and any public index decision remain unchanged. The marketing site is not published by this work.
+Metadata is title, description, original share image, and existing private-review robots policy. Help and Prices contain their exact FAQ structured data; the route paths and their search words stand in `lib/wp/shared/site-routes.ts`, which the sitemap reads. The original app/API private-route policies and any public index decision remain unchanged. The marketing site is not published by this work.
 
 ## Owner/product activation and proof
 

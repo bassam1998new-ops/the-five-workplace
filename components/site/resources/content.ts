@@ -23,8 +23,6 @@ export interface Guide<Path extends string = `/resources/${string}`> {
   readonly cardTitle: string;
   readonly summary: string;
   readonly title: string;
-  readonly seoTitle: string;
-  readonly description: string;
   readonly picture: Picture;
   readonly colour: string;
   readonly introduction: readonly string[];
@@ -43,9 +41,6 @@ export const virtualOfficeGuide: Guide = {
   summary:
     "Decide where people meet, how they ask for help and when it is fine to be unavailable. A checklist for a team that wants company without more interruptions.",
   title: "Plan a virtual office people will actually use.",
-  seoTitle: "How to plan a virtual office for a hybrid team | The Five Workplace",
-  description:
-    "A practical checklist for creating a virtual office that supports focused work, quick conversations and a hybrid team’s working hours.",
   picture: {
     file: "big.webp",
     width: 2400,
@@ -126,9 +121,6 @@ export const handoverGuide: Guide = {
   summary:
     "Give someone enough context to carry on, without asking them to read the entire conversation. Includes a handover template and a worked example.",
   title: "Leave a handover the next person can use.",
-  seoTitle: "A team handover template that keeps work moving | The Five Workplace",
-  description:
-    "A short, copyable handover format with a worked example: current state, decision, owner, deadline, source and open questions.",
   picture: {
     file: "a-work.webp",
     width: 1800,
@@ -214,9 +206,6 @@ export const agentBriefGuide: Guide = {
   summary:
     "Describe what you need, which information the task may use, and when a person needs to review the result. Includes a practical task brief.",
   title: "Give an AI agent a clear task.",
-  seoTitle: "How to write a clear AI agent task brief | The Five Workplace",
-  description:
-    "A practical task-brief template for delegating research and routine work to an AI agent, with safe limits, evidence and human review.",
   picture: {
     file: "eve.webp",
     width: 2400,
