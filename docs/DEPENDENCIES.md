@@ -2,7 +2,7 @@
 
 Every direct dependency in `package.json` and in any `Cargo.toml` has one row here with a one-line reason. The `deps` check (`pnpm deps:verify`) fails when a dependency has no row, when a row names a dependency that no manifest uses, when a version is not pinned exactly, and when the package is not in the official registry (registry.npmjs.org, crates.io). A new version may be used the day it comes out (owner, 31 Dec 2026).
 
-A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"` in `package.json`, `"=1.2.3"` in `Cargo.toml`), with its row added in the same pull request. The check also refuses a package its authors withdrew or stopped working on. An exception goes in `tooling/deps-allowlist.json` with a reason; one for a package its authors stopped also holds their exact message, so a different message fails again. There is one today: `openapi-typescript`, until #331 replaces it.
+A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"` in `package.json`, `"=1.2.3"` in `Cargo.toml`), with its row added in the same pull request. The check also refuses a package its authors withdrew or stopped working on. An exception goes in `tooling/deps-allowlist.json` with a reason; one for a package its authors stopped also holds their exact message, so a different message fails again. There are none today.
 
 | Registry | Name | Why it is here |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `@gltf-transform/extensions` | Writes and reads the Meshopt buffer views in office kit models (#37) |
 | npm | `gltf-validator` | Checks the original and decoded kit models with the Khronos validator (#37) |
 | npm | `meshoptimizer` | Compresses and decodes kit geometry for the budget check (#37) |
-| npm | `@hey-api/openapi-ts` | Generates the Zod validators of the API from the OpenAPI file |
+| npm | `@hey-api/openapi-ts` | Generates the TypeScript types and Zod validators of the API from the OpenAPI file |
 | npm | `@next/eslint-plugin-next` | The Next.js lint rules, at the same version as Next.js |
 | npm | `@playwright/test` | Takes and compares the picture of every story and drives the browser tests (issue #75) |
 | npm | `@stoplight/spectral-cli` | Lints the OpenAPI file with the standard and the Workplace rules |
@@ -54,7 +54,6 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `lefthook` | Runs the checks as git hooks on the agent's machine before commit and push |
 | npm | `next` | The web framework: App Router, server components and route handlers (SPEC.md section 1) |
 | npm | `openapi-fetch` | The typed fetch client of the Workplace API, typed by the generated types |
-| npm | `openapi-typescript` | Generates the TypeScript types of the API from the OpenAPI file |
 | npm | `postcss` | Lets a test compile the Workplace stylesheet the way the build does |
 | npm | `prettier` | The one code formatter for TypeScript, JSON, YAML and CSS |
 | npm | `postgres` | The database client of the Workplace migration runner (issue #145) |
