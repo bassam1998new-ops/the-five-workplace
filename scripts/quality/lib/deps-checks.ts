@@ -8,13 +8,15 @@ export type RegistryAnswer =
 
 export type RegistryLookup = (ecosystem: Ecosystem, name: string, version: string) => Promise<RegistryAnswer>;
 
-type AllowRule = "look-alike-name" | "not-from-registry";
+type AllowRule = "look-alike-name" | "not-from-registry" | "retired";
 
 export interface AllowEntry {
   readonly ecosystem: Ecosystem;
   readonly name: string;
   readonly rule: AllowRule;
   readonly reason: string;
+  /** For "retired": the authors' exact message, so a new one, such as a warning of a hacked version, still fails. */
+  readonly notice?: string;
 }
 
 export interface DepsPolicy {
@@ -101,6 +103,16 @@ function allowed(policy: DepsPolicy, dependency: DeclaredDependency, rule: Allow
   );
 }
 
+function retiredAsAllowed(policy: DepsPolicy, dependency: DeclaredDependency, withdrawn: string): boolean {
+  return policy.allow.some(
+    (entry) =>
+      entry.rule === "retired" &&
+      entry.ecosystem === dependency.ecosystem &&
+      entry.name === dependency.name &&
+      entry.notice === withdrawn,
+  );
+}
+
 function label(dependency: DeclaredDependency): string {
   return `${dependency.manifest}: ${dependency.ecosystem} ${dependency.name}@${dependency.spec}`;
 }
@@ -130,6 +142,7 @@ export function checkOffline(dependency: DeclaredDependency, policy: DepsPolicy)
 /** Checks against the official registry: exists, not withdrawn. */
 export async function checkRegistry(
   dependency: DeclaredDependency,
+  policy: DepsPolicy,
   lookup: RegistryLookup,
 ): Promise<string[]> {
   const version = exactVersion(dependency);
@@ -141,7 +154,7 @@ export async function checkRegistry(
     case "no-such-version":
       return [`${label(dependency)}: the registry has no version ${version}`];
     case "found":
-      return answer.withdrawn === null
+      return answer.withdrawn === null || retiredAsAllowed(policy, dependency, answer.withdrawn)
         ? []
         : [`${label(dependency)}: withdrawn by its authors (${answer.withdrawn})`];
   }

@@ -2,7 +2,7 @@
 
 Every direct dependency in `package.json` and in any `Cargo.toml` has one row here with a one-line reason. The `deps` check (`pnpm deps:verify`) fails when a dependency has no row, when a row names a dependency that no manifest uses, when a version is not pinned exactly, and when the package is not in the official registry (registry.npmjs.org, crates.io). A new version may be used the day it comes out (owner, 31 Dec 2026).
 
-A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"` in `package.json`, `"=1.2.3"` in `Cargo.toml`), with its row added in the same pull request. An exception to the look-alike rule goes in `tooling/deps-allowlist.json` with a reason; there are none today.
+A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"` in `package.json`, `"=1.2.3"` in `Cargo.toml`), with its row added in the same pull request. The check also refuses a package its authors withdrew or stopped working on. An exception goes in `tooling/deps-allowlist.json` with a reason; one for a package its authors stopped also holds their exact message, so a different message fails again. There is one today: `openapi-typescript`, until #331 replaces it.
 
 | Registry | Name | Why it is here |
 | --- | --- | --- |

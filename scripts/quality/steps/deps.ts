@@ -52,7 +52,7 @@ export const deps: Step = async (context: StepContext) => {
   const dependencies = await declared(context.root, manifests);
   const { policy, docProblems } = await policyFor();
   const registry = await mapLimited(dependencies, DOWNLOADS_AT_ONCE, (dependency) =>
-    checkRegistry(dependency, officialRegistry),
+    checkRegistry(dependency, policy, officialRegistry),
   );
   const problems = [
     ...docProblems,

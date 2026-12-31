@@ -86,13 +86,37 @@ describe("registry checks", () => {
     [{ kind: "no-such-version" } as const, "the registry has no version 4.4.3"],
     [{ kind: "found", withdrawn: "deprecated: old" } as const, "withdrawn"],
   ])("reports %o", async (registryAnswer, text) => {
-    const problems = zod ? await checkRegistry(zod, answer(registryAnswer)) : [];
+    const problems = zod ? await checkRegistry(zod, policy(), answer(registryAnswer)) : [];
     expect(problems.join("\n")).toContain(text);
   });
 
   it("accepts a version that exists and is not withdrawn", async () => {
     const found = answer({ kind: "found", withdrawn: null });
-    expect(zod ? await checkRegistry(zod, found) : ["missing"]).toEqual([]);
+    expect(zod ? await checkRegistry(zod, policy(), found) : ["missing"]).toEqual([]);
+  });
+});
+
+describe("a retired package on the allowlist", () => {
+  const notice = "deprecated: no longer maintained";
+  const allow = [
+    { ecosystem: "npm", name: "zod", rule: "retired", reason: "being replaced", notice },
+  ] as const;
+  const problemsFor = async (withdrawn: string, name = "zod"): Promise<string[]> => {
+    const [dependency] = parsePackageJson("p", JSON.stringify({ dependencies: { [name]: "4.4.3" } }));
+    const lookup: RegistryLookup = () => Promise.resolve({ kind: "found", withdrawn });
+    return dependency ? checkRegistry(dependency, policy({ allow }), lookup) : ["missing"];
+  };
+
+  it("passes with the message that was allowed", async () => {
+    expect(await problemsFor(notice)).toEqual([]);
+  });
+
+  it("fails again when its authors change the message", async () => {
+    expect((await problemsFor("deprecated: this version is compromised")).join()).toContain("compromised");
+  });
+
+  it("does not cover another package", async () => {
+    expect((await problemsFor(notice, "other")).join()).toContain("withdrawn");
   });
 });
 
