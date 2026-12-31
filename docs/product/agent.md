@@ -62,14 +62,15 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 **How it must work**
 
-1. Every job shows its project, who asked, why, when it is due, its steps and who is on it now. The office, the lists, the chat and Work read this same job.
-2. Agents work together: one hands a fact to the next, and the next one uses it.
-3. Another agent checks the work against a named source. A mistake goes back with was, now and why.
-4. A person can change the plan. Only the parts that use the change run again.
-5. The dates of a project belong to the project. A new date reaches every job in it.
-6. A person can answer, pause, take the work back or send new directions while it runs.
-7. A step that fails says what failed and what can be done.
-8. A private job shows only to its own people. Everyone else reads "Works on a private job".
+1. Each agent shows what it does now, what is next and what it costs.
+2. Every job shows its project, who asked, why, when it is due, its steps and who is on it now. The office, the lists, the chat and Work read this same job.
+3. Agents work together: one hands a fact to the next, and the next one uses it.
+4. Another agent checks the work against a named source. A mistake goes back with was, now and why.
+5. A person can change the plan. Only the parts that use the change run again.
+6. The dates of a project belong to the project. A new date reaches every job in it.
+7. A person can answer, pause, take the work back or send new directions while it runs.
+8. A step that fails says what failed and what can be done.
+9. A private job shows only to its own people. Everyone else reads "Works on a private job".
 
 **Frozen design** (the number of states is in brackets; every one is built)
 

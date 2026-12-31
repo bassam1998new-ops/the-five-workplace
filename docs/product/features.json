@@ -1688,6 +1688,7 @@
    "who": "Members and up",
    "goal": "See what each agent does, and step in at any time.",
    "rules": [
+    "Each agent shows what it does now, what is next and what it costs.",
     "Every job shows its project, who asked, why, when it is due, its steps and who is on it now. The office, the lists, the chat and Work read this same job.",
     "Agents work together: one hands a fact to the next, and the next one uses it.",
     "Another agent checks the work against a named source. A mistake goes back with was, now and why.",
