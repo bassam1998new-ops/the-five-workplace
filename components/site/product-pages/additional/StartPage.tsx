@@ -51,21 +51,21 @@ interface StartFormProps {
 
 function StartForm({ company, email, problem, onEmail, onContinue }: StartFormProps): ReactElement {
   const [error, setError] = useState(problem);
-  const sending = useRef(false);
+  const [sending, setSending] = useState(false);
   const companyField = useRef<HTMLInputElement>(null);
   const emailField = useRef<HTMLInputElement>(null);
   async function submit(event: SubmitEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
-    if (sending.current) return;
+    if (sending) return;
     const wrong = officeProblem(company, email);
     if (wrong) {
       setError(wrong.message);
       (wrong.field === "company" ? companyField : emailField).current?.focus();
       return;
     }
-    sending.current = true;
+    setSending(true);
     setError(await onContinue());
-    sending.current = false;
+    setSending(false);
   }
   return (
     <form
@@ -84,12 +84,13 @@ function StartForm({ company, email, problem, onEmail, onContinue }: StartFormPr
           maxLength={28}
           autoComplete="organization"
           value={company}
+          readOnly={sending}
           onChange={(event) => {
             saveCompanyName(event.target.value);
           }}
         />
       </label>
-      <EmailField id="n-e" field={emailField} email={email} onEmail={onEmail} />
+      <EmailField id="n-e" field={emailField} email={email} sending={sending} onEmail={onEmail} />
       <button className="b" type="submit">
         Continue
       </button>
@@ -121,7 +122,10 @@ function useOfficeStart(company: string): OfficeStart {
 
   async function open(): Promise<string> {
     const opened = await openOffice(company.trim());
-    if (!opened.ok) return opened.message;
+    if (!opened.ok) {
+      if (opened.signedOut) setSignedInAs("");
+      return opened.message;
+    }
     setStep("team");
     return "";
   }
@@ -179,9 +183,7 @@ function StartSteps({ company, start }: { readonly company: string; readonly sta
         <CodeStep
           email={email.trim()}
           signup
-          onSignedIn={() => {
-            void start.signedIn();
-          }}
+          onSignedIn={start.signedIn}
           onChangeEmail={() => {
             start.setStep("name");
           }}

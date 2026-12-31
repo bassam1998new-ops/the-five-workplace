@@ -26,8 +26,8 @@ beforeEach(() => {
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
   }));
-  vi.stubGlobal("fetch", (path: string, init: { readonly body: string }) => {
-    asked.push({ path, body: JSON.parse(init.body) });
+  vi.stubGlobal("fetch", (path: string, init: { readonly body?: string }) => {
+    asked.push({ path, body: init.body === undefined ? undefined : JSON.parse(init.body) });
     const queue = answers[path] ?? [];
     const [status, body] = (queue.length > 1 ? queue.shift() : queue[0]) ?? [500];
     return Promise.resolve(new Response(body === undefined ? null : JSON.stringify(body), { status }));
@@ -41,6 +41,7 @@ afterEach(() => {
 
 const CODE = "/api/workplace/v1/auth/code";
 const SESSION = "/api/workplace/v1/auth/session";
+const ACCOUNT = "/api/workplace/v1/me";
 const OFFICES = "/api/workplace/v1/workspaces";
 
 function type(label: string, value: string): void {
@@ -124,7 +125,7 @@ it("tells a person without an office so, next to the way to open one", async () 
 
 it.each([
   [refused(409, "WP_SIGN_IN_NOT_CONNECTED"), "Sign-in is not connected yet. No code was sent."],
-  [refused(429, "WP_TOO_MANY_TRIES"), "Too many tries. Wait ten minutes and try again."],
+  [refused(429, "WP_TOO_MANY_TRIES"), "Too many tries. Wait a few minutes and try again."],
   [refused(500, "WP_CODE_NOT_SENT"), "We could not send the code. Try again."],
 ] as const)("stays on the first step after %j", async (reply, words) => {
   answer({ [CODE]: [reply] });
@@ -187,4 +188,84 @@ it("does not ask for another code when only the office failed to open", async ()
   press("Continue");
   await screen.findByRole("heading", { name: "Who sits with you?" });
   expect(asked.filter(({ path }) => path === CODE)).toHaveLength(1);
+});
+
+/** Holds the answer of one address back until the test lets it go. */
+function holdBack(held: string): () => void {
+  const { fetch } = globalThis;
+  const gate = Promise.withResolvers<undefined>();
+  vi.stubGlobal("fetch", async (path: string, init: RequestInit) => {
+    if (path === held) await gate.promise;
+    return fetch(path, init);
+  });
+  return () => {
+    gate.resolve(undefined);
+  };
+}
+
+it("keeps the address as it was sent while the code is on its way", async () => {
+  answer({ [CODE]: [[204]] });
+  const letGo = holdBack(CODE);
+  askToSignIn();
+  await waitFor(() => {
+    expect(screen.getByLabelText<HTMLInputElement>("Email address (personal or work)").readOnly).toBe(true);
+  });
+  letGo();
+  await screen.findByText(`Sent to ${EMAIL}`);
+});
+
+it("keeps the company name and address while the sign-up is on its way", async () => {
+  answer({ [CODE]: [refused(500, "WP_CODE_NOT_SENT")] });
+  const letGo = holdBack(CODE);
+  askToStart();
+  await waitFor(() => {
+    expect(screen.getByLabelText<HTMLInputElement>("Company name").readOnly).toBe(true);
+  });
+  expect(screen.getByLabelText<HTMLInputElement>("Email address (personal or work)").readOnly).toBe(true);
+  letGo();
+  await waitFor(() => {
+    expect(screen.getByLabelText<HTMLInputElement>("Company name").readOnly).toBe(false);
+  });
+});
+
+it("does not leave the code step while the office is opening", async () => {
+  answer({ [CODE]: [[204]], [SESSION]: [[200, ME]], [OFFICES]: [[201, { id: OFFICE.id }]] });
+  askToStart();
+  const letGo = holdBack(OFFICES);
+  await enterCode("123456");
+  await screen.findByText("Opening your office…");
+  press("Change the email");
+  expect(screen.getByLabelText("Digit 1")).toBeTruthy();
+  letGo();
+  await screen.findByRole("heading", { name: "Who sits with you?" });
+  expect(asked.filter(({ path }) => path === CODE)).toHaveLength(1);
+});
+
+it("asks for a new code when the sign-in ended before the office opened", async () => {
+  answer({ [CODE]: [[204]], [SESSION]: [[200, ME]], [OFFICES]: [refused(401, "WP_SIGNED_OUT")] });
+  askToStart();
+  await enterCode("123456");
+  await waitFor(() => {
+    expect(screen.getByRole("alert").textContent).toBe("Your sign-in ended. Press Continue for a new code.");
+  });
+  press("Continue");
+  await screen.findByLabelText("Digit 1");
+  expect(asked.filter(({ path }) => path === CODE)).toHaveLength(2);
+});
+
+it("loads the account again, without a new code, when it did not load the first time", async () => {
+  answer({ [CODE]: [[204]], [SESSION]: [refused(500, "WP_ACCOUNT_NOT_LOADED")], [ACCOUNT]: [[200, ME]] });
+  askToSignIn();
+  await enterCode("123456");
+  expect(await screen.findByRole("heading", { name: "Welcome back" })).toBeTruthy();
+  expect(asked.filter(({ path }) => path === CODE)).toHaveLength(1);
+});
+
+it("says what to do when the account still does not load", async () => {
+  const away = refused(500, "WP_ACCOUNT_NOT_LOADED");
+  answer({ [CODE]: [[204]], [SESSION]: [away], [ACCOUNT]: [away] });
+  askToSignIn();
+  await enterCode("123456");
+  const words = "We could not load your account. Wait a minute and ask for a new code.";
+  expect(await screen.findByText(words)).toBeTruthy();
 });

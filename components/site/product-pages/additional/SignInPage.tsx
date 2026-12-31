@@ -49,7 +49,7 @@ function EmailStep({ email, problem, onEmail, onSent }: EmailStepProps): ReactEl
           void submit(event);
         }}
       >
-        <EmailField id="s-e" field={field} email={email} onEmail={onEmail} />
+        <EmailField id="s-e" field={field} email={email} sending={sending} onEmail={onEmail} />
         <button className="b" type="submit">
           Send the code
         </button>

@@ -1,5 +1,5 @@
 "use client";
-import { useState, type ReactElement } from "react";
+import { useRef, useState, type ReactElement } from "react";
 import { VerificationScreen } from "./FlowScreens";
 import { askCode, signIn } from "./account-requests";
 import { useStepFocus } from "./use-step-focus";
@@ -7,7 +7,7 @@ import { useStepFocus } from "./use-step-focus";
 interface CodeStepProps {
   readonly email: string;
   readonly signup: boolean;
-  readonly onSignedIn: (offices: number) => void;
+  readonly onSignedIn: (offices: number) => void | Promise<void>;
   readonly onChangeEmail: () => void;
 }
 
@@ -16,6 +16,14 @@ export function CodeStep({ email, signup, onSignedIn, onChangeEmail }: CodeStepP
   const [status, setStatus] = useState("");
   const [attempt, setAttempt] = useState(0);
   const box = useStepFocus<HTMLDivElement>(String(attempt));
+  // Until the answer is in, nothing else starts and the person stays here.
+  const busy = useRef(false);
+  async function alone(work: () => Promise<void>): Promise<void> {
+    if (busy.current) return;
+    busy.current = true;
+    await work();
+    busy.current = false;
+  }
   function startOver(words: string): void {
     setStatus(words);
     setAttempt((count) => count + 1);
@@ -23,7 +31,7 @@ export function CodeStep({ email, signup, onSignedIn, onChangeEmail }: CodeStepP
   async function verify(code: string): Promise<void> {
     setStatus("Opening your office…");
     const signedIn = await signIn(email, code);
-    if (signedIn.ok) onSignedIn(signedIn.offices);
+    if (signedIn.ok) await onSignedIn(signedIn.offices);
     else startOver(signedIn.message);
   }
   async function resend(): Promise<void> {
@@ -38,11 +46,13 @@ export function CodeStep({ email, signup, onSignedIn, onChangeEmail }: CodeStepP
         signup={signup}
         status={status}
         onVerify={(code) => {
-          void verify(code);
+          void alone(() => verify(code));
         }}
-        onChangeEmail={onChangeEmail}
+        onChangeEmail={() => {
+          if (!busy.current) onChangeEmail();
+        }}
         onResend={() => {
-          void resend();
+          void alone(resend);
         }}
       />
     </div>
