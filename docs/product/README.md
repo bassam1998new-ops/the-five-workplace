@@ -42,9 +42,9 @@ What The Five Workplace is, every feature in it, and how each one must work. It 
 | [Security, data and monitoring](safe.md) | The company and each person stay in control. | 7 | 66 | 529 |
 | [Together with The Five HR](suite.md) | Two apps that feel like one to the people who work in them. | 5 | 72 | 875 |
 | [Phones and computers](device.md) | The same Workplace, made for the device in hand. | 3 | 20 | 118 |
-| [The Five console](ops.md) | Our own team runs the AI and the launch safely. | 7 | 15 | 134 |
+| [The Five console](ops.md) | Our own team runs the AI and the launch safely. | 7 | 21 | 186 |
 | [Marketing site and legal](site.md) | A visitor understands Workplace in a minute and starts for free. | 4 | 17 | 37 |
-| **All** | | **102** | **1036** | **8490** |
+| **All** | | **102** | **1042** | **8542** |
 
 Screens count the computer, Android, iPhone and the marketing site.
 

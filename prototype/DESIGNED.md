@@ -1,6 +1,6 @@
 # Desktop: designed screens, one by one
 
-218 screens and flows in 1659 states, drawn into the frozen desktop prototype (V384). The numbers are the same as in [docs/design-requests](../docs/design-requests/README.md) and in the issues.
+223 screens and flows in 1709 states, drawn into the frozen desktop prototype (V391). The numbers are the same as in [docs/design-requests](../docs/design-requests/README.md) and in the issues.
 
 Open any state with its link: `project/<Board>.dc.html#x-<number>:<state>`, for example `project/Work.dc.html#x-9.4:ask`. The everyday screens (Home, Office, Chat and so on) are in [SCREENS.md](SCREENS.md). For scripts: [tools/designed.json](tools/designed.json).
 
@@ -55,7 +55,7 @@ Open any state with its link: `project/<Board>.dc.html#x-<number>:<state>`, for 
 |---|---|---|
 | [3.1 Parts and states sheet](designed/03.md#s3-1) | 6 | [#75](https://github.com/bassam1998new-ops/the-five-workplace/issues/75) |
 | [3.2 Someone changed this while you were editing](designed/03.md#s3-2) | 6 | [#63](https://github.com/bassam1998new-ops/the-five-workplace/issues/63), [#64](https://github.com/bassam1998new-ops/the-five-workplace/issues/64), [#77](https://github.com/bassam1998new-ops/the-five-workplace/issues/77), [#105](https://github.com/bassam1998new-ops/the-five-workplace/issues/105) |
-| [3.3 Link that leads nowhere, and Workplace is down](designed/03.md#s3-3) | 4 | [#78](https://github.com/bassam1998new-ops/the-five-workplace/issues/78), [#105](https://github.com/bassam1998new-ops/the-five-workplace/issues/105), [#108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108) |
+| [3.3 Link that leads nowhere, and Workplace is down](designed/03.md#s3-3) | 4 | [#78](https://github.com/bassam1998new-ops/the-five-workplace/issues/78), [#105](https://github.com/bassam1998new-ops/the-five-workplace/issues/105), [#108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108), [#321](https://github.com/bassam1998new-ops/the-five-workplace/issues/321) |
 | [3.4 Keyboard, large text and calm motion](designed/03.md#s3-4) | 4 | [#63](https://github.com/bassam1998new-ops/the-five-workplace/issues/63), [#75](https://github.com/bassam1998new-ops/the-five-workplace/issues/75), [#82](https://github.com/bassam1998new-ops/the-five-workplace/issues/82) |
 | [3.5 Help menu and contact us](designed/03.md#s3-5) | 9 | [#108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108) |
 | [3.6 Home blocks: loading, problem, layout not saved](designed/03.md#s3-6) | 3 | [#77](https://github.com/bassam1998new-ops/the-five-workplace/issues/77), [#110](https://github.com/bassam1998new-ops/the-five-workplace/issues/110) |
@@ -311,3 +311,13 @@ Open any state with its link: `project/<Board>.dc.html#x-<number>:<state>`, for 
 | [19.7 Monday: people come in](designed/19.md#s19-7) | 1 | [#77](https://github.com/bassam1998new-ops/the-five-workplace/issues/77), [#110](https://github.com/bassam1998new-ops/the-five-workplace/issues/110) |
 | [19.8 The first day off](designed/19.md#s19-8) | 2 | [#302](https://github.com/bassam1998new-ops/the-five-workplace/issues/302) |
 | [19.9 One bill for two apps](designed/19.md#s19-9) | 7 | [#290](https://github.com/bassam1998new-ops/the-five-workplace/issues/290) |
+
+## 20. Help for customers: the chat, tickets, Slack notes and the status page
+
+| Screen | States | Issues |
+|---|---|---|
+| [20.1 Help chat](designed/20.md#s20-1) | 17 | [#320](https://github.com/bassam1998new-ops/the-five-workplace/issues/320) |
+| [20.2 Emails about a question](designed/20.md#s20-2) | 4 | [#319](https://github.com/bassam1998new-ops/the-five-workplace/issues/319) |
+| [20.3 Tickets: every customer question](designed/20.md#s20-3) | 17 | [#319](https://github.com/bassam1998new-ops/the-five-workplace/issues/319) |
+| [20.4 Slack: what the team hears](designed/20.md#s20-4) | 5 | [#319](https://github.com/bassam1998new-ops/the-five-workplace/issues/319) |
+| [20.5 Status page](designed/20.md#s20-5) | 7 | [#321](https://github.com/bassam1998new-ops/the-five-workplace/issues/321) |

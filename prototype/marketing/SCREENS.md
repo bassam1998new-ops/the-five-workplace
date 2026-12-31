@@ -1,6 +1,6 @@
 # Marketing site: every page
 
-20 pages, each pictured at 1440 and at 393 wide, top to bottom.
+21 pages, each pictured at 1440 and at 393 wide, top to bottom.
 
 | Page | File | Desktop | Phone | Issues |
 |---|---|---|---|---|
@@ -12,13 +12,14 @@
 | Agents | [`agents.html`](agents.html) | [picture](screens/agents--desktop.webp) | [picture](screens/agents--phone.webp) | [#247](https://github.com/bassam1998new-ops/the-five-workplace/issues/247), [#251](https://github.com/bassam1998new-ops/the-five-workplace/issues/251) |
 | Reports | [`reports.html`](reports.html) | [picture](screens/reports--desktop.webp) | [picture](screens/reports--phone.webp) | [#247](https://github.com/bassam1998new-ops/the-five-workplace/issues/247) |
 | Phone apps | [`apps.html`](apps.html) | [picture](screens/apps--desktop.webp) | [picture](screens/apps--phone.webp) | [#247](https://github.com/bassam1998new-ops/the-five-workplace/issues/247) |
-| Prices | [`prices.html`](prices.html) | [picture](screens/prices--desktop.webp) | [picture](screens/prices--phone.webp) | [#248](https://github.com/bassam1998new-ops/the-five-workplace/issues/248), [#250](https://github.com/bassam1998new-ops/the-five-workplace/issues/250) |
+| Prices | [`prices.html`](prices.html) | [picture](screens/prices--desktop.webp) | [picture](screens/prices--phone.webp) | [#248](https://github.com/bassam1998new-ops/the-five-workplace/issues/248), [#250](https://github.com/bassam1998new-ops/the-five-workplace/issues/250), [#320](https://github.com/bassam1998new-ops/the-five-workplace/issues/320) |
 | Compare | [`compare.html`](compare.html) | [picture](screens/compare--desktop.webp) | [picture](screens/compare--phone.webp) | [#248](https://github.com/bassam1998new-ops/the-five-workplace/issues/248) |
 | Teams | [`teams.html`](teams.html) | [picture](screens/teams--desktop.webp) | [picture](screens/teams--phone.webp) | [#248](https://github.com/bassam1998new-ops/the-five-workplace/issues/248) |
 | Security | [`security.html`](security.html) | [picture](screens/security--desktop.webp) | [picture](screens/security--phone.webp) | [#248](https://github.com/bassam1998new-ops/the-five-workplace/issues/248) |
 | About | [`about.html`](about.html) | [picture](screens/about--desktop.webp) | [picture](screens/about--phone.webp) | [#248](https://github.com/bassam1998new-ops/the-five-workplace/issues/248) |
-| Help | [`help.html`](help.html) | [picture](screens/help--desktop.webp) | [picture](screens/help--phone.webp) | [#248](https://github.com/bassam1998new-ops/the-five-workplace/issues/248), [#250](https://github.com/bassam1998new-ops/the-five-workplace/issues/250) |
-| Contact | [`contact.html`](contact.html) | [picture](screens/contact--desktop.webp) | [picture](screens/contact--phone.webp) | [#248](https://github.com/bassam1998new-ops/the-five-workplace/issues/248), [#249](https://github.com/bassam1998new-ops/the-five-workplace/issues/249) |
+| Help | [`help.html`](help.html) | [picture](screens/help--desktop.webp) | [picture](screens/help--phone.webp) | [#248](https://github.com/bassam1998new-ops/the-five-workplace/issues/248), [#250](https://github.com/bassam1998new-ops/the-five-workplace/issues/250), [#320](https://github.com/bassam1998new-ops/the-five-workplace/issues/320) |
+| Status | [`status.html`](status.html) | [picture](screens/status--desktop.webp) | [picture](screens/status--phone.webp) | [#321](https://github.com/bassam1998new-ops/the-five-workplace/issues/321) |
+| Contact | [`contact.html`](contact.html) | [picture](screens/contact--desktop.webp) | [picture](screens/contact--phone.webp) | [#248](https://github.com/bassam1998new-ops/the-five-workplace/issues/248), [#249](https://github.com/bassam1998new-ops/the-five-workplace/issues/249), [#319](https://github.com/bassam1998new-ops/the-five-workplace/issues/319), [#320](https://github.com/bassam1998new-ops/the-five-workplace/issues/320) |
 | Open an office (sign-up) | [`start.html`](start.html) | [picture](screens/start--desktop.webp) | [picture](screens/start--phone.webp) | [#249](https://github.com/bassam1998new-ops/the-five-workplace/issues/249) |
 | Sign in | [`signin.html`](signin.html) | [picture](screens/signin--desktop.webp) | [picture](screens/signin--phone.webp) | [#249](https://github.com/bassam1998new-ops/the-five-workplace/issues/249) |
 | Privacy | [`privacy.html`](privacy.html) | [picture](screens/privacy--desktop.webp) | [picture](screens/privacy--phone.webp) | [#248](https://github.com/bassam1998new-ops/the-five-workplace/issues/248) |

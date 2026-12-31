@@ -104,6 +104,7 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 1. One list of all agent work, with filters. Repeating work shows its next run and can be paused.
 2. Files that agents made are kept with the task they came from.
+3. A schedule starts its own job when its time comes. If the agent is busy, the job waits and is next.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 

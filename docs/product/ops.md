@@ -95,16 +95,16 @@ Our own team runs the AI and the launch safely. Back to the [product map](README
 
 **How it must work**
 
-1. The chat, the inbox and a ticket are not drawn yet. The design agent draws them before a builder starts those screens.
-2. The chat says it is an AI, answers only from the Help page and the public prices, and shows its source. It never guesses.
-3. It never opens an account and never changes anything.
-4. A person is always one press away, and nothing is typed twice.
-5. Every question gets a number. AI writes a suggested answer, a person sends it.
-6. Questions of customers never go to GitHub, and Slack shows only the number, the group and the level.
+1. The chat says it is an AI, answers only from the Help page and the public prices, and shows its source. It never guesses.
+2. It never opens an account and never changes anything.
+3. A person is always one press away, and nothing is typed twice.
+4. Every question gets a number. AI writes a suggested answer, a person sends it.
+5. Questions of customers never go to GitHub, and Slack shows only the number, the group and the level.
+6. The inbox opens on the ticket that waits longest. A sent answer can be taken back for 10 seconds.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
-- No drawing of its own. A new look is never chosen by the builder.
+- Computer: [20.1 Help chat](../../prototype/designed/20.md#s20-1) (17) · [20.2 Emails about a question](../../prototype/designed/20.md#s20-2) (4) · [20.3 Tickets: every customer question](../../prototype/designed/20.md#s20-3) (17) · [20.4 Slack: what the team hears](../../prototype/designed/20.md#s20-4) (5)
 
 **Stories:** [WP-186 #319](https://github.com/bassam1998new-ops/the-five-workplace/issues/319) · [WP-187 #320](https://github.com/bassam1998new-ops/the-five-workplace/issues/320)
 
@@ -116,12 +116,13 @@ Our own team runs the AI and the launch safely. Back to the [product map](README
 
 **How it must work**
 
-1. Its look is not drawn yet.
-2. It works when our own servers do not.
-3. It changes by itself, and says what is affected in plain words.
+1. It works when our own servers do not.
+2. It changes by itself, and says what is affected in plain words.
+3. Six parts, the last 90 days and the past problems. The coloured days and the list of problems always agree.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
-- No drawing of its own. A new look is never chosen by the builder.
+- Computer: [20.5 Status page](../../prototype/designed/20.md#s20-5) (7)
+- Marketing site: [Status](../../prototype/marketing/SCREENS.md) (2)
 
 **Stories:** [WP-188 #321](https://github.com/bassam1998new-ops/the-five-workplace/issues/321)

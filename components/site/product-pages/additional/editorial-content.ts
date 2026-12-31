@@ -102,6 +102,11 @@ export const HELP_GROUPS = [
         answer: "Open Agents, then Toolbox, and press Connect. You choose what it can read and do.",
       },
       {
+        question: "What are Dina credits?",
+        answer:
+          "Dina and the agents use credits when they work. Each plan includes a monthly amount, and you see the cost of a task before it starts.",
+      },
+      {
         question: "Where do the credits go?",
         answer: "Each result shows what it cost. The month’s total is at the top of the Agents page.",
       },
