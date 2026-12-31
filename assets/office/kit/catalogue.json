@@ -90,6 +90,114 @@
       "blocks": false,
       "layer": "structure",
       "rot_step": 90
+    },
+    {
+      "key": "kit_wall_straight_v1",
+      "group": "wall",
+      "ui_category": "structure",
+      "name": {
+        "en": "Wall",
+        "ar": "جدار"
+      },
+      "footprint": [2, 1],
+      "height_m": 2.4,
+      "place": "floor",
+      "blocks": true,
+      "layer": "structure",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_wall_low_v1",
+      "group": "wall",
+      "ui_category": "structure",
+      "name": {
+        "en": "Low wall",
+        "ar": "جدار منخفض"
+      },
+      "footprint": [2, 1],
+      "height_m": 0.9,
+      "place": "floor",
+      "blocks": true,
+      "layer": "structure",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_wall_corner_v1",
+      "group": "wall",
+      "ui_category": "structure",
+      "name": {
+        "en": "Wall corner",
+        "ar": "زاوية جدار"
+      },
+      "footprint": [1, 1],
+      "height_m": 2.4,
+      "place": "floor",
+      "blocks": true,
+      "layer": "structure",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_wall_doorway_v1",
+      "group": "wall",
+      "ui_category": "structure",
+      "name": {
+        "en": "Doorway",
+        "ar": "مدخل"
+      },
+      "footprint": [2, 1],
+      "height_m": 2.4,
+      "place": "floor",
+      "blocks": false,
+      "layer": "structure",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_wall_window_v1",
+      "group": "wall",
+      "ui_category": "structure",
+      "name": {
+        "en": "Window wall",
+        "ar": "جدار بنافذة"
+      },
+      "footprint": [2, 1],
+      "height_m": 2.4,
+      "place": "floor",
+      "blocks": true,
+      "layer": "structure",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_wall_glass_v1",
+      "group": "wall",
+      "ui_category": "structure",
+      "name": {
+        "en": "Glass wall",
+        "ar": "جدار زجاجي"
+      },
+      "footprint": [2, 1],
+      "height_m": 2.4,
+      "place": "floor",
+      "blocks": true,
+      "layer": "structure",
+      "rot_step": 90,
+      "tri_budget": 3000,
+      "byte_budget": 62914
+    },
+    {
+      "key": "kit_door_single_v1",
+      "group": "door",
+      "ui_category": "structure",
+      "name": {
+        "en": "Door",
+        "ar": "باب"
+      },
+      "footprint": [2, 1],
+      "height_m": 2.15,
+      "place": "opening",
+      "blocks": true,
+      "layer": "structure",
+      "rot_step": 90,
+      "animations": ["open"]
     }
   ]
 }
