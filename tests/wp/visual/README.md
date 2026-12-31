@@ -1,6 +1,6 @@
 # tests/wp/visual
 
-A picture and an accessibility test of every Storybook story, in Day and Night, English and Arabic. A new story is picked up from the build; no test changes. `.github/workflows/wp-visual.yml` runs them on GitHub.
+A picture and an accessibility test of every Storybook story, in Day and Night, English and Arabic. A new story is picked up from the build; no test changes. `.github/workflows/wp-visual.yml` runs them on GitHub when something a story draws changed: its `scope` job lists the folders, so add one there before a story uses files from somewhere else.
 
 ## How a story is framed
 

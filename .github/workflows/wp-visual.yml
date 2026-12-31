@@ -21,8 +21,34 @@ env:
   LEFTHOOK: "0"
 
 jobs:
+  scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      changed: ${{ steps.scope.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Did anything a story draws change?
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GREEN_WORKFLOW: wp-visual.yml
+        run: |
+          bash scripts/wp/changed-since-green.sh components/wp app/wp lib/wp public ':(exclude)public/site' \
+            .storybook-wp tests/wp/visual package.json pnpm-lock.yaml pnpm-workspace.yaml .nvmrc \
+            'tsconfig*.json' next.config.ts postcss.config.mjs \
+            .github/workflows/wp-visual.yml scripts/wp/changed-since-green.sh >> "$GITHUB_OUTPUT"
+
   wp-visual:
     name: wp-visual
+    needs: scope
+    # A scope job that failed or said nothing never skips the pictures.
+    if: ${{ !cancelled() && needs.scope.outputs.changed != 'false' }}
     # A named image, so the pictures do not change under us when "latest" moves.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
