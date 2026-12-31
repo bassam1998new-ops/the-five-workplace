@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { raisedError } from "../../../../lib/wp/api/core-errors";
 import { errorResponse, WpError } from "../../../../lib/wp/api/errors";
-import { reportFailure } from "../../../../lib/wp/api/report";
+import { reportFailure, reportPageFailure } from "../../../../lib/wp/api/report";
 
 const raise = (message: string, code = "P0001") => ({ message, code, details: null, hint: null });
 
@@ -100,6 +100,20 @@ describe("the failure log", () => {
     const line = logged(raise("Key (email)=(someone@example.com) exists", "23505"));
 
     expect(JSON.parse(line)).toMatchObject({ name: "object", sqlstate: "23505" });
+    expect(line).not.toContain("example.com");
+  });
+
+  it("names the route of a page that failed, never its message", () => {
+    const written = vi.spyOn(process.stderr, "write").mockReturnValue(true);
+    reportPageFailure("/prices", new RangeError("for someone@example.com"));
+    const line = String(written.mock.calls[0]?.[0]);
+
+    expect(JSON.parse(line)).toMatchObject({
+      level: "error",
+      route: "/prices",
+      name: "RangeError",
+    });
+    expect(line).toContain("errors.test.ts");
     expect(line).not.toContain("example.com");
   });
 });
