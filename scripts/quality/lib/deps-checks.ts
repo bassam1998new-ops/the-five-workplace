@@ -2,30 +2,28 @@ import { exactVersion, type DeclaredDependency, type Ecosystem } from "./deps-ma
 
 /** What the official registry says about one exact version. */
 export type RegistryAnswer =
-  | { readonly kind: "found"; readonly publishedAt: Date; readonly withdrawn: string | null }
+  | { readonly kind: "found"; readonly withdrawn: string | null }
   | { readonly kind: "no-such-package" }
   | { readonly kind: "no-such-version" };
 
 export type RegistryLookup = (ecosystem: Ecosystem, name: string, version: string) => Promise<RegistryAnswer>;
 
-type AllowRule = "new-release" | "look-alike-name" | "not-from-registry";
+type AllowRule = "look-alike-name" | "not-from-registry" | "retired";
 
 export interface AllowEntry {
   readonly ecosystem: Ecosystem;
   readonly name: string;
   readonly rule: AllowRule;
   readonly reason: string;
+  /** For "retired": the authors' exact message, so a new one, such as a warning of a hacked version, still fails. */
+  readonly notice?: string;
 }
 
 export interface DepsPolicy {
-  readonly minimumAgeDays: number;
-  readonly now: Date;
   readonly allow: readonly AllowEntry[];
   /** Names documented in docs/DEPENDENCIES.md, keyed "ecosystem:name". */
   readonly documented: ReadonlySet<string>;
 }
-
-const DAY_MS = 86_400_000;
 
 /** Well-known names that a look-alike package would try to copy. */
 const KNOWN_NAMES: Record<Ecosystem, readonly string[]> = {
@@ -105,6 +103,16 @@ function allowed(policy: DepsPolicy, dependency: DeclaredDependency, rule: Allow
   );
 }
 
+function retiredAsAllowed(policy: DepsPolicy, dependency: DeclaredDependency, withdrawn: string): boolean {
+  return policy.allow.some(
+    (entry) =>
+      entry.rule === "retired" &&
+      entry.ecosystem === dependency.ecosystem &&
+      entry.name === dependency.name &&
+      entry.notice === withdrawn,
+  );
+}
+
 function label(dependency: DeclaredDependency): string {
   return `${dependency.manifest}: ${dependency.ecosystem} ${dependency.name}@${dependency.spec}`;
 }
@@ -131,7 +139,7 @@ export function checkOffline(dependency: DeclaredDependency, policy: DepsPolicy)
   return problems;
 }
 
-/** Checks against the official registry: exists, not withdrawn, old enough. */
+/** Checks against the official registry: exists, not withdrawn. */
 export async function checkRegistry(
   dependency: DeclaredDependency,
   policy: DepsPolicy,
@@ -146,25 +154,10 @@ export async function checkRegistry(
     case "no-such-version":
       return [`${label(dependency)}: the registry has no version ${version}`];
     case "found":
-      return foundProblems(dependency, policy, answer.publishedAt, answer.withdrawn);
+      return answer.withdrawn === null || retiredAsAllowed(policy, dependency, answer.withdrawn)
+        ? []
+        : [`${label(dependency)}: withdrawn by its authors (${answer.withdrawn})`];
   }
-}
-
-function foundProblems(
-  dependency: DeclaredDependency,
-  policy: DepsPolicy,
-  publishedAt: Date,
-  withdrawn: string | null,
-): string[] {
-  const problems: string[] = [];
-  if (withdrawn !== null) problems.push(`${label(dependency)}: withdrawn by its authors (${withdrawn})`);
-  const ageDays = (policy.now.getTime() - publishedAt.getTime()) / DAY_MS;
-  if (ageDays < policy.minimumAgeDays && !allowed(policy, dependency, "new-release")) {
-    problems.push(
-      `${label(dependency)}: published ${ageDays.toFixed(1)} days ago; versions must be at least ${String(policy.minimumAgeDays)} days old`,
-    );
-  }
-  return problems;
 }
 
 /** Rows in docs/DEPENDENCIES.md that no manifest uses any more. */

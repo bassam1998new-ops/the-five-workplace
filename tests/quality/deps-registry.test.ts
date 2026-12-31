@@ -15,14 +15,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("reads an npm version's date and deprecation", async () => {
+it("reads an npm version and its deprecation", async () => {
   answers({
     status: 200,
     body: { time: { "1.0.0": "2026-01-01T00:00:00Z" }, versions: { "1.0.0": { deprecated: "use y" } } },
   });
   await expect(officialRegistry("npm", "x", "1.0.0")).resolves.toEqual({
     kind: "found",
-    publishedAt: new Date("2026-01-01T00:00:00Z"),
     withdrawn: "deprecated: use y",
   });
 });
@@ -34,13 +33,9 @@ it("tells a missing npm package from a missing version", async () => {
 });
 
 it("reads a crate version and its yanked flag", async () => {
-  answers(
-    { status: 200, body: {} },
-    { status: 200, body: { version: { created_at: "2026-02-02T00:00:00Z", yanked: true } } },
-  );
+  answers({ status: 200, body: {} }, { status: 200, body: { version: { yanked: true } } });
   await expect(officialRegistry("crates", "serde", "1.0.0")).resolves.toEqual({
     kind: "found",
-    publishedAt: new Date("2026-02-02T00:00:00Z"),
     withdrawn: "yanked",
   });
 });

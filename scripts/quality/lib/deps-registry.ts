@@ -26,7 +26,6 @@ async function npmLookup(name: string, version: string): Promise<RegistryAnswer>
   const deprecated = meta["deprecated"];
   return {
     kind: "found",
-    publishedAt: new Date(published),
     withdrawn: typeof deprecated === "string" ? `deprecated: ${deprecated}` : null,
   };
 }
@@ -39,12 +38,11 @@ async function cratesLookup(name: string, version: string): Promise<RegistryAnsw
   );
   if (exact.status === 404) return { kind: "no-such-version" };
   const meta = asRecord(asRecord(exact.body)["version"]);
-  const created = meta["created_at"];
-  if (typeof created !== "string") throw new Error(`crates.io gave no date for ${name}@${version}`);
+  const yanked = meta["yanked"];
+  if (typeof yanked !== "boolean") throw new Error(`crates.io gave no details for ${name}@${version}`);
   return {
     kind: "found",
-    publishedAt: new Date(created),
-    withdrawn: meta["yanked"] === true ? "yanked" : null,
+    withdrawn: yanked ? "yanked" : null,
   };
 }
 

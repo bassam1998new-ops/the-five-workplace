@@ -16,9 +16,9 @@ allowBuilds:
 saveExact: true
 engineStrict: true
 
-# Refuse any package version published less than 7 days ago (10080 minutes).
-# The deps check (scripts/quality/steps/deps.ts) applies the same rule to npm and crates.io.
-minimumReleaseAge: 10080
+# No waiting time for new package versions (owner, 31 Dec 2026). Written out because pnpm has its own
+# waiting time when this line is missing.
+minimumReleaseAge: 0
 
 # Fixed releases, in the same major version, for packages that the newest @hey-api/openapi-ts
 # still pins to a release with a known security problem. Remove each when a newer generator brings its own.

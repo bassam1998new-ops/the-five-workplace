@@ -210,7 +210,7 @@ The checks run in CI (`.github/workflows/ci.yml`) on every pull request to `main
 | `dupes` | A copied block of 50 tokens or more (jscpd) |
 | `stubs` | `TODO`, `FIXME`, `XXX`, `HACK`, "not implemented", `todo!()`, `unimplemented!()`, ignored Rust tests, `.only`, `.skip`, `xit`, `xdescribe`, `test.todo`, lorem ipsum (allowed only in `docs/` and the self-test samples) |
 | `comments` | AI-slop comments (see "No AI-slop comments") in TypeScript, Rust and SQL |
-| `deps` | A dependency that is not in the official registry, younger than 7 days, not pinned exactly, or has no reason in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md); CI also installs with `pnpm install --frozen-lockfile` |
+| `deps` | A dependency that is not in the official registry, not pinned exactly, or has no reason in [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md); CI also installs with `pnpm install --frozen-lockfile` |
 | `rust` | Starts with the first crate under `engine/crates` (OFF-1): `cargo fmt --check`, `cargo clippy` with the workspace lints (`unsafe_code` forbidden, clippy `all` and `pedantic`, no `unwrap`, `expect`, `panic`, `todo!`, `dbg!` or printing outside tests), `cargo test` with at least one test per crate, `cargo machete`, `cargo deny check` |
 | `checks-self-test` | A check that no longer fails its bad sample in `tooling/quality-fixtures/`, or fails a good one |
 | `wp-gate` | Any check above failed, or the guard found an empty pass (a check that looked at no app code although app code exists) |
