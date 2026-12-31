@@ -1748,6 +1748,7 @@ Agent messages are labelled as agent posts with the owning person shown. All age
 | CRON\_SECRET (existing) | app | cron routes |
 | SUPABASE\_SERVICE\_ROLE\_KEY (existing) | app jobs only | never in client builds |
 | SENTRY\_DSN, NEXT\_PUBLIC\_POSTHOG\_KEY (existing) | app, apps | errors, analytics |
+| WP\_POSTHOG\_KEY, WP\_POSTHOG\_REGION | app | visit counts of the marketing site; empty counts nothing |
 
 Secrets are set in Coolify (app), in a root-only env file on the AWS VPS (office server, LiveKit), and in this repo's GitHub Actions secret store (repository secrets) for builds and deploys. This repo is public (Q33): no secret, key, token, `.env` value, real customer data or personal email is ever committed. CI runs gitleaks on every pull request and on `main`; a pull request with a red scan is never merged, and a secret that reached any pushed commit is reported to the owner and rotated (Q34, ACCESS-AND-SECRETS.md). Who gives each secret and where it is kept: [ACCESS-AND-SECRETS.md](ACCESS-AND-SECRETS.md).
 
@@ -2184,6 +2185,7 @@ PostHog is already in the stack (posthog-js 1.381). Workplace events use the `wp
 | wp\_agent\_connected / wp\_agent\_tool\_called | agent kind, tool | outside agent use |
 | wp\_mini\_mode\_opened | platform | mini mode use |
 | wp\_plan\_changed | from, to, product, bundle | revenue |
+| wp\_site\_page\_opened | page (no person, no cookie, a new id each time) | visits of the marketing site |
 
 **Dashboards:** activation (workspace created, 3 members joined, first call and first task within 7 days), weekly active workspaces, feature use by plan, Dina cost vs credits sold, call quality, retention cohorts by week of sign-up. **North-star metric:** weekly active workspaces with at least 3 people present in the office on 3 days (Assumed; confirm with Bassam).
 
