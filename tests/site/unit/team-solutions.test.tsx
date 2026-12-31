@@ -11,7 +11,7 @@ import Help from "../../../app/(site)/help/page";
 import { HELP_GUIDE_PATHS } from "../../../components/site/help/content";
 import { RESOURCE_PATHS } from "../../../components/site/resources/content";
 import { SOLUTION_PATHS } from "../../../components/site/solutions/content";
-import { SITE_PATHS } from "../../../components/site/product-pages/additional/site-routes";
+import { SITE_PATHS } from "../../../lib/wp/shared/site-routes";
 import { documentOf, editorialPage, expectedEditorialPage, expectOwnRoutes } from "./marketing-observations";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));

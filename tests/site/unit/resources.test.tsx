@@ -8,7 +8,7 @@ import HandoverGuide, {
 } from "../../../app/(site)/resources/team-handover-template/page";
 import AgentGuide, { metadata as agent } from "../../../app/(site)/resources/ai-agent-task-brief/page";
 import { Footer } from "../../../components/site/footer";
-import { SITE_PATHS } from "../../../components/site/product-pages/additional/site-routes";
+import { SITE_PATHS } from "../../../lib/wp/shared/site-routes";
 import { RESOURCE_PATHS } from "../../../components/site/resources/content";
 
 import { documentOf, editorialPage, expectedEditorialPage, expectOwnRoutes } from "./marketing-observations";

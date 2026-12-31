@@ -7,7 +7,7 @@ import OfficeSound, { metadata as sound } from "../../../app/(site)/help/office-
 import MeetingAccess, { metadata as meeting } from "../../../app/(site)/help/meeting-access/page";
 import AgentReviews, { metadata as reviews } from "../../../app/(site)/help/agent-reviews/page";
 import { HELP_GUIDE_PATHS } from "../../../components/site/help/content";
-import { SITE_PATHS } from "../../../components/site/product-pages/additional/site-routes";
+import { SITE_PATHS } from "../../../lib/wp/shared/site-routes";
 import { RESOURCE_PATHS } from "../../../components/site/resources/content";
 
 import {

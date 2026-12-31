@@ -3,7 +3,7 @@ import { marketingMetadata } from "../../../../components/site/product-pages/met
 import { GuidePage } from "../../../../components/site/resources/ResourcePages";
 import { virtualOfficeGuide } from "../../../../components/site/resources/content";
 
-export const metadata = marketingMetadata(virtualOfficeGuide.seoTitle, virtualOfficeGuide.description);
+export const metadata = marketingMetadata("/resources/virtual-office-checklist");
 
 export default function Page(): ReactElement {
   return <GuidePage guide={virtualOfficeGuide} />;

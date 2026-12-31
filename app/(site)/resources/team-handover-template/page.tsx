@@ -3,7 +3,7 @@ import { marketingMetadata } from "../../../../components/site/product-pages/met
 import { GuidePage } from "../../../../components/site/resources/ResourcePages";
 import { handoverGuide } from "../../../../components/site/resources/content";
 
-export const metadata = marketingMetadata(handoverGuide.seoTitle, handoverGuide.description);
+export const metadata = marketingMetadata("/resources/team-handover-template");
 
 export default function Page(): ReactElement {
   return <GuidePage guide={handoverGuide} />;
