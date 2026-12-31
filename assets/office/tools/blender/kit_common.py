@@ -201,3 +201,50 @@ def build_floor(key, colour, pattern):
         for corner in mesh.polygons[index].loop_indices:
             colours[corner].color = (factor, factor, factor, 1)
     save(argument("--out"))
+
+
+WALL = 2.4
+HEAD = 2.32
+
+
+def finish(parts, key):
+    """Joins the parts into the item, shades it and saves it."""
+    item = apply_and_join(parts, key)
+    bake_ao(item)
+    save(argument("--out"))
+
+
+def build_wall(key, height):
+    """A closed wall: a wood base and cap, with the plaster set back between them."""
+    export = new_item()
+    parts = [
+        bevel_box(export, "base", (1, 0.10, 0.10), (0, 0, 0.05), "wood_light"),
+        bevel_box(export, "plaster", (1, 0.086, height - 0.15), (0, 0, (height + 0.05) / 2), "cloud"),
+        bevel_box(export, "cap", (1, 0.10, 0.05), (0, 0, height - 0.025), "wood_light"),
+    ]
+    finish(parts, key)
+
+
+def wall_frame(export):
+    """The posts and the head round an opening 0.84 m wide."""
+    parts = [
+        bevel_box(export, "jamb", (0.08, 0.10, WALL), (side * 0.46, 0, WALL / 2), "wood_light")
+        for side in (-1, 1)
+    ]
+    parts.append(bevel_box(export, "head", (0.84, 0.10, 0.08), (0, 0, 2.36), "wood_light"))
+    return parts
+
+
+def build_glazed_wall(key, sill):
+    """A frame with a pane from the sill, at that height, up to the head."""
+    export = new_item()
+    parts = wall_frame(export)
+    parts += [
+        bevel_box(export, "base", (0.84, 0.08, sill - 0.05), (0, 0, (sill - 0.05) / 2), "cloud"),
+        bevel_box(export, "sill", (0.84, 0.10, 0.05), (0, 0, sill - 0.025), "wood_light"),
+        bevel_box(export, "pane", (0.84, 0.03, HEAD - sill), (0, 0, (HEAD + sill) / 2), "sky"),
+    ]
+    glass = material("sky")
+    glass.surface_render_method = "BLENDED"
+    glass.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.34
+    finish(parts, key)
