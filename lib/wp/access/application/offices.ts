@@ -10,7 +10,9 @@ export type NewOfficeAnswer = OpenOfficeAnswer | { readonly result: "signed-out"
 export async function openOffice({ accounts, choice }: Visitor, typedName: string): Promise<NewOfficeAnswer> {
   const name = typedName.trim();
   if (name === "" || name.length > LONGEST_NAME) return { result: "bad-name" };
-  if ((await accounts.current()) === null) return { result: "signed-out" };
+  const account = await accounts.current();
+  if (account === null) return { result: "signed-out" };
+  if (account === "unavailable") return { result: "failed" };
   const office = await accounts.openOffice(name);
   if (office.result === "opened") choice.remember(office.orgId);
   return office;
@@ -20,9 +22,10 @@ export async function openOffice({ accounts, choice }: Visitor, typedName: strin
 export async function chooseOffice(
   { accounts, choice }: Visitor,
   orgId: string,
-): Promise<"chosen" | "signed-out" | "no-access"> {
+): Promise<"chosen" | "signed-out" | "no-access" | "not-loaded"> {
   const account = await accounts.current();
   if (account === null) return "signed-out";
+  if (account === "unavailable") return "not-loaded";
   if (!officesOf(account).some((office) => office.orgId === orgId)) return "no-access";
   choice.remember(orgId);
   return "chosen";

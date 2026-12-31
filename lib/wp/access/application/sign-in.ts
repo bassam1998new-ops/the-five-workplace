@@ -1,5 +1,5 @@
 import { onlyOfficeOf, type FiveAccount } from "../domain/account";
-import type { Tries } from "../domain/tries";
+import type { Limit } from "../domain/tries";
 import type { Accounts, CompanyChoice, SendCodeAnswer } from "../ports";
 
 const EMAIL = /^\S+@\S+\.\S{2,}$/u;
@@ -15,13 +15,12 @@ export interface Visitor {
 }
 
 export interface Guards {
-  readonly sends: Tries;
-  readonly sendsFromOnePlace: Tries;
-  readonly checks: Tries;
+  readonly sends: Limit;
+  readonly checks: Limit;
 }
 
 export type AskCodeAnswer = SendCodeAnswer | "bad-email";
-export type SignInProblem = "wrong" | "too-many" | "refused" | "failed";
+export type SignInProblem = "wrong" | "too-many" | "refused" | "failed" | "not-loaded";
 
 function tidyEmail(value: string): string | undefined {
   const email = value.trim().toLowerCase();
@@ -36,20 +35,20 @@ export async function askCode(
 ): Promise<AskCodeAnswer> {
   const email = tidyEmail(typedEmail);
   if (email === undefined) return "bad-email";
-  if (!guards.sendsFromOnePlace.take(from, now) || !guards.sends.take(email, now)) return "too-many";
+  if (!guards.sends.take(email, from, now)) return "too-many";
   return accounts.sendCode(email, mayStart);
 }
 
 /** Signs in and picks the company when there is only one. A session that may not be used is ended. */
 export async function signIn(
-  { accounts, choice, now }: Visitor,
+  { accounts, choice, from, now }: Visitor,
   guards: Guards,
   typedEmail: string,
   code: string,
 ): Promise<FiveAccount | SignInProblem> {
   const email = tidyEmail(typedEmail);
   if (email === undefined || !CODE.test(code)) return "wrong";
-  if (!guards.checks.take(email, now)) return "too-many";
+  if (!guards.checks.take(email, from, now)) return "too-many";
   const checked = await accounts.checkCode(email, code);
   if (checked !== "signed-in") return checked;
 
@@ -59,6 +58,7 @@ export async function signIn(
     await accounts.signOut();
     return "refused";
   }
+  if (account === "unavailable") return "not-loaded";
   const only = onlyOfficeOf(account);
   if (only !== undefined) choice.remember(only.orgId);
   return account;

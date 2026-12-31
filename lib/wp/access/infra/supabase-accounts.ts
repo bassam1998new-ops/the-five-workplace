@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient, type SupabaseClientOptions } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { Accounts } from "../ports";
 
@@ -30,17 +30,38 @@ function report(step: string, { code, status }: Problem): void {
   process.stderr.write(`${JSON.stringify(line)}\n`);
 }
 
+/** Sends codes without touching the browser: a session client leaves cookies that show who has an account. */
+export function codeSender(
+  url: string,
+  key: string,
+  global: SupabaseClientOptions<"public">["global"] = {},
+): SupabaseClient {
+  return createClient(url, key, {
+    auth: { flowType: "implicit", persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    global,
+  });
+}
+
+/** An answer about this address, and not a service that is away for everybody. */
+function isAboutTheAddress({ status = 0 }: Problem): boolean {
+  return status >= 400 && status <= 500;
+}
+
+function isEndedSession({ status = 0 }: Problem): boolean {
+  return status >= 400 && status < 500 && status !== 429;
+}
+
 /** The Five accounts through the shared sign-in and the `core` functions that act as the signed-in person. */
-export function supabaseAccounts(client: SupabaseClient): Accounts {
+export function supabaseAccounts(client: SupabaseClient, sender: SupabaseClient): Accounts {
   const core = client.schema("core");
   return {
     sendCode: async (email, mayStart) => {
-      const { error } = await client.auth.signInWithOtp({ email, options: { shouldCreateUser: mayStart } });
+      const { error } = await sender.auth.signInWithOtp({ email, options: { shouldCreateUser: mayStart } });
       // The page must not tell a stranger which emails have an account.
       if (error === null || NO_SUCH_ACCOUNT.includes(error.code ?? "")) return "sent";
-      if (error.status === 429) return "too-many";
       report("send_code", error);
-      return "failed";
+      if (!mayStart && isAboutTheAddress(error)) return "sent";
+      return error.status === 429 ? "too-many" : "failed";
     },
     checkCode: async (email, code) => {
       const { error } = await client.auth.verifyOtp({ email, token: code, type: "email" });
@@ -51,12 +72,18 @@ export function supabaseAccounts(client: SupabaseClient): Accounts {
       return "failed";
     },
     current: async () => {
-      const { data: signedIn } = await client.auth.getUser();
-      if (signedIn.user === null) return null;
+      const { error } = await client.auth.getUser();
+      if (error !== null) {
+        if (isEndedSession(error)) return null;
+        report("read_session", error);
+        return "unavailable";
+      }
       const answer: CoreAnswer = await core.rpc("my_account", { p_product: "workplace" });
-      if (answer.error === null) return ACCOUNT.parse(answer.data);
-      if (answer.error.code === "42501") return null;
-      throw new Error(`core.my_account failed with ${answer.error.code}`);
+      if (answer.error?.code === "42501") return null;
+      const account = ACCOUNT.safeParse(answer.data);
+      if (answer.error === null && account.success) return account.data;
+      report("read_account", answer.error ?? { code: "unknown_shape" });
+      return "unavailable";
     },
     openOffice: async (companyName) => {
       const answer: CoreAnswer = await core.rpc("workplace_create_company", { p_name: companyName });

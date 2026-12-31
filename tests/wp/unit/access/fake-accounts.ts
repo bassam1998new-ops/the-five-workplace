@@ -1,6 +1,6 @@
 import { vi, type Mock } from "vitest";
 import type { FiveAccount } from "../../../../lib/wp/access/domain/account";
-import { createTries } from "../../../../lib/wp/access/domain/tries";
+import { createLimit } from "../../../../lib/wp/access/domain/tries";
 import type { Guards, Visitor } from "../../../../lib/wp/access/application/sign-in";
 import type { Accounts } from "../../../../lib/wp/access/ports";
 
@@ -14,7 +14,10 @@ export function accountIn(...companies: FiveAccount["companies"]): FiveAccount {
 
 type FakeAccounts = { readonly [Name in keyof Accounts]: Mock<Accounts[Name]> };
 
-export function fakeAccounts(account: FiveAccount | null, over: Partial<Accounts> = {}): FakeAccounts {
+export function fakeAccounts(
+  account: FiveAccount | null | "unavailable",
+  over: Partial<Accounts> = {},
+): FakeAccounts {
   return {
     sendCode: vi.fn(over.sendCode ?? (() => Promise.resolve("sent"))),
     checkCode: vi.fn(over.checkCode ?? (() => Promise.resolve("signed-in"))),
@@ -49,5 +52,6 @@ export function fakeVisitor(accounts: FakeAccounts, chosenBefore?: string): Fake
 }
 
 export function looseGuards(): Guards {
-  return { sends: createTries(99), sendsFromOnePlace: createTries(99), checks: createTries(99) };
+  const loose = { place: 99, pair: 99, email: 99 };
+  return { sends: createLimit(loose), checks: createLimit(loose) };
 }

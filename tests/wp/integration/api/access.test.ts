@@ -12,9 +12,8 @@ import type { Accounts } from "../../../../lib/wp/access/ports";
 import { accountIn, fakeAccounts, fakeVisitor } from "../../unit/access/fake-accounts";
 
 vi.mock("../../../../lib/wp/access/server", async () => {
-  const { createTries } = await import("../../../../lib/wp/access/domain/tries");
-  const never = createTries(999);
-  return { visitorOfRequest: vi.fn(), guards: { sends: never, sendsFromOnePlace: never, checks: never } };
+  const { looseGuards } = await import("../../unit/access/fake-accounts");
+  return { visitorOfRequest: vi.fn(), guards: looseGuards() };
 });
 
 const ACME = { orgId: "0b0e6f0a-4a0e-4c55-9a55-3f6f0f1f0a01", name: "Acme", role: "owner" } as const;
@@ -33,7 +32,11 @@ function send(route: Route, body?: unknown, headers: Record<string, string> = {}
   return route(request, { params: Promise.resolve({}) });
 }
 
-function comesFrom(account: FiveAccount | null, over: Partial<Accounts> = {}, chosenBefore?: string) {
+function comesFrom(
+  account: FiveAccount | null | "unavailable",
+  over: Partial<Accounts> = {},
+  chosenBefore?: string,
+) {
   const visitor = fakeVisitor(fakeAccounts(account, over), chosenBefore);
   vi.mocked(visitorOfRequest).mockResolvedValue(visitor);
   return visitor;
@@ -76,6 +79,33 @@ describe("every change", () => {
       await expect(codeOf(response)).resolves.toBe("WP_SIGN_IN_NOT_CONNECTED");
     },
   );
+});
+
+describe("an older browser that does not name the site", () => {
+  it.each([
+    ["https://evil.example.net", 403],
+    ["https://workplace.example.com", 204],
+    ["null", 403],
+  ])("compares the address of the page: %s", async (origin, status) => {
+    comesFrom(accountIn(ACME));
+    expect((await send(signOut, undefined, { origin, host: "workplace.example.com" })).status).toBe(status);
+  });
+});
+
+describe("while the accounts service is away", () => {
+  it.each([
+    ["sign in", signIn, { email: EMAIL, code: "123456" }, "WP_ACCOUNT_NOT_LOADED"],
+    ["read me", getMe, undefined, "WP_ACCOUNT_NOT_LOADED"],
+    ["choose", choose, { id: ACME.orgId }, "WP_ACCOUNT_NOT_LOADED"],
+    ["create", createWorkspace, { name: "New Co" }, "WP_OFFICE_NOT_OPENED"],
+  ] as const)("does not call the person signed out on %s", async (_name, route, body, code) => {
+    vi.spyOn(process.stderr, "write").mockReturnValue(true);
+    const visitor = comesFrom("unavailable");
+    const response = await send(route, body);
+    expect(response.status).toBe(500);
+    await expect(codeOf(response)).resolves.toBe(code);
+    expect(visitor.accounts.signOut).not.toHaveBeenCalled();
+  });
 });
 
 describe("POST /auth/code", () => {
@@ -147,6 +177,12 @@ describe("DELETE /auth/session", () => {
 describe("GET /me", () => {
   it("answers 401 without a session", async () => {
     expect((await send(getMe)).status).toBe(401);
+  });
+
+  it("is never kept by a cache", async () => {
+    expect((await send(getMe)).headers.get("cache-control")).toBe("private, no-store");
+    comesFrom(accountIn(ACME));
+    expect((await send(getMe)).headers.get("cache-control")).toBe("private, no-store");
   });
 
   it("lists every office", async () => {

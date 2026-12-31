@@ -8,6 +8,7 @@ const REFUSED = {
   "too-many": ["WP_TOO_MANY_TRIES", 429],
   refused: ["WP_ACCOUNT_REFUSED", 403],
   failed: ["WP_CODE_NOT_CHECKED", 500],
+  "not-loaded": ["WP_ACCOUNT_NOT_LOADED", 500],
 } as const;
 
 export const POST = defineRoute({

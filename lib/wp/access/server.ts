@@ -1,17 +1,18 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, DEFAULT_COOKIE_OPTIONS } from "@supabase/ssr";
 import { cookies, headers } from "next/headers";
 import type { Guards, Visitor } from "./application/sign-in";
-import { createTries } from "./domain/tries";
-import { supabaseAccounts } from "./infra/supabase-accounts";
+import { createLimit } from "./domain/tries";
+import { codeSender, supabaseAccounts } from "./infra/supabase-accounts";
 
 const COMPANY_COOKIE = "tf_org";
 // Its own name: an HR session shared over the parent domain reaches this host too.
 const SESSION_COOKIE = "wp-account";
+// As long as the library keeps the session cookie, so the choice lasts as long as the sign-in.
+const CHOICE_SECONDS = DEFAULT_COOKIE_OPTIONS.maxAge;
 
 export const guards: Guards = {
-  sends: createTries(4),
-  sendsFromOnePlace: createTries(30),
-  checks: createTries(6),
+  sends: createLimit({ place: 30, pair: 4, email: 12 }),
+  checks: createLimit({ place: 60, pair: 6, email: 30 }),
 };
 
 /** Without a `domain` the browser keeps a cookie to this host, so no other The Five app gets it. */
@@ -42,10 +43,10 @@ export async function visitorOfRequest(): Promise<Visitor | null> {
     },
   });
   return {
-    accounts: supabaseAccounts(client),
+    accounts: supabaseAccounts(client, codeSender(url, key)),
     choice: {
       remember: (orgId) => {
-        jar.set(COMPANY_COOKIE, orgId, hostOnly());
+        jar.set(COMPANY_COOKIE, orgId, { ...hostOnly(), maxAge: CHOICE_SECONDS });
       },
       forget: () => {
         jar.delete(COMPANY_COOKIE);

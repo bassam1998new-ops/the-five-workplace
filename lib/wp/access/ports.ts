@@ -10,8 +10,8 @@ export interface Accounts {
   /** A code for an unknown address starts a new account only when `mayStart` is true. */
   readonly sendCode: (email: string, mayStart: boolean) => Promise<SendCodeAnswer>;
   readonly checkCode: (email: string, code: string) => Promise<CheckCodeAnswer>;
-  /** Null when nobody is signed in, or the session may not be used here. */
-  readonly current: () => Promise<FiveAccount | null>;
+  /** Null when nobody is signed in, or the session may not be used here. A service that is away says neither. */
+  readonly current: () => Promise<FiveAccount | null | "unavailable">;
   readonly openOffice: (companyName: string) => Promise<OpenOfficeAnswer>;
   readonly signOut: () => Promise<void>;
 }

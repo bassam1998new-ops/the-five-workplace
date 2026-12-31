@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { supabaseAccounts } from "../../../../lib/wp/access/infra/supabase-accounts";
+import { beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
+import { codeSender, supabaseAccounts } from "../../../../lib/wp/access/infra/supabase-accounts";
 
 const ORG = "0b0e6f0a-4a0e-4c55-9a55-3f6f0f1f0a01";
 const EMAIL = "sara@example.com";
@@ -26,28 +26,37 @@ const ACCOUNT = {
   companies: [{ orgId: ORG, name: "Acme", role: "owner", isOwner: true, ownerName: "Sara" }],
 };
 
+const ADDRESS = "https://accounts.example.com";
+
 type Answer = readonly [status: number, body: unknown];
 
 /** The real client library, talking to answers a test chooses per address. */
 function accountsAnswering(answers: Readonly<Record<string, Answer>>) {
   const asked: { path: string; body: unknown }[] = [];
-  const client = createClient("https://accounts.example.com", "publishable", {
-    auth: { persistSession: true, autoRefreshToken: false, storageKey: "test" },
-    global: {
-      fetch: (input, init) => {
-        const path = new URL(input instanceof Request ? input.url : input).pathname;
-        asked.push({ path, body: typeof init?.body === "string" ? JSON.parse(init.body) : undefined });
-        const [status, body] = answers[path] ?? [404, { message: "no such address" }];
-        return Promise.resolve(Response.json(body, { status }));
-      },
+  const kept = new Map<string, string>();
+  const global = {
+    fetch: (input: RequestInfo | URL, init?: RequestInit) => {
+      const path = new URL(input instanceof Request ? input.url : input).pathname;
+      asked.push({ path, body: typeof init?.body === "string" ? JSON.parse(init.body) : undefined });
+      const [status, body] = answers[path] ?? [404, { message: "no such address" }];
+      return Promise.resolve(Response.json(body, { status }));
     },
+  };
+  const storage = {
+    getItem: (key: string) => kept.get(key) ?? null,
+    setItem: (key: string, value: string) => void kept.set(key, value),
+    removeItem: (key: string) => void kept.delete(key),
+  };
+  const session = createClient(ADDRESS, "publishable", {
+    auth: { flowType: "pkce", persistSession: true, autoRefreshToken: false, storageKey: "test", storage },
+    global,
   });
-  return { accounts: supabaseAccounts(client), asked };
+  return { accounts: supabaseAccounts(session, codeSender(ADDRESS, "publishable", global)), asked, kept };
 }
 
-const written = vi.spyOn(process.stderr, "write");
+let written: MockInstance<typeof process.stderr.write>;
 beforeEach(() => {
-  written.mockReturnValue(true);
+  written = vi.spyOn(process.stderr, "write").mockReturnValue(true);
 });
 
 describe("sending a code", () => {
@@ -64,14 +73,25 @@ describe("sending a code", () => {
     await expect(accounts.sendCode(EMAIL, false)).resolves.toBe("sent");
   });
 
+  it("leaves nothing in the browser that differs between a known and an unknown address", async () => {
+    const known = accountsAnswering({ "/auth/v1/otp": [200, {}] });
+    await known.accounts.sendCode(EMAIL, false);
+    expect(known.kept.size).toBe(0);
+  });
+
   it.each([
-    [429, "too-many"],
-    [500, "failed"],
-  ] as const)("turns %i into %s", async (status, expected) => {
+    [429, true, "too-many"],
+    [500, true, "failed"],
+    [503, false, "failed"],
+    // Only an address with an account gets this far, so these answers would give it away.
+    [429, false, "sent"],
+    [500, false, "sent"],
+  ] as const)("turns %i with a new account allowed: %s into %s", async (status, mayStart, expected) => {
     const { accounts } = accountsAnswering({
       "/auth/v1/otp": [status, { code: "x", message: `for ${EMAIL}` }],
     });
-    await expect(accounts.sendCode(EMAIL, false)).resolves.toBe(expected);
+    await expect(accounts.sendCode(EMAIL, mayStart)).resolves.toBe(expected);
+    expect(written).toHaveBeenCalled();
     expect(JSON.stringify(written.mock.calls)).not.toContain(EMAIL);
   });
 });
@@ -106,10 +126,10 @@ describe("the signed-in person", () => {
     expect(asked).toEqual([]);
   });
 
-  const signedInWith = async (account: Answer) => {
+  const signedInWith = async (account: Answer, user: Answer = [200, USER]) => {
     const { accounts } = accountsAnswering({
       "/auth/v1/verify": [200, SESSION],
-      "/auth/v1/user": [200, USER],
+      "/auth/v1/user": user,
       "/rest/v1/rpc/my_account": account,
     });
     await accounts.checkCode(EMAIL, "123456");
@@ -121,14 +141,23 @@ describe("the signed-in person", () => {
     await expect(accounts.current()).resolves.toBeNull();
   });
 
-  it("is an error, not a signed-out person, when the database is down", async () => {
+  it("is unavailable, not signed out, when the database is down", async () => {
     const accounts = await signedInWith([500, { code: "XX000", message: "down" }]);
-    await expect(accounts.current()).rejects.toThrow("XX000");
+    await expect(accounts.current()).resolves.toBe("unavailable");
   });
 
-  it("is an error when the answer changed shape", async () => {
+  it("is unavailable when the answer changed shape", async () => {
     const accounts = await signedInWith([200, { ...ACCOUNT, version: 2 }]);
-    await expect(accounts.current()).rejects.toThrow();
+    await expect(accounts.current()).resolves.toBe("unavailable");
+  });
+
+  it.each([
+    [403, null],
+    [429, "unavailable"],
+    [503, "unavailable"],
+  ] as const)("tells an ended session from a sign-in service that is away: %i", async (status, expected) => {
+    const accounts = await signedInWith([200, ACCOUNT], [status, { error_code: "x", msg: "x" }]);
+    await expect(accounts.current()).resolves.toBe(expected);
   });
 });
 
