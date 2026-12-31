@@ -21,7 +21,7 @@ export const STEPS: readonly StepDefinition[] = [
   { id: "dupes", title: "Copied code (jscpd)", run: dupes },
   { id: "stubs", title: "Unfinished work (stubs)", run: stubs },
   { id: "comments", title: "Comments that do not say why", run: comments },
-  { id: "deps", title: "Dependencies (registry, age, reasons)", run: deps },
+  { id: "deps", title: "Dependencies (registry, pins, reasons)", run: deps },
   { id: "rust", title: "Rust (fmt, clippy, test, machete, deny)", run: rust },
 ];
 
