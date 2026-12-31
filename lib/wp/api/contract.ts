@@ -1,8 +1,8 @@
 import * as z from "zod";
-import type { operations } from "./generated/types.gen";
+import type { Operations } from "./generated/operations.gen";
 import * as generated from "./generated/zod.gen";
 
-export type OperationId = keyof operations;
+export type OperationId = keyof Operations;
 
 export interface OperationContract {
   readonly body?: z.ZodType | undefined;
