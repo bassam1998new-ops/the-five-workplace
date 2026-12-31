@@ -2,13 +2,13 @@ import { exactVersion, type DeclaredDependency, type Ecosystem } from "./deps-ma
 
 /** What the official registry says about one exact version. */
 export type RegistryAnswer =
-  | { readonly kind: "found"; readonly publishedAt: Date; readonly withdrawn: string | null }
+  | { readonly kind: "found"; readonly withdrawn: string | null }
   | { readonly kind: "no-such-package" }
   | { readonly kind: "no-such-version" };
 
 export type RegistryLookup = (ecosystem: Ecosystem, name: string, version: string) => Promise<RegistryAnswer>;
 
-type AllowRule = "new-release" | "look-alike-name" | "not-from-registry";
+type AllowRule = "look-alike-name" | "not-from-registry";
 
 export interface AllowEntry {
   readonly ecosystem: Ecosystem;
@@ -18,14 +18,10 @@ export interface AllowEntry {
 }
 
 export interface DepsPolicy {
-  readonly minimumAgeDays: number;
-  readonly now: Date;
   readonly allow: readonly AllowEntry[];
   /** Names documented in docs/DEPENDENCIES.md, keyed "ecosystem:name". */
   readonly documented: ReadonlySet<string>;
 }
-
-const DAY_MS = 86_400_000;
 
 /** Well-known names that a look-alike package would try to copy. */
 const KNOWN_NAMES: Record<Ecosystem, readonly string[]> = {
@@ -131,10 +127,9 @@ export function checkOffline(dependency: DeclaredDependency, policy: DepsPolicy)
   return problems;
 }
 
-/** Checks against the official registry: exists, not withdrawn, old enough. */
+/** Checks against the official registry: exists, not withdrawn. */
 export async function checkRegistry(
   dependency: DeclaredDependency,
-  policy: DepsPolicy,
   lookup: RegistryLookup,
 ): Promise<string[]> {
   const version = exactVersion(dependency);
@@ -146,25 +141,10 @@ export async function checkRegistry(
     case "no-such-version":
       return [`${label(dependency)}: the registry has no version ${version}`];
     case "found":
-      return foundProblems(dependency, policy, answer.publishedAt, answer.withdrawn);
+      return answer.withdrawn === null
+        ? []
+        : [`${label(dependency)}: withdrawn by its authors (${answer.withdrawn})`];
   }
-}
-
-function foundProblems(
-  dependency: DeclaredDependency,
-  policy: DepsPolicy,
-  publishedAt: Date,
-  withdrawn: string | null,
-): string[] {
-  const problems: string[] = [];
-  if (withdrawn !== null) problems.push(`${label(dependency)}: withdrawn by its authors (${withdrawn})`);
-  const ageDays = (policy.now.getTime() - publishedAt.getTime()) / DAY_MS;
-  if (ageDays < policy.minimumAgeDays && !allowed(policy, dependency, "new-release")) {
-    problems.push(
-      `${label(dependency)}: published ${ageDays.toFixed(1)} days ago; versions must be at least ${String(policy.minimumAgeDays)} days old`,
-    );
-  }
-  return problems;
 }
 
 /** Rows in docs/DEPENDENCIES.md that no manifest uses any more. */

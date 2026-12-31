@@ -12,10 +12,7 @@ import {
 import { parseDependencyDocs } from "../../scripts/quality/lib/deps-docs.ts";
 import { exactVersion, parseCargoToml, parsePackageJson } from "../../scripts/quality/lib/deps-manifests.ts";
 
-const NOW = new Date("2026-12-23T00:00:00Z");
 const policy = (overrides: Partial<DepsPolicy> = {}): DepsPolicy => ({
-  minimumAgeDays: 7,
-  now: NOW,
   allow: [],
   documented: new Set(["npm:zod", "crates:serde"]),
   ...overrides,
@@ -87,25 +84,15 @@ describe("registry checks", () => {
   it.each([
     [{ kind: "no-such-package" } as const, "no such package in the official registry"],
     [{ kind: "no-such-version" } as const, "the registry has no version 4.4.3"],
-    [
-      { kind: "found", publishedAt: new Date("2026-12-20T00:00:00Z"), withdrawn: null } as const,
-      "published 3.0 days ago",
-    ],
-    [
-      { kind: "found", publishedAt: new Date("2026-01-01T00:00:00Z"), withdrawn: "deprecated: old" } as const,
-      "withdrawn",
-    ],
+    [{ kind: "found", withdrawn: "deprecated: old" } as const, "withdrawn"],
   ])("reports %o", async (registryAnswer, text) => {
-    const problems = zod ? await checkRegistry(zod, policy(), answer(registryAnswer)) : [];
+    const problems = zod ? await checkRegistry(zod, answer(registryAnswer)) : [];
     expect(problems.join("\n")).toContain(text);
   });
 
-  it("lets an allowlisted new release through", async () => {
-    const allow = [
-      { ecosystem: "npm", name: "zod", rule: "new-release", reason: "security fix needed now" } as const,
-    ];
-    const young = answer({ kind: "found", publishedAt: NOW, withdrawn: null });
-    expect(zod ? await checkRegistry(zod, policy({ allow }), young) : ["missing"]).toEqual([]);
+  it("accepts a version that exists and is not withdrawn", async () => {
+    const found = answer({ kind: "found", withdrawn: null });
+    expect(zod ? await checkRegistry(zod, found) : ["missing"]).toEqual([]);
   });
 });
 

@@ -1,8 +1,8 @@
 # Dependencies and why each one is here
 
-Every direct dependency in `package.json` and in any `Cargo.toml` has one row here with a one-line reason. The `deps` check (`pnpm deps:verify`) fails when a dependency has no row, when a row names a dependency that no manifest uses, when a version is not pinned exactly, when the package is not in the official registry (registry.npmjs.org, crates.io), and when the pinned version is less than 7 days old. `pnpm-workspace.yaml` (`minimumReleaseAge`) refuses the same young versions at install time.
+Every direct dependency in `package.json` and in any `Cargo.toml` has one row here with a one-line reason. The `deps` check (`pnpm deps:verify`) fails when a dependency has no row, when a row names a dependency that no manifest uses, when a version is not pinned exactly, and when the package is not in the official registry (registry.npmjs.org, crates.io). A new version may be used the day it comes out (owner, 31 Dec 2026).
 
-A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"` in `package.json`, `"=1.2.3"` in `Cargo.toml`), with its row added in the same pull request. An exception to the age or look-alike rule goes in `tooling/deps-allowlist.json` with a reason; there are none today.
+A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"` in `package.json`, `"=1.2.3"` in `Cargo.toml`), with its row added in the same pull request. An exception to the look-alike rule goes in `tooling/deps-allowlist.json` with a reason; there are none today.
 
 | Registry | Name | Why it is here |
 | --- | --- | --- |

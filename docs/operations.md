@@ -64,7 +64,7 @@ One private Slack workspace of The Five, with two channels: `#problems` (the tab
 | Phone apps | Sentry | crashes, start time | the stores; the server can ask for a newer version | [#83](https://github.com/bassam1998new-ops/the-five-workplace/issues/83), [#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89) |
 | Marketing site | Sentry | outside check; speed from real visits | with the app | [#250](https://github.com/bassam1998new-ops/the-five-workplace/issues/250), [#251](https://github.com/bassam1998new-ops/the-five-workplace/issues/251), [#252](https://github.com/bassam1998new-ops/the-five-workplace/issues/252) |
 | Shared core (HR's) | HR | HR | HR changes it first; a version check stops a wrong pair | [contract](requests/hr-core-contract.md) |
-| Packages and base images | security scan on each pull request | - | once a week, tested, never younger than 7 days | [WP-189 #322](https://github.com/bassam1998new-ops/the-five-workplace/issues/322) |
+| Packages and base images | security scan on each pull request | - | once a week, tested | [WP-189 #322](https://github.com/bassam1998new-ops/the-five-workplace/issues/322) |
 
 ## Found by Google and by AI assistants
 
