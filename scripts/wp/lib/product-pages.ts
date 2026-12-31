@@ -103,6 +103,7 @@ What The Five Workplace is, every feature in it, and how each one must work. It 
 - **Nothing invented.** No screen, button, text or step that is not in the frozen design.
 - **Only what I may see.** The server decides what a person may see and do ([roles table](../SPEC.md#4a-permissions-matrix)). The page only shows it.
 - **Every moment is drawn:** first day, loading, empty, busy, slow, failed, offline, not allowed. No blank page and no dead end.
+- **Any number.** Every list, shelf and row works with none, a few and 40, and stays fast. No fixed number of places in the page, the API or the data, except a limit that the settings set.
 - **Nothing is lost.** What a person typed stays, also when something fails. Most actions have Undo, and only the big ones ask first.
 - **One truth.** A number, name or status is the same on every page and every device.
 - **No business value in the code.** Prices, limits, credits and days come from the settings.

@@ -124,20 +124,17 @@ One calm place to start the day, and the same frame around every page. Back to t
 **How it must work**
 
 1. Every page is built from the same parts, with the same colours, sizes and motion.
-2. Day, Night, English and Arabic (right to left) are complete on every screen.
-3. Language and numbers change at once, with Undo, also before sign-in.
-4. Everything works by keyboard and screen reader, and at 200% text. With calm motion on, movement becomes a simple fade.
+2. Day, Night, English and Arabic (right to left) are complete on every screen. The Arabic words are written: use them as they are.
+3. In Arabic the product speaks simple standard Arabic. People, Dina and the agents speak everyday Egyptian Arabic in chats.
+4. Language and numbers change at once, with Undo, also before sign-in.
+5. Everything works by keyboard and screen reader, and at 200% text. With calm motion on, movement becomes a simple fade.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [Design language](../../prototype/screens/language.md#language-main) (1) · [3.1 Parts and states sheet](../../prototype/designed/03.md#s3-1) (6) · [3.4 Keyboard, large text and calm motion](../../prototype/designed/03.md#s3-4) (4) · [4.8 Language and numbers](../../prototype/designed/04.md#s4-8) (5)
 - Android: [3.1 Parts and states sheet](../../prototype/android/pages/03.md#s3-1) (6) · [3.4 Screen reader, large text and calm motion](../../prototype/android/pages/03.md#s3-4) (4) · [4.8 Language and numbers](../../prototype/android/pages/04.md#s4-8) (8) · [3.7 Choosing: date, time, list, person, picture](../../prototype/android/pages/03.md#s3-7) (10) · [3.9 Forms: what can be wrong](../../prototype/android/pages/03.md#s3-9) (8) · [22.1 Writing](../../prototype/android/pages/22.md#s22-1) (5) · [22.2 Forms](../../prototype/android/pages/22.md#s22-2) (5)
 - iPhone: [3.1 Parts and states sheet](../../prototype/ios/pages/03.md#s3-1) (6) · [3.4 Screen reader, large text and calm motion](../../prototype/ios/pages/03.md#s3-4) (4) · [4.8 Language and numbers](../../prototype/ios/pages/04.md#s4-8) (8) · [3.7 Choosing: date, time, list, person, picture](../../prototype/ios/pages/03.md#s3-7) (10) · [3.9 Forms: what can be wrong](../../prototype/ios/pages/03.md#s3-9) (8) · [22.1 Writing](../../prototype/ios/pages/22.md#s22-1) (5) · [22.2 Forms](../../prototype/ios/pages/22.md#s22-2) (5)
-- Request 3.7 is not drawn, or only partly: [what waits](../design-requests/03-shared-parts.md#d3-7)
-- Request 3.8 is not drawn, or only partly: [what waits](../design-requests/03-shared-parts.md#d3-8)
 
-**Stories:** [WP-5 #17](https://github.com/bassam1998new-ops/the-five-workplace/issues/17) · [WP-48 #63](https://github.com/bassam1998new-ops/the-five-workplace/issues/63) · [WP-60 #75](https://github.com/bassam1998new-ops/the-five-workplace/issues/75) · [WP-61 #76](https://github.com/bassam1998new-ops/the-five-workplace/issues/76) · [WP-65 #82](https://github.com/bassam1998new-ops/the-five-workplace/issues/82) · [WP-60-b #108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108)
-
-**Phone stories:** [WP-144 #168](https://github.com/bassam1998new-ops/the-five-workplace/issues/168) · [WP-148 #172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172)
+**Stories:** [WP-5 #17](https://github.com/bassam1998new-ops/the-five-workplace/issues/17) · [WP-48 #63](https://github.com/bassam1998new-ops/the-five-workplace/issues/63) · [WP-60 #75](https://github.com/bassam1998new-ops/the-five-workplace/issues/75) · [WP-61 #76](https://github.com/bassam1998new-ops/the-five-workplace/issues/76) · [WP-65 #82](https://github.com/bassam1998new-ops/the-five-workplace/issues/82) · [WP-60-b #108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108) · [WP-144 #168](https://github.com/bassam1998new-ops/the-five-workplace/issues/168) · [WP-148 #172](https://github.com/bassam1998new-ops/the-five-workplace/issues/172)
 
 **Checked with:** J-19 in [journeys](../testing/journeys.md)

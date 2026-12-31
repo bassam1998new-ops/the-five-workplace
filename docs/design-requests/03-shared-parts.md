@@ -164,14 +164,14 @@ Kind: gap found in the review
 
 ### 3.7 Approved Arabic pictures, mirrored
 
-**Frozen design:** not drawn yet. The frozen prototype is English first; build right to left by the rules in SPEC.md and wait for these pictures.
+**Frozen design:** drawn on the computer, Android and iPhone: [ARABIC.md](../../prototype/ARABIC.md). Build exactly that.
 
 **Who and when.** Builders must match "the board in Arabic", but no Arabic board exists. Without a picture, each builder guesses. Approve these first, in this order.
 
 **What it shows and does.** The same screen, right to left, with real Arabic words (not English mirrored), Day look, 1440 wide.
 
 1. Home with the shell ([`home-main`](../../prototype/screens/home/home-main--normal.jpg)). First, because every page sits in this frame: side menu on the right, agents rail on the left, top bar order, day bar running right to left, the bell and account pop-ups.
-2. Language board parts page. It fixes the Arabic letters (IBM Plex Sans Arabic in the plan), line height, bold titles, and which icons turn around (arrows, send, back) and which do not (play, tick, clock, camera).
+2. Language board parts page. It fixes the Arabic letters (Alexandria), line height, bold titles, and which icons turn around (arrows, send, back) and which do not (play, tick, clock, camera).
 3. Chat ([`chat-main`](../../prototype/screens/chat/chat-main--normal.jpg)). English and Arabic messages in one chat, names, mentions, code, the composer that turns with the first letter, the thread panel sliding in from the left.
 4. Work: Tasks as board, and Calendar ([`work-tasks`](../../prototype/screens/work/work-tasks--normal.jpg), [`work-calendar`](../../prototype/screens/work/work-calendar--normal.jpg)). Order of columns, dragging direction, first day of the week, "previous" and "next" arrows, dates.
 5. Office page ([`main-main`](../../prototype/screens/main/main-main--normal.jpg)). The one page where half turns and half does not: panels turn, the office picture and the small map stay as they are.
@@ -198,7 +198,7 @@ Kind: flagged by ticket
 
 ### 3.8 Arabic word list to approve
 
-**Frozen design:** not written yet: the owner approves the word list.
+**Frozen design:** written: [words.json](../../prototype/arabic/words.json) has every line, and [how it sounds](../../prototype/arabic/README.md) says why. Use the words as they are.
 
 **Who and when.** Sara sees "مهمة" on one page and "عمل" on another for the same thing.
 

@@ -47,8 +47,8 @@ An assistant that knows the work and always asks before changing something. Back
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [10.12 Dina's cards: Watch, Remember, Change](../../prototype/designed/10.md#s10-12) (10) · [10.13 When a Dina card can not be done](../../prototype/designed/10.md#s10-13) (9)
-- Android: [10.12 Dina's cards: Watch, Remember, Change](../../prototype/android/pages/10.md#s10-12) (14) · [10.13 When a Dina card can not be done](../../prototype/android/pages/10.md#s10-13) (13)
-- iPhone: [10.12 Dina's cards: Watch, Remember, Change](../../prototype/ios/pages/10.md#s10-12) (14) · [10.13 When a Dina card can not be done](../../prototype/ios/pages/10.md#s10-13) (13)
+- Android: [10.12 Dina's cards: Watch, Remember, Change](../../prototype/android/pages/10.md#s10-12) (14) · [10.13 When a Dina card cannot be done](../../prototype/android/pages/10.md#s10-13) (13)
+- iPhone: [10.12 Dina's cards: Watch, Remember, Change](../../prototype/ios/pages/10.md#s10-12) (14) · [10.13 When a Dina card cannot be done](../../prototype/ios/pages/10.md#s10-13) (13)
 
 **Stories:** [WP-55 #70](https://github.com/bassam1998new-ops/the-five-workplace/issues/70) · [WP-56 #71](https://github.com/bassam1998new-ops/the-five-workplace/issues/71) · [WP-114 #133](https://github.com/bassam1998new-ops/the-five-workplace/issues/133) · [WP-119 #138](https://github.com/bassam1998new-ops/the-five-workplace/issues/138)
 

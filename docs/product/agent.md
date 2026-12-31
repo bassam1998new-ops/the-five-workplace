@@ -35,13 +35,18 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 **How it must work**
 
-1. The agent asks when it needs an answer, and the task shows where it waits.
-2. A person picks one of their tasks or writes a new one, then says who does it and when, and sees the cost.
-3. Dina can split big work and choose the agents. The person sees who does what.
+1. Projects with their open tasks are on the left, the team with what each one does now is on the right. Search finds a task or takes a new one.
+2. Every task shows its best agent. One click gives it, and the row says who has it, with Undo. The window stays open for the next one.
+3. "Give all" shows the list before it starts. A task that needs a person's signature is never in it.
+4. A person can choose the agent, and add a note, a time and a repeat. The cost shows before the start.
+5. A new task is made in a project and is a real task in Work.
+6. A member sees only their own projects. Where they may not decide, it says so.
+7. The agent asks when it needs an answer, and the task shows where it waits.
+8. Dina can split big work and choose the agents. The person sees who does what.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
-- Computer: [Agents · Start a task](../../prototype/screens/agents.md#agents-start) (2)
+- Computer: [Agents · Start a task](../../prototype/screens/agents.md#agents-start) (2) · [Give a task](../../prototype/agents-more.md#give-a-task) (8)
 - Android: [18.3 Give a task to an agent](../../prototype/android/pages/18.md#s18-3) (5) · [18.4 Answer an agent](../../prototype/android/pages/18.md#s18-4) (4)
 - iPhone: [18.3 Give a task to an agent](../../prototype/ios/pages/18.md#s18-3) (5) · [18.4 Answer an agent](../../prototype/ios/pages/18.md#s18-4) (4)
 
@@ -57,17 +62,22 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 **How it must work**
 
-1. Each agent shows what it does now, what is next and what it costs.
-2. A person can answer, pause, take the work back or send new directions while it runs.
-3. A step that fails says what failed and what can be done.
+1. Every job shows its project, who asked, why, when it is due, its steps and who is on it now. The office, the lists, the chat and Work read this same job.
+2. Agents work together: one hands a fact to the next, and the next one uses it.
+3. Another agent checks the work against a named source. A mistake goes back with was, now and why.
+4. A person can change the plan. Only the parts that use the change run again.
+5. The dates of a project belong to the project. A new date reaches every job in it.
+6. A person can answer, pause, take the work back or send new directions while it runs.
+7. A step that fails says what failed and what can be done.
+8. A private job shows only to its own people. Everyone else reads "Works on a private job".
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
-- Computer: [Agents · Office](../../prototype/screens/agents.md#agents-office) (8) · [Agents · Agent room](../../prototype/screens/agents.md#agents-room) (2) · [Live and teamwork](../../prototype/agents-more.md#live-and-teamwork) (11) · [While they work](../../prototype/agents-more.md#while-they-work) (16) · [Busy day](../../prototype/agents-more.md#busy-day) (7)
+- Computer: [Agents · Office](../../prototype/screens/agents.md#agents-office) (8) · [Agents · Agent room](../../prototype/screens/agents.md#agents-room) (2) · [Live and teamwork](../../prototype/agents-more.md#live-and-teamwork) (11) · [While they work](../../prototype/agents-more.md#while-they-work) (16) · [Busy day](../../prototype/agents-more.md#busy-day) (7) · [The team at work](../../prototype/agents-more.md#the-team-at-work) (9)
 - Android: [10.30 The agents’ office](../../prototype/android/pages/10.md#s10-30) (11) · [10.32 Live work](../../prototype/android/pages/10.md#s10-32) (8) · [10.33 Look in while it works](../../prototype/android/pages/10.md#s10-33) (8) · [10.34 When a step fails](../../prototype/android/pages/10.md#s10-34) (5) · [17.7 Agents](../../prototype/android/pages/17.md#s17-7) (7) · [17.20 Watch an agent work](../../prototype/android/pages/17.md#s17-20) (8) · [18.5 Take work back from an agent](../../prototype/android/pages/18.md#s18-5) (3) · [21.4 An agent at work](../../prototype/android/pages/21.md#s21-4) (7)
 - iPhone: [10.30 The agents’ office](../../prototype/ios/pages/10.md#s10-30) (11) · [10.32 Live work](../../prototype/ios/pages/10.md#s10-32) (8) · [10.33 Look in while it works](../../prototype/ios/pages/10.md#s10-33) (8) · [10.34 When a step fails](../../prototype/ios/pages/10.md#s10-34) (5) · [17.7 Agents](../../prototype/ios/pages/17.md#s17-7) (7) · [17.20 Watch an agent work](../../prototype/ios/pages/17.md#s17-20) (8) · [18.5 Take work back from an agent](../../prototype/ios/pages/18.md#s18-5) (3) · [21.4 An agent at work](../../prototype/ios/pages/21.md#s21-4) (7)
 
-**Stories:** [WP-133 #156](https://github.com/bassam1998new-ops/the-five-workplace/issues/156) · [WP-140 #163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163) · [WP-142 #165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165) · [WP-179 #304](https://github.com/bassam1998new-ops/the-five-workplace/issues/304)
+**Stories:** [WP-48-b #105](https://github.com/bassam1998new-ops/the-five-workplace/issues/105) · [WP-133 #156](https://github.com/bassam1998new-ops/the-five-workplace/issues/156) · [WP-140 #163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163) · [WP-142 #165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165) · [WP-179 #304](https://github.com/bassam1998new-ops/the-five-workplace/issues/304)
 
 **Phone stories:** [WP-146 #170](https://github.com/bassam1998new-ops/the-five-workplace/issues/170) · [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) · [WP-163 #258](https://github.com/bassam1998new-ops/the-five-workplace/issues/258)
 
@@ -80,8 +90,10 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 **How it must work**
 
 1. Finished work waits in Needs you: approve it, or send it back with a reason.
-2. Anything that leaves the company asks a person first, and shows the exact text or file and who will see it.
-3. Every yes leaves a one-line record.
+2. A decision shows why it comes to this person, who wrote the work, who checked it and what the check changed.
+3. Who may not decide sees who does ("Waits for Karim") and can open the plan.
+4. Anything that leaves the company asks a person first, and shows the exact text or file and who will see it.
+5. Every yes leaves a one-line record.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
@@ -109,8 +121,8 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [Agents · Tasks](../../prototype/screens/agents.md#agents-tasks) (6) · [Agents · Files](../../prototype/screens/agents.md#agents-files) (6) · [Scheduled](../../prototype/agents-more.md#scheduled) (7) · [Library](../../prototype/agents-more.md#library) (10)
-- Android: [10.35 Scheduled](../../prototype/android/pages/10.md#s10-35) (11) · [10.36 Library](../../prototype/android/pages/10.md#s10-36) (11)
-- iPhone: [10.35 Scheduled](../../prototype/ios/pages/10.md#s10-35) (11) · [10.36 Library](../../prototype/ios/pages/10.md#s10-36) (11)
+- Android: [10.35 Scheduled](../../prototype/android/pages/10.md#s10-35) (14) · [10.36 Library](../../prototype/android/pages/10.md#s10-36) (11)
+- iPhone: [10.35 Scheduled](../../prototype/ios/pages/10.md#s10-35) (14) · [10.36 Library](../../prototype/ios/pages/10.md#s10-36) (11)
 
 **Stories:** [WP-141 #164](https://github.com/bassam1998new-ops/the-five-workplace/issues/164) · [WP-180 #305](https://github.com/bassam1998new-ops/the-five-workplace/issues/305)
 
@@ -124,18 +136,21 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 **How it must work**
 
-1. Each agent has a role, instructions, tools, a brain and a budget.
-2. "Try it" shows what the agent reads, uses and asks before it gets real work.
-3. People who may not change it see the same page, calm and without buttons.
+1. An agent can have one role or do everything. The person types the job title and the work.
+2. Any look goes with any role, in six colours.
+3. Each agent has a role, instructions, tools, a brain and a budget.
+4. Skills, connections and memories have no fixed number. The page shows the first ones and "+N".
+5. "Try it" shows what the agent reads, uses and asks before it gets real work.
+6. People who may not change it see the same page, calm and without buttons.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
-- Computer: [Agents · Team](../../prototype/screens/agents.md#agents-team) (6) · [Agent](../../prototype/agents-more.md#agent) (9)
+- Computer: [Agents · Team](../../prototype/screens/agents.md#agents-team) (6) · [Agent](../../prototype/agents-more.md#agent) (9) · [An agent for everything](../../prototype/agents-more.md#an-agent-for-everything) (2)
 - Android: [10.38 Team and one agent](../../prototype/android/pages/10.md#s10-38) (17) · [17.19 An agent](../../prototype/android/pages/17.md#s17-19) (8)
 - iPhone: [10.38 Team and one agent](../../prototype/ios/pages/10.md#s10-38) (17) · [17.19 An agent](../../prototype/ios/pages/17.md#s17-19) (8)
 - Request 10.29 is not drawn, or only partly: [what waits](../design-requests/10-dina-and-agents.md#d10-29)
 
-**Stories:** [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-135 #158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158)
+**Stories:** [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-132 #155](https://github.com/bassam1998new-ops/the-five-workplace/issues/155) · [WP-135 #158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158)
 
 **Phone stories:** [WP-146 #170](https://github.com/bassam1998new-ops/the-five-workplace/issues/170) · [WP-150 #174](https://github.com/bassam1998new-ops/the-five-workplace/issues/174) · [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254)
 
@@ -166,10 +181,11 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 1. Skills, memories and base instructions can be read and edited in plain words.
 2. A company can connect its own AI key. The key is never shown again.
+3. Long shelves can be searched. There is no limit on how many skills or facts a company has.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
-- Computer: [Agents · Toolbox](../../prototype/screens/agents.md#agents-toolbox) (6) · [Read and edit](../../prototype/agents-more.md#read-and-edit) (4) · [Brain key](../../prototype/agents-more.md#brain-key) (7)
+- Computer: [Agents · Toolbox](../../prototype/screens/agents.md#agents-toolbox) (6) · [Read and edit](../../prototype/agents-more.md#read-and-edit) (4) · [Brain key](../../prototype/agents-more.md#brain-key) (7) · [A lot of everything](../../prototype/agents-more.md#a-lot-of-everything) (6)
 - Android: [10.40 Toolbox](../../prototype/android/pages/10.md#s10-40) (14) · [10.42 Your own brain](../../prototype/android/pages/10.md#s10-42) (6)
 - iPhone: [10.40 Toolbox](../../prototype/ios/pages/10.md#s10-40) (14) · [10.42 Your own brain](../../prototype/ios/pages/10.md#s10-42) (6)
 
@@ -234,7 +250,7 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
-- Computer: [10.21 Let this agent in?](../../prototype/designed/10.md#s10-21) (10) · [10.22 Agents list for the owner and admins](../../prototype/designed/10.md#s10-22) (10) · [10.23 Connect an agent: what can go wrong](../../prototype/designed/10.md#s10-23) (8) · [10.24 Connect an agent on my computer](../../prototype/designed/10.md#s10-24) (5) · [10.25 Share a channel or a project with an agent](../../prototype/designed/10.md#s10-25) (7) · [10.26 My agent's page](../../prototype/designed/10.md#s10-26) (8) · [10.27 Agent asks for one more yes](../../prototype/designed/10.md#s10-27) (8) · [10.28 Agent posts and drafts in chat](../../prototype/designed/10.md#s10-28) (10)
+- Computer: [10.21 Let this agent in?](../../prototype/designed/10.md#s10-21) (10) · [10.22 Agents list for the owner and admins](../../prototype/designed/10.md#s10-22) (10) · [10.23 Connect an agent: what can go wrong](../../prototype/designed/10.md#s10-23) (7) · [10.24 Connect an agent on my computer](../../prototype/designed/10.md#s10-24) (5) · [10.25 Share a channel or a project with an agent](../../prototype/designed/10.md#s10-25) (7) · [10.26 My agent's page](../../prototype/designed/10.md#s10-26) (8) · [10.27 Agent asks for one more yes](../../prototype/designed/10.md#s10-27) (8) · [10.28 Agent posts and drafts in chat](../../prototype/designed/10.md#s10-28) (10)
 - Android: [10.21 Let this agent in?](../../prototype/android/pages/10.md#s10-21) (10) · [10.22 Agents list for the owner and admins](../../prototype/android/pages/10.md#s10-22) (12) · [10.23 Connect an agent: what can go wrong](../../prototype/android/pages/10.md#s10-23) (8) · [10.24 Connect an agent on my computer](../../prototype/android/pages/10.md#s10-24) (5) · [10.25 Share a channel or a project with an agent](../../prototype/android/pages/10.md#s10-25) (11) · [10.26 My agent's page](../../prototype/android/pages/10.md#s10-26) (8) · [10.27 Agent asks for one more yes](../../prototype/android/pages/10.md#s10-27) (8) · [10.28 Agent posts and drafts in chat](../../prototype/android/pages/10.md#s10-28) (14)
 - iPhone: [10.21 Let this agent in?](../../prototype/ios/pages/10.md#s10-21) (10) · [10.22 Agents list for the owner and admins](../../prototype/ios/pages/10.md#s10-22) (12) · [10.23 Connect an agent: what can go wrong](../../prototype/ios/pages/10.md#s10-23) (8) · [10.24 Connect an agent on my computer](../../prototype/ios/pages/10.md#s10-24) (5) · [10.25 Share a channel or a project with an agent](../../prototype/ios/pages/10.md#s10-25) (11) · [10.26 My agent's page](../../prototype/ios/pages/10.md#s10-26) (8) · [10.27 Agent asks for one more yes](../../prototype/ios/pages/10.md#s10-27) (8) · [10.28 Agent posts and drafts in chat](../../prototype/ios/pages/10.md#s10-28) (14)
 
@@ -248,17 +264,42 @@ A team of AI workers that people lead like colleagues. Back to the [product map]
 
 **How it must work**
 
-1. Each agent has its own chat. All agents share one, so people can follow along.
-2. Asked in Dina's chat, Dina gives the work to the right agent, checks it and brings it back in the same chat.
-3. The list of steps stays in the agent's own chat and never fills a team channel.
-4. An agent never posts or messages anyone without a person's yes.
+1. The agents' chat has four tabs: Jobs, All, For you and Files.
+2. A job opens its own talk, with its task, plan, files and the open decision.
+3. Each agent has its own chat. All agents share one, so people can follow along.
+4. Asked in Dina's chat, Dina gives the work to the right agent, checks it and brings it back in the same chat.
+5. The list of steps stays in the agent's own chat and never fills a team channel.
+6. An agent never posts or messages anyone without a person's yes.
 
 **Frozen design** (the number of states is in brackets; every one is built)
 
-- Computer: [Agent channel](../../prototype/screens/chat.md#chat-agent-nova) (2) · [10.29 Dina and the agents in one chat](../../prototype/designed/10.md#s10-29) (10) · [Chat and all](../../prototype/agents-more.md#chat-and-all) (4)
+- Computer: [Agent channel](../../prototype/screens/chat.md#chat-agent-nova) (2) · [10.29 Dina and the agents in one chat](../../prototype/designed/10.md#s10-29) (10) · [Chat and all](../../prototype/agents-more.md#chat-and-all) (4) · [Agents chat and a job](../../prototype/agents-more.md#agents-chat-and-a-job) (9)
 - Android: [10.31 Crew, the chat of all agents](../../prototype/android/pages/10.md#s10-31) (8) · [10.59 Dina with the agents](../../prototype/android/pages/10.md#s10-59) (14)
 - iPhone: [10.31 Crew, the chat of all agents](../../prototype/ios/pages/10.md#s10-31) (8) · [10.59 Dina with the agents](../../prototype/ios/pages/10.md#s10-59) (14)
 
-**Stories:** [WP-54 #69](https://github.com/bassam1998new-ops/the-five-workplace/issues/69) · [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-167 #292](https://github.com/bassam1998new-ops/the-five-workplace/issues/292)
+**Stories:** [WP-54 #69](https://github.com/bassam1998new-ops/the-five-workplace/issues/69) · [WP-58-b #107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) · [WP-140 #163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163) · [WP-167 #292](https://github.com/bassam1998new-ops/the-five-workplace/issues/292)
 
 **Phone stories:** [WP-159 #254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) · [WP-172 #297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297)
+
+<a id="agent-13"></a>
+
+## AGENT-13 Pictures and films
+
+**For:** Members and up. **Why:** Ask once, get a campaign that is ready to go out.
+
+**How it must work**
+
+1. The team makes pictures and a short film from the product's own pictures and words.
+2. Each picture and the film show their own progress and finish at their own time.
+3. Another agent compares them with the real product. A wrong colour or logo is made again before the person sees the result.
+4. A person can open each one large, ask for a change and see the versions.
+5. The week plan has a day, a place and a text for each post. Nothing is posted without a yes.
+6. No picture of a real person, unless the company gives one for this job. Every file says that AI made it.
+
+**Frozen design** (the number of states is in brackets; every one is built)
+
+- Computer: [A campaign by voice](../../prototype/agents-more.md#a-campaign-by-voice) (7)
+- Android: [10.63 A campaign by voice, in Arabic](../../prototype/android/pages/10.md#s10-63) (3)
+- iPhone: [10.63 A campaign by voice, in Arabic](../../prototype/ios/pages/10.md#s10-63) (3)
+
+**Stories:** [WP-116 #135](https://github.com/bassam1998new-ops/the-five-workplace/issues/135) · [WP-167 #292](https://github.com/bassam1998new-ops/the-five-workplace/issues/292) · [WP-172 #297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) · [WP-190 #351](https://github.com/bassam1998new-ops/the-five-workplace/issues/351)

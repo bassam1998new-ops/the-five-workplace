@@ -198,5 +198,76 @@
    "offline",
    "stopped"
   ]
+ },
+ {
+  "group": "The team at work",
+  "states": [
+   "watch",
+   "watch-tasks",
+   "watch-plan",
+   "watch-change",
+   "watch-decide",
+   "watch-waits",
+   "watch-fixed",
+   "watch-done",
+   "watch-schedule"
+  ]
+ },
+ {
+  "group": "Agents chat and a job",
+  "states": [
+   "chat-jobs",
+   "chat-all",
+   "chat-for-you",
+   "chat-files",
+   "job-talk",
+   "job-task",
+   "job-plan",
+   "job-files",
+   "job-decide"
+  ]
+ },
+ {
+  "group": "Give a task",
+  "states": [
+   "give",
+   "give-to-one",
+   "give-search",
+   "give-new",
+   "give-details",
+   "give-project",
+   "give-given",
+   "give-member"
+  ]
+ },
+ {
+  "group": "An agent for everything",
+  "states": [
+   "agent-any",
+   "agent-any-look"
+  ]
+ },
+ {
+  "group": "A lot of everything",
+  "states": [
+   "many-team",
+   "many-agent",
+   "many-skills",
+   "many-connections",
+   "many-memory",
+   "many-toolbox"
+  ]
+ },
+ {
+  "group": "A campaign by voice",
+  "states": [
+   "hoodie",
+   "hoodie-voice",
+   "hoodie-team",
+   "hoodie-pictures",
+   "hoodie-video",
+   "hoodie-ready",
+   "hoodie-scheduled"
+  ]
  }
 ]

@@ -1,6 +1,6 @@
 # Agents board: its own screens
 
-130 more screens of the frozen Agents board. Open one with `project/Agents.dc.html#go-<name>`. The everyday Agents screens are in [screens/agents.md](screens/agents.md). For scripts: [tools/agents.json](tools/agents.json).
+171 more screens of the frozen Agents board. Open one with `project/Agents.dc.html#go-<name>`. The everyday Agents screens are in [screens/agents.md](screens/agents.md). For scripts: [tools/agents.json](tools/agents.json).
 
 ## First start
 
@@ -373,3 +373,133 @@ Issues: [#107](https://github.com/bassam1998new-ops/the-five-workplace/issues/10
 <img src="screens/agents-more/chat-mentions.webp" alt="Agents chat-mentions" title="chat-mentions" width="420">
 <img src="screens/agents-more/offline.webp" alt="Agents offline" title="offline" width="420">
 <img src="screens/agents-more/stopped.webp" alt="Agents stopped" title="stopped" width="420">
+
+## The team at work
+
+Issues: [#105](https://github.com/bassam1998new-ops/the-five-workplace/issues/105), [#156](https://github.com/bassam1998new-ops/the-five-workplace/issues/156), [#163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163), [#164](https://github.com/bassam1998new-ops/the-five-workplace/issues/164), [#165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165)
+
+| Name in the link | Picture |
+|---|---|
+| `watch` | [picture](screens/agents-more/watch.webp) |
+| `watch-tasks` | [picture](screens/agents-more/watch-tasks.webp) |
+| `watch-plan` | [picture](screens/agents-more/watch-plan.webp) |
+| `watch-change` | [picture](screens/agents-more/watch-change.webp) |
+| `watch-decide` | [picture](screens/agents-more/watch-decide.webp) |
+| `watch-waits` | [picture](screens/agents-more/watch-waits.webp) |
+| `watch-fixed` | [picture](screens/agents-more/watch-fixed.webp) |
+| `watch-done` | [picture](screens/agents-more/watch-done.webp) |
+| `watch-schedule` | [picture](screens/agents-more/watch-schedule.webp) |
+
+<img src="screens/agents-more/watch.webp" alt="Agents watch" title="watch" width="420">
+<img src="screens/agents-more/watch-tasks.webp" alt="Agents watch-tasks" title="watch-tasks" width="420">
+<img src="screens/agents-more/watch-plan.webp" alt="Agents watch-plan" title="watch-plan" width="420">
+<img src="screens/agents-more/watch-change.webp" alt="Agents watch-change" title="watch-change" width="420">
+<img src="screens/agents-more/watch-decide.webp" alt="Agents watch-decide" title="watch-decide" width="420">
+<img src="screens/agents-more/watch-waits.webp" alt="Agents watch-waits" title="watch-waits" width="420">
+<img src="screens/agents-more/watch-fixed.webp" alt="Agents watch-fixed" title="watch-fixed" width="420">
+<img src="screens/agents-more/watch-done.webp" alt="Agents watch-done" title="watch-done" width="420">
+<img src="screens/agents-more/watch-schedule.webp" alt="Agents watch-schedule" title="watch-schedule" width="420">
+
+## Agents chat and a job
+
+Issues: [#63](https://github.com/bassam1998new-ops/the-five-workplace/issues/63), [#163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163), [#164](https://github.com/bassam1998new-ops/the-five-workplace/issues/164), [#165](https://github.com/bassam1998new-ops/the-five-workplace/issues/165)
+
+| Name in the link | Picture |
+|---|---|
+| `chat-jobs` | [picture](screens/agents-more/chat-jobs.webp) |
+| `chat-all` | [picture](screens/agents-more/chat-all.webp) |
+| `chat-for-you` | [picture](screens/agents-more/chat-for-you.webp) |
+| `chat-files` | [picture](screens/agents-more/chat-files.webp) |
+| `job-talk` | [picture](screens/agents-more/job-talk.webp) |
+| `job-task` | [picture](screens/agents-more/job-task.webp) |
+| `job-plan` | [picture](screens/agents-more/job-plan.webp) |
+| `job-files` | [picture](screens/agents-more/job-files.webp) |
+| `job-decide` | [picture](screens/agents-more/job-decide.webp) |
+
+<img src="screens/agents-more/chat-jobs.webp" alt="Agents chat-jobs" title="chat-jobs" width="420">
+<img src="screens/agents-more/chat-all.webp" alt="Agents chat-all" title="chat-all" width="420">
+<img src="screens/agents-more/chat-for-you.webp" alt="Agents chat-for-you" title="chat-for-you" width="420">
+<img src="screens/agents-more/chat-files.webp" alt="Agents chat-files" title="chat-files" width="420">
+<img src="screens/agents-more/job-talk.webp" alt="Agents job-talk" title="job-talk" width="420">
+<img src="screens/agents-more/job-task.webp" alt="Agents job-task" title="job-task" width="420">
+<img src="screens/agents-more/job-plan.webp" alt="Agents job-plan" title="job-plan" width="420">
+<img src="screens/agents-more/job-files.webp" alt="Agents job-files" title="job-files" width="420">
+<img src="screens/agents-more/job-decide.webp" alt="Agents job-decide" title="job-decide" width="420">
+
+## Give a task
+
+Issues: [#157](https://github.com/bassam1998new-ops/the-five-workplace/issues/157)
+
+| Name in the link | Picture |
+|---|---|
+| `give` | [picture](screens/agents-more/give.webp) |
+| `give-to-one` | [picture](screens/agents-more/give-to-one.webp) |
+| `give-search` | [picture](screens/agents-more/give-search.webp) |
+| `give-new` | [picture](screens/agents-more/give-new.webp) |
+| `give-details` | [picture](screens/agents-more/give-details.webp) |
+| `give-project` | [picture](screens/agents-more/give-project.webp) |
+| `give-given` | [picture](screens/agents-more/give-given.webp) |
+| `give-member` | [picture](screens/agents-more/give-member.webp) |
+
+<img src="screens/agents-more/give.webp" alt="Agents give" title="give" width="420">
+<img src="screens/agents-more/give-to-one.webp" alt="Agents give-to-one" title="give-to-one" width="420">
+<img src="screens/agents-more/give-search.webp" alt="Agents give-search" title="give-search" width="420">
+<img src="screens/agents-more/give-new.webp" alt="Agents give-new" title="give-new" width="420">
+<img src="screens/agents-more/give-details.webp" alt="Agents give-details" title="give-details" width="420">
+<img src="screens/agents-more/give-project.webp" alt="Agents give-project" title="give-project" width="420">
+<img src="screens/agents-more/give-given.webp" alt="Agents give-given" title="give-given" width="420">
+<img src="screens/agents-more/give-member.webp" alt="Agents give-member" title="give-member" width="420">
+
+## An agent for everything
+
+Issues: [#158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158), [#155](https://github.com/bassam1998new-ops/the-five-workplace/issues/155)
+
+| Name in the link | Picture |
+|---|---|
+| `agent-any` | [picture](screens/agents-more/agent-any.webp) |
+| `agent-any-look` | [picture](screens/agents-more/agent-any-look.webp) |
+
+<img src="screens/agents-more/agent-any.webp" alt="Agents agent-any" title="agent-any" width="420">
+<img src="screens/agents-more/agent-any-look.webp" alt="Agents agent-any-look" title="agent-any-look" width="420">
+
+## A lot of everything
+
+Issues: [#158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158), [#160](https://github.com/bassam1998new-ops/the-five-workplace/issues/160), [#161](https://github.com/bassam1998new-ops/the-five-workplace/issues/161), [#163](https://github.com/bassam1998new-ops/the-five-workplace/issues/163), [#164](https://github.com/bassam1998new-ops/the-five-workplace/issues/164), [#155](https://github.com/bassam1998new-ops/the-five-workplace/issues/155)
+
+| Name in the link | Picture |
+|---|---|
+| `many-team` | [picture](screens/agents-more/many-team.webp) |
+| `many-agent` | [picture](screens/agents-more/many-agent.webp) |
+| `many-skills` | [picture](screens/agents-more/many-skills.webp) |
+| `many-connections` | [picture](screens/agents-more/many-connections.webp) |
+| `many-memory` | [picture](screens/agents-more/many-memory.webp) |
+| `many-toolbox` | [picture](screens/agents-more/many-toolbox.webp) |
+
+<img src="screens/agents-more/many-team.webp" alt="Agents many-team" title="many-team" width="420">
+<img src="screens/agents-more/many-agent.webp" alt="Agents many-agent" title="many-agent" width="420">
+<img src="screens/agents-more/many-skills.webp" alt="Agents many-skills" title="many-skills" width="420">
+<img src="screens/agents-more/many-connections.webp" alt="Agents many-connections" title="many-connections" width="420">
+<img src="screens/agents-more/many-memory.webp" alt="Agents many-memory" title="many-memory" width="420">
+<img src="screens/agents-more/many-toolbox.webp" alt="Agents many-toolbox" title="many-toolbox" width="420">
+
+## A campaign by voice
+
+Issues: [#135](https://github.com/bassam1998new-ops/the-five-workplace/issues/135), [#292](https://github.com/bassam1998new-ops/the-five-workplace/issues/292), [#351](https://github.com/bassam1998new-ops/the-five-workplace/issues/351)
+
+| Name in the link | Picture |
+|---|---|
+| `hoodie` | [picture](screens/agents-more/hoodie.webp) |
+| `hoodie-voice` | [picture](screens/agents-more/hoodie-voice.webp) |
+| `hoodie-team` | [picture](screens/agents-more/hoodie-team.webp) |
+| `hoodie-pictures` | [picture](screens/agents-more/hoodie-pictures.webp) |
+| `hoodie-video` | [picture](screens/agents-more/hoodie-video.webp) |
+| `hoodie-ready` | [picture](screens/agents-more/hoodie-ready.webp) |
+| `hoodie-scheduled` | [picture](screens/agents-more/hoodie-scheduled.webp) |
+
+<img src="screens/agents-more/hoodie.webp" alt="Agents hoodie" title="hoodie" width="420">
+<img src="screens/agents-more/hoodie-voice.webp" alt="Agents hoodie-voice" title="hoodie-voice" width="420">
+<img src="screens/agents-more/hoodie-team.webp" alt="Agents hoodie-team" title="hoodie-team" width="420">
+<img src="screens/agents-more/hoodie-pictures.webp" alt="Agents hoodie-pictures" title="hoodie-pictures" width="420">
+<img src="screens/agents-more/hoodie-video.webp" alt="Agents hoodie-video" title="hoodie-video" width="420">
+<img src="screens/agents-more/hoodie-ready.webp" alt="Agents hoodie-ready" title="hoodie-ready" width="420">
+<img src="screens/agents-more/hoodie-scheduled.webp" alt="Agents hoodie-scheduled" title="hoodie-scheduled" width="420">

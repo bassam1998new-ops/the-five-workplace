@@ -254,7 +254,7 @@ A model class is a job description, not a model. Actions name a class; routes ma
 
 ```sql
 create table workplace.ai_model_classes (
-  class_key   text primary key check (class_key in ('small','standard','strong','embed','transcribe','transcribe_file','tts','voice_realtime','judge')),
+  class_key   text primary key check (class_key in ('small','standard','strong','embed','transcribe','transcribe_file','tts','voice_realtime','image','video','judge')),
   purpose     text not null,
   updated_at  timestamptz not null default now()
 );
@@ -267,6 +267,8 @@ insert into workplace.ai_model_classes values
   ('transcribe_file','File (batch) speech to text, Arabic and English, for voice notes; cheaper than live (5.7)', now()),
   ('tts','Text to speech for the voice cascade route (Arabic and English)', now()),
   ('voice_realtime','Live speech in and out with tools: a realtime model, or the cascade route (transcribe + small + tts)', now()),
+  ('image','Make or change a picture from words and the product''s own pictures', now()),
+  ('video','Make a short film (up to 60 seconds) from pictures and words; runs for minutes, so always as a job', now()),
   ('judge','Binary pass or fail checks in evals and online sampling; pinned, never changed without re-calibration', now());
 ```
 
@@ -295,13 +297,13 @@ create table workplace.ai_model_prices (               -- one row per price line
   model_id           bigint not null references workplace.ai_models(id) on delete cascade,
   token_kind         text not null check (token_kind in (
                        'input','output','cache_read','cache_write_short','cache_write_long',
-                       'audio_input','audio_output','audio_cache_read','stt_minute','tts_char')),
+                       'audio_input','audio_output','audio_cache_read','stt_minute','tts_char','image','video_second')),
                        -- cache_write_short = Anthropic 5 min / OpenAI 30 min; cache_write_long = Anthropic 1 h / OpenAI 12 h
                        -- reasoning tokens are billed as 'output'
   tier               text not null default 'standard' check (tier in ('standard','batch','background_2h','background_8h')),
   context_min_tokens int not null default 0 check (context_min_tokens >= 0),   -- long-prompt band: this row applies when input tokens >= this
   price_usd          numeric(12,6) not null check (price_usd >= 0),
-  per                text not null default 'mtok' check (per in ('mtok','minute','mchar')),
+  per                text not null default 'mtok' check (per in ('mtok','minute','mchar','image','second')),
   effective_from     timestamptz not null,
   source_note        text not null,                    -- where the price was read (provider page and date)
   created_by         uuid references auth.users(id),
@@ -341,6 +343,8 @@ alter table workplace.ai_routes add constraint ai_routes_kind_check
 | transcribe_file | Microsoft MAI-Transcribe-2.5 ($0.10 an hour; best Egyptian score), section 5.7 | ElevenLabs Scribe v2 ($0.22 an hour) | Voice notes; picked by the `voice_note` evals |
 | tts | A provider text-to-speech model with an Arabic voice, picked by the `dina_voice` evals | none | Used only by the cascade route |
 | voice_realtime | A realtime mini model (for example GPT-Realtime-2.1 mini at $10 per million audio input tokens and $20 per million audio output tokens; about 600 tokens a minute of user speech and 1,200 a minute of assistant speech, so a few cents a minute: [model page](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini), [realtime costs](https://developers.openai.com/api/docs/guides/realtime-costs)) | `voice_cascade`: a cascade route = streaming `transcribe` route → the `small` chat route with the same tools as text Dina → `tts` route, in the same LiveKit Agents worker | The cascade works with any provider and replaces "voice is off when the route is down" |
+| image | A picture model that keeps a product's colour and logo, picked by the `agent_media` evals (20 product pictures) | A second provider of the same class | The check by another agent must find a wrong product colour |
+| video | A film model that starts from our pictures and speaks Arabic, picked by the same evals | none: the job says that the film could not be made and keeps the pictures | Slow and dear, so the credits are held before the start |
 | judge | A strong model; the same family as the `small` route is allowed when the judge's true-positive and true-negative rates hold (05, section 4) | none | Calibration, not family, decides |
 
 Exact model names are console data and are chosen by running the eval suites (`05-AI-EVALS.md`, section 8). This file never pins a model in code. Price rows are entered from the provider's price page with `source_note`.

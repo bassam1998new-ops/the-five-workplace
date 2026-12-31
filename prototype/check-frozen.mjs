@@ -8,9 +8,9 @@ import { fileURLToPath } from 'node:url';
 const HERE = fileURLToPath(new URL('./', import.meta.url));
 const LIST = `${HERE}FROZEN.sha256`;
 // Pictures, lists and notes about a prototype are ours and may change; the prototype itself may not.
-const OURS = /^((android|ios)\/(screens|pages)\/|(android|ios)\/(SCREENS|BUILD-NOTES)\.md$|marketing\/screens\/|marketing\/SCREENS\.md$)/;
+const OURS = /^((android|ios)\/(screens|pages)\/|(android|ios)\/(SCREENS|BUILD-NOTES)\.md$|marketing\/screens\/|marketing\/SCREENS\.md$|arabic\/README\.md$)/;
 const files = Object.fromEntries(
-  ['project', '_blob', 'android', 'ios', 'marketing']
+  ['project', '_blob', 'android', 'ios', 'marketing', 'arabic']
     .flatMap((folder) => fs.readdirSync(HERE + folder, { recursive: true, withFileTypes: true }))
     .filter((entry) => entry.isFile())
     .map((entry) => `${entry.parentPath}/${entry.name}`.replaceAll('//', '/').slice(HERE.length))

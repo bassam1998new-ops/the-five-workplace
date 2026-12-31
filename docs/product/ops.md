@@ -105,8 +105,10 @@ Our own team runs the AI and the launch safely. Back to the [product map](README
 **Frozen design** (the number of states is in brackets; every one is built)
 
 - Computer: [20.1 Help chat](../../prototype/designed/20.md#s20-1) (17) · [20.2 Emails about a question](../../prototype/designed/20.md#s20-2) (4) · [20.3 Tickets: every customer question](../../prototype/designed/20.md#s20-3) (17) · [20.4 Slack: what the team hears](../../prototype/designed/20.md#s20-4) (5)
+- Android: [3.11 Help chat](../../prototype/android/pages/03.md#s3-11) (18)
+- iPhone: [3.11 Help chat](../../prototype/ios/pages/03.md#s3-11) (18)
 
-**Stories:** [WP-186 #319](https://github.com/bassam1998new-ops/the-five-workplace/issues/319) · [WP-187 #320](https://github.com/bassam1998new-ops/the-five-workplace/issues/320)
+**Stories:** [WP-161 #256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) · [WP-186 #319](https://github.com/bassam1998new-ops/the-five-workplace/issues/319) · [WP-187 #320](https://github.com/bassam1998new-ops/the-five-workplace/issues/320)
 
 <a id="ops-7"></a>
 

@@ -1,6 +1,6 @@
 # Desktop: designed screens, one by one
 
-223 screens and flows in 1709 states, drawn into the frozen desktop prototype (V391). The numbers are the same as in [docs/design-requests](../docs/design-requests/README.md) and in the issues.
+223 screens and flows in 1708 states, drawn into the frozen desktop prototype (V422). The numbers are the same as in [docs/design-requests](../docs/design-requests/README.md) and in the issues.
 
 Open any state with its link: `project/<Board>.dc.html#x-<number>:<state>`, for example `project/Work.dc.html#x-9.4:ask`. The everyday screens (Home, Office, Chat and so on) are in [SCREENS.md](SCREENS.md). For scripts: [tools/designed.json](tools/designed.json).
 
@@ -188,7 +188,7 @@ Open any state with its link: `project/<Board>.dc.html#x-<number>:<state>`, for 
 | [10.20 Call Dina](designed/10.md#s10-20) | 14 | [#135](https://github.com/bassam1998new-ops/the-five-workplace/issues/135) |
 | [10.21 Let this agent in?](designed/10.md#s10-21) | 10 | [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73) |
 | [10.22 Agents list for the owner and admins](designed/10.md#s10-22) | 10 | [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73), [#158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158) |
-| [10.23 Connect an agent: what can go wrong](designed/10.md#s10-23) | 8 | [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73), [#107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) |
+| [10.23 Connect an agent: what can go wrong](designed/10.md#s10-23) | 7 | [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73), [#107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107) |
 | [10.24 Connect an agent on my computer](designed/10.md#s10-24) | 5 | [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73), [#74](https://github.com/bassam1998new-ops/the-five-workplace/issues/74) |
 | [10.25 Share a channel or a project with an agent](designed/10.md#s10-25) | 7 | [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73) |
 | [10.26 My agent's page](designed/10.md#s10-26) | 8 | [#73](https://github.com/bassam1998new-ops/the-five-workplace/issues/73), [#107](https://github.com/bassam1998new-ops/the-five-workplace/issues/107), [#158](https://github.com/bassam1998new-ops/the-five-workplace/issues/158) |
