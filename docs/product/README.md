@@ -17,6 +17,7 @@ What The Five Workplace is, every feature in it, and how each one must work. It 
 - **Nothing invented.** No screen, button, text or step that is not in the frozen design.
 - **Only what I may see.** The server decides what a person may see and do ([roles table](../SPEC.md#4a-permissions-matrix)). The page only shows it.
 - **Every moment is drawn:** first day, loading, empty, busy, slow, failed, offline, not allowed. No blank page and no dead end.
+- **Any number.** Every list, shelf and row works with none, a few and 40, and stays fast. No fixed number of places in the page, the API or the data, except a limit that the settings set.
 - **Nothing is lost.** What a person typed stays, also when something fails. Most actions have Undo, and only the big ones ask first.
 - **One truth.** A number, name or status is the same on every page and every device.
 - **No business value in the code.** Prices, limits, credits and days come from the settings.
@@ -34,7 +35,7 @@ What The Five Workplace is, every feature in it, and how each one must work. It 
 | [Calls and meetings](call.md) | Talk face to face in one press, and leave with notes. | 6 | 55 | 466 |
 | [Work](work.md) | Projects, tasks, calendar and time that always agree with each other. | 6 | 99 | 770 |
 | [Dina](dina.md) | An assistant that knows the work and always asks before changing something. | 10 | 77 | 732 |
-| [AI agents](agent.md) | A team of AI workers that people lead like colleagues. | 12 | 105 | 966 |
+| [AI agents](agent.md) | A team of AI workers that people lead like colleagues. | 13 | 113 | 1018 |
 | [People, teams and guests](people.md) | The right people, with the right access, in one list for all apps. | 5 | 57 | 447 |
 | [Plans and billing](plan.md) | Simple prices, clear sums and no surprise. | 6 | 75 | 690 |
 | [Places](place.md) | When a company has more people than its plan allows, nobody is lost. | 4 | 48 | 417 |
@@ -42,9 +43,9 @@ What The Five Workplace is, every feature in it, and how each one must work. It 
 | [Security, data and monitoring](safe.md) | The company and each person stay in control. | 7 | 66 | 529 |
 | [Together with The Five HR](suite.md) | Two apps that feel like one to the people who work in them. | 5 | 72 | 875 |
 | [Phones and computers](device.md) | The same Workplace, made for the device in hand. | 3 | 20 | 118 |
-| [The Five console](ops.md) | Our own team runs the AI and the launch safely. | 7 | 21 | 186 |
+| [The Five console](ops.md) | Our own team runs the AI and the launch safely. | 7 | 23 | 222 |
 | [Marketing site and legal](site.md) | A visitor understands Workplace in a minute and starts for free. | 4 | 17 | 37 |
-| **All** | | **102** | **1042** | **8542** |
+| **All** | | **103** | **1052** | **8630** |
 
 Screens count the computer, Android, iPhone and the marketing site.
 
@@ -146,6 +147,7 @@ Screens count the computer, Android, iPhone and the marketing site.
 | [AGENT-10 Rules for agents](agent.md#agent-10) | Owner, admins | Say what agents may do alone. |
 | [AGENT-11 Bring your own agent](agent.md#agent-11) | Members and up; an admin approves | Claude, ChatGPT or a tool on my computer works here as my agent. |
 | [AGENT-12 Agents in chat](agent.md#agent-12) | Members and up | Talk to agents where the team talks. |
+| [AGENT-13 Pictures and films](agent.md#agent-13) | Members and up | Ask once, get a campaign that is ready to go out. |
 
 ### People, teams and guests
 

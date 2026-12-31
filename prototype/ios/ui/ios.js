@@ -49,6 +49,8 @@ const UD = '<svg class="ud" viewBox="0 0 10 16" aria-hidden="true"><path d="M1.5
 function group(bar) { const L = [...bar.children]; let g = null; L.forEach((c, i) => { const back = i === 0 && c.matches('.ib'); if (c.matches('.ib') && !back) { if (!g) { g = document.createElement('span'); g.className = 'gg'; bar.insertBefore(g, c); } g.append(c); } else g = null; if (back) c.classList.add('bk1'); }); }
 
 // ---------- pushing and going back ----------
+// in Arabic the pages come from the left, and the swipe back starts at the right edge
+const XS = () => (window.Ar?.is ? -1 : 1);
 const below = (o) => { const i = stack.indexOf(o), L = (i < 0 ? stack : stack.slice(0, i)).filter((x) => x.kind === 'page'); return L.length ? L[L.length - 1].el : S.gate ? null : tabEl[tab]?.el; };
 const MODAL = { call: 1, camera: 1, photo: 1, voice: 1 };
 // the page below slides a little. It never keeps a leftover position, however fast the next tap comes
@@ -60,12 +62,12 @@ push = function (name, p = {}, from) {
   $('#views').append(el); stack.push(o); draw(o); const u = below(o);
   if (o.from) play(el, [{ clipPath: inset(o.from, 28), opacity: .3 }, { opacity: 1, offset: .25 }, { clipPath: 'inset(0 0 0 0 round 0px)', opacity: 1 }], 480, IOSE);
   else if (MODAL[name]) play(el, [{ transform: 'translateY(100%)' }, { transform: 'none' }], 460, IOSE);
-  else { play(el, [{ transform: 'translateX(100%)' }, { transform: 'none' }], 460, IOSE); under(u, [{ transform: 'none', filter: 'brightness(1)' }, { transform: 'translateX(-28%)', filter: 'brightness(.88)' }], 460); }
+  else { play(el, [{ transform: `translateX(${100 * XS()}%)` }, { transform: 'none' }], 460, IOSE); under(u, [{ transform: 'none', filter: 'brightness(1)' }, { transform: `translateX(${-28 * XS()}%)`, filter: 'brightness(.88)' }], 460); }
   sync(); return o;
 };
 gone = function (o, fast) {
   o.off?.(); if (o.kind === 'mode') return; const e = o.el; e.style.pointerEvents = 'none'; const kill = () => e.remove(); if (fast) return kill();
-  if (o.kind === 'page') { if (o.from) { play(e, [{ clipPath: 'inset(0 0 0 0 round 40px)', opacity: 1 }, { opacity: 1, offset: .6 }, { clipPath: inset(o.from, 28), opacity: 0 }], 340, IOSE).then(kill); return; } if (MODAL[o.name]) { play(e, [{}, { transform: 'translateY(100%)' }], 360, IOSE).then(kill); return; } const u = below(o); play(e, [{}, { transform: 'translateX(100%)' }], 380, IOSE).then(kill); under(u, [{ transform: 'translateX(-28%)', filter: 'brightness(.88)' }, { transform: 'none', filter: 'brightness(1)' }], 380); }
+  if (o.kind === 'page') { if (o.from) { play(e, [{ clipPath: 'inset(0 0 0 0 round 40px)', opacity: 1 }, { opacity: 1, offset: .6 }, { clipPath: inset(o.from, 28), opacity: 0 }], 340, IOSE).then(kill); return; } if (MODAL[o.name]) { play(e, [{}, { transform: 'translateY(100%)' }], 360, IOSE).then(kill); return; } const u = below(o); play(e, [{}, { transform: `translateX(${100 * XS()}%)` }], 380, IOSE).then(kill); under(u, [{ transform: `translateX(${-28 * XS()}%)`, filter: 'brightness(.88)' }, { transform: 'none', filter: 'brightness(1)' }], 380); }
   else if (o.kind === 'sheet') { play($('.scrim', e), [{}, { opacity: 0 }], 260); play($('.sheet', e), [{}, { transform: 'translateY(110%)' }], 340, IOSE).then(kill); sunk(); }
   else if (o.kind === 'menu') play($('.menu', e), [{}, { opacity: 0, transform: 'scale(.7)' }], 180, IOSE).then(kill);
   else play(e, [{}, { opacity: 0 }], 160).then(kill);
@@ -81,13 +83,13 @@ dialog = function (f, o = {}) { const el = document.createElement('div'); el.cla
 
 // swipe from the left edge: the page follows the finger, the page below comes with it
 DR.back = {
-  start(g) { const o = top_(); g.o = o && o.kind === 'page' ? o : null; g.el = S.locked || R.shadeOpen() || !g.o ? null : g.o.el; g.u = g.el ? below(g.o) : null; g.x = 0; },
-  move(g) { if (!g.el) return; const x = g.x0 = Math.max(0, g.dx), q = x / IW; g.el.style.transform = `translateX(${x}px)`; g.el.classList.add('bk'); if (g.u) { g.u.style.transform = `translateX(${-28 * (1 - q)}%)`; g.u.style.filter = `brightness(${.88 + .12 * q})`; } },
-  end(g, c) { if (!g.el) return; const x = g.x0 || 0, ok = !c && (x > IW * .4 || (g.v > .5 && x > 30)), el = g.el, u = g.u, q = x / IW; el.style.transform = ''; el.classList.remove('bk'); if (u) { u.style.transform = ''; u.style.filter = ''; }
-    const uf = [{ transform: `translateX(${-28 * (1 - q)}%)`, filter: `brightness(${.88 + .12 * q})` }];
+  start(g) { const o = top_(); g.cp = o?.name === 'camp' && $('.cpm.on'); g.o = o && o.kind === 'page' && !g.cp ? o : null; g.el = S.locked || R.shadeOpen() || !g.o ? null : g.o.el; g.u = g.el ? below(g.o) : null; g.x0 = 0; },
+  move(g) { if (g.cp) { g.cp.style.transition = 'none'; g.cp.style.transform = `translateX(${Math.max(0, g.dx * XS()) * XS()}px)`; return; } if (!g.el) return; const x = g.x0 = Math.max(0, g.dx * XS()), q = x / IW; g.el.style.transform = `translateX(${x * XS()}px)`; g.el.classList.add('bk'); if (g.u) { g.u.style.transform = `translateX(${-28 * XS() * (1 - q)}%)`; g.u.style.filter = `brightness(${.88 + .12 * q})`; } },
+  end(g, c) { if (g.cp) { g.cp.style.transition = g.cp.style.transform = ''; const x = g.dx * XS(); if (!c && (x > IW * .4 || (g.v * XS() > .5 && x > 30))) back(); return; } if (!g.el) return; const x = g.x0 || 0, ok = !c && (x > IW * .4 || (g.v * XS() > .5 && x > 30)), el = g.el, u = g.u, q = x / IW; el.style.transform = ''; el.classList.remove('bk'); if (u) { u.style.transform = ''; u.style.filter = ''; }
+    const uf = [{ transform: `translateX(${-28 * XS() * (1 - q)}%)`, filter: `brightness(${.88 + .12 * q})` }];
     if (ok && g.o.name === 'call') { on.callmin(); return; }
-    if (ok) { if (S.ps) PSX.clear(); stack.splice(stack.indexOf(g.o), 1); g.o.off?.(); el.style.pointerEvents = 'none'; play(el, [{ transform: `translateX(${x}px)` }, { transform: 'translateX(100%)' }], 260, IOSE).then(() => el.remove()); under(u, [...uf, { transform: 'none', filter: 'brightness(1)' }], 260); sync(); }
-    else { play(el, [{ transform: `translateX(${x}px)` }, { transform: 'none' }], 300, IOSE); under(u, [...uf, { transform: 'translateX(-28%)', filter: 'brightness(.88)' }], 300); } }
+    if (ok) { if (S.ps) PSX.clear(); stack.splice(stack.indexOf(g.o), 1); g.o.off?.(); el.style.pointerEvents = 'none'; play(el, [{ transform: `translateX(${x * XS()}px)` }, { transform: `translateX(${100 * XS()}%)` }], 260, IOSE).then(() => el.remove()); under(u, [...uf, { transform: 'none', filter: 'brightness(1)' }], 260); sync(); }
+    else { play(el, [{ transform: `translateX(${x * XS()}px)` }, { transform: 'none' }], 300, IOSE); under(u, [...uf, { transform: `translateX(${-28 * XS()}%)`, filter: 'brightness(.88)' }], 300); } }
 };
 { const e0 = DR.sheet.end; DR.sheet.end = (g) => { e0(g); sunk(); }; }
 

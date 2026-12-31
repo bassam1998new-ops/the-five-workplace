@@ -462,7 +462,8 @@
    "goal": "One look, Day and Night, English and Arabic, with or without a mouse.",
    "rules": [
     "Every page is built from the same parts, with the same colours, sizes and motion.",
-    "Day, Night, English and Arabic (right to left) are complete on every screen.",
+    "Day, Night, English and Arabic (right to left) are complete on every screen. The Arabic words are written: use them as they are.",
+    "In Arabic the product speaks simple standard Arabic. People, Dina and the agents speak everyday Egyptian Arabic in chats.",
     "Language and numbers change at once, with Undo, also before sign-in.",
     "Everything works by keyboard and screen reader, and at 200% text. With calm motion on, movement becomes a simple fade."
    ],
@@ -472,7 +473,9 @@
     75,
     76,
     82,
-    108
+    108,
+    168,
+    172
    ],
    "journeys": [
     "J-19"
@@ -492,11 +495,7 @@
     "22.1",
     "22.2"
    ],
-   "marketing": [],
-   "requests": [
-    "3.7",
-    "3.8"
-   ]
+   "marketing": []
   },
   {
    "id": "OFFICE-1",
@@ -1654,8 +1653,13 @@
    "who": "Members and up",
    "goal": "Hand work over as clearly as to a colleague.",
    "rules": [
+    "Projects with their open tasks are on the left, the team with what each one does now is on the right. Search finds a task or takes a new one.",
+    "Every task shows its best agent. One click gives it, and the row says who has it, with Undo. The window stays open for the next one.",
+    "\"Give all\" shows the list before it starts. A task that needs a person's signature is never in it.",
+    "A person can choose the agent, and add a note, a time and a repeat. The cost shows before the start.",
+    "A new task is made in a project and is a real task in Work.",
+    "A member sees only their own projects. Where they may not decide, it says so.",
     "The agent asks when it needs an answer, and the task shows where it waits.",
-    "A person picks one of their tasks or writes a new one, then says who does it and when, and sees the cost.",
     "Dina can split big work and choose the agents. The person sees who does what."
    ],
    "stories": [
@@ -1668,7 +1672,9 @@
     "agents-start"
    ],
    "designed": [],
-   "agents": [],
+   "agents": [
+    "Give a task"
+   ],
    "android": [
     "18.3",
     "18.4"
@@ -1683,10 +1689,17 @@
    "goal": "See what each agent does, and step in at any time.",
    "rules": [
     "Each agent shows what it does now, what is next and what it costs.",
+    "Every job shows its project, who asked, why, when it is due, its steps and who is on it now. The office, the lists, the chat and Work read this same job.",
+    "Agents work together: one hands a fact to the next, and the next one uses it.",
+    "Another agent checks the work against a named source. A mistake goes back with was, now and why.",
+    "A person can change the plan. Only the parts that use the change run again.",
+    "The dates of a project belong to the project. A new date reaches every job in it.",
     "A person can answer, pause, take the work back or send new directions while it runs.",
-    "A step that fails says what failed and what can be done."
+    "A step that fails says what failed and what can be done.",
+    "A private job shows only to its own people. Everyone else reads \"Works on a private job\"."
    ],
    "stories": [
+    105,
     156,
     163,
     165,
@@ -1701,7 +1714,8 @@
    "agents": [
     "Live and teamwork",
     "While they work",
-    "Busy day"
+    "Busy day",
+    "The team at work"
    ],
    "android": [
     "10.30",
@@ -1723,6 +1737,8 @@
    "goal": "Nothing counts as done until a person agrees.",
    "rules": [
     "Finished work waits in Needs you: approve it, or send it back with a reason.",
+    "A decision shows why it comes to this person, who wrote the work, who checked it and what the check changed.",
+    "Who may not decide sees who does (\"Waits for Karim\") and can open the plan.",
     "Anything that leaves the company asks a person first, and shows the exact text or file and who will see it.",
     "Every yes leaves a one-line record."
    ],
@@ -1787,12 +1803,16 @@
    "who": "Everyone looks; owner and admins change",
    "goal": "Shape each agent: its job, tools, brain and manners.",
    "rules": [
+    "An agent can have one role or do everything. The person types the job title and the work.",
+    "Any look goes with any role, in six colours.",
     "Each agent has a role, instructions, tools, a brain and a budget.",
+    "Skills, connections and memories have no fixed number. The page shows the first ones and \"+N\".",
     "\"Try it\" shows what the agent reads, uses and asks before it gets real work.",
     "People who may not change it see the same page, calm and without buttons."
    ],
    "stories": [
     107,
+    155,
     158
    ],
    "journeys": [],
@@ -1801,7 +1821,8 @@
    ],
    "designed": [],
    "agents": [
-    "Agent"
+    "Agent",
+    "An agent for everything"
    ],
    "android": [
     "10.38",
@@ -1840,7 +1861,8 @@
    "goal": "Give agents what they need to know.",
    "rules": [
     "Skills, memories and base instructions can be read and edited in plain words.",
-    "A company can connect its own AI key. The key is never shown again."
+    "A company can connect its own AI key. The key is never shown again.",
+    "Long shelves can be searched. There is no limit on how many skills or facts a company has."
    ],
    "stories": [
     73,
@@ -1855,7 +1877,8 @@
    "designed": [],
    "agents": [
     "Read and edit",
-    "Brain key"
+    "Brain key",
+    "A lot of everything"
    ],
    "android": [
     "10.40",
@@ -1961,6 +1984,8 @@
    "who": "Members and up",
    "goal": "Talk to agents where the team talks.",
    "rules": [
+    "The agents' chat has four tabs: Jobs, All, For you and Files.",
+    "A job opens its own talk, with its task, plan, files and the open decision.",
     "Each agent has its own chat. All agents share one, so people can follow along.",
     "Asked in Dina's chat, Dina gives the work to the right agent, checks it and brings it back in the same chat.",
     "The list of steps stays in the agent's own chat and never fills a team channel.",
@@ -1969,6 +1994,7 @@
    "stories": [
     69,
     107,
+    163,
     292
    ],
    "journeys": [],
@@ -1979,11 +2005,43 @@
     "10.29"
    ],
    "agents": [
-    "Chat and all"
+    "Chat and all",
+    "Agents chat and a job"
    ],
    "android": [
     "10.31",
     "10.59"
+   ],
+   "marketing": []
+  },
+  {
+   "id": "AGENT-13",
+   "area": "AGENT",
+   "name": "Pictures and films",
+   "who": "Members and up",
+   "goal": "Ask once, get a campaign that is ready to go out.",
+   "rules": [
+    "The team makes pictures and a short film from the product's own pictures and words.",
+    "Each picture and the film show their own progress and finish at their own time.",
+    "Another agent compares them with the real product. A wrong colour or logo is made again before the person sees the result.",
+    "A person can open each one large, ask for a change and see the versions.",
+    "The week plan has a day, a place and a text for each post. Nothing is posted without a yes.",
+    "No picture of a real person, unless the company gives one for this job. Every file says that AI made it."
+   ],
+   "stories": [
+    135,
+    292,
+    297,
+    351
+   ],
+   "journeys": [],
+   "everyday": [],
+   "designed": [],
+   "agents": [
+    "A campaign by voice"
+   ],
+   "android": [
+    "10.63"
    ],
    "marketing": []
   },
@@ -3331,6 +3389,7 @@
     "The inbox opens on the ticket that waits longest. A sent answer can be taken back for 10 seconds."
    ],
    "stories": [
+    256,
     319,
     320
    ],
@@ -3343,7 +3402,9 @@
     "20.4"
    ],
    "agents": [],
-   "android": [],
+   "android": [
+    "3.11"
+   ],
    "marketing": []
   },
   {

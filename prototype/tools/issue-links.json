@@ -532,6 +532,9 @@
     "9.3",
     "9.7",
     "17.5"
+   ],
+   "agents": [
+    "Agents chat and a job"
    ]
   },
   {
@@ -1226,6 +1229,9 @@
     "3.2",
     "3.3",
     "9.3"
+   ],
+   "agents": [
+    "The team at work"
    ]
   },
   {
@@ -1535,6 +1541,9 @@
    "old": 2617,
    "designed": [
     "10.20"
+   ],
+   "agents": [
+    "A campaign by voice"
    ]
   },
   {
@@ -1643,11 +1652,17 @@
   },
   {
    "number": 156,
-   "title": "[WP-133] The Five's own agents: the engine that does a task (queue, blocks of work, budget, stuck, pause, credits)"
+   "title": "[WP-133] The Five's own agents: the engine that does a task (queue, blocks of work, budget, stuck, pause, credits)",
+   "agents": [
+    "The team at work"
+   ]
   },
   {
    "number": 157,
-   "title": "[WP-134] The Five's own agents: start a task, brief chat and results"
+   "title": "[WP-134] The Five's own agents: start a task, brief chat and results",
+   "agents": [
+    "Give a task"
+   ]
   },
   {
    "number": 158,
@@ -1657,7 +1672,9 @@
     "10.26"
    ],
    "agents": [
-    "Agent"
+    "Agent",
+    "An agent for everything",
+    "A lot of everything"
    ]
   },
   {
@@ -1665,7 +1682,8 @@
    "title": "[WP-137] The Five's own agents: Toolbox (skills, memories, base instructions, brains and keys)",
    "agents": [
     "Read and edit",
-    "Brain key"
+    "Brain key",
+    "A lot of everything"
    ]
   },
   {
@@ -1674,7 +1692,8 @@
    "agents": [
     "Connections",
     "Composio",
-    "An app"
+    "An app",
+    "A lot of everything"
    ]
   },
   {
@@ -1682,7 +1701,10 @@
    "title": "[WP-140] The Five's own agents: Office page (agent wing, control desk, Today views, Needs you, agent room)",
    "agents": [
     "Busy day",
-    "While they work"
+    "While they work",
+    "The team at work",
+    "Agents chat and a job",
+    "A lot of everything"
    ],
    "designed": [
     "17.3"
@@ -1692,14 +1714,19 @@
    "number": 164,
    "title": "[WP-141] The Five's own agents: Tasks page and Files page",
    "agents": [
-    "Library"
+    "Library",
+    "The team at work",
+    "Agents chat and a job",
+    "A lot of everything"
    ]
   },
   {
    "number": 165,
    "title": "[WP-142] The Five's own agents: Dina manages the team (splits work, picks agents, checks, agents help each other)",
    "agents": [
-    "While they work"
+    "While they work",
+    "The team at work",
+    "Agents chat and a job"
    ]
   },
   {
@@ -2107,6 +2134,7 @@
     "2.16",
     "2.17",
     "3.5",
+    "3.11",
     "10.1",
     "10.2",
     "10.3",
@@ -2165,6 +2193,7 @@
     "2.16",
     "2.17",
     "3.5",
+    "3.11",
     "10.1",
     "10.2",
     "10.3",
@@ -2298,6 +2327,9 @@
    "epic": "E7",
    "designed": [
     "10.29"
+   ],
+   "agents": [
+    "A campaign by voice"
    ]
   },
   {
@@ -2373,7 +2405,8 @@
     "10.57",
     "10.59",
     "10.60",
-    "10.62"
+    "10.62",
+    "10.63"
    ],
    "ios": [
     "10.55",
@@ -2381,7 +2414,8 @@
     "10.57",
     "10.59",
     "10.60",
-    "10.62"
+    "10.62",
+    "10.63"
    ]
   },
   {
@@ -2531,6 +2565,28 @@
    ],
    "marketing": [
     "status.html"
+   ]
+  },
+  {
+   "number": 155,
+   "title": "[WP-132] The Five's own agents: roster, catalog and hiring an agent",
+   "agents": [
+    "An agent for everything",
+    "A lot of everything"
+   ]
+  },
+  {
+   "number": 351,
+   "title": "[WP-190] Agents make pictures and films: a campaign from Dina's chat",
+   "epic": "E7",
+   "agents": [
+    "A campaign by voice"
+   ],
+   "android": [
+    "10.63"
+   ],
+   "ios": [
+    "10.63"
    ]
   }
  ],
@@ -2684,13 +2740,13 @@
  "notDrawn": {
   "7.1": "the clear pictures are in [prototype/screens/main.md](../../prototype/screens/main.md).",
   "1.12": "Android [1.8](../../prototype/android/pages/01.md#s1-8) and [1.11](../../prototype/android/pages/01.md#s1-11). iPhone [1.8](../../prototype/ios/pages/01.md#s1-8) and [1.11](../../prototype/ios/pages/01.md#s1-11).",
-  "3.7": "not drawn yet. The frozen prototype is English first; build right to left by the rules in SPEC.md and wait for these pictures.",
-  "3.8": "not written yet: the owner approves the word list.",
   "10.29": "not drawn yet. (The desktop screen numbered 10.29 is another screen.)",
   "10.30": "partly: approving, sending back and credits are in [Agents, its own screens](../../prototype/agents-more.md) (Reviews, Agent, Live and teamwork). The \"Send\" card and the plan card are not drawn yet. (The desktop screen numbered 10.30 is another screen.)",
   "10.31": "in [Agents, its own screens](../../prototype/agents-more.md) (An app, Connections). (The desktop screen numbered 10.31 is another screen.)",
   "10.32": "in [Agents, its own screens](../../prototype/agents-more.md) (Connections: link, trust, sign in, none found). The other answers in the list below are not drawn yet.",
   "11.1": "not drawn. The Android app is not the phone browser; do not copy it here.",
-  "11.2": "not drawn. The Android app is not the phone browser; do not copy it here."
+  "11.2": "not drawn. The Android app is not the phone browser; do not copy it here.",
+  "3.7": "drawn on the computer, Android and iPhone: [ARABIC.md](../../prototype/ARABIC.md). Build exactly that.",
+  "3.8": "written: [words.json](../../prototype/arabic/words.json) has every line, and [how it sounds](../../prototype/arabic/README.md) says why. Use the words as they are."
  }
 }

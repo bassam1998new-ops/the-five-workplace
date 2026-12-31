@@ -309,7 +309,7 @@ h3.st{font-size:16px;font-weight:600;padding:18px 16px 6px;display:flex;align-it
 #ime button.dn{border-radius:18px;background:var(--lilac)!important;color:var(--on)!important}
 #ime .ks{display:flex;height:34px;gap:4px}#ime .ks button,:root[data-theme=dark] #ime .ks button{height:34px;background:none;font-size:16px;font-weight:500;border-radius:17px}
 #ime .kn{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:4px 4px 0}#ime .kn button{height:51px;font-size:24px}#ime .kn .fn{font-size:19px}
-#ime .kf{margin-top:auto;height:26px;display:flex;padding:0 14px}#ime .kf button,:root[data-theme=dark] #ime .kf button{flex:none;width:44px;height:24px;background:none}
+#ime .kf{margin-top:auto;height:26px;display:flex;justify-content:space-between;padding:0 14px}#ime .kf button,:root[data-theme=dark] #ime .kf button{flex:none;width:44px;height:24px;background:none}
 #views,#over{transition:bottom .26s var(--soft)}
 .kb:not(.kbo) #views,.kb.kbo #over{bottom:var(--kb)}
 .kb #dock,.kb:not(.kbo) .fab{visibility:hidden}.kb #snack{bottom:calc(var(--kb) + 12px)}
@@ -318,6 +318,7 @@ h3.st{font-size:16px;font-weight:600;padding:18px 16px 6px;display:flex;align-it
 .kb :is(#shade,#lock) .body{padding-bottom:calc(var(--kb) + 16px)}
 
 .kb .page:has(.foot2:not(:empty)) .body{padding-bottom:96px}
+#ime .fl svg{scale:-1 1}#ime .kr:has(>:nth-child(11)){gap:3px}
 /* ---- round 19: pickers ---- */
 .x-in.x-pk>input{grid-row:2;grid-column:1;cursor:pointer;padding-inline-end:48px}.x-in>.x-pki{position:relative;z-index:1;grid-row:2;grid-column:1;justify-self:end;align-self:center;margin-inline-end:16px;pointer-events:none;font-size:19px;color:var(--q)}
 .x-in>.x-sel{cursor:pointer;transition:border-radius .3s var(--spring)}.x-in>.x-sel:active{border-radius:28px}
@@ -345,3 +346,5 @@ h3.st{font-size:16px;font-weight:600;padding:18px 16px 6px;display:flex;align-it
 .li small b.st8{display:inline;font-size:inherit}.hs .chip:disabled{opacity:1;pointer-events:none}
 .cmh{display:flex;align-items:center;gap:4px;padding:10px 12px 0 16px;min-height:54px}.cmb{display:flex;align-items:center;gap:4px;font-size:17px;min-height:44px;margin-right:auto}.mgd.cal{padding:4px 12px 8px;margin:0}.mgd.cal button{display:grid;place-content:center;justify-items:center;gap:1px;aspect-ratio:auto;height:46px;border-radius:18px}.mgd.cal b{font-size:16px;font-weight:550}.mgd.cal button i{display:flex;gap:2px;height:4px}.mgd.cal u{width:4px;height:4px;border-radius:50%;background:var(--q)}.mgd.cal .on u{background:var(--ctf)}.mgd.cal>.sk{height:38px;margin:4px}.mtn{display:flex;align-items:center}.mtn b{margin-right:auto}.cno{padding:26px 16px;text-align:center;color:var(--q);font-weight:500}
 .pkb .seg+.pkd,.pkb .seg+.ge{margin-top:12px}
+
+.g-ar :is(.head,.sheet,.dialog,.empty,.need,.clear,.dmid,.solo1,.phero,.agh,.wh,.qq,.res1,.vo,.gb,.welc,.wke) :is(h1,h2){line-height:1.24!important}

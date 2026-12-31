@@ -1,10 +1,10 @@
 # iPhone: every screen and state
 
-338 screens in 3072 states, from the frozen iPhone prototype.
+340 screens in 3096 states, from the frozen iPhone prototype.
 
 Open any state with its link: `ios/index.html#<number>:<state>`, for example `ios/index.html#17.1:off`. For scripts: [../tools/ios.json](../tools/ios.json).
 
-Android and iPhone use the same numbers for the same thing. Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these exceptions: 3.7 to 3.10, 10.29 to 10.62, 11.3 and 11.6 to 11.10 are phone screens of their own. Groups 14 and 17 to 26 are phone screens of their own too: 17 to 19 on the desktop are something else, and group 14 is not group 14 of the design requests. Group 26 exists only on the iPhone.
+Android and iPhone use the same numbers for the same thing. Numbers 1 to 13 and 15 mean the same thing as on the desktop, with these exceptions: 3.7 to 3.11, 10.29 to 10.63, 11.3 and 11.6 to 11.10 are phone screens of their own. Groups 14 and 17 to 26 are phone screens of their own too: 17 to 19 on the desktop are something else, and group 14 is not group 14 of the design requests. Group 26 exists only on the iPhone.
 
 ## 1. When a company has more people than its plan allows
 
@@ -65,6 +65,7 @@ Android and iPhone use the same numbers for the same thing. Numbers 1 to 13 and 
 | [3.8 What connects](pages/03.md#s3-8) | 4 | [#168](https://github.com/bassam1998new-ops/the-five-workplace/issues/168) |
 | [3.9 Forms: what can be wrong](pages/03.md#s3-9) | 8 | [#168](https://github.com/bassam1998new-ops/the-five-workplace/issues/168) |
 | [3.10 The tour](pages/03.md#s3-10) | 5 | [#169](https://github.com/bassam1998new-ops/the-five-workplace/issues/169) |
+| [3.11 Help chat](pages/03.md#s3-11) | 18 | [#256](https://github.com/bassam1998new-ops/the-five-workplace/issues/256) |
 
 ## 4. Signing in and joining a company
 
@@ -185,7 +186,7 @@ Android and iPhone use the same numbers for the same thing. Numbers 1 to 13 and 
 | [10.10 Dina's answer: writing, stopped, failed](pages/10.md#s10-10) | 12 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
 | [10.11 This question will use a lot](pages/10.md#s10-11) | 3 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
 | [10.12 Dina's cards: Watch, Remember, Change](pages/10.md#s10-12) | 14 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
-| [10.13 When a Dina card can not be done](pages/10.md#s10-13) | 13 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
+| [10.13 When a Dina card cannot be done](pages/10.md#s10-13) | 13 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
 | [10.14 What Dina remembers](pages/10.md#s10-14) | 8 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
 | [10.15 Overview: waiting, failed, watching](pages/10.md#s10-15) | 7 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
 | [10.16 Workflow paused by the system](pages/10.md#s10-16) | 13 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
@@ -206,7 +207,7 @@ Android and iPhone use the same numbers for the same thing. Numbers 1 to 13 and 
 | [10.32 Live work](pages/10.md#s10-32) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.33 Look in while it works](pages/10.md#s10-33) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.34 When a step fails](pages/10.md#s10-34) | 5 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
-| [10.35 Scheduled](pages/10.md#s10-35) | 11 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| [10.35 Scheduled](pages/10.md#s10-35) | 14 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.36 Library](pages/10.md#s10-36) | 11 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.37 Reviews](pages/10.md#s10-37) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.38 Team and one agent](pages/10.md#s10-38) | 17 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
@@ -232,6 +233,7 @@ Android and iPhone use the same numbers for the same thing. Numbers 1 to 13 and 
 | [10.59 Dina with the agents](pages/10.md#s10-59) | 14 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) |
 | [10.60 Dina, quick settings](pages/10.md#s10-60) | 7 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) |
 | [10.62 A big goal for Dina](pages/10.md#s10-62) | 17 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) |
+| [10.63 A campaign by voice, in Arabic](pages/10.md#s10-63) | 3 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297), [#351](https://github.com/bassam1998new-ops/the-five-workplace/issues/351) |
 
 ## 11. The app on the phone
 

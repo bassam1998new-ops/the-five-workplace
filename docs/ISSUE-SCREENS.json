@@ -1671,7 +1671,9 @@
    "9.7",
    "17.5"
   ],
-  "agents": [],
+  "agents": [
+   "Agents chat and a job"
+  ],
   "android": [],
   "marketing": [],
   "ios": []
@@ -3109,7 +3111,9 @@
    "3.3",
    "9.3"
   ],
-  "agents": [],
+  "agents": [
+   "The team at work"
+  ],
   "android": [],
   "marketing": [],
   "ios": []
@@ -3588,7 +3592,15 @@
   ],
   "partly_missing_from_prototype": true,
   "motion": [],
-  "issue": 155
+  "issue": 155,
+  "designed": [],
+  "agents": [
+   "An agent for everything",
+   "A lot of everything"
+  ],
+  "android": [],
+  "ios": [],
+  "marketing": []
  },
  {
   "number": 156,
@@ -3603,7 +3615,9 @@
   "motion": [],
   "issue": 156,
   "designed": [],
-  "agents": [],
+  "agents": [
+   "The team at work"
+  ],
   "android": [],
   "marketing": [],
   "ios": []
@@ -3623,7 +3637,9 @@
   "motion": [],
   "issue": 157,
   "designed": [],
-  "agents": [],
+  "agents": [
+   "Give a task"
+  ],
   "android": [],
   "marketing": [],
   "ios": []
@@ -3648,7 +3664,9 @@
    "10.26"
   ],
   "agents": [
-   "Agent"
+   "Agent",
+   "An agent for everything",
+   "A lot of everything"
   ],
   "android": [],
   "marketing": [],
@@ -3686,7 +3704,8 @@
   "designed": [],
   "agents": [
    "Read and edit",
-   "Brain key"
+   "Brain key",
+   "A lot of everything"
   ],
   "android": [],
   "marketing": [],
@@ -3710,7 +3729,8 @@
   "agents": [
    "Connections",
    "Composio",
-   "An app"
+   "An app",
+   "A lot of everything"
   ],
   "android": [],
   "marketing": [],
@@ -3755,7 +3775,10 @@
   ],
   "agents": [
    "Busy day",
-   "While they work"
+   "While they work",
+   "The team at work",
+   "Agents chat and a job",
+   "A lot of everything"
   ],
   "android": [],
   "marketing": [],
@@ -3778,7 +3801,10 @@
   "issue": 164,
   "designed": [],
   "agents": [
-   "Library"
+   "Library",
+   "The team at work",
+   "Agents chat and a job",
+   "A lot of everything"
   ],
   "android": [],
   "marketing": [],
@@ -3801,7 +3827,9 @@
   "issue": 165,
   "designed": [],
   "agents": [
-   "While they work"
+   "While they work",
+   "The team at work",
+   "Agents chat and a job"
   ],
   "android": [],
   "marketing": [],
@@ -4176,7 +4204,9 @@
   "designed": [
    "10.20"
   ],
-  "agents": [],
+  "agents": [
+   "A campaign by voice"
+  ],
   "android": [],
   "ios": [],
   "marketing": []
@@ -4806,6 +4836,7 @@
    "2.16",
    "2.17",
    "3.5",
+   "3.11",
    "10.1",
    "10.2",
    "10.3",
@@ -4864,6 +4895,7 @@
    "2.16",
    "2.17",
    "3.5",
+   "3.11",
    "10.1",
    "10.2",
    "10.3",
@@ -5037,7 +5069,9 @@
   "designed": [
    "10.29"
   ],
-  "agents": [],
+  "agents": [
+   "A campaign by voice"
+  ],
   "android": [],
   "ios": [],
   "marketing": []
@@ -5146,7 +5180,8 @@
    "10.57",
    "10.59",
    "10.60",
-   "10.62"
+   "10.62",
+   "10.63"
   ],
   "ios": [
    "10.55",
@@ -5154,7 +5189,8 @@
    "10.57",
    "10.59",
    "10.60",
-   "10.62"
+   "10.62",
+   "10.63"
   ],
   "marketing": []
  },
@@ -5334,6 +5370,25 @@
   "agents": [],
   "android": [],
   "ios": [],
+  "marketing": []
+ },
+ {
+  "number": 351,
+  "title": "[WP-190] Agents make pictures and films: a campaign from Dina's chat",
+  "type": "story",
+  "added_with_frozen_prototypes": true,
+  "screens": [],
+  "issue": 351,
+  "designed": [],
+  "agents": [
+   "A campaign by voice"
+  ],
+  "android": [
+   "10.63"
+  ],
+  "ios": [
+   "10.63"
+  ],
   "marketing": []
  }
 ]

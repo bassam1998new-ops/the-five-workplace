@@ -28,7 +28,7 @@
     h = h.slice(0, i0) + ms + bd + fl + team_;
     return h.replace(/(<div class="phero [^>]*>)([\s\S]*?)(<svg class="wavy)/, (a, x, y, z) => x + y + z).replace('<div class="wx-nb">', `<div class="pad">${stg}</div><div class="wx-nb">`);
   }; Object.assign(R.project, rp0);
-  { const r = R.project.ready; R.project.ready = (el, p) => { r?.(el, p); const b = $('.wx-bo', el), s = b && $('section.on', b); if (s) b.scrollLeft = s.offsetLeft - 16; }; }
+  { const r = R.project.ready; R.project.ready = (el, p) => { r?.(el, p); const b = $('.wx-bo', el), s = b && $('section.on', b); if (s) toEdge(b, s); }; }
   on.pstep = (id, i) => { const o = stage(id); if (+i === o) return; dialog(() => `<h2>Move to ${STG[+i]}?</h2><p>${pj(id).n} is in ${STG[o]} now.</p><div class="row">${btn('Stay', 'back', 'text')}${btn('Move', `pstepg:${id}:${i}`, 'cta')}</div>`); }; on.pstepg = (id, i) => { const o = stage(id); S.pcur[id] = +i; back(); snack(`Now in ${STG[+i]}`, 'Undo', () => { S.pcur[id] = o; sync(); }); };
   on.pnum = (id, d) => { const p = pj(id), m = /^(\d+) of (\d+) (.+)$/.exec(p.u); p.u = `${clamp(+m[1] + +d, 0, +m[2])} of ${m[2]} ${m[3]}`; sync(); };
   on.pmv = (id, i) => { const o = S.tst[id]; S.tst[id] = +i; sync(); snack(`Moved to ${STG[+i]}`, 'Undo', () => { S.tst[id] = o; sync(); }); };

@@ -34,6 +34,7 @@
   const V = {
     text: (r, id, u) => { const D = r.langs[u.ln] || r.langs.en, ar = u.ln === 'ar'; return `<div class="rcd" ${ar ? 'dir="rtl" lang="ar"' : ''} data-k="rc${u.ln}"><h2>${D[0]}</h2>${D[1].map((x) => `<p>${x}</p>`).join('')}${D[2] ? `<span class="rbt">${D[2]}</span>` : ''}</div>`; },
     pics: (r, id, u) => `<div class="rpx pad">${r.P.map((p, i) => `<button class="${u.pick === i ? 'on' : ''} c-${['lilac', 'butter', 'mint', 'sky'][i]}" data-a="rspick:${id}:${i}" aria-pressed="${u.pick === i}" aria-label="Picture ${i + 1}"><img src="assets/${p}.webp" alt="">${u.pick === i ? ic('check') : ''}</button>`).join('')}</div>`,
+    shots: (r) => SHOTS(r.P, r.N, r.v),
     table: (r) => card(tb(r.G, r.best)),
     mail: (r) => card(`<div class="rto"><span>To</span><b>${r.to}</b></div><div class="rto"><span>Subject</span><b>${r.sub}</b></div>${r.L.map((x) => `<p>${x}</p>`).join('')}${r.file ? `<div class="rfl">${ic('attach_file')}${r.file}</div>` : ''}`),
     post: (r, id, u) => `${card(`<div class="rpo">${lgo(r.net, 30)}<div class="lt"><b>The Five</b><small>LinkedIn</small></div></div><p>${r.L}</p><div class="rpi c-lilac"><img src="assets/${r.img}.webp" alt=""></div>`)}<div class="grp">${li({ lead: ic('schedule'), t: 'When', a: `rswhen:${id}`, end: `<span class="q">${u.when || 'Now'}</span>${ic('chevron_right')}` })}</div>`,

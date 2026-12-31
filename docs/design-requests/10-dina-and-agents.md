@@ -630,14 +630,13 @@ Kind: flagged by ticket (what it did, asks for more, too fast: gap found in the 
 
 ### 10.23 Connect an agent: what can go wrong, and waiting for approval
 
-**Frozen design:** [10.23](../../prototype/designed/10.md#s10-23) in 8 states. Build exactly that.
+**Frozen design:** [10.23](../../prototype/designed/10.md#s10-23) in 7 states. Build exactly that.
 
 **Who and when.** Daniel finishes the wizard, presses "Check connection", and nothing answers. Or Echo is connected but Omar has not approved yet.
 
 **What it shows and does.** Same wizard with these extra looks:
 
 - Name step: "You already have an agent called Echo. Pick another name."
-- Before step 1: "You have 10 agents, the most one person can have. Remove one first." · "See my agents".
 - Check connection, 60 seconds with no answer: "We can't see Echo yet." with a short list ("Did you press Connect in Claude?", "Did you sign in as Daniel?") · "Check again" · "Finish later".
 - Connected: tick, "Echo said hello."
 - Connected but not approved: "Echo is connected. Omar must approve it before it can read or post." · "Done".

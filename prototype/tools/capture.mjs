@@ -1,5 +1,5 @@
 // Takes the pictures of every prototype screen and state.
-//   node prototype/tools/capture.mjs <screens|popups|agents|designed|android|ios|marketing> [part] [parts] [id filter]
+//   node prototype/tools/capture.mjs <screens|popups|agents|designed|android|ios|marketing|arabic> [part] [parts] [id filter]
 // Needs playwright-core, sharp and a Chromium: TOOLS is the folder that holds node_modules, CHROME the browser (optional).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -96,6 +96,8 @@ const phone = (app, viewport) => pool(share(list(app).filter((s) => wanted.test(
   await context.close();
 });
 
+const LATER = { 'hoodie-pictures': 4600, 'hoodie-video': 7600, 'hoodie-ready': 7600, 'hoodie-scheduled': 7600, 'give-given': 5200 };
+
 const kinds = {
   // The main screens in every company state, in Day and Night. A picture is written only when it changed.
   screens: () => pool(share(list('catalog').filter((s) => wanted.test(s.id)).flatMap((s) => s.states.map((st) => [s, st]))), async ([s, st]) => {
@@ -174,12 +176,12 @@ const kinds = {
   android: () => phone('android', { width: 412, height: 945 }),
   ios: () => phone('ios', { width: 402, height: 874 }),
 
-  // The Agents board's own screens: Agents.dc.html#go-<name>.
+  // The Agents board's own screens: Agents.dc.html#go-<name>. A campaign runs by itself: some of its moments come later.
   agents: () => pool(share(list('agents').flatMap((g) => g.states).filter((k) => wanted.test(k))), async (k) => {
     const context = await browser.newContext({ viewport: WIDE });
     const page = await open(context, true);
     try {
-      await board(page, `Agents.dc.html#go-${k}`, 4200);
+      await board(page, `Agents.dc.html#go-${k}`, LATER[k] ?? 4200);
       await save(`screens/agents-more/${k}.webp`, await page.screenshot(), 78);
       report.push({ id: 'agents', state: k, errors: page.errors });
     } catch (e) { report.push({ id: 'agents', state: k, errors: [`failed: ${e.message.split('\n')[0]}`] }); }
@@ -216,6 +218,35 @@ const kinds = {
       }
       report.push({ id: x.id, state: x.picture, title: x.title, opened: opened.slice(0, 3), errors: page.errors });
     } catch (e) { report.push({ id: x.id, state: x.picture, title: x.title, errors: [`failed: ${e.message.split('\n')[0]}`] }); }
+    await context.close();
+  }),
+
+  // The main pages in Arabic, right to left. The language is the person's own setting; here it is set before the page opens.
+  arabic: () => pool(share(list('arabic').filter((x) => wanted.test(x.id))), async (x) => {
+    const size = { computer: WIDE, android: { width: 412, height: 945 }, ios: { width: 402, height: 874 } }[x.app];
+    const context = await browser.newContext({ viewport: size });
+    await context.addInitScript(() => { try { localStorage.setItem('wp-lang', 'ar'); } catch { /* a blank page */ } });
+    const page = await open(context, x.app === 'computer');
+    try {
+      let clip;
+      if (x.app === 'computer') {
+        await board(page, x.open, LATER[x.id.replace('agents-', '')] ?? 4200);
+        if (x.open.startsWith('Main') && x.id !== 'main-join') await page.click('text=/^(Join Office|دخول المكتب)$/', { timeout: 4000 }).catch(() => {});
+        await page.waitForTimeout(1200);
+      } else {
+        await page.goto(`${url}${x.app}/index.html${x.open}`);
+        await page.waitForFunction(() => window.READY, null, { timeout: 60000 });
+        await page.addStyleTag({ content: '#states{display:none!important}' });
+        await page.evaluate(([id, state]) => { WEB.show(id, state, { fresh: 1 }); }, x.id.split('--'));
+        await page.waitForTimeout(1500);
+        await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect.getComputedTiming().endTime === Infinity), null, { timeout: 8000 }).catch(() => {});
+        await page.waitForTimeout(600);
+        clip = await page.evaluate(() => { const { x: left, y, width, height } = document.querySelector('#phone').getBoundingClientRect(); return { x: left, y, width, height }; });
+      }
+      if (!(await page.evaluate(() => /[\u0600-\u06FF]{3}/.test(document.body.innerText)))) page.errors.push('no Arabic on the page');
+      await save(`screens/arabic/${x.app}-${x.id}.webp`, await page.screenshot({ clip }), 72);
+      report.push({ id: x.app, state: x.id, errors: page.errors });
+    } catch (e) { report.push({ id: x.app, state: x.id, errors: [`failed: ${e.message.split('\n')[0]}`] }); }
     await context.close();
   }),
 
