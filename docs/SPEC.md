@@ -241,6 +241,7 @@ flowchart TB
 | Domain | `lib/wp/<context>/domain/**` | nothing but other domain files of the same context and `lib/wp/shared/domain` | anything with I/O |
 | Ports | `lib/wp/<context>/ports.ts` | domain types | implementations |
 | Infrastructure | `lib/wp/<context>/infra/**`; the office engine and server in `engine/` follow their own crate rules (section 7a) | ports, domain, SDKs | presentation |
+| Composition | `lib/wp/<context>/server.ts` | application, ports, domain and infrastructure of the same context | everything else; only route handlers import it |
 
 Enforced by `eslint-plugin-boundaries` (Assumed new dev dependency) in CI: a cross-layer import fails the build. Cross-context calls go only through `lib/wp/<context>/index.ts` (public API). SQL functions are infrastructure; business rules that must hold under concurrency (membership checks, unique booking) are duplicated as database constraints, and the database wins.
 
@@ -1748,6 +1749,7 @@ Agent messages are labelled as agent posts with the owning person shown. All age
 | CRON\_SECRET (existing) | app | cron routes |
 | SUPABASE\_SERVICE\_ROLE\_KEY (existing) | app jobs only | never in client builds |
 | SENTRY\_DSN, NEXT\_PUBLIC\_POSTHOG\_KEY (existing) | app, apps | errors, analytics |
+| WP\_SUPABASE\_URL, WP\_SUPABASE\_PUBLISHABLE\_KEY | app | the shared sign-in and core functions, called as the signed-in person; empty keeps sign-in and sign-up closed |
 | WP\_POSTHOG\_KEY, WP\_POSTHOG\_REGION | app | visit counts of the marketing site; empty counts nothing |
 
 Secrets are set in Coolify (app), in a root-only env file on the AWS VPS (office server, LiveKit), and in this repo's GitHub Actions secret store (repository secrets) for builds and deploys. This repo is public (Q33): no secret, key, token, `.env` value, real customer data or personal email is ever committed. CI runs gitleaks on every pull request and on `main`; a pull request with a red scan is never merged, and a secret that reached any pushed commit is reported to the owner and rotated (Q34, ACCESS-AND-SECRETS.md). Who gives each secret and where it is kept: [ACCESS-AND-SECRETS.md](ACCESS-AND-SECRETS.md).

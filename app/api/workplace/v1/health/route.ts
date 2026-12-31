@@ -7,5 +7,5 @@ export const GET = defineRoute({
     Promise.resolve({
       status: 200,
       body: { status: "ok", version: serverVersion(), time: new Date().toISOString() },
-    }),
+    } as const),
 });

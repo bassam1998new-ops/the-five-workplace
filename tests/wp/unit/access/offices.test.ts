@@ -1,0 +1,52 @@
+import { describe, expect, it } from "vitest";
+import { chooseOffice, openOffice } from "../../../../lib/wp/access/application/offices";
+import { ACME, accountIn, BLUE, fakeAccounts, fakeVisitor, HR_ONLY } from "./fake-accounts";
+
+describe("opening an office", () => {
+  it("opens it under the tidied name and works in it", async () => {
+    const accounts = fakeAccounts(accountIn());
+    const visitor = fakeVisitor(accounts, "org-acme");
+    await expect(openOffice(visitor, "  New Co ")).resolves.toEqual({ result: "opened", orgId: "org-new" });
+    expect(accounts.openOffice).toHaveBeenCalledExactlyOnceWith("New Co");
+    expect(visitor.chosen()).toBe("org-new");
+  });
+
+  it("asks a signed-out person to sign in first", async () => {
+    const accounts = fakeAccounts(null);
+    await expect(openOffice(fakeVisitor(accounts), "New Co")).resolves.toEqual({ result: "signed-out" });
+    expect(accounts.openOffice).not.toHaveBeenCalled();
+  });
+
+  it.each(["   ", "x".repeat(29)])("refuses the name %j", async (name) => {
+    await expect(openOffice(fakeVisitor(fakeAccounts(accountIn())), name)).resolves.toEqual({
+      result: "bad-name",
+    });
+  });
+
+  it("keeps the old choice when no office opened", async () => {
+    const accounts = fakeAccounts(accountIn(ACME), {
+      openOffice: () => Promise.resolve({ result: "too-many" }),
+    });
+    const visitor = fakeVisitor(accounts, "org-acme");
+    await expect(openOffice(visitor, "New Co")).resolves.toEqual({ result: "too-many" });
+    expect(visitor.chosen()).toBe("org-acme");
+  });
+});
+
+describe("choosing an office", () => {
+  it("works in the chosen one", async () => {
+    const visitor = fakeVisitor(fakeAccounts(accountIn(ACME, BLUE)), "org-acme");
+    await expect(chooseOffice(visitor, "org-blue")).resolves.toBe("chosen");
+    expect(visitor.chosen()).toBe("org-blue");
+  });
+
+  it.each(["org-hr", "org-of-someone-else"])("never enters %s", async (orgId) => {
+    const visitor = fakeVisitor(fakeAccounts(accountIn(ACME, HR_ONLY)), "org-acme");
+    await expect(chooseOffice(visitor, orgId)).resolves.toBe("no-access");
+    expect(visitor.chosen()).toBe("org-acme");
+  });
+
+  it("asks a signed-out person to sign in first", async () => {
+    await expect(chooseOffice(fakeVisitor(fakeAccounts(null)), "org-acme")).resolves.toBe("signed-out");
+  });
+});

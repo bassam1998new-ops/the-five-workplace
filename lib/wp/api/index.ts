@@ -1,3 +1,3 @@
 export { serverVersion } from "./environment";
 export { WpError } from "./errors";
-export { defineRoute } from "./route";
+export { defineRoute, type ResponseOf } from "./route";

@@ -22,6 +22,44 @@ export const zHealth = z.object({
     time: z.iso.datetime()
 });
 
+export const zAskSignInCode = z.object({
+    email: z.string().max(254),
+    newAccount: z.boolean()
+}).strict();
+
+export const zSignIn = z.object({
+    email: z.string().max(254),
+    code: z.string().max(6)
+}).strict();
+
+export const zChooseWorkspace = z.object({
+    id: z.uuid()
+}).strict();
+
+export const zCreateWorkspace = z.object({
+    name: z.string().max(120)
+}).strict();
+
+export const zCreatedWorkspace = z.object({
+    id: z.uuid()
+});
+
+export const zWorkspace = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    role: z.enum([
+        'owner',
+        'admin',
+        'team_lead',
+        'member'
+    ])
+});
+
+export const zMe = z.object({
+    email: z.string(),
+    workspaces: z.array(zWorkspace)
+});
+
 export const zIdempotencyKey = z.uuid();
 
 export const zIfMatch = z.int().gte(1);
@@ -36,3 +74,53 @@ export const zCursor = z.string();
  * The service is up.
  */
 export const zGetHealthResponse = zHealth;
+
+export const zAskSignInCodeBody = zAskSignInCode;
+
+export const zAskSignInCodeHeaders = z.object({
+    'Idempotency-Key': z.uuid().optional()
+});
+
+/**
+ * A code is on its way when the address may sign in.
+ */
+export const zAskSignInCodeResponse = z.void();
+
+/**
+ * Signed out.
+ */
+export const zSignOutResponse = z.void();
+
+export const zSignInBody = zSignIn;
+
+export const zSignInHeaders = z.object({
+    'Idempotency-Key': z.uuid().optional()
+});
+
+/**
+ * Signed in.
+ */
+export const zSignInResponse = zMe;
+
+/**
+ * The signed-in person.
+ */
+export const zGetMeResponse = zMe;
+
+export const zChooseWorkspaceBody = zChooseWorkspace;
+
+/**
+ * Chosen.
+ */
+export const zChooseWorkspaceResponse = z.void();
+
+export const zCreateWorkspaceBody = zCreateWorkspace;
+
+export const zCreateWorkspaceHeaders = z.object({
+    'Idempotency-Key': z.uuid().optional()
+});
+
+/**
+ * Open, and chosen in this browser.
+ */
+export const zCreateWorkspaceResponse = zCreatedWorkspace;

@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { contractOf, type OperationContract, type OperationId } from "./contract";
 import { raisedError, type RaisedStatuses } from "./core-errors";
 import { isDevelopmentOrTest } from "./environment";
-import { errorResponse, WpError } from "./errors";
+import { errorResponse, NOT_CACHED, WpError } from "./errors";
 import type { Operations } from "./generated/operations.gen";
 import { bodyOf, checked, fromText, queryOf } from "./input";
 import type { BodyOf } from "./operation-types";
@@ -73,6 +73,7 @@ function successResponse(
   if (isDevelopmentOrTest()) contract.response.parse(text === undefined ? undefined : JSON.parse(text));
   const sent = new Headers(headers);
   sent.set("X-Request-Id", requestId);
+  if (!sent.has("Cache-Control")) sent.set("Cache-Control", NOT_CACHED);
   if (text !== undefined) sent.set("Content-Type", "application/json");
   return new Response(text ?? null, { status, headers: sent });
 }

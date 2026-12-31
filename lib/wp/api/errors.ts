@@ -29,11 +29,14 @@ export class WpError extends Error {
   }
 }
 
+/** An answer can carry a person's data or a new session cookie, so nothing on the way may keep it. */
+export const NOT_CACHED = "private, no-store";
+
 /** The error envelope of SPEC.md section 6. */
 export function errorResponse(error: WpError, requestId: string): Response {
   const { code, status, details } = error;
   return Response.json(
     { error: { code, message: MESSAGES[status], details, request_id: requestId } },
-    { status, headers: { "X-Request-Id": requestId } },
+    { status, headers: { "X-Request-Id": requestId, "Cache-Control": NOT_CACHED } },
   );
 }
