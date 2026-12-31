@@ -25,6 +25,7 @@
     "scripts/wp/office-kit/*.d.ts",
     "*.config.ts",
     "instrumentation.ts",
+    "proxy.ts",
     ".storybook-wp/**/*.ts",
     ".storybook-wp/**/*.tsx"
   ],
