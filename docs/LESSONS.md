@@ -43,7 +43,7 @@ Do these in order. Nothing new starts before step 6.
 
 ### Git and helpers
 
-- **Hooks are never skipped**, in any form. A hook that cannot pass is a question for the main session.
+- **A hook that cannot pass** is a question for the main session.
 - **A test that runs git drops every `GIT_*` variable first.** Inside a hook they point at the real repository, and all worktrees share one `.git` folder.
 - **One helper, one branch, one folder.** The main session reads every change before it merges it. Reading found an Undo that ran twice on a double click, and gaps in the migration guard.
 - **A helper that is silent for 15 minutes** with nothing running is stuck: restart it with the state of its branch.
@@ -56,7 +56,7 @@ Do these in order. Nothing new starts before step 6.
 
 ### Owner and HR
 
-- **Only the owner writes to HR.** Prepare a short text for the owner to send, and post nothing in the HR repository.
+- **Something for HR:** prepare a short text for the owner to send.
 - **Tell the owner a problem when you find it**, not at the end of the day, in short simple steps.
 - **A yes covers what was asked.** A yes to a plan is not a yes to run it on staging or production.
 - **Commits use the account's no-reply address.** For merges, GitHub does this only while "Keep my email addresses private" is on in the account's settings, which only the owner can change.

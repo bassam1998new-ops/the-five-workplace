@@ -22,8 +22,6 @@ One plan, three code repos. The plan, every issue and every design are in this r
 | Android app | [five-workplace-android](https://github.com/bassam1998new-ops/five-workplace-android) | [Android](prototype/android/SCREENS.md) |
 | iPhone app | [five-workplace-ios](https://github.com/bassam1998new-ops/five-workplace-ios) | [iPhone](prototype/ios/SCREENS.md) |
 
-**First five minutes:** read this file, open your issue, open the pictures under "Frozen design" in it, then run the prototype and click through the same screen: `node prototype/serve.mjs`.
-
 **Skills.** Four short step lists for the work that comes back every day, in [.claude/skills/](.claude/skills/). Any agent can read them as plain files: [start a story](.claude/skills/start-story/SKILL.md), [compare a screen with its design](.claude/skills/compare-screen/SKILL.md), [land a pull request](.claude/skills/land-pull-request/SKILL.md), [change a frozen design](.claude/skills/change-frozen-design/SKILL.md). This file sets the rules; a skill only puts them in order.
 
 **How we engineer: [pstack](.claude/skills/pstack/SKILL.md).** Lauren Tan's skills for structure, types, lint rules, tests and proof (owner, 27 Dec 2026: "we will follow her skills"). Open its page before you design a module, fix a bug, refactor or check someone's work, and read the skill it names. Where it differs from this file, this file wins.
@@ -57,11 +55,11 @@ The Five is in beta and nobody uses the app (owner, 11 Dec 2026). Delete, destro
 
 ## Hard rule: build the prototype as it is
 
-The owner's prototypes in [prototype/](prototype/README.md) are the binding design. They are the source of the product: when an issue, the spec or older code says something else about what people see or do, the prototype wins. All four are **frozen** (owner, 26 and 27 Dec 2026):
+The owner's prototypes in [prototype/](prototype/README.md) are the binding design. They are the source of the product: when an issue, the spec or older code says something else about what people see or do, the prototype wins. All four are **frozen** (owner, 26 and 27 Dec 2026); the current version of each is in [prototype/README.md](prototype/README.md):
 
 | Product | Frozen design | Every screen with its picture |
 | --- | --- | --- |
-| Desktop and web app | [prototype/project/](prototype/project/) (V384) | [SCREENS.md](prototype/SCREENS.md), [DESIGNED.md](prototype/DESIGNED.md), [agents-more.md](prototype/agents-more.md) |
+| Desktop and web app | [prototype/project/](prototype/project/) | [SCREENS.md](prototype/SCREENS.md), [DESIGNED.md](prototype/DESIGNED.md), [agents-more.md](prototype/agents-more.md) |
 | Android app | [prototype/android/](prototype/android/) | [android/SCREENS.md](prototype/android/SCREENS.md) |
 | Marketing site | [prototype/marketing/](prototype/marketing/) | [marketing/SCREENS.md](prototype/marketing/SCREENS.md) |
 | iPhone app | [prototype/ios/](prototype/ios/) | [ios/SCREENS.md](prototype/ios/SCREENS.md) |
@@ -153,12 +151,12 @@ GitHub holds the order of work, so agents never need to coordinate by chat (SPEC
 7. **Release when blocked.** If you get stuck (a blocker you missed, a missing shared-core item, a missing secret, a design clash), do not build a workaround ("Hard rule: quality first"). Merge only a part that is finished and whose checks are green (an unfinished screen stays behind its feature flag), comment what blocks you and what you finished, unassign yourself, comment `Released by <agent name>`, and pick another issue.
 8. **Pull requests, merged to `main` by you** (owner, 22 Dec 2026, his words: "we work in prs but merge it directly to main"). For each issue, make one branch from the latest `main` (for example `wp-12-health-route`), open a pull request to `main`, and merge it yourself when every check on it is green. There is no human review or approval step, and no branch rules, rulesets or required checks; when the owner turns on automatic reviewers, "Hard rule: someone else checks" applies too. `main` is the only long-lived branch: no `staging`, no release branches. Delete your branch after the merge.
 9. **Small pull requests.** Each pull request does one thing for one issue and stays under about 400 changed lines (generated files and lock files not counted), inside your lane's folders. Split larger work into several pull requests; split a story that is too big into several issues through the owner.
-10. **Titles and messages.** The pull request title starts with the backlog key and ends with the issue number, for example `WP-12: Add the health route (#13)`. The body links the issue as `(#13)` and says what the issue's "Proof to attach" needs. Merge with squash, so each pull request lands on `main` as one commit with that title. Add a short body to commits when the why is not obvious.
+10. **Titles and messages.** The pull request title starts with the backlog key and ends with the issue number, for example `WP-12: Add the health route (#13)`. The body links the issue as `(#13)` and says what the issue's "Proof to attach" needs. Merge with squash, so each pull request lands on `main` as one commit with that title. Add a short body to commits when the why is not obvious. Changes to schema, RLS, auth, monitoring, payments, deletions or the AI tool set wait for no approval, but are listed on an `Owner note:` line in the pull request body and in the "Proof of done" comment, so the owner can read them on `main`.
 11. **Checks before every push.** `pnpm install` installs the git hooks (lefthook): before a commit they format and check the staged files, and before a push they run the checks your change touches (types, lint and related tests on the changed files, unused code, stubs, comments, dependencies). The Rust checks run only on GitHub (owner, 25 Dec 2026), where a failure blocks the merge: open a draft pull request to run them. Never skip a hook with `--no-verify`. Run `pnpm check` for the full set when you want it; CI runs the full set on every pull request anyway (see "Automatic checks").
 12. **Rebase before you merge.** If `main` moved after you opened the pull request, run `git pull --rebase origin main` on your branch, push it again (`git push --force-with-lease` on your own branch only), and wait for the checks to be green on the new head. If the rebase stops on a conflict in your own lines, fix it and continue. If the conflict is in another lane's folder, run `git rebase --abort`, do not merge, and comment on your issue. Never resolve a conflict by deleting another lane's work.
 13. **Never rewrite `main`.** No force-push to `main`, no deleting or resetting it, and no rewriting of commits that are already on `main`. To undo a merged change, open a pull request with a `git revert` of its commit. Your own branch may be rebased and force-pushed with `--force-with-lease` before it is merged.
 14. **Keep `main` green.** See "Failing tests and red checks" and "Main must stay green" below.
-15. **Close your own issue.** After your last pull request for the issue is merged, post the "Proof of done" comment ([docs/DEFINITION-OF-READY-AND-DONE.md](docs/DEFINITION-OF-READY-AND-DONE.md)), then close the issue as completed. Then add `wp:parallel-ready` to every story it was blocking that has no open Workplace blocker left. The owner, or a checker agent he names, may re-run the proof later and reopen it.
+15. **Close your own issue.** After your last pull request for the issue is merged, check every box of the Definition of Done and post the "Proof of done" comment, both in [docs/DEFINITION-OF-READY-AND-DONE.md](docs/DEFINITION-OF-READY-AND-DONE.md), then close the issue as completed. Then add `wp:parallel-ready` to every story it was blocking that has no open Workplace blocker left. The owner, or a checker agent he names, may re-run the proof later and reopen it with `needs-review`.
 
 ## Failing tests and red checks
 
@@ -258,7 +256,6 @@ self.positions.insert(person_id, position);
 - Every person reference is `person_id` to `core.people`; never copy a person's name, email or title into a product table (ADR-10).
 - API changes start in the OpenAPI spec; generated clients must build. The Swift and Kotlin builds run only when `openapi/`, `clients/`, `.github/workflows/wp-api.yml` or `scripts/wp/changed-since-green.sh` changed, compared with `main` (a pull request) or with its last green run (a push).
 - Strings in English and Arabic; logical CSS properties only.
-- Build screens from the prototype's own parts and nothing else (see "Hard rules for every screen").
 - Office engine work (lane L9) stays on the pinned Bevy version; no Bevy upgrades outside the quarterly upgrade issue.
 
 ## Public repo rules
@@ -268,16 +265,6 @@ This repo is public: anyone can read every file, commit, issue, comment and CI l
 - **Never commit** secrets, keys, tokens, passwords, `.env` values, connection strings with a password, private certificates or signing keys, real customer data, real people's phone numbers or personal email addresses. This includes test fixtures, screenshots, logs and comments.
 - Use environment variables. Values live only in the stores named in [docs/ACCESS-AND-SECRETS.md](docs/ACCESS-AND-SECRETS.md) (Coolify, the VPS env files, this repo's GitHub Actions secrets, Supabase Vault). `.env.example` lists names only.
 - Example data uses `example.com` emails, made-up names and obvious fake values (for example `sk-test-REPLACE-ME`). Seed people are the fake companies in [docs/testing/test-companies.md](docs/testing/test-companies.md).
-- Never print a secret in a CI log or a test output.
+- Never write a secret in an issue, a comment, a chat message, a CI log or a test output.
 - CI runs gitleaks on every pull request and on `main` (`.github/workflows/secret-scan.yml`). A pull request with a red `secret-scan` is never merged; fix it, and never silence it. A pushed branch is public too, so if a real secret reached any commit, removing it from the files is not enough, because it stays in the public history: stop, tell the owner in the issue (name the secret, never the value), and the owner rotates it. Run gitleaks locally before you push if you have Docker: `docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.30.1 detect --source=/repo --redact --no-banner`.
 - Agents never change GitHub settings (repository settings, Actions secrets, webhooks). Write the change needed on the issue; the owner applies it. There are no branch rules or required checks (owner, 21 Dec 2026).
-
-## Pull requests and merging
-
-- One pull request per issue (or several small ones), merged by its builder to `main` with squash when every check is green (rules 8 to 14 above). No human review or approval step. Automatic reviewers, once the owner turns them on: see "Hard rule: someone else checks".
-- Every pull request title, and so every commit on `main`, names its backlog key and issue: `WP-31: Send, edit, delete with realtime (#46)`.
-- No change waits for an approval. Changes to schema, RLS, auth, monitoring, payments, deletions or the AI tool set are listed on an `Owner note:` line in the pull request body and in the "Proof of done" comment, so the owner can read them on `main`.
-
-## Definition of Done and closing the issue
-
-Follow [docs/DEFINITION-OF-READY-AND-DONE.md](docs/DEFINITION-OF-READY-AND-DONE.md): the side-by-side check with the linked prototype board passed before the pull request and is posted on the issue, merged to `main` through pull requests whose checks were all green (linked by the "Automatic checks" comment), nothing built on old Workplace or Teams chat code, the issue's tests and RLS tests passing, English and Arabic, first-day screens checked on a brand new test company, accessibility, screenshots beside the prototype board, no secret in any commit, the named journeys ([docs/testing/journeys.md](docs/testing/journeys.md)) passing on the beta at workplace.thefive.space with the seed companies ([docs/testing/test-companies.md](docs/testing/test-companies.md)), and the "Proof of done" comment posted. Then the builder closes the issue. The owner, or a checker agent he names, may re-run the proof and reopen the issue with `needs-review`.

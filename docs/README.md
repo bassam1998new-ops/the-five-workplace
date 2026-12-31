@@ -11,7 +11,7 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 | What | Where |
 |---|---|
 | **Product map: every feature, who it is for, how it must work, its screens and stories** | [product/](product/README.md) |
-| The frozen prototypes: desktop (V394), Android, iPhone, marketing (30 Dec 2026; run offline) | [prototype/](../prototype/README.md) |
+| The frozen prototypes: desktop, Android, iPhone, marketing, with their versions (run offline) | [prototype/](../prototype/README.md) |
 | The same designs online | [desktop](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) · [Android](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) · [marketing](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8) |
 | Every desktop screen in every state, with pictures | [SCREENS.md](../prototype/SCREENS.md), [DESIGNED.md](../prototype/DESIGNED.md), [agents-more.md](../prototype/agents-more.md) |
 | Every Android screen in every state, with pictures | [android/SCREENS.md](../prototype/android/SCREENS.md) |
@@ -41,8 +41,8 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 
 - Every story is an issue labelled `workplace-v2` and `wp:type-story`, with its lane label (`wp:lane-L0` to `wp:lane-L10`, `wp:lane-QA`) and its sprint milestone (`WP Sprint 1` to `WP Sprint 16`).
 - Each epic is a parent issue (`wp:type-epic`) with its stories as sub-issues. Dependencies are set as "blocked by" links.
-- Issues of every product live in this repo, also for the phone apps, whose code is in [five-workplace-android](https://github.com/bassam1998new-ops/five-workplace-android) and [five-workplace-ios](https://github.com/bassam1998new-ops/five-workplace-ios). Agents work in pull requests to `main` and merge their own pull request when every automatic check is green, with no review gate and no branch rules; `main` is the only long-lived branch (owner, 22 Dec 2026). Pull request titles, and so the commits on `main`, name the backlog key and the issue (`WP-12: ... (#13)`). The builder posts the "Proof of done" comment and closes the story; the owner or a checker may re-run the proof and reopen it ([DEFINITION-OF-READY-AND-DONE.md](DEFINITION-OF-READY-AND-DONE.md)).
-- Every story issue follows one format (Goal, Scope, Where the code goes, Depends on, Data, API and functions, Events, Screens, Steps, Tests to write, Acceptance criteria, Proof to attach, Spec sections). New stories use the issue template "Workplace story" ([.github/ISSUE_TEMPLATE/story.md](../.github/ISSUE_TEMPLATE/story.md)).
+- Issues of every product live in this repo, also for the phone apps, whose code is in [five-workplace-android](https://github.com/bassam1998new-ops/five-workplace-android) and [five-workplace-ios](https://github.com/bassam1998new-ops/five-workplace-ios). How a story becomes a merged pull request is in [AGENTS.md](../AGENTS.md#parallel-builder-agents).
+- Every story issue follows one format: the issue template "Workplace story" ([.github/ISSUE_TEMPLATE/story.md](../.github/ISSUE_TEMPLATE/story.md)).
 - Story keys: `WP-`, `OFF-`, `WPC-` (Workplace's side of the shared core) and `QA-`. The `CORE-` keys belong to the HR team's tracker.
 
 ## Cross-team requests

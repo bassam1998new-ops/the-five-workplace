@@ -6,7 +6,7 @@ Each story uses the same format as every Workplace story ([DEFINITION-OF-READY-A
 
 Order: WP-124 first, then WP-125, then WP-126 (it adds its step to WP-125's deploy job). WP-127 needs WP-124 and WP-125, and contract item H1 from the HR team; its adapters can be written before H1 arrives.
 
-All four follow the working rules in the root [AGENTS.md](../AGENTS.md) (owner, 22 Dec 2026, SPEC.md Q34 as corrected): quality first with no shortcuts; one short-lived branch and small pull requests per story, titled with the story and its issue (for example `WP-124: Add the Next.js app root (#143)`); the automatic checks run on each pull request and the builder merges it to `main` with squash when every check is green; never force-push `main`. WP-1 (first Workplace tables) now also waits for WP-126, and WP-3 (the full CI gates) builds on WP-124.
+All four follow the working rules in the root [AGENTS.md](../AGENTS.md). WP-1 (first Workplace tables) now also waits for WP-126, and WP-3 (the full CI gates) builds on WP-124.
 
 ---
 
