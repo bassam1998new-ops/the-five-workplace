@@ -33,6 +33,17 @@ it("shows the sha, verdict, guard, tests, coverage, table and problems", () => {
   expect(text).toContain("- `a.ts:1:1 [no-console] Unexpected \\| console`");
 });
 
+it("lists what waits for a task without calling it a problem", () => {
+  const text = renderSummary([{ ...test, notices: ["npm x@1.0.0: small"] }], {
+    sha: "s",
+    runUrl: null,
+    guardLine: "g",
+  });
+  expect(text).toContain("Result: all checks passed.");
+  expect(text).toContain("#### Waits for a task\n\n**Tests**\n\n- `npm x@1.0.0: small`");
+  expect(text).not.toContain("#### Problems");
+});
+
 it("says when nothing was tested or measured", () => {
   const text = renderSummary([{ ...lint, status: "passed", problems: [] }], {
     sha: "s",

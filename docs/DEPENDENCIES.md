@@ -2,7 +2,9 @@
 
 Every direct dependency in `package.json` and in any `Cargo.toml` has one row here with a one-line reason. The `deps` check (`pnpm deps:verify`) fails when a dependency has no row, when a row names a dependency that no manifest uses, when a version is not pinned exactly, and when the package is not in the official registry (registry.npmjs.org, crates.io). A new version may be used the day it comes out (owner, 31 Dec 2026).
 
-A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"` in `package.json`, `"=1.2.3"` in `Cargo.toml`), with its row added in the same pull request. The check also refuses a package its authors withdrew or stopped working on. An exception goes in `tooling/deps-allowlist.json` with a reason; one for a package its authors stopped also holds their exact message, so a different message fails again. There are none today.
+A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"` in `package.json`, `"=1.2.3"` in `Cargo.toml`), with its row added in the same pull request. The check also refuses a package its authors withdrew. An exception goes in `tooling/deps-allowlist.json` with a reason; there are none today.
+
+**Small news from outside does not stop other work** (owner, 31 Dec 2026). Two things go to the one open issue labelled `outside-news`, which CI writes and closes: a security warning rated under 7.0 (`osv`), and an npm package its authors stopped working on (`deps`). Everything else still fails: a warning of 7.0 or higher or with no rating (a hacked package has none), a stopped package whose message does not plainly say that it only stopped, and anything the pull request brings in itself, a changed version too. Crates keep the strict rule (`cargo deny`).
 
 | Registry | Name | Why it is here |
 | --- | --- | --- |
