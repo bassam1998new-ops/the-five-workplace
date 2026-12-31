@@ -32,6 +32,8 @@ export interface StepResult {
   readonly detail: string;
   /** Up to 20 problem lines, already formatted for people. */
   readonly problems: readonly string[];
+  /** What came from outside and waits for a task; it does not fail the check. */
+  readonly notices?: readonly string[];
   readonly tests?: TestCounts;
   readonly coverage?: CoverageByArea;
 }

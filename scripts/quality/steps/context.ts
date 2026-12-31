@@ -35,6 +35,7 @@ export interface Outcome {
   readonly checkedFiles: readonly string[];
   readonly detail: string;
   readonly problems: readonly string[];
+  readonly notices?: readonly string[];
   readonly tests?: TestCounts;
   readonly coverage?: CoverageByArea;
 }
@@ -64,6 +65,7 @@ export async function runStep(definition: StepDefinition, context: StepContext):
     files: countByArea(outcome.checkedFiles),
     detail: outcome.detail,
     problems: firstProblems(outcome.problems),
+    ...(outcome.notices === undefined ? {} : { notices: firstProblems(outcome.notices) }),
     ...(outcome.tests === undefined ? {} : { tests: outcome.tests }),
     ...(outcome.coverage === undefined ? {} : { coverage: outcome.coverage }),
   };

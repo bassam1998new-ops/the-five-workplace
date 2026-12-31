@@ -8,12 +8,14 @@ import {
 } from "./lib/github.ts";
 import { failingChecks } from "./lib/failing.ts";
 import { say, shout } from "./lib/output.ts";
+import { trackOutsideNews } from "./lib/outside-news.ts";
 import { readResults, resultsDir } from "./lib/results.ts";
 import { TOOLING_ROOT } from "./steps/context.ts";
 
 /**
  * After every push to main: when a check failed, open (or add to) the one issue labelled
  * main-is-red; when every check passed, close it. AGENTS.md says who fixes a red main.
+ * Small warnings about packages go to an issue of their own.
  */
 
 const LABEL = "main-is-red";
@@ -46,6 +48,7 @@ async function main(): Promise<void> {
   };
   const gateFailed = required("WP_GATE_RESULT") !== "success";
   const results = await readResults(resultsDir(TOOLING_ROOT));
+  say(await trackOutsideNews(context, results));
   const failing = failingChecks(results, required("WP_GATE_JOBS"));
   const open = await openIssuesWithLabel(context, LABEL);
   if (gateFailed || failing.length > 0) {
