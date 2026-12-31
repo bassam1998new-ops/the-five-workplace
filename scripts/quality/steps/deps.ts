@@ -34,7 +34,7 @@ async function declared(root: string, manifests: readonly string[]): Promise<Dec
 }
 
 /**
- * The packages in main's package.json. CI names the commit of main in QUALITY_BASE. When git cannot
+ * The exact versions in main's package.json. CI names the commit of main in QUALITY_BASE. When git cannot
  * show it, nothing counts as known, so a withdrawn package stops the work.
  */
 async function packagesOnMain(context: StepContext): Promise<ReadonlySet<string>> {
@@ -45,7 +45,9 @@ async function packagesOnMain(context: StepContext): Promise<ReadonlySet<string>
   });
   if (exitCode !== 0) return new Set();
   return new Set(
-    parsePackageJson("package.json", stdout).map(({ ecosystem, name }) => documentKey(ecosystem, name)),
+    parsePackageJson("package.json", stdout).map(
+      ({ ecosystem, name, spec }) => `${documentKey(ecosystem, name)}@${spec}`,
+    ),
   );
 }
 

@@ -29,7 +29,7 @@ function findingsOf(report: OsvReport): Finding[] {
         return {
           key: `${ecosystem}:${name}:${id}`,
           line: `${ecosystem} ${name}@${version}: ${id}, severity ${rating === "" ? "unknown" : rating} (https://osv.dev/${id})`,
-          severity: Number.isNaN(severity) ? null : severity,
+          severity: Number.isNaN(severity) || ids.some((each) => each.startsWith("MAL-")) ? null : severity,
         };
       }),
     );
@@ -38,7 +38,7 @@ function findingsOf(report: OsvReport): Finding[] {
 
 /**
  * A finding waits for a task only when it is rated under 7.0 and main has it already. A hacked
- * package has no rating, so an unknown severity stops the work too.
+ * package (MAL-) often has no rating, so an unknown severity stops the work too.
  */
 export function judgeFindings(
   report: OsvReport,

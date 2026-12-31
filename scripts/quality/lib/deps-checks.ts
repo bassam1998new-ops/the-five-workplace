@@ -21,7 +21,7 @@ export interface DepsPolicy {
   readonly allow: readonly AllowEntry[];
   /** Names documented in docs/DEPENDENCIES.md, keyed "ecosystem:name". */
   readonly documented: ReadonlySet<string>;
-  /** Packages that main uses already, keyed "ecosystem:name". */
+  /** The exact versions that main uses already, keyed "ecosystem:name@version". */
   readonly onMain: ReadonlySet<string>;
 }
 
@@ -129,8 +129,13 @@ export function checkOffline(dependency: DeclaredDependency, policy: DepsPolicy)
   return problems;
 }
 
-/** A message like "this version was hacked" is no small news, whoever brought the package in. */
-const NAMES_A_DANGER = /malicious|malware|compromis|hack|hijack|secur|vulnerab|exploit|steal|stolen|CVE-/iu;
+/** What authors write when they only stopped. Any other message stops the work, because it may warn of a danger. */
+const ONLY_STOPPED =
+  /maintenance mode|no longer (?:maintained|supported|developed|updated)|not maintained|unmaintained|discontinued|archived|end[- ]of[- ]life|renamed|moved to|replaced by|superseded|in favou?r of|use \S+ instead/iu;
+/** "It gets no more security fixes" names no danger. */
+const NO_MORE_FIXES = /security (?:fixes|updates|patches|support)/giu;
+const NAMES_A_DANGER =
+  /malicious|malware|compromis|hack|hijack|secur|vulnerab|exploit|steal|stolen|backdoor|trojan|attack|infect|miner|unauthori[sz]ed|remote code|pollution|phishing|CVE-|GHSA-/iu;
 
 interface RegistryVerdict {
   readonly problems: readonly string[];
@@ -157,8 +162,9 @@ export async function checkRegistry(
   const text = `withdrawn by its authors (${answer.withdrawn})`;
   const canWait =
     ecosystem === "npm" &&
-    policy.onMain.has(documentKey(ecosystem, name)) &&
-    !NAMES_A_DANGER.test(answer.withdrawn);
+    policy.onMain.has(`${documentKey(ecosystem, name)}@${version}`) &&
+    ONLY_STOPPED.test(answer.withdrawn) &&
+    !NAMES_A_DANGER.test(answer.withdrawn.replaceAll(NO_MORE_FIXES, ""));
   return canWait ? { problems: [], notices: [`${label(dependency)}: ${text}`] } : problem(text);
 }
 

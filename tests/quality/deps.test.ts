@@ -98,7 +98,7 @@ describe("registry checks", () => {
 });
 
 describe("a package its authors stopped", () => {
-  const onMain = new Set(["npm:zod", "crates:serde"]);
+  const onMain = new Set(["npm:zod@4.4.3", "crates:serde@1.0.228"]);
   const [serde] = parseCargoToml("Cargo.toml", '[dependencies]\nserde = "=1.0.228"\n');
   const check = async (dependency: typeof zod, withdrawn: string, known = onMain) => {
     if (dependency === undefined) throw new Error("no dependency to check");
@@ -107,21 +107,27 @@ describe("a package its authors stopped", () => {
     return { problems: problems.length, notices: notices.length };
   };
 
-  it("waits for a task when main uses it already", async () => {
-    expect(await check(zod, "deprecated: no longer maintained")).toEqual({ problems: 0, notices: 1 });
+  it.each([
+    "no longer maintained",
+    "openapi-typescript is in maintenance mode, and will not be getting any new updates or security fixes. please move to an alternative package.",
+  ])("waits for a task when main uses it already: %s", async (message) => {
+    expect(await check(zod, `deprecated: ${message}`)).toEqual({ problems: 0, notices: 1 });
   });
 
   it("stops the pull request that brings it in", async () => {
     const stops = { problems: 1, notices: 0 };
     expect(await check(zod, "deprecated: no longer maintained", new Set())).toEqual(stops);
+    expect(await check(zod, "deprecated: no longer maintained", new Set(["npm:zod@4.4.2"]))).toEqual(stops);
   });
 
-  it.each(["this version is compromised", "critical security issue", "see CVE-2026-1", "malware"])(
-    "stops the work when its authors say: %s",
-    async (message) => {
-      expect(await check(zod, `deprecated: ${message}`)).toEqual({ problems: 1, notices: 0 });
-    },
-  );
+  it.each([
+    "this version is compromised",
+    "no longer maintained, see CVE-2026-1",
+    "contains a backdoor, use other-zod instead",
+    "published by mistake, do not use",
+  ])("stops the work when its authors say: %s", async (message) => {
+    expect(await check(zod, `deprecated: ${message}`)).toEqual({ problems: 1, notices: 0 });
+  });
 
   it("stops the work for a yanked crate", async () => {
     expect(await check(serde, "yanked")).toEqual({ problems: 1, notices: 0 });

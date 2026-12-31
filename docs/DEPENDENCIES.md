@@ -4,7 +4,7 @@ Every direct dependency in `package.json` and in any `Cargo.toml` has one row he
 
 A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"` in `package.json`, `"=1.2.3"` in `Cargo.toml`), with its row added in the same pull request. The check also refuses a package its authors withdrew. An exception goes in `tooling/deps-allowlist.json` with a reason; there are none today.
 
-**Small news from outside does not stop other work** (owner, 31 Dec 2026). Two things go to the one open issue labelled `outside-news`, which CI writes and closes: a security warning rated under 7.0 (`osv`), and an npm package its authors stopped working on (`deps`). Everything else still fails: a warning of 7.0 or higher or with no rating (a hacked package has none), a stopped package whose message names a danger, and anything the pull request brings in itself. Crates keep the strict rule (`cargo deny`).
+**Small news from outside does not stop other work** (owner, 31 Dec 2026). Two things go to the one open issue labelled `outside-news`, which CI writes and closes: a security warning rated under 7.0 (`osv`), and an npm package its authors stopped working on (`deps`). Everything else still fails: a warning of 7.0 or higher or with no rating (a hacked package has none), a stopped package whose message does not plainly say that it only stopped, and anything the pull request brings in itself, a changed version too. Crates keep the strict rule (`cargo deny`).
 
 | Registry | Name | Why it is here |
 | --- | --- | --- |

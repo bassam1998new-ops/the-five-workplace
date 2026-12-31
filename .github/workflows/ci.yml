@@ -21,7 +21,8 @@ concurrency:
 env:
   LEFTHOOK: "0"
   # The commit of main to compare with: a pull request is checked as a merge, whose first parent is main.
-  QUALITY_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || 'HEAD' }}
+  # A run started by hand on another branch has no main at hand, so nothing counts as known until it is fetched.
+  QUALITY_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.ref == 'refs/heads/main' && 'HEAD' || 'origin/main' }}
 
 jobs:
   checks:
@@ -276,18 +277,30 @@ jobs:
           code=0
           node scripts/quality/osv.ts "$proof/report.json" "$proof/report.json" || code=$?
           test "$code" = 1
-      # The scanner answers 1 when it finds something; any other code means it could not look.
+          rm .quality/results/osv.json
+      # The scanner answers 1 when it finds something, even when it skipped a lockfile it could not read.
+      # So it names every package it read, and each lockfile in git has to be among them.
       - name: Scan every lockfile, here and on main
         run: |
+          if [ "$QUALITY_BASE" = origin/main ]; then
+            git fetch --quiet --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+          fi
           git worktree add --quiet --detach "$RUNNER_TEMP/main" "$QUALITY_BASE"
           scan() {
             local code=0
             "$RUNNER_TEMP/osv-scanner" scan source --config="$GITHUB_WORKSPACE/osv-scanner.toml" --format=json \
-              --recursive "$1" > "$2" || code=$?
+              --all-packages --recursive "$1" > "$2" || code=$?
             test "$code" -le 1
           }
           scan . "$RUNNER_TEMP/here.json"
           scan "$RUNNER_TEMP/main" "$RUNNER_TEMP/on-main.json"
+          git ls-files '*pnpm-lock.yaml' '*package-lock.json' '*yarn.lock' '*Cargo.lock' '*Package.resolved' '*gradle.lockfile' \
+            > "$RUNNER_TEMP/lockfiles"
+          test -s "$RUNNER_TEMP/lockfiles"
+          while read -r lockfile; do
+            jq --exit-status --arg path "$GITHUB_WORKSPACE/$lockfile" 'any(.results[]; .source.path == $path)' \
+              "$RUNNER_TEMP/here.json" > /dev/null || { echo "The scanner did not read $lockfile"; exit 1; }
+          done < "$RUNNER_TEMP/lockfiles"
       - name: Stop the work, or leave a small warning for a task
         run: node scripts/quality/osv.ts "$RUNNER_TEMP/here.json" "$RUNNER_TEMP/on-main.json"
       - name: Keep the result for the gate

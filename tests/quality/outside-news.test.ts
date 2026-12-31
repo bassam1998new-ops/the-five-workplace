@@ -37,7 +37,9 @@ it("opens one issue with every warning", async () => {
     [],
     [result("osv", ["small one"]), result("deps", ["stopped one"])],
   );
-  expect(created).toMatch(/^POST {2}.*- \[ \] small one\\n- \[ \] stopped one.*"labels":\["outside-news"\]/u);
+  expect(created).toMatch(
+    /^POST {2}.*- \[ \] `small one`\\n- \[ \] `stopped one`.*"labels":\["outside-news"\]/u,
+  );
   expect(more).toEqual([]);
 });
 
@@ -52,7 +54,8 @@ it("closes the issue when nothing is left", async () => {
   expect(writes.at(-1)).toContain('PATCH /7 {"state":"closed"');
 });
 
-it("leaves the issue open when a check failed or did not run", async () => {
+it("leaves the issue as it is when a check failed or did not run", async () => {
+  expect(await written([7], [result("osv", ["small one"]), result("deps", [], "failed")])).toEqual([]);
   expect(await written([7], [result("osv")])).toEqual([]);
   expect(await written([7], [result("osv", [], "failed"), result("deps")])).toEqual([]);
 });

@@ -22,6 +22,15 @@ describe("a security warning", () => {
     expect(judged(report(severity), report(severity))).toEqual(STOPS);
   });
 
+  it("stops the work for a hacked package, even when another warning rates it low", () => {
+    const [result] = report("3.1").results ?? [];
+    const [found] = result?.packages ?? [];
+    if (found === undefined) throw new Error("no package in the report");
+    const groups = [{ ids: ["GHSA-1", "MAL-2026-1"], max_severity: "3.1" }];
+    const hacked = { results: [{ packages: [{ ...found, groups }] }] };
+    expect(judged(hacked, hacked)).toEqual(STOPS);
+  });
+
   it("stops the pull request that brings a small one in", () => {
     expect(judged(report("3.1"), { results: [] })).toEqual(STOPS);
     expect(judged(report("3.1", { id: "GHSA-2" }), report("3.1"))).toEqual(STOPS);

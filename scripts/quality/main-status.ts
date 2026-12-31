@@ -9,7 +9,7 @@ import {
 import { failingChecks } from "./lib/failing.ts";
 import { say, shout } from "./lib/output.ts";
 import { trackOutsideNews } from "./lib/outside-news.ts";
-import { readResults, resultsDir } from "./lib/results.ts";
+import { readResults, resultsDir, type StepResult } from "./lib/results.ts";
 import { TOOLING_ROOT } from "./steps/context.ts";
 
 /**
@@ -40,15 +40,8 @@ function report(failing: readonly string[]): string {
   ].join("\n");
 }
 
-async function main(): Promise<void> {
-  const context: GitHubContext = {
-    token: required("GITHUB_TOKEN"),
-    repository: required("GITHUB_REPOSITORY"),
-    apiUrl: process.env["GITHUB_API_URL"] ?? "https://api.github.com",
-  };
+async function trackRedMain(context: GitHubContext, results: readonly StepResult[]): Promise<void> {
   const gateFailed = required("WP_GATE_RESULT") !== "success";
-  const results = await readResults(resultsDir(TOOLING_ROOT));
-  say(await trackOutsideNews(context, results));
   const failing = failingChecks(results, required("WP_GATE_JOBS"));
   const open = await openIssuesWithLabel(context, LABEL);
   if (gateFailed || failing.length > 0) {
@@ -76,6 +69,17 @@ async function main(): Promise<void> {
       ? "main is green."
       : `main is green again: closed ${open.map((n) => `#${String(n)}`).join(", ")}.`,
   );
+}
+
+async function main(): Promise<void> {
+  const context: GitHubContext = {
+    token: required("GITHUB_TOKEN"),
+    repository: required("GITHUB_REPOSITORY"),
+    apiUrl: process.env["GITHUB_API_URL"] ?? "https://api.github.com",
+  };
+  const results = await readResults(resultsDir(TOOLING_ROOT));
+  await trackRedMain(context, results);
+  say(await trackOutsideNews(context, results));
 }
 
 main().catch((error: unknown) => {
