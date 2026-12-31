@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Dialog, ThemeRoot, toast, Toaster, type ToastMessage } from "../../../../components/wp/ui";
 import { keepClosingParts } from "./popup-dom";
 
@@ -152,4 +152,62 @@ it.each([
   // Still in the page, as it is in a browser while it fades.
   expect(button.isConnected).toBe(true);
   expect(undo).toHaveBeenCalledTimes(inTime ? 1 : 0);
+});
+
+describe("by keyboard while a popup is open", () => {
+  const undo = vi.fn();
+  const field = (): HTMLElement => screen.getByRole("textbox", { name: "Name" });
+  const undoButton = (): HTMLElement => screen.getByRole("button", { name: "Undo" });
+  const press = (key: string): boolean => fireEvent.keyDown(document.activeElement ?? document, { key });
+
+  beforeEach(() => {
+    undo.mockClear();
+    render(
+      <ThemeRoot theme="day" dir="ltr">
+        <button>Behind</button>
+        <Dialog title="Move" closeLabel="Close" defaultOpen>
+          <input aria-label="Name" />
+        </Dialog>
+        <Toaster label="Notifications" undoLabel="Undo" />
+      </ThemeRoot>,
+    );
+    act(() => {
+      field().focus();
+      toast({ text: "Room removed", undo });
+    });
+    fireEvent.keyDown(field(), { key: "F8", code: "F8" });
+  });
+
+  // A toast waits while the focus is in it, and would otherwise still be there in the next test.
+  afterEach(() => {
+    fireEvent.focus(window);
+  });
+
+  it("goes to the toasts with F8 and on to Undo with Tab", () => {
+    expect(document.activeElement).toBe(screen.getByRole("list"));
+
+    press("Tab");
+    press("Tab");
+    expect(document.activeElement).toBe(undoButton());
+  });
+
+  it.each(["Tab", "Undo", "Escape"])("gives the focus back to the field after %s", (way) => {
+    act(() => {
+      undoButton().focus();
+    });
+    if (way === "Undo") fireEvent.click(undoButton());
+    else press(way);
+    wait(0);
+
+    expect(document.activeElement).toBe(field());
+    expect(undo).toHaveBeenCalledTimes(way === "Undo" ? 1 : 0);
+  });
+
+  it("still keeps the focus from the page behind", () => {
+    act(() => {
+      screen.getByText("Behind").focus();
+    });
+
+    expect(document.activeElement?.textContent).not.toBe("Behind");
+  });
 });

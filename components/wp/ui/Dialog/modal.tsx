@@ -14,6 +14,7 @@ import {
 import { cx } from "../cx";
 import { IconButton } from "../IconButton";
 import { useWpPortal } from "../ThemeRoot";
+import { ReachToasts } from "../Toast/reach";
 import { Ask, type Unsaved } from "./ask";
 import { NIGHT_EDGE } from "./edge";
 import { MoreBelow } from "./more-below";
@@ -174,6 +175,7 @@ export function Modal({
             className,
           )}
         >
+          <ReachToasts />
           <Heading title={title} closeLabel={closeLabel} />
           {/* Reachable by keyboard, so long text with nothing to press in it can still be scrolled. */}
           <div
