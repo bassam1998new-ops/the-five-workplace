@@ -384,6 +384,59 @@ main.site-product-content > section.plain {
     rotate: -2deg;
   }
 }
+:where(.site-product-content) h1[tabindex="-1"] {
+  outline: 0;
+}
+:where(.site-product-content) .code + [role="status"] {
+  font-weight: 600;
+  min-height: 26px;
+}
+:where(.site-product-content) .dots ~ div .code + [role="status"]:empty {
+  position: absolute;
+}
+@keyframes wp-site-walk-in {
+  35% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(7);
+    opacity: 0;
+  }
+}
+@keyframes wp-site-inside {
+  from {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+:where(.site-product-content) .solo.open {
+  pointer-events: none;
+}
+:where(.site-product-content) .solo.open .l {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+:where(.site-product-content) .solo.open .arch {
+  transform-origin: 50% 62%;
+  animation: wp-site-walk-in 1.05s cubic-bezier(0.6, 0, 0.8, 0.4) forwards;
+  z-index: 3;
+}
+:where(.site-product-content) .home.in {
+  background: #d3cdee;
+  min-height: 100svh;
+  align-content: start;
+}
+:where(.site-product-content) .home.in .hq {
+  animation: wp-site-inside 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+}
+:where(.site-product-content) .home.in h1 {
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.site-product-content) :is(.solo.open .arch, .home.in .hq) {
+    animation: none;
+  }
+}
 :where(.site-product-content) .code {
   display: flex;
   gap: 8px;

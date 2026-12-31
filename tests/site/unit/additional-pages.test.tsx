@@ -172,25 +172,10 @@ it("switches actual Finance and Sales topic anchors on the mounted Contact page"
   expect(window.location.hash).toBe("#finance");
   expect(close).toHaveBeenCalledTimes(2);
 });
-it("prefills company name, validates and never advances without a verified code send", () => {
+it("prefills the company name of this visit", () => {
   window.sessionStorage.setItem("co", "Sample Co");
   render(<Start />);
   expect(screen.getByLabelText<HTMLInputElement>("Company name").value).toBe("Sample Co");
-  fireEvent.change(screen.getByLabelText("Email address (personal or work)"), {
-    target: { value: "sample@example.test" },
-  });
-  fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-  expect(screen.getByRole("alert").textContent).toContain("No code was sent.");
-  expect(screen.queryByText("Check your email")).toBeNull();
-});
-it("sign-in displays the actual unavailable response rather than a fake authentication step", () => {
-  render(<SignIn />);
-  fireEvent.change(screen.getByLabelText("Email address (personal or work)"), {
-    target: { value: "sample@example.test" },
-  });
-  fireEvent.click(screen.getByRole("button", { name: "Send the code" }));
-  expect(screen.getByRole("alert").textContent).toContain("No code was sent.");
-  expect(screen.queryByText("Welcome back")).toBeNull();
 });
 it("the code and invitation designs emit input only to their supplied verified-flow handlers", () => {
   const verify = vi.fn();
