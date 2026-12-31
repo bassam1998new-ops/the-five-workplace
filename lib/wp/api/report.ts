@@ -16,15 +16,23 @@ function framesOf(error: Error): string {
 }
 
 /** The one place an unexpected server error is recorded; an error tracker joins here. */
-export function reportFailure({ requestId, operationId, error }: Failure): void {
+function record(place: Readonly<Record<string, string>>, error: unknown): void {
   const known =
     error instanceof Error ? { name: error.name, stack: framesOf(error) } : { name: typeof error };
   const line = {
     level: "error",
-    request_id: requestId,
-    operation_id: operationId,
+    ...place,
     ...known,
     ...(isDatabaseError(error) ? { sqlstate: error.code } : {}),
   };
   process.stderr.write(`${JSON.stringify(line)}\n`);
+}
+
+export function reportFailure({ requestId, operationId, error }: Failure): void {
+  record({ request_id: requestId, operation_id: operationId }, error);
+}
+
+/** The route is the file's pattern, such as `/wp/[space]`: the address itself can hold a name or an id. */
+export function reportPageFailure(route: string, error: unknown): void {
+  record({ route }, error);
 }
