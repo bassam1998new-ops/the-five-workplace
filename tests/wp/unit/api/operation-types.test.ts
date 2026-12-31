@@ -74,19 +74,55 @@ describe("the client's paths", () => {
 });
 
 describe("the generated list of operations", () => {
-  it("names each operation's method, path and types, and leaves out types the generator did not write", () => {
-    const spec = { paths: { "/things": { parameters: {}, get: { operationId: "listThings" } } } };
-    const types = "export type ListThingsData = {};\nexport type ListThingsResponses = {};\n";
+  const json = { content: { "application/json": {} } };
+  const typesOf = (...names: string[]) => names.map((name) => `export type ${name} = {};\n`).join("");
+  const specOf = (operation: object, components: object = {}) => ({
+    paths: { "/things": { get: { operationId: "listThings", ...operation } } },
+    components,
+  });
 
-    const text = operationsModule(spec, types);
+  it("names each operation's method, path and types", () => {
+    const spec = specOf({ responses: { 200: json, 500: { $ref: "#/components/responses/Failed" } } });
+    const types = typesOf("ListThingsData", "ListThingsResponses", "ListThingsErrors");
 
-    expect(text).toContain('import type { ListThingsData, ListThingsResponses } from "./types.gen";');
-    expect(text).toContain(
-      'listThings: { method: "get"; path: "/things"; data: ListThingsData; responses: ListThingsResponses; errors: Record<never, never> };',
+    expect(operationsModule(spec, types)).toContain(
+      'listThings: { method: "get"; path: "/things"; data: ListThingsData; responses: ListThingsResponses; errors: ListThingsErrors };',
     );
   });
 
-  it("fails on an operation without an operationId", () => {
-    expect(() => operationsModule({ paths: { "/things": { get: {} } } }, "")).toThrow("GET /things");
+  it("leaves out the errors of an operation that declares none", () => {
+    const text = operationsModule(
+      specOf({ responses: { 204: {} } }),
+      typesOf("ListThingsData", "ListThingsResponses"),
+    );
+
+    expect(text).toContain('import type { ListThingsData, ListThingsResponses } from "./types.gen";');
+    expect(text).toContain("errors: Record<never, never>");
+  });
+
+  it.each([
+    ["no operationId", specOf({ operationId: undefined }), "GET /things has no operationId"],
+    [
+      "an answer that is not JSON",
+      specOf({ responses: { 200: { content: { "text/csv": {} } } } }),
+      "text/csv",
+    ],
+    [
+      "a shared body that is not JSON",
+      specOf(
+        { requestBody: { $ref: "#/components/requestBodies/Upload" } },
+        { requestBodies: { Upload: { content: { "multipart/form-data": {} } } } },
+      ),
+      "multipart/form-data",
+    ],
+    ["an empty answer other than 204", specOf({ responses: { 202: {} } }), "answer 202 has no body"],
+    ["a schema with the name of its type", specOf({}, { schemas: { ListThingsData: {} } }), "rename it"],
+    [
+      "a type the generator did not write",
+      specOf({ responses: { 200: json } }),
+      "wrote no ListThingsResponses",
+    ],
+  ])("refuses %s", (_case, spec, message) => {
+    expect(() => operationsModule(spec, typesOf("ListThingsData"))).toThrow(message);
   });
 });
