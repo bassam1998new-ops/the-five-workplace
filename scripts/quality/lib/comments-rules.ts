@@ -1,9 +1,11 @@
 import { extractComments, languageOf, type Comment } from "./comment-extract.ts";
+import { defendsATest, paragraphs } from "./test-excuse.ts";
 
 /**
  * A comment says why, and only when the code cannot show it (AGENTS.md, "No AI-slop comments").
  * These rules find the comments that never say why: commented-out code, step narration,
- * change history, talking to the reader, and banners.
+ * change history, talking to the reader, and banners. A comment that defends a test is found in every
+ * kind of comment, doc comments and lint reasons included.
  */
 
 export interface CommentFinding {
@@ -100,12 +102,17 @@ function judge(path: string, comment: Comment): CommentFinding[] {
 /** Every slop comment in one file. Files in other languages give no findings. */
 export function scanComments(path: string, text: string): CommentFinding[] {
   if (languageOf(path) === null) return [];
-  return extractComments(path, text).flatMap((comment) => judge(path, comment));
+  const comments = extractComments(path, text);
+  const excuses = paragraphs(comments)
+    .filter((paragraph) => defendsATest(paragraph.text))
+    .map(({ line, text: excuse }) => ({ path, line, rule: "test-excuse", text: excuse.slice(0, 120) }));
+  return [...comments.flatMap((comment) => judge(path, comment)), ...excuses];
 }
 
 const REASONS = new Map<string, string>([
   ...RULES.map((rule): [string, string] => [rule.id, rule.reason]),
   ["banner", "banner or divider line; delete it"],
+  ["test-excuse", "defends a test instead of fixing it; fix the code or the test and delete this"],
 ]);
 
 export function formatCommentFinding(finding: CommentFinding): string {

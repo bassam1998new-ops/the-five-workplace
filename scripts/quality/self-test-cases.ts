@@ -95,6 +95,7 @@ export const CASES: readonly SelfTestCase[] = [
   bad("change-history.ts", "comments", "[change-history]"),
   bad("banner.ts", "comments", "[banner]"),
   bad("reader-talk.ts", "comments", "[reader-talk]"),
+  bad("test-excuse.ts", "comments", "[test-excuse]"),
   bad("test-failing", "test", "adds two numbers"),
   bad("coverage-domain", "test", 'does not meet "lib/wp/*/domain/**" threshold'),
   bad("coverage-application", "test", 'does not meet "lib/wp/*/application/**" threshold'),
