@@ -231,9 +231,10 @@ Never write a comment that:
 - tells change history (`// changed to`, `// updated`, `// added`, `// removed`, `// fixed`, `// new:`, `// old:`); that belongs in the commit message,
 - talks to the reader (`// Note:`, `// As you can see`, `// Let's`, `// We ...`, `// Here we`),
 - is a banner or divider (`// ====`, `// ----`, `/******`),
-- is commented-out code; delete it, git keeps the history.
+- is commented-out code; delete it, git keeps the history,
+- defends a test or a check: why it passes, why it was loosened, why a failure is fine (`// Relaxed so the test passes`, `// Flaky on CI`). Fix the code or the test instead (owner, 31 Dec 2026). Saying what a test covers, or why its setup is needed, is fine.
 
-Required comments are fine: the reason after `eslint-disable-next-line <rule> -- <reason>`, the description after `@ts-expect-error`, licence and SPDX headers, doc comments (`/** */`, `///`, `//!`) on public items, the first line `-- requires-core-contract: <N>` of a migration, and `// SAFETY:` in Rust if `unsafe` is ever allowed. The `comments` check fails most slop comments; whether the reason is true is your job.
+These are fine: the reason after `eslint-disable-next-line <rule> -- <reason>`, the description after `@ts-expect-error`, licence and SPDX headers, doc comments (`/** */`, `///`, `//!`) on public items, the first line `-- requires-core-contract: <N>` of a migration, and `// SAFETY:` in Rust if `unsafe` is ever allowed. The `comments` check fails most slop comments, and looks for a defended test inside these too; whether the reason is true is your job.
 
 Bad:
 

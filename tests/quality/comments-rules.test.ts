@@ -13,6 +13,7 @@ describe("bad samples", () => {
     ["bad/change-history.ts", "change-history"],
     ["bad/banner.ts", "banner"],
     ["bad/reader-talk.ts", "reader-talk"],
+    ["bad/test-excuse.ts", "test-excuse"],
   ])("%s is flagged as %s", (path, rule) => {
     expect(rulesIn(path, sample(path))).toContain(rule);
   });
@@ -72,5 +73,38 @@ describe("single comments", () => {
 
   it("ignores files in other languages", () => {
     expect(scanComments("notes.md", "// Now go")).toEqual([]);
+  });
+});
+
+describe("a comment that defends a test", () => {
+  it.each([
+    "// This test passes because the mock always answers.",
+    "// Relaxed so the test passes.",
+    "// Flaky on CI, so the wait is long.",
+    "// Keeps CI green until the parser is done.",
+    "// Just to satisfy the linter.",
+    "// The assertion is loosened: the clock drifts.",
+    "// This failure is unrelated to the change.",
+    "// A known failure on main.",
+    "// The expected value was wrong, so 14 is right.",
+    "// Snapshot updated to match the new output.",
+    "// Good enough for the test.",
+    "/** The mock returns true to make the check pass. */",
+    "/// Lowered the coverage because the file is small.",
+    "// eslint-disable-next-line no-console -- needed to keep the build green",
+    "// The mock answers at once, so the\n// test always passes.",
+  ])("%s defends a test", (comment) => {
+    expect(rulesIn("sample.ts", `${comment}\nexport const value = 1;\n`)).toContain("test-excuse");
+  });
+
+  it.each([
+    "// jsdom lays nothing out, so the test says when an element is on screen.",
+    "// Radix starts listening for outside presses a moment after it opens.",
+    "/** An office folder with one item that passes every rule. */",
+    "// Both calls fail harmlessly when the process has already gone.",
+    "// The proof has to fail when it should, or a real fault would hide.",
+    "/** passed: the check ran and found nothing. */",
+  ])("%s only explains", (comment) => {
+    expect(rulesIn("sample.ts", `${comment}\nexport const value = 1;\n`)).toEqual([]);
   });
 });
