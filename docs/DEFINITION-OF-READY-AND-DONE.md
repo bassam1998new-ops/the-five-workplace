@@ -1,8 +1,8 @@
 # Workplace: Definition of Ready, Definition of Done, and closing an issue
 
-This page is the one rule for when a Workplace story may start, when it is done, and who closes it. Every Workplace story issue links here. It replaces the short "Definition of Done" paragraph that was copied into each issue.
+This page is the one rule for when a Workplace story may start, when it is done, and who closes it. Every Workplace story issue links here. How to work in between is in [AGENTS.md](../AGENTS.md).
 
-Why this exists: Workplace is built by AI agents. An agent saying "done" proves nothing, so a story is done only when its proof is posted on the issue in the format below. There is no human review gate (owner, 21 and 22 Dec 2026: beta, no users): the builder works in pull requests, merges each one to `main` when every automatic check is green, posts the proof and closes the issue. The owner, or a checker agent he names, may re-run the proof later and reopen the issue.
+Why this exists: Workplace is built by AI agents. An agent saying "done" proves nothing, so a story is done only when its proof is posted on the issue in the format below.
 
 ## Words used here
 
@@ -20,45 +20,26 @@ Why this exists: Workplace is built by AI agents. An agent saying "done" proves 
 
 ## Definition of Ready (before a builder starts)
 
-A story may be taken only when every box is true. The issue template [story.md](../.github/ISSUE_TEMPLATE/story.md) has the same list.
+A story may be taken only when every box of the list "Definition of Ready" in the issue template [story.md](../.github/ISSUE_TEMPLATE/story.md) is true for it, also when the issue does not carry the list itself.
 
-- [ ] The issue has every section of the story format filled: Goal, Scope (in and out), Where the code goes, Depends on, Data, API or functions, Events, Screens, Steps, Tests to write, Acceptance criteria, Proof to attach, Spec sections. No section says "TBD", "see spec" alone, or is empty. A section that does not apply says "None" and why.
-- [ ] Every table, column, function, endpoint and event the story adds is written out in the issue with its exact name and shape.
-- [ ] Every screen in the story names its prototype board file, its screen id in [ISSUE-SCREENS.md](ISSUE-SCREENS.md) and the states to build (first visit, normal day, after hours, busy day where it applies, each in Day and Night, plus loading and error) and the pop-ups it opens, or, for a phone or marketing screen, its number or page in the frozen design. A screen that is not drawn yet is named as such (AGENTS.md, "Screens missing from the prototype").
-- [ ] Every issue in "blocked by" is closed.
-- [ ] Every shared-core item the story needs from the HR team (request [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) and [requests/hr-core-contract.md](requests/hr-core-contract.md), items A1 to H5) is ticked "Delivered" on [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247), or the story says how it works without it.
-- [ ] The story names the seed companies and journeys that prove it.
-- [ ] The story is 8 points or less. A 13-point story is split first.
-- [ ] It has its lane label, `workplace-v2`, `wp:type-story`, and a sprint milestone.
-
-## Where the code goes
-
-- Quality first, no shortcuts: build what the finished product needs, follow SPEC.md's architecture, and stop and comment on the issue when the right way is blocked (root [AGENTS.md](../AGENTS.md), "Hard rule: quality first, no shortcuts").
-- Pull requests, merged by the builder (owner, 22 Dec 2026): one short-lived branch from the latest `main` per issue, a small pull request to `main`, merged with squash by the builder when every automatic check is green, after a rebase on `main` if it moved. No human review, no branch rules; `main` is the only long-lived branch. Parallel-agent rules: root [AGENTS.md](../AGENTS.md), "Parallel builder agents".
-- Each pull request title (and so each commit on `main`) starts with the backlog key and ends with the issue number, for example `WP-31: Send, edit, delete with realtime (#46)`; the body links the issue as `(#46)`.
-- The git hooks run the checks a change touches before every push; never skip them with `--no-verify`. Never force-push or rewrite `main`.
-- A failing test or red check you did not cause is fixed on the spot in its own pull request, never by weakening a test or a check (AGENTS.md, "Failing tests and red checks").
-- The plan (SPEC.md, this page) lives in this repo under `docs/`, and the prototype under `prototype/`. Read them on the latest `main`.
-- Never edit the the-five-hr repo.
+- A section that does not apply says "None" and why.
+- Shared-core items are ticked "Delivered" on request [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247); what each one is stands in [requests/hr-core-contract.md](requests/hr-core-contract.md), items A1 to H5.
+- A story of 13 points is split first.
 
 ## Definition of Done (before the builder closes the issue)
 
-- [ ] Before the pull request, the running screen (locally, with the seed companies) and the linked prototype board were compared screen by screen, in every state the issue names, and they match. The comparison is posted on the issue. A screen that fails it is not merged; a check after the merge does not count.
+- [ ] Before the pull request, every changed screen was compared with its prototype board (locally, with the seed companies), in every state the issue names, in English and in Arabic (right to left), and it matches. The comparison and a screenshot beside the board, in both languages, are posted on the issue. A screen that fails is not merged; a check after the merge does not count.
 - [ ] The screen follows "How it must work" of its feature in the [product map](product/README.md).
-- [ ] Every control on the screen does its real work, with real data, in every state the frozen prototype shows. A control that looks right and does nothing is not done.
-- [ ] Every screen is built from the prototype's own parts (its score rings, windows, pickers and so on), made as new Workplace components. No part comes from the old app, the old Workplace, the old Teams chat or HR.
-- [ ] Everything is built new. No code, component, screen, route or table of the old Workplace or the old Teams chat is reused, built on or linked to.
-- [ ] Each screen shows only what its board shows: no extra buttons, tip bars, banners, receipts, fields or steps.
+- [ ] Every control does its real work, with real data, in every state. A control that looks right and does nothing is not done.
+- [ ] The "Hard rules for every screen" of [AGENTS.md](../AGENTS.md#hard-rules-for-every-screen) hold: the prototype's own parts, nothing extra, and nothing from the old Workplace, the old Teams chat or HR.
 - [ ] First-day screens (sign-up, first company setup, empty states, first invite, first visit to an area) were checked on a brand new test company with no data, not only on the seed companies.
-- [ ] Every changed screen was checked in Arabic (right to left) as well as English, before the pull request.
 - [ ] The work is merged to `main` through pull requests whose automatic checks were all green (SPEC.md section 24), and the checks are green again on `main` after the merge. The "Automatic checks" comment on the issue shows it.
 - [ ] Every test listed under "Tests to write" in the issue exists and passes, with coverage at the bar (80% of lines in `lib/wp/*/domain` and `application`, 60% overall); the "Automatic checks" comment shows both.
-- [ ] Built the right way, with no shortcut: no stub, temporary copy, "fix later", `TODO`, mock code shipped as real, skipped or weakened test or check, and no AI-slop comment (AGENTS.md). The automatic checks catch most of these; the builder answers for the rest.
+- [ ] Built the right way, with no shortcut and no AI-slop comment (AGENTS.md, "quality first" and "No AI-slop comments"). The automatic checks catch most of these; the builder answers for the rest.
 - [ ] Every new table has pgTAP RLS tests for Owner, Admin, Team lead, Member and Guest, and a test that another company sees 0 rows.
 - [ ] Every new event has a JSON Schema in `lib/wp/events/schemas/` and a fixture test.
-- [ ] Every new string exists in English and Arabic; screens work right to left.
+- [ ] Every new string exists in English and Arabic.
 - [ ] axe-core finds no serious or critical issue on every changed page.
-- [ ] Every changed screen has a screenshot beside the matching prototype board, in English and in Arabic, posted on the issue.
 - [ ] The journeys the issue names pass on the beta (workplace.thefive.space) with the seed companies, after the deploy of your last push.
 - [ ] Analytics events named in SPEC.md section 27 fire.
 - [ ] If the story adds a new area (for example chat, office, tasks), it adds that area's seed module to `scripts/wp/seed/` so the seed companies show it (QA-1 [#114](https://github.com/bassam1998new-ops/the-five-workplace/issues/114)).
@@ -174,7 +155,3 @@ The builder closes its own issue. The owner, or a checker agent he names, may re
 6. If anything fails, reopen the issue, comment what failed with the step, and label `needs-review`. The builder fixes it in a new pull request and posts a new proof.
 
 A builder never marks its own proof as checked.
-
-## Shared-core requests
-
-When a story needs something from the shared core that is not in [requests/hr-core-contract.md](requests/hr-core-contract.md), the builder stops, comments on the story what is missing, and the owner adds it to the contract and to request [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) (or a new `cross-team-request` issue). The builder never builds core tables or functions inside Workplace code as a stopgap.

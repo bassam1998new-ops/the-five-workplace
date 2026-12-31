@@ -11,7 +11,7 @@ True for every phone screen below, so it is not repeated:
 - iPhone: title large at the top and small when you scroll, back by swiping from the edge, sheets with a small grab bar, buttons at least 44 high, home line kept free.
 - Android: system back gesture or button works everywhere, short messages at the bottom, buttons at least 48 high, system bars in the page colour.
 - Every screen in Day and Night, English and Arabic, normal and very large text, and with: loading (grey shapes), problem ("Try again"), offline line "You are offline. Changes sync when you are back.".
-- Paying inside the apps is an open owner decision ([phone plan](../phone-apps.md#one-open-point-paying-inside-the-phone-apps)). The older rule: no price, plan, "Upgrade" or link to buy anywhere in the apps. Where the desktop offers an upgrade, the phone says "Ask your company owner".
+- Paying is decided: the apps show plans, prices and bills in full, and every pay button opens the web app ([phone plan](../phone-apps.md#paying-from-the-phone)).
 
 <a id="d14-1"></a>
 

@@ -4,20 +4,18 @@ This page lists every account, access right and secret that Workplace stories ne
 
 It holds **names only, never values**. Values live only in the stores named below.
 
-**This repo is public (owner, 21 Dec 2026, SPEC.md Q33).** Anyone on the internet can read every file, commit, issue and comment here. So nothing secret is ever written in it: no key, token, password, `.env` value, connection string with a password, private certificate, real customer data, real person's phone number or personal email address. Use the names on this page and read the values from the stores at run time. Example values use `example.com` addresses and obvious fakes (`sk-test-REPLACE-ME`). CI runs gitleaks on every push to `main` (`.github/workflows/secret-scan.yml`). It reports; it does not block, because it runs after the push, so agents also run it locally before they push (AGENTS.md rule 11). There are no branch rules, required checks or push protection in this repo (owner, 21 Dec 2026: one branch, `main`, beta with no users). If the scan fails, the next commit fixes it at once. If a secret is ever pushed, treat it as leaked: tell the owner at once, rotate it in its store, then remove it from the code; deleting the commit alone is not enough.
+**This repo is public (owner, 21 Dec 2026, SPEC.md Q33).** Anyone on the internet can read every file, commit, issue and comment here. What may never be written in it, and what to do when a secret slips in, is in [AGENTS.md](../AGENTS.md#public-repo-rules), "Public repo rules". The check `secret-scan` runs on every pull request and on `main`, and a pull request where it is red is never merged. Use the names on this page and read the values from the stores at run time.
 
 ## Rules
 
-1. Never write a secret value in an issue, a commit, a comment, a log, a chat message or a file in the repo. `.env.example` files list names only. CI runs gitleaks (SPEC.md section 24).
-2. Secrets live in exactly one of these stores:
+1. Secrets live in exactly one of these stores:
    - **Coolify**: environment variables of the one Workplace beta app (`thefive-workplace`, built from `main`, served at workplace.thefive.space; name Assumed, WP-125). HR's `thefive-app` holds no Workplace secret.
    - **VPS env files**: root-only files (mode 600) on the AWS Lightsail VPS, for the office server, LiveKit and Redis (for example `/etc/fivehr-livekit-wp/livekit.env`, WP-38).
    - **GitHub Actions secrets** of this repo (`the-five-workplace`), as repository secrets: for CI and deploy jobs. Secrets of the the-five-hr repo are not shared with this repo.
    - **Supabase Vault**: AI provider keys (WP-50).
-3. A secret that a story only needs to be random (signing keys, shared keys between two of our own services) is made by the builder with `openssl rand -base64 48`, written straight into its store, and never shown. If the builder has no write access to that store, it stops and comments on the issue: "Needs secret `<NAME>` in `<store>` for `<environment>`". The owner sets it. The story waits; it never uses a fake or hard-coded value on the beta.
-4. Agents never hold production keys and never change production settings. Production values are set by the owner.
-5. Agents never change GitHub settings (repository settings, Actions secrets, webhooks). The issue says what is needed; the owner applies it. This repo has no branch rules and no required checks (owner, 21 Dec 2026).
-6. Keys are rotated every 90 days (SPEC.md section 16). The runbook of each service says how.
+2. A secret that a story only needs to be random (signing keys, shared keys between two of our own services) is made by the builder with `openssl rand -base64 48`, written straight into its store, and never shown. If the builder has no write access to that store, it stops and comments on the issue: "Needs secret `<NAME>` in `<store>` for `<environment>`". The owner sets it. The story waits; it never uses a fake or hard-coded value on the beta.
+3. Agents never hold production keys and never change production settings. Production values are set by the owner.
+4. Keys are rotated every 90 days (SPEC.md section 16). The runbook of each service says how.
 
 ## 1. Given by the owner (Bassam)
 
@@ -47,7 +45,7 @@ It holds **names only, never values**. Values live only in the stores named belo
 
 ## 2. Made by the builder agent (random, never shown)
 
-The builder creates these with `openssl rand -base64 48` and writes them straight into the store, one value per environment. If it cannot write to the store, rule 3 applies.
+The builder creates these with `openssl rand -base64 48` and writes them straight into the store, one value per environment. If it cannot write to the store, rule 2 applies.
 
 | Secret | Shared between | Store | Story |
 | --- | --- | --- | --- |
