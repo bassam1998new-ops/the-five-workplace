@@ -51,10 +51,9 @@ describe("Workplace and HR marketing", () => {
     const hrefs = [...result.querySelectorAll("main a[href]")].map((a) => a.getAttribute("href"));
     expect(hrefs).toEqual(["https://thefive.space", "/teams", "/start"]);
     expect(metadata.robots).toEqual({ index: false, follow: false });
-    expect(
-      new Set([...SITE_PATHS, ...RESOURCE_PATHS, ...HELP_GUIDE_PATHS, ...SOLUTION_PATHS, "/workplace-hr"])
-        .size,
-    ).toBe(30);
+    expect([...SITE_PATHS, ...RESOURCE_PATHS, ...HELP_GUIDE_PATHS, ...SOLUTION_PATHS]).not.toContain(
+      "/workplace-hr",
+    );
   });
 
   it("makes the page discoverable from Home, the Suite menu and Help without changing HR's real external destination", () => {

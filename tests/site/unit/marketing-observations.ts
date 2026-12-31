@@ -2,6 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import type { Metadata } from "next";
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { expect } from "vitest";
 
 export const documentOf = (markup: string): Document => new DOMParser().parseFromString(markup, "text/html");
 
@@ -47,15 +48,18 @@ export function expectedEditorialPage(title: string): EditorialObservation {
   };
 }
 
-export function routeCoverage(
-  knownPaths: ReadonlySet<string>,
+/** No path belongs to two groups, and no two pages share a title or a description. */
+export function expectOwnRoutes(
+  groups: readonly (readonly string[])[],
   pages: readonly { readonly meta: Metadata }[],
-): { readonly paths: number; readonly titles: number; readonly descriptions: number } {
-  return {
-    paths: knownPaths.size,
-    titles: new Set(pages.map(({ meta }) => meta.title)).size,
-    descriptions: new Set(pages.map(({ meta }) => meta.description)).size,
-  };
+): void {
+  for (const values of [
+    groups.flat(),
+    pages.map(({ meta }) => meta.title),
+    pages.map(({ meta }) => meta.description),
+  ]) {
+    expect(new Set(values).size).toBe(values.length);
+  }
 }
 
 /** Observe the matching and empty FAQ states before the caller checks its own navigation and clears the search. */

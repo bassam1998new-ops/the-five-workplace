@@ -1,4 +1,4 @@
-/** The frozen site's nineteen real page paths; the twentieth board is the 404. */
+/** The frozen site's real page paths; its 404 board is not one of them. */
 export const SITE_PATHS = [
   "/",
   "/office",
