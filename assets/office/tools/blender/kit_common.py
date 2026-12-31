@@ -135,3 +135,69 @@ def save(path):
     # No .blend1 backup beside a file that is always rebuilt.
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(path).resolve()), compress=True)
+
+
+TOP = 0.04
+SIDE = 1000
+
+
+def strips(widths, shades):
+    """Span the tile with parallel strips without bevels between adjacent tiles."""
+    left = 0
+    for width, shade in zip(widths, shades, strict=True):
+        yield left, 0, width, SIDE, shade
+        left += width
+
+
+def _rim():
+    shape = bmesh.new()
+    bmesh.ops.create_cube(shape, size=1)
+    for vertex in shape.verts:
+        vertex.co.z = TOP if vertex.co.z > 0 else 0
+    bottom = [edge for edge in shape.edges if all(v.co.z == 0 for v in edge.verts)]
+    bmesh.ops.bevel(shape, geom=bottom, offset=0.01, segments=2, affect="EDGES", profile=0.5)
+    shape.faces.remove(max(shape.faces, key=lambda face: face.calc_center_median().z))
+    return shape
+
+
+def _check_fit(patches):
+    area = 0
+    for i, (x, y, w, h, shade) in enumerate(patches):
+        if min(x, y) < 0 or min(w, h) <= 0 or max(x + w, y + h) > SIDE or not 0 < shade <= 1:
+            raise ValueError(f"Bad floor patch {i}")
+        for u, v, a, b, _ in patches[:i]:
+            if x < u + a and u < x + w and y < v + b and v < y + h:
+                raise ValueError(f"Overlapping floor patch {i}")
+        area += w * h
+    if area != SIDE * SIDE:
+        raise ValueError("The top must cover exactly one square metre")
+
+
+def build_floor(key, colour, pattern):
+    """One material and a flush top. Vary the vertex tint to keep the grain subtle."""
+    patches = list(pattern)
+    _check_fit(patches)
+    export = new_item()
+    shape = _rim()
+    # Bevel frees face slots. Inserting tiles there lets Blender reorder their triangles.
+    shape.verts.index_update()
+    vertices = [tuple(v.co) for v in shape.verts]
+    faces = sorted(tuple(v.index for v in face.verts) for face in shape.faces)
+    shape.free()
+    first_tile = len(faces)
+    for x, y, w, h, _ in patches:
+        corners = [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
+        start = len(vertices)
+        vertices.extend((u / SIDE - 0.5, v / SIDE - 0.5, TOP) for u, v in corners)
+        faces.append((start, start + 1, start + 2, start + 3))
+    mesh = bpy.data.meshes.new(key)
+    mesh.from_pydata(vertices, [], faces)
+    mesh.materials.append(material(colour))
+    model = bpy.data.objects.new(key, mesh)
+    export.objects.link(model)
+    bake_ao(model)
+    colours = mesh.color_attributes["AO"].data
+    for index, (_, _, _, _, factor) in enumerate(patches, first_tile):
+        for corner in mesh.polygons[index].loop_indices:
+            colours[corner].color = (factor, factor, factor, 1)
+    save(argument("--out"))
