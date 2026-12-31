@@ -13,7 +13,6 @@ pub enum CodecError {
     /// Invalid encoding, field or handshake prefix.
     #[error("malformed office message")]
     Malformed,
-    /// The outer tag is not defined in this protocol.
     #[error("unknown office message")]
     UnknownVariant,
     /// Concatenating messages would bypass the per-frame rate limit.

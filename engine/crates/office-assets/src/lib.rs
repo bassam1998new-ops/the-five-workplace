@@ -5,18 +5,15 @@
 pub struct AssetBudget {
     /// Size of the optimised file, in bytes.
     pub max_bytes: u64,
-    /// Triangles the renderer has to draw.
     pub max_triangles: u32,
 }
 
 impl AssetBudget {
-    /// One furniture item.
     pub const FURNITURE: Self = Self {
         max_bytes: 1_000_000,
         max_triangles: 40_000,
     };
 
-    /// The whole office scene on a phone.
     pub const PHONE_SCENE: Self = Self {
         max_bytes: 3_000_000,
         max_triangles: 150_000,

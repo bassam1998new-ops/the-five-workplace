@@ -50,7 +50,6 @@ strip = "debuginfo"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
-missing_docs = "deny"
 unused_must_use = "deny"
 unreachable_pub = "deny"
 

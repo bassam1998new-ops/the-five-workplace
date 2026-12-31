@@ -4,10 +4,8 @@ use bevy::prelude::*;
 /// Frozen stage colours. The map axes never depend on the language.
 #[derive(Clone, Copy, Default, PartialEq, Eq)]
 pub enum Theme {
-    /// Paper.
     #[default]
     Day,
-    /// Charcoal.
     Night,
 }
 impl Theme {
@@ -30,9 +28,7 @@ pub struct ClientConfig {
     pub asset_base: String,
     /// JSON supplied by the office API.
     pub manifest_json: String,
-    /// Selected level.
     pub floor: String,
-    /// Day or Night.
     pub theme: Theme,
     /// Limit pixel density and omit shadow maps.
     pub phone_default: bool,

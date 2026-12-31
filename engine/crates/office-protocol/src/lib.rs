@@ -17,11 +17,9 @@ pub use msg::{ClientMsg, EntityId, LeftReason, LiveKitGrant, PlayerInfo, PlayerP
 
 /// Increment before changing any published wire representation.
 pub const PROTOCOL_VERSION: u16 = 1;
-/// Oldest protocol the server will admit.
 pub const MIN_CLIENT_PROTOCOL: u16 = 1;
 /// Server snapshots per second.
 pub const TICK_HZ: u8 = 10;
-/// Simulation tick duration.
 pub const TICK_MS: u32 = 100;
 /// Nominal spacing between movement samples.
 pub const INPUT_MS: u8 = 50;
@@ -39,7 +37,6 @@ pub const RELOAD_MESSAGE: &str = "The office was updated. Reload the page to joi
 /// Handshake result before consuming a ticket.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum VersionCheck {
-    /// The server understands this version.
     Ok,
     /// The client must reload.
     ClientTooOld,

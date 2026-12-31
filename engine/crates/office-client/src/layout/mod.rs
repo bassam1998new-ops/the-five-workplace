@@ -13,35 +13,27 @@ pub struct Plan {
     pub extent: Vec2,
     /// Preferred camera target, or the centre of an upper floor.
     pub focus: Vec2,
-    /// Geometry before materials and asset loading.
     pub pieces: Vec<Piece>,
 }
 
 /// Render categories have distinct visibility and batching rules.
 #[derive(PartialEq, Eq, Debug, Clone, Copy)]
 pub enum Part {
-    /// Base slab.
     Floor,
     /// One rectangle of a room.
     Room,
     /// Solid length between openings.
     Wall,
-    /// Walkable opening.
     Door,
-    /// Furniture or decoration.
     Object,
-    /// Assigned work position.
     Desk,
-    /// Conversation area.
     Zone,
 }
 
 /// Persistent identity, bounds and appearance from a layout revision.
 #[derive(Component, Clone)]
 pub struct Piece {
-    /// Category.
     pub part: Part,
-    /// Stable source id.
     pub id: String,
     /// Minimum xz point after rotation.
     pub anchor: Vec2,
@@ -51,7 +43,6 @@ pub struct Piece {
     pub rotation: u16,
     /// Kit key where present.
     pub asset: String,
-    /// Display name of a room.
     pub label: String,
     /// Hex room tint.
     pub colour: String,

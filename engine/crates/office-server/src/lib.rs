@@ -24,12 +24,7 @@ pub enum ServerError {
     InvalidBindAddress(OsString),
     /// The address could not be taken, for example because another process has it.
     #[error("cannot listen on {address}")]
-    Bind {
-        /// The address that was asked for.
-        address: SocketAddr,
-        /// What the system answered.
-        source: io::Error,
-    },
+    Bind { address: SocketAddr, source: io::Error },
     /// The system refused something else the server needs.
     #[error("the server stopped on a system error")]
     Io(#[from] io::Error),
@@ -50,7 +45,6 @@ async fn health() -> Json<Health> {
     })
 }
 
-/// The routes the server answers.
 pub fn router() -> Router {
     Router::new().route("/healthz", get(health))
 }

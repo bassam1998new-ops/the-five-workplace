@@ -6,21 +6,16 @@ use serde::{Deserialize, Serialize};
 pub const PROTOCOL_MISMATCH: u16 = 4001;
 /// Missing, invalid or expired credentials.
 pub const INVALID_TICKET: u16 = 4002;
-/// A ticket cannot join twice.
 pub const TICKET_REPLAYED: u16 = 4003;
 /// Membership no longer allows access.
 pub const ACCESS_REVOKED: u16 = 4004;
-/// No free player slot.
 pub const OFFICE_FULL: u16 = 4005;
-/// The client exceeded its input budget.
 pub const RATE_LIMITED: u16 = 4006;
 /// Reconnect after maintenance.
 pub const SERVER_RESTART: u16 = 4007;
 /// A newer session replaced this connection.
 pub const OPENED_ELSEWHERE: u16 = 4008;
-/// Invalid frame or message.
 pub const BAD_MESSAGE: u16 = 4009;
-/// Office not currently available.
 pub const OFFICE_UNAVAILABLE: u16 = 4010;
 
 // Postcard normally encodes enum indices starting at zero. Wire reasons start at one.
