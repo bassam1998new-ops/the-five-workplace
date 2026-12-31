@@ -22,6 +22,8 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `@hey-api/openapi-ts` | Generates the TypeScript types and Zod validators of the API from the OpenAPI file |
 | npm | `@next/eslint-plugin-next` | The Next.js lint rules, at the same version as Next.js |
 | npm | `@playwright/test` | Takes and compares the picture of every story and drives the browser tests (issue #75) |
+| npm | `@supabase/ssr` | Keeps the sign-in session in this host's own cookies on the server (issue #16) |
+| npm | `@supabase/supabase-js` | Sends and checks sign-in codes and calls the core functions as the signed-in person (issue #16) |
 | npm | `@stoplight/spectral-cli` | Lints the OpenAPI file with the standard and the Workplace rules |
 | npm | `@radix-ui/react-checkbox` | The accessible checkbox under the Workplace one, at the version issue #75 names |
 | npm | `@radix-ui/react-dialog` | The focus trap and Escape handling under Dialog and Sheet (issue #75) |

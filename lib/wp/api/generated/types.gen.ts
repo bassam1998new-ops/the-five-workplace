@@ -29,6 +29,42 @@ export type Health = {
     time: string;
 };
 
+export type AskSignInCode = {
+    email: string;
+    /**
+     * True when the person is opening an office, so an unknown address may start an account.
+     */
+    newAccount: boolean;
+};
+
+export type SignIn = {
+    email: string;
+    code: string;
+};
+
+export type ChooseWorkspace = {
+    id: string;
+};
+
+export type CreateWorkspace = {
+    name: string;
+};
+
+export type CreatedWorkspace = {
+    id: string;
+};
+
+export type Workspace = {
+    id: string;
+    name: string;
+    role: 'owner' | 'admin' | 'team_lead' | 'member';
+};
+
+export type Me = {
+    email: string;
+    workspaces: Array<Workspace>;
+};
+
 export type IdempotencyKey = string;
 
 export type IfMatch = number;
@@ -63,3 +99,258 @@ export type GetHealthResponses = {
 };
 
 export type GetHealthResponse = GetHealthResponses[keyof GetHealthResponses];
+
+export type AskSignInCodeData = {
+    body: AskSignInCode;
+    headers?: {
+        'Idempotency-Key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/auth/code';
+};
+
+export type AskSignInCodeErrors = {
+    /**
+     * The request failed validation.
+     */
+    400: Error;
+    /**
+     * The signed-in user may not do this.
+     */
+    403: Error;
+    /**
+     * The current state does not allow this.
+     */
+    409: Error;
+    /**
+     * A business rule refused the request.
+     */
+    422: Error;
+    /**
+     * The rate limit is reached.
+     */
+    429: Error;
+    /**
+     * Something failed on the server.
+     */
+    500: Error;
+};
+
+export type AskSignInCodeError = AskSignInCodeErrors[keyof AskSignInCodeErrors];
+
+export type AskSignInCodeResponses = {
+    /**
+     * A code is on its way when the address may sign in.
+     */
+    204: void;
+};
+
+export type AskSignInCodeResponse = AskSignInCodeResponses[keyof AskSignInCodeResponses];
+
+export type SignOutData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/auth/session';
+};
+
+export type SignOutErrors = {
+    /**
+     * The signed-in user may not do this.
+     */
+    403: Error;
+    /**
+     * The current state does not allow this.
+     */
+    409: Error;
+    /**
+     * Something failed on the server.
+     */
+    500: Error;
+};
+
+export type SignOutError = SignOutErrors[keyof SignOutErrors];
+
+export type SignOutResponses = {
+    /**
+     * Signed out.
+     */
+    204: void;
+};
+
+export type SignOutResponse = SignOutResponses[keyof SignOutResponses];
+
+export type SignInData = {
+    body: SignIn;
+    headers?: {
+        'Idempotency-Key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/auth/session';
+};
+
+export type SignInErrors = {
+    /**
+     * The request failed validation.
+     */
+    400: Error;
+    /**
+     * The signed-in user may not do this.
+     */
+    403: Error;
+    /**
+     * The current state does not allow this.
+     */
+    409: Error;
+    /**
+     * A business rule refused the request.
+     */
+    422: Error;
+    /**
+     * The rate limit is reached.
+     */
+    429: Error;
+    /**
+     * Something failed on the server.
+     */
+    500: Error;
+};
+
+export type SignInError = SignInErrors[keyof SignInErrors];
+
+export type SignInResponses = {
+    /**
+     * Signed in.
+     */
+    200: Me;
+};
+
+export type SignInResponse = SignInResponses[keyof SignInResponses];
+
+export type GetMeData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/me';
+};
+
+export type GetMeErrors = {
+    /**
+     * No valid sign-in.
+     */
+    401: Error;
+    /**
+     * The current state does not allow this.
+     */
+    409: Error;
+    /**
+     * Something failed on the server.
+     */
+    500: Error;
+};
+
+export type GetMeError = GetMeErrors[keyof GetMeErrors];
+
+export type GetMeResponses = {
+    /**
+     * The signed-in person.
+     */
+    200: Me;
+};
+
+export type GetMeResponse = GetMeResponses[keyof GetMeResponses];
+
+export type ChooseWorkspaceData = {
+    body: ChooseWorkspace;
+    path?: never;
+    query?: never;
+    url: '/me/workspace';
+};
+
+export type ChooseWorkspaceErrors = {
+    /**
+     * The request failed validation.
+     */
+    400: Error;
+    /**
+     * No valid sign-in.
+     */
+    401: Error;
+    /**
+     * The signed-in user may not do this.
+     */
+    403: Error;
+    /**
+     * The current state does not allow this.
+     */
+    409: Error;
+    /**
+     * Something failed on the server.
+     */
+    500: Error;
+};
+
+export type ChooseWorkspaceError = ChooseWorkspaceErrors[keyof ChooseWorkspaceErrors];
+
+export type ChooseWorkspaceResponses = {
+    /**
+     * Chosen.
+     */
+    204: void;
+};
+
+export type ChooseWorkspaceResponse = ChooseWorkspaceResponses[keyof ChooseWorkspaceResponses];
+
+export type CreateWorkspaceData = {
+    body: CreateWorkspace;
+    headers?: {
+        'Idempotency-Key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/workspaces';
+};
+
+export type CreateWorkspaceErrors = {
+    /**
+     * The request failed validation.
+     */
+    400: Error;
+    /**
+     * No valid sign-in.
+     */
+    401: Error;
+    /**
+     * The signed-in user may not do this.
+     */
+    403: Error;
+    /**
+     * The current state does not allow this.
+     */
+    409: Error;
+    /**
+     * A business rule refused the request.
+     */
+    422: Error;
+    /**
+     * The rate limit is reached.
+     */
+    429: Error;
+    /**
+     * Something failed on the server.
+     */
+    500: Error;
+};
+
+export type CreateWorkspaceError = CreateWorkspaceErrors[keyof CreateWorkspaceErrors];
+
+export type CreateWorkspaceResponses = {
+    /**
+     * Open, and chosen in this browser.
+     */
+    201: CreatedWorkspace;
+};
+
+export type CreateWorkspaceResponse = CreateWorkspaceResponses[keyof CreateWorkspaceResponses];

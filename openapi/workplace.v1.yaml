@@ -18,6 +18,8 @@ security:
 tags:
   - name: system
     description: The state of the service itself.
+  - name: access
+    description: The Five account of the caller, and the offices it may enter.
 paths:
   /health:
     get:
@@ -38,6 +40,185 @@ paths:
                 $ref: "#/components/schemas/Health"
         "500":
           $ref: "#/components/responses/ServerError"
+  /auth/code:
+    post:
+      operationId: askSignInCode
+      tags: [access]
+      summary: Email a six-digit code
+      description: >-
+        The answer is the same whether or not the address has an account, so nobody can use it to find
+        out who does.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AskSignInCode"
+      responses:
+        "204":
+          description: A code is on its way when the address may sign in.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /auth/session:
+    post:
+      operationId: signIn
+      tags: [access]
+      summary: Sign in with the code
+      description: Sets the session cookies of this host. With exactly one office, that office is chosen.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignIn"
+      responses:
+        "200":
+          description: Signed in.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Me"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/ServerError"
+    delete:
+      operationId: signOut
+      tags: [access]
+      summary: Sign out on this device
+      description: Ends this host's session only. Sessions of other The Five apps stay.
+      responses:
+        "204":
+          description: Signed out.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /me:
+    get:
+      operationId: getMe
+      tags: [access]
+      summary: The signed-in person and the offices they may enter
+      description: A company where the person has no Workplace access is left out.
+      responses:
+        "200":
+          description: The signed-in person.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Me"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /me/workspace:
+    put:
+      operationId: chooseWorkspace
+      tags: [access]
+      summary: Work in one of my offices
+      description: Kept in this browser. Every later request checks the access again.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChooseWorkspace"
+      responses:
+        "204":
+          description: Chosen.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /workspaces:
+    post:
+      operationId: createWorkspace
+      tags: [access]
+      summary: Open an office
+      description: >-
+        Starts on Free, and the signed-in person owns it. A company they already own under the same name
+        is opened instead of a second one, so it is safe to send twice.
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateWorkspace"
+      responses:
+        "201":
+          description: Open, and chosen in this browser.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreatedWorkspace"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/ServerError"
 components:
   securitySchemes:
     bearerAuth:
@@ -45,10 +226,10 @@ components:
       scheme: bearer
       bearerFormat: Supabase access token
     cookieAuth:
-      # A documentation name: the real cookie is Supabase SSR's sb-<project-ref>-auth-token on .thefive.space.
+      # Workplace's own session, kept to this host. A long one is split over wp-account.0, wp-account.1 and so on.
       type: apiKey
       in: cookie
-      name: sb-auth-token
+      name: wp-account
   parameters:
     IdempotencyKey:
       name: Idempotency-Key
@@ -138,6 +319,73 @@ components:
         time:
           type: string
           format: date-time
+    AskSignInCode:
+      type: object
+      additionalProperties: false
+      required: [email, newAccount]
+      properties:
+        email:
+          type: string
+          maxLength: 254
+        newAccount:
+          type: boolean
+          description: True when the person is opening an office, so an unknown address may start an account.
+    SignIn:
+      type: object
+      additionalProperties: false
+      required: [email, code]
+      properties:
+        email:
+          type: string
+          maxLength: 254
+        code:
+          type: string
+          maxLength: 6
+    ChooseWorkspace:
+      type: object
+      additionalProperties: false
+      required: [id]
+      properties:
+        id:
+          type: string
+          format: uuid
+    CreateWorkspace:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name:
+          type: string
+          maxLength: 120
+    CreatedWorkspace:
+      type: object
+      required: [id]
+      properties:
+        id:
+          type: string
+          format: uuid
+    Workspace:
+      type: object
+      required: [id, name, role]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        role:
+          type: string
+          enum: [owner, admin, team_lead, member]
+    Me:
+      type: object
+      required: [email, workspaces]
+      properties:
+        email:
+          type: string
+        workspaces:
+          type: array
+          items:
+            $ref: "#/components/schemas/Workspace"
   responses:
     BadRequest:
       description: The request failed validation.

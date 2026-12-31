@@ -1,0 +1,23 @@
+import type { FiveAccount } from "./domain/account";
+
+export type SendCodeAnswer = "sent" | "too-many" | "failed";
+type CheckCodeAnswer = "signed-in" | "wrong" | "too-many" | "failed";
+export type OpenOfficeAnswer =
+  { readonly result: "opened"; readonly orgId: string } | { readonly result: "too-many" | "failed" };
+
+/** The Five accounts service. Each request gets its own, tied to that request's session. */
+export interface Accounts {
+  /** A code for an unknown address starts a new account only when `mayStart` is true. */
+  readonly sendCode: (email: string, mayStart: boolean) => Promise<SendCodeAnswer>;
+  readonly checkCode: (email: string, code: string) => Promise<CheckCodeAnswer>;
+  /** Null when nobody is signed in, or the session may not be used here. */
+  readonly current: () => Promise<FiveAccount | null>;
+  readonly openOffice: (companyName: string) => Promise<OpenOfficeAnswer>;
+  readonly signOut: () => Promise<void>;
+}
+
+/** Remembers which company this browser works in. The database checks it again on every request. */
+export interface CompanyChoice {
+  readonly remember: (orgId: string) => void;
+  readonly forget: () => void;
+}

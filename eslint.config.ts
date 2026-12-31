@@ -66,6 +66,7 @@ const FILES = [
   { pattern: "lib/wp/shared/site-routes.ts", category: "site-route-contract" },
   { pattern: "lib/wp/*/ports.ts", category: "wp-ports", capture: ["context"] },
   { pattern: "lib/wp/*/index.ts", category: "wp-public", capture: ["context"] },
+  { pattern: "lib/wp/*/server.ts", category: "wp-server", capture: ["context"] },
   { pattern: "lib/wp/*/*/*.test.ts", category: "wp-test", capture: ["context"] },
   { pattern: "lib/wp/*/*/*.test.tsx", category: "wp-test", capture: ["context"] },
 ];
@@ -139,6 +140,15 @@ const layerPolicies = [
     ],
   },
   {
+    // Where a context hands its use cases the real infrastructure. Only route handlers may use it.
+    from: { file: { categories: "wp-server" } },
+    allow: [
+      { to: { element: { types: ["wp-application", "wp-domain", "wp-infra"], ...sameContext("file") } } },
+      portsOf("file"),
+      SHARED,
+    ],
+  },
+  {
     from: { element: { type: "site-presentation" } },
     allow: [
       toElements("site-presentation", "wp-design"),
@@ -163,7 +173,7 @@ const layerPolicies = [
   },
   {
     from: { element: { type: "wp-routes" } },
-    allow: [toElements("wp-routes", "wp-shared"), toPublic],
+    allow: [toElements("wp-routes", "wp-shared"), toPublic, { to: { file: { categories: "wp-server" } } }],
   },
 ];
 
