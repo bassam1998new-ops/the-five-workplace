@@ -177,7 +177,7 @@ Versions marked (repo) were read from the the-five-hr repo's `package.json` at c
 | Agents | MCP server over Streamable HTTP with OAuth 2.1 | @modelcontextprotocol/sdk 1.x (new; Assumed version) | ADR-08 |
 | Errors and traces | Sentry | @sentry/nextjs 10.56 (repo); @sentry/node for office server | Org `the-five-saas` exists |
 | Product analytics | PostHog | posthog-js 1.381 (repo) | Event plan in section 15 |
-| Runtime and package manager | Node.js LTS, pnpm | Node 24 (24.24.0 in `.nvmrc`; HR's `engines` is `24.x`), pnpm 12.29.0 (`packageManager` in `package.json`) | Same Node major as HR; pnpm refuses package versions younger than 7 days (`minimumReleaseAge`) |
+| Runtime and package manager | Node.js LTS, pnpm | Node 24 (24.24.0 in `.nvmrc`; HR's `engines` is `24.x`), pnpm 12.29.0 (`packageManager` in `package.json`) | Same Node major as HR |
 | Unit and integration tests | Vitest | 4.1 (repo) | Existing runner |
 | End-to-end tests | Playwright | 1.x (new for TS; repo e2e runner is Python) | Browser flows for office, chat, calls |
 | Hosting | Coolify on Hetzner (app), Supabase cloud (data), AWS Lightsail for realtime (instance choice is Q5) | confirmed / new | Section 3 |
@@ -2038,7 +2038,7 @@ Workplace is sold globally, so the rules follow the strictest common ground (GDP
 | Copied code | jscpd over TypeScript, Rust, SQL and CSS (50 tokens, 5 lines) | no copied block | In place |
 | Unfinished work | `scripts/quality` stubs check: marker comments, "not implemented" stubs, `todo!` and `unimplemented!`, ignored Rust tests, focused or skipped tests, filler text | none outside `docs/` and the self-test samples | In place |
 | Comments | `scripts/quality` comments check (TypeScript, Rust, SQL): commented-out code, step narration, change history, talking to the reader, banners | none | In place |
-| Dependencies | `scripts/quality` deps check: every direct npm and crates.io dependency exists in the official registry, is pinned exactly, is at least 7 days old (or allowlisted with a reason) and has a reason in `docs/DEPENDENCIES.md`; `pnpm install --frozen-lockfile` | no problem | In place |
+| Dependencies | `scripts/quality` deps check: every direct npm and crates.io dependency exists in the official registry, is pinned exactly and has a reason in `docs/DEPENDENCIES.md`; `pnpm install --frozen-lockfile` | no problem | In place |
 | Rust | `cargo fmt --check`, `cargo clippy --all-targets -D warnings` with the workspace lints in `engine/Cargo.toml` (`unsafe_code` forbidden; clippy `all` and `pedantic`; no `unwrap`, `expect`, `panic`, `todo!`, `unimplemented!`, `dbg!` or printing outside tests), `cargo deny check` (`engine/deny.toml`) | no errors | In place; starts with the first crate (OFF-1) |
 | Self-test of the checks | `pnpm checks:self-test` runs every check on its bad and good samples in `tooling/quality-fixtures/` | each check fails its bad samples on the right rule and passes its good ones | In place |
 | Guard | `wp-gate` guard: no empty passes | every check ran; once app code exists, each check looked at app files and app tests ran (per crate for Rust) | In place |

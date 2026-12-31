@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
@@ -35,9 +35,14 @@ afterAll(() => {
 });
 
 /** `answer` is what the stand-in prints for the last green commit; `code` its exit code. */
-function onPush(answer: string, code = 0, ref = "refs/heads/main"): string {
+function onPush(
+  answer: string,
+  code = 0,
+  ref = "refs/heads/main",
+  more: Readonly<Record<string, string>> = {},
+): string {
   const gh = join(repo, "gh");
-  writeFileSync(gh, `#!/bin/sh\necho '${answer}'\nexit ${String(code)}\n`);
+  writeFileSync(gh, `#!/bin/sh\necho "$@" > asked\necho '${answer}'\nexit ${String(code)}\n`);
   chmodSync(gh, 0o755);
   return execFileSync("bash", [SCRIPT, "client"], {
     cwd: repo,
@@ -49,6 +54,7 @@ function onPush(answer: string, code = 0, ref = "refs/heads/main"): string {
       GITHUB_EVENT_NAME: "push",
       GITHUB_REF: ref,
       GITHUB_REPOSITORY: "owner/repo",
+      ...more,
     },
   }).trim();
 }
@@ -65,6 +71,14 @@ describe("whether files changed since the last green run of main", () => {
     ["the commit is not in the history", "0".repeat(40), 0],
   ])("says yes when %s", (_case, answer, code) => {
     expect(onPush(answer, code)).toBe("changed=true");
+  });
+
+  it("asks for the green runs of ci, or of the workflow that is named", () => {
+    onPush(withClient);
+    expect(readFileSync(join(repo, "asked"), "utf8")).toContain("/workflows/ci.yml/runs?");
+
+    onPush(withClient, 0, "refs/heads/main", { GREEN_WORKFLOW: "wp-visual.yml" });
+    expect(readFileSync(join(repo, "asked"), "utf8")).toContain("/workflows/wp-visual.yml/runs?");
   });
 
   it("says yes for a push anywhere but main", () => {

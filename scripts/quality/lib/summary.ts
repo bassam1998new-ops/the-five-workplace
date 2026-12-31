@@ -39,6 +39,20 @@ function coverageLine(results: readonly StepResult[]): string {
   return `- Line coverage: ${parts.join(", ")}`;
 }
 
+function listed(
+  results: readonly StepResult[],
+  linesOf: (result: StepResult) => readonly string[],
+): string[] {
+  return results
+    .filter((result) => linesOf(result).length > 0)
+    .map(
+      (result) =>
+        `**${result.title}**\n\n${linesOf(result)
+          .map((line) => `- \`${escapeCell(line)}\``)
+          .join("\n")}`,
+    );
+}
+
 /** The markdown both the job summary and the issue comment show. */
 export function renderSummary(results: readonly StepResult[], context: SummaryContext): string {
   const failed = results.filter((result) => result.status === "failed").length;
@@ -47,12 +61,8 @@ export function renderSummary(results: readonly StepResult[], context: SummaryCo
     (result) =>
       `| ${result.title} | ${ICON[result.status]} | ${String(result.files.app)} / ${String(result.files.tooling)} | ${escapeCell(result.detail)} |`,
   );
-  const problems = results
-    .filter((result) => result.problems.length > 0)
-    .map(
-      (result) =>
-        `**${result.title}**\n\n${result.problems.map((line) => `- \`${escapeCell(line)}\``).join("\n")}`,
-    );
+  const problems = listed(results, (result) => result.problems);
+  const notices = listed(results, (result) => result.notices ?? []);
   return [
     `### Automatic checks for ${context.sha}`,
     "",
@@ -66,6 +76,7 @@ export function renderSummary(results: readonly StepResult[], context: SummaryCo
     "| --- | --- | --- | --- |",
     ...rows,
     ...(problems.length === 0 ? [] : ["", "#### Problems", "", ...problems]),
+    ...(notices.length === 0 ? [] : ["", "#### Waits for a task", "", ...notices]),
     "",
   ].join("\n");
 }

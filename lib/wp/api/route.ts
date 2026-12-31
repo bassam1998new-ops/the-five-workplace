@@ -3,22 +3,22 @@ import { contractOf, type OperationContract, type OperationId } from "./contract
 import { raisedError, type RaisedStatuses } from "./core-errors";
 import { isDevelopmentOrTest } from "./environment";
 import { errorResponse, WpError } from "./errors";
-import type { operations } from "./generated/types.gen";
+import type { Operations } from "./generated/operations.gen";
 import { bodyOf, checked, fromText, queryOf } from "./input";
+import type { BodyOf } from "./operation-types";
 import { reportFailure } from "./report";
 import { requestIdFrom } from "./request-id";
 
-type JsonOf<T> = T extends { content: { "application/json": infer Body } } ? Body : undefined;
 type Declared<T> = [Exclude<T, undefined>] extends [never] ? undefined : Exclude<T, undefined>;
 type SuccessStatus<Op extends OperationId> = Extract<
-  keyof operations[Op]["responses"],
+  keyof Operations[Op]["responses"],
   200 | 201 | 202 | 204
 >;
 
-export type RequestOf<Op extends OperationId> = JsonOf<Declared<operations[Op]["requestBody"]>>;
-export type QueryOf<Op extends OperationId> = Declared<operations[Op]["parameters"]["query"]>;
-export type ParamsOf<Op extends OperationId> = Declared<operations[Op]["parameters"]["path"]>;
-export type ResponseOf<Op extends OperationId> = JsonOf<operations[Op]["responses"][SuccessStatus<Op>]>;
+export type RequestOf<Op extends OperationId> = Declared<Operations[Op]["data"]["body"]>;
+export type QueryOf<Op extends OperationId> = Declared<Operations[Op]["data"]["query"]>;
+export type ParamsOf<Op extends OperationId> = Declared<Operations[Op]["data"]["path"]>;
+export type ResponseOf<Op extends OperationId> = BodyOf<Operations[Op]["responses"][SuccessStatus<Op>]>;
 
 export interface RouteContext<Body, Query, Params> {
   readonly req: NextRequest;

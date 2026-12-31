@@ -96,6 +96,10 @@ export async function commentOnIssue(context: GitHubContext, issue: number, body
   await call(context, "POST", `/issues/${String(issue)}/comments`, { body });
 }
 
+export async function updateIssueBody(context: GitHubContext, issue: number, body: string): Promise<void> {
+  await call(context, "PATCH", `/issues/${String(issue)}`, { body });
+}
+
 export async function closeIssue(context: GitHubContext, issue: number): Promise<void> {
   await call(context, "PATCH", `/issues/${String(issue)}`, { state: "closed", state_reason: "completed" });
 }

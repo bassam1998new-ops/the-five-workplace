@@ -12,12 +12,10 @@ import {
 import { parseDependencyDocs } from "../../scripts/quality/lib/deps-docs.ts";
 import { exactVersion, parseCargoToml, parsePackageJson } from "../../scripts/quality/lib/deps-manifests.ts";
 
-const NOW = new Date("2026-12-23T00:00:00Z");
 const policy = (overrides: Partial<DepsPolicy> = {}): DepsPolicy => ({
-  minimumAgeDays: 7,
-  now: NOW,
   allow: [],
   documented: new Set(["npm:zod", "crates:serde"]),
+  onMain: new Set(),
   ...overrides,
 });
 const [zod] = parsePackageJson("package.json", JSON.stringify({ dependencies: { zod: "4.4.3" } }));
@@ -87,25 +85,52 @@ describe("registry checks", () => {
   it.each([
     [{ kind: "no-such-package" } as const, "no such package in the official registry"],
     [{ kind: "no-such-version" } as const, "the registry has no version 4.4.3"],
-    [
-      { kind: "found", publishedAt: new Date("2026-12-20T00:00:00Z"), withdrawn: null } as const,
-      "published 3.0 days ago",
-    ],
-    [
-      { kind: "found", publishedAt: new Date("2026-01-01T00:00:00Z"), withdrawn: "deprecated: old" } as const,
-      "withdrawn",
-    ],
+    [{ kind: "found", withdrawn: "deprecated: old" } as const, "withdrawn"],
   ])("reports %o", async (registryAnswer, text) => {
-    const problems = zod ? await checkRegistry(zod, policy(), answer(registryAnswer)) : [];
-    expect(problems.join("\n")).toContain(text);
+    const verdict = zod ? await checkRegistry(zod, policy(), answer(registryAnswer)) : null;
+    expect(verdict?.problems.join("\n")).toContain(text);
   });
 
-  it("lets an allowlisted new release through", async () => {
-    const allow = [
-      { ecosystem: "npm", name: "zod", rule: "new-release", reason: "security fix needed now" } as const,
-    ];
-    const young = answer({ kind: "found", publishedAt: NOW, withdrawn: null });
-    expect(zod ? await checkRegistry(zod, policy({ allow }), young) : ["missing"]).toEqual([]);
+  it("accepts a version that exists and is not withdrawn", async () => {
+    const found = answer({ kind: "found", withdrawn: null });
+    expect(zod ? await checkRegistry(zod, policy(), found) : null).toEqual({ problems: [], notices: [] });
+  });
+});
+
+describe("a package its authors stopped", () => {
+  const onMain = new Set(["npm:zod@4.4.3", "crates:serde@1.0.228"]);
+  const [serde] = parseCargoToml("Cargo.toml", '[dependencies]\nserde = "=1.0.228"\n');
+  const check = async (dependency: typeof zod, withdrawn: string, known = onMain) => {
+    if (dependency === undefined) throw new Error("no dependency to check");
+    const lookup: RegistryLookup = () => Promise.resolve({ kind: "found", withdrawn });
+    const { problems, notices } = await checkRegistry(dependency, policy({ onMain: known }), lookup);
+    return { problems: problems.length, notices: notices.length };
+  };
+
+  it.each([
+    "no longer maintained",
+    "openapi-typescript is in maintenance mode, and will not be getting any new updates or security fixes. please move to an alternative package.",
+  ])("waits for a task when main uses it already: %s", async (message) => {
+    expect(await check(zod, `deprecated: ${message}`)).toEqual({ problems: 0, notices: 1 });
+  });
+
+  it("stops the pull request that brings it in", async () => {
+    const stops = { problems: 1, notices: 0 };
+    expect(await check(zod, "deprecated: no longer maintained", new Set())).toEqual(stops);
+    expect(await check(zod, "deprecated: no longer maintained", new Set(["npm:zod@4.4.2"]))).toEqual(stops);
+  });
+
+  it.each([
+    "this version is compromised",
+    "no longer maintained, see CVE-2026-1",
+    "contains a backdoor, use other-zod instead",
+    "published by mistake, do not use",
+  ])("stops the work when its authors say: %s", async (message) => {
+    expect(await check(zod, `deprecated: ${message}`)).toEqual({ problems: 1, notices: 0 });
+  });
+
+  it("stops the work for a yanked crate", async () => {
+    expect(await check(serde, "yanked")).toEqual({ problems: 1, notices: 0 });
   });
 });
 

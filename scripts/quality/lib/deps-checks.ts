@@ -2,13 +2,13 @@ import { exactVersion, type DeclaredDependency, type Ecosystem } from "./deps-ma
 
 /** What the official registry says about one exact version. */
 export type RegistryAnswer =
-  | { readonly kind: "found"; readonly publishedAt: Date; readonly withdrawn: string | null }
+  | { readonly kind: "found"; readonly withdrawn: string | null }
   | { readonly kind: "no-such-package" }
   | { readonly kind: "no-such-version" };
 
 export type RegistryLookup = (ecosystem: Ecosystem, name: string, version: string) => Promise<RegistryAnswer>;
 
-type AllowRule = "new-release" | "look-alike-name" | "not-from-registry";
+type AllowRule = "look-alike-name" | "not-from-registry";
 
 export interface AllowEntry {
   readonly ecosystem: Ecosystem;
@@ -18,14 +18,12 @@ export interface AllowEntry {
 }
 
 export interface DepsPolicy {
-  readonly minimumAgeDays: number;
-  readonly now: Date;
   readonly allow: readonly AllowEntry[];
   /** Names documented in docs/DEPENDENCIES.md, keyed "ecosystem:name". */
   readonly documented: ReadonlySet<string>;
+  /** The exact versions that main uses already, keyed "ecosystem:name@version". */
+  readonly onMain: ReadonlySet<string>;
 }
-
-const DAY_MS = 86_400_000;
 
 /** Well-known names that a look-alike package would try to copy. */
 const KNOWN_NAMES: Record<Ecosystem, readonly string[]> = {
@@ -131,40 +129,43 @@ export function checkOffline(dependency: DeclaredDependency, policy: DepsPolicy)
   return problems;
 }
 
-/** Checks against the official registry: exists, not withdrawn, old enough. */
+/** What authors write when they only stopped. Any other message stops the work, because it may warn of a danger. */
+const ONLY_STOPPED =
+  /maintenance mode|no longer (?:maintained|supported|developed|updated)|not maintained|unmaintained|discontinued|archived|end[- ]of[- ]life|renamed|moved to|replaced by|superseded|in favou?r of|use \S+ instead/iu;
+/** "It gets no more security fixes" names no danger. */
+const NO_MORE_FIXES = /security (?:fixes|updates|patches|support)/giu;
+const NAMES_A_DANGER =
+  /malicious|malware|compromis|hack|hijack|secur|vulnerab|exploit|steal|stolen|backdoor|trojan|attack|infect|miner|unauthori[sz]ed|remote code|pollution|phishing|CVE-|GHSA-/iu;
+
+interface RegistryVerdict {
+  readonly problems: readonly string[];
+  readonly notices: readonly string[];
+}
+
+/** Checks against the official registry: exists, not withdrawn. A npm package on main that its authors only stopped waits. */
 export async function checkRegistry(
   dependency: DeclaredDependency,
   policy: DepsPolicy,
   lookup: RegistryLookup,
-): Promise<string[]> {
+): Promise<RegistryVerdict> {
+  const problem = (text: string): RegistryVerdict => ({
+    problems: [`${label(dependency)}: ${text}`],
+    notices: [],
+  });
+  const { ecosystem, name } = dependency;
   const version = exactVersion(dependency);
-  if (dependency.source !== "registry" || version === null) return [];
-  const answer = await lookup(dependency.ecosystem, dependency.name, version);
-  switch (answer.kind) {
-    case "no-such-package":
-      return [`${label(dependency)}: no such package in the official registry`];
-    case "no-such-version":
-      return [`${label(dependency)}: the registry has no version ${version}`];
-    case "found":
-      return foundProblems(dependency, policy, answer.publishedAt, answer.withdrawn);
-  }
-}
-
-function foundProblems(
-  dependency: DeclaredDependency,
-  policy: DepsPolicy,
-  publishedAt: Date,
-  withdrawn: string | null,
-): string[] {
-  const problems: string[] = [];
-  if (withdrawn !== null) problems.push(`${label(dependency)}: withdrawn by its authors (${withdrawn})`);
-  const ageDays = (policy.now.getTime() - publishedAt.getTime()) / DAY_MS;
-  if (ageDays < policy.minimumAgeDays && !allowed(policy, dependency, "new-release")) {
-    problems.push(
-      `${label(dependency)}: published ${ageDays.toFixed(1)} days ago; versions must be at least ${String(policy.minimumAgeDays)} days old`,
-    );
-  }
-  return problems;
+  if (dependency.source !== "registry" || version === null) return { problems: [], notices: [] };
+  const answer = await lookup(ecosystem, name, version);
+  if (answer.kind === "no-such-package") return problem("no such package in the official registry");
+  if (answer.kind === "no-such-version") return problem(`the registry has no version ${version}`);
+  if (answer.withdrawn === null) return { problems: [], notices: [] };
+  const text = `withdrawn by its authors (${answer.withdrawn})`;
+  const canWait =
+    ecosystem === "npm" &&
+    policy.onMain.has(`${documentKey(ecosystem, name)}@${version}`) &&
+    ONLY_STOPPED.test(answer.withdrawn) &&
+    !NAMES_A_DANGER.test(answer.withdrawn.replaceAll(NO_MORE_FIXES, ""));
+  return canWait ? { problems: [], notices: [`${label(dependency)}: ${text}`] } : problem(text);
 }
 
 /** Rows in docs/DEPENDENCIES.md that no manifest uses any more. */

@@ -15,7 +15,7 @@ import {
   editorialPage,
   expectedEditorialPage,
   filterHelpAnswers,
-  routeCoverage,
+  expectOwnRoutes,
 } from "./marketing-observations";
 
 const pages = [
@@ -60,11 +60,9 @@ describe("the additional Help guides", () => {
     expect(externalLinks.every((href) => knownPaths.has(href))).toBe(true);
   });
 
-  it("keeps the nineteen frozen paths and four earlier resource paths separate", () => {
-    expect(SITE_PATHS).toHaveLength(19);
-    expect(RESOURCE_PATHS).toHaveLength(4);
+  it("keeps the frozen, resource and Help guide paths apart, each guide with its own title and description", () => {
     expect(HELP_GUIDE_PATHS).toEqual(pages.map(({ path }) => path));
-    expect(routeCoverage(knownPaths, pages)).toEqual({ paths: 26, titles: 3, descriptions: 3 });
+    expectOwnRoutes([SITE_PATHS, RESOURCE_PATHS, HELP_GUIDE_PATHS], pages);
   });
 
   it("exposes every article from Help while preserving search of the frozen answers", () => {
@@ -75,7 +73,7 @@ describe("the additional Help guides", () => {
     }
     const { input, observed } = filterHelpAnswers();
     expect(observed).toEqual({ matchingCall: true, unrelatedLeave: null, noAnswer: true });
-    expect(nav.querySelectorAll("a")).toHaveLength(4);
+    expect(nav.querySelectorAll("a")).toHaveLength(pages.length + 1);
     expect(nav.querySelectorAll('a[href="/workplace-hr"]')).toHaveLength(1);
     fireEvent.change(input, { target: { value: "" } });
     expect(screen.getByText("How do I leave?")).toBeTruthy();

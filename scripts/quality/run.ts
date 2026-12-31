@@ -57,6 +57,7 @@ async function main(): Promise<number> {
     if (files === null) await writeResult(TOOLING_ROOT, result);
     say(line(result));
     for (const problem of result.problems) say(`        ${problem}`);
+    for (const notice of result.notices ?? []) say(`        waits for a task: ${notice}`);
     if (result.status === "failed") failed += 1;
   }
   return failed === 0 ? 0 : 1;
