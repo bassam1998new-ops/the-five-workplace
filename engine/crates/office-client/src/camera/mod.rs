@@ -7,7 +7,6 @@ mod orbit;
 use crate::layout::{Part, Plan};
 use bevy::{camera::visibility::RenderLayers, prelude::*, window::PrimaryWindow};
 
-/// Modes in the Office view menu.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum CameraMode {
     /// Free orbit.
@@ -22,11 +21,8 @@ pub enum CameraMode {
 /// The shell triggers these on the main world.
 #[derive(Clone, Copy)]
 pub enum CameraCommand {
-    /// Pick a view explicitly.
     SetMode(CameraMode),
-    /// One step closer.
     ZoomIn,
-    /// One step farther.
     ZoomOut,
     /// Resume following after a pan.
     CentreOnMe,
@@ -35,20 +31,17 @@ pub enum CameraCommand {
     /// Track this avatar, or clear the target on leave.
     SetFollow(Option<Entity>),
 }
-/// Input from the view controls.
 #[derive(Event)]
 pub struct CameraCommandEvent(pub CameraCommand);
 /// Effective mode changed, including automatic transitions.
 #[derive(Event)]
 pub struct CameraModeChanged(pub CameraMode);
-/// Identifies the main viewport.
 #[derive(Component)]
 pub struct OfficeCamera;
 
 /// User view state, independent of the physical size of the canvas.
 #[derive(Resource)]
 pub struct CameraRig {
-    /// Effective projection.
     pub mode: CameraMode,
     previous: CameraMode,
     auto: bool,

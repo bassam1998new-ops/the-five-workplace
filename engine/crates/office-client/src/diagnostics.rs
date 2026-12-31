@@ -6,7 +6,6 @@ use std::collections::VecDeque;
 /// Sent once after a completed render pass with actual mesh submissions.
 #[derive(Event)]
 pub struct FirstFrameDrawn {
-    /// Time since app initialization.
     pub ms_since_start: f64,
 }
 
@@ -15,9 +14,7 @@ pub struct FirstFrameDrawn {
 pub struct FrameStats {
     /// Frames divided by wall time.
     pub fps: f32,
-    /// Median frame interval.
     pub p50_ms: f32,
-    /// 95th percentile interval.
     pub p95_ms: f32,
     /// Material draw calls after batching.
     pub draw_calls: u32,
