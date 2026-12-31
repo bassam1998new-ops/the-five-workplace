@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, screen } from "@testing-library/react";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CardFilm, HeroFilm } from "../../../components/site/film";
@@ -8,6 +8,7 @@ import { stubObserver } from "./observer";
 
 const play = vi.fn<() => Promise<void>>();
 const pause = vi.fn<() => void>();
+const load = vi.fn<() => void>();
 
 function stubCalm(matches: boolean): { set: (next: boolean) => void } {
   const query = Object.assign(new EventTarget(), { matches });
@@ -28,8 +29,10 @@ function hideTab(hidden: boolean): void {
 beforeEach(() => {
   play.mockReset().mockResolvedValue();
   pause.mockReset();
+  load.mockReset();
   vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(play);
   vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(pause);
+  vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(load);
 });
 
 afterEach(() => {
@@ -42,13 +45,24 @@ describe("playing", () => {
     stubCalm(false);
     const { report } = stubObserver();
     render(<HeroFilm name="work" />);
+    const video = screen.getByLabelText(/^Projects in use/u);
+    expect(video.querySelectorAll("source[src]")).toHaveLength(0);
+    expect(load).not.toHaveBeenCalled();
     expect(play).not.toHaveBeenCalled();
 
     report(true);
+    expect([...video.querySelectorAll("source[src]")].map((source) => source.getAttribute("src"))).toEqual([
+      "/site/media/r-work-phone.mp4",
+      "/site/media/r-work.mp4",
+    ]);
+    expect(load).toHaveBeenCalledTimes(1);
     expect(play).toHaveBeenCalledTimes(1);
 
     report(false);
     expect(pause).toHaveBeenCalledTimes(1);
+    expect(video.querySelectorAll("source[src]")).toHaveLength(2);
+    report(true);
+    expect(load).toHaveBeenCalledTimes(1);
   });
 
   it("pauses while the tab is hidden", () => {
@@ -71,6 +85,8 @@ describe("playing", () => {
     report(true);
 
     expect(play).not.toHaveBeenCalled();
+    expect(load).not.toHaveBeenCalled();
+    expect(screen.getByLabelText(/^Projects in use/u).querySelectorAll("source[src]")).toHaveLength(0);
   });
 
   it("follows the motion setting, but does not start a film that is off screen", () => {
@@ -79,12 +95,18 @@ describe("playing", () => {
     render(<HeroFilm name="work" />);
     report(true);
 
+    const video = screen.getByLabelText(/^Projects in use/u);
     calm.set(true);
     expect(pause).toHaveBeenCalledTimes(1);
+    expect(video.querySelectorAll("source[src]")).toHaveLength(0);
 
     report(false);
     calm.set(false);
     expect(play).toHaveBeenCalledTimes(1);
+    expect(video.querySelectorAll("source[src]")).toHaveLength(0);
+    report(true);
+    expect(video.querySelectorAll("source[src]")).toHaveLength(2);
+    expect(play).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -96,15 +118,20 @@ describe("data-saving and playback refusal", () => {
     const { report } = stubObserver();
     render(<HeroFilm name="work" />);
     report(true);
+    const video = screen.getByLabelText(/^Projects in use/u);
     expect(play).not.toHaveBeenCalled();
+    expect(video.querySelectorAll("source[src]")).toHaveLength(0);
+    expect(load).not.toHaveBeenCalled();
 
     data.matches = false;
     data.dispatchEvent(new Event("change"));
     expect(play).toHaveBeenCalledTimes(1);
+    expect(video.querySelectorAll("source[src]")).toHaveLength(2);
 
     data.matches = true;
     data.dispatchEvent(new Event("change"));
     expect(pause).toHaveBeenCalled();
+    expect(video.querySelectorAll("source[src]")).toHaveLength(0);
   });
 
   it("does not start a film when the browser connection requests data saving", () => {
@@ -117,6 +144,7 @@ describe("data-saving and playback refusal", () => {
       const view = render(<HeroFilm name="work" />);
       report(true);
       expect(play).not.toHaveBeenCalled();
+      expect(screen.getByLabelText(/^Projects in use/u).querySelectorAll("source[src]")).toHaveLength(0);
       connection.saveData = false;
       connection.dispatchEvent(new Event("change"));
       expect(play).toHaveBeenCalledTimes(1);
@@ -164,7 +192,7 @@ function describeFilm(video: HTMLVideoElement): Drawn {
     sources: own
       ? [[own, "video/webm", null]]
       : sources.map((source) => [
-          fileOf(source.getAttribute("src")),
+          fileOf(source.getAttribute("src") ?? source.getAttribute("data-src")),
           source.getAttribute("type"),
           source.getAttribute("media"),
         ]),
@@ -197,7 +225,15 @@ describe("the same films as the prototype", () => {
       </>
     );
 
-    expect(builtFilms(cards)).toEqual(prototypeFilms("index"));
+    const original = prototypeFilms("index");
+    const phoneFiles = ["v-chat-phone.webm", "v-work-phone.webm", "v-reports-phone.webm"];
+    const expected = phoneFiles.map((file, index) => {
+      const frozen = original[index];
+      if (!frozen) throw new Error("A frozen Home film is missing");
+      return { ...frozen, sources: [[file, "video/webm", "(max-width:600px)"], ...frozen.sources] };
+    });
+    expect(original).toHaveLength(phoneFiles.length);
+    expect(builtFilms(cards)).toEqual(expected);
   });
 
   it("with every file in the public folder", () => {
@@ -210,4 +246,14 @@ describe("the same films as the prototype", () => {
     expect(files.length).toBeGreaterThan(20);
     expect(missing).toEqual([]);
   });
+
+  it.each(["chat", "work", "reports"])(
+    "serves a smaller mobile encoding of the original Home %s film",
+    (name) => {
+      const original = statSync(`public/site/media/v-${name}.webm`);
+      const mobile = statSync(`public/site/media/v-${name}-phone.webm`);
+      expect(mobile.size).toBeGreaterThan(0);
+      expect(mobile.size).toBeLessThan(original.size);
+    },
+  );
 });

@@ -31,7 +31,10 @@ const cardFilm = (file: string, label: string): FilmFiles => ({
   poster: `${MEDIA}/${file}.jpg`,
   height: 860,
   label,
-  sources: [{ src: `${MEDIA}/${file}.webm`, type: "video/webm" }],
+  sources: [
+    { src: `${MEDIA}/${file}-phone.webm`, type: "video/webm", media: PHONE },
+    { src: `${MEDIA}/${file}.webm`, type: "video/webm" },
+  ],
 });
 
 export type HeroFilmName = "office" | "chat" | "work" | "dina" | "agents" | "reports";
