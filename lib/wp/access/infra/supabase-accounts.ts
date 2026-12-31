@@ -35,7 +35,7 @@ export function codeSender(
   url: string,
   key: string,
   global: SupabaseClientOptions<"public">["global"] = {},
-): SupabaseClient {
+): ReturnType<typeof createClient> {
   return createClient(url, key, {
     auth: { flowType: "implicit", persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     global,
