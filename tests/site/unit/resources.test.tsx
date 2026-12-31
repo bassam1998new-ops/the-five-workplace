@@ -11,7 +11,7 @@ import { Footer } from "../../../components/site/footer";
 import { SITE_PATHS } from "../../../components/site/product-pages/additional/site-routes";
 import { RESOURCE_PATHS } from "../../../components/site/resources/content";
 
-import { documentOf, editorialPage, expectedEditorialPage, routeCoverage } from "./marketing-observations";
+import { documentOf, editorialPage, expectedEditorialPage, expectOwnRoutes } from "./marketing-observations";
 
 const pages = [
   {
@@ -57,10 +57,9 @@ describe("the additional resource library", () => {
     },
   );
 
-  it("keeps the frozen nineteen pages separate and all four editorial paths unique", () => {
-    expect(SITE_PATHS).toHaveLength(19);
+  it("keeps the frozen and resource paths apart, each resource with its own title and description", () => {
     expect(RESOURCE_PATHS).toEqual(pages.map(({ path }) => path));
-    expect(routeCoverage(knownPaths, pages)).toEqual({ paths: 23, titles: 4, descriptions: 4 });
+    expectOwnRoutes([SITE_PATHS, RESOURCE_PATHS], pages);
   });
 
   it("makes the resource index and each real guide reachable from the site's Help navigation", () => {

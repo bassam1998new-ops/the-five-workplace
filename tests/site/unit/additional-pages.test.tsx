@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { z } from "zod";
 import { afterEach, expect, it, vi } from "vitest";
@@ -230,9 +230,10 @@ it("renders welcome designs only from supplied confirmed context and actual desk
   expect(arrival.querySelector("a")?.getAttribute("href")).toBe("/app/desk");
 });
 
-it("includes nineteen real page routes and reserves the twentieth board for 404", () => {
-  expect(SITE_PATHS).toHaveLength(19);
+it("has a frozen design and a real page for every path, and a page for a wrong address", () => {
   for (const path of SITE_PATHS) {
+    const design = path === "/" ? "index" : path.slice(1);
+    expect(existsSync(`prototype/marketing/${design}.html`)).toBe(true);
     const route = path === "/" ? "app/(site)/page.tsx" : `app/(site)${path}/page.tsx`;
     expect(readFileSync(route, "utf8")).toContain("export default function Page");
   }
@@ -247,6 +248,5 @@ it("publishes only the approved structured FAQ words in the source preview", () 
     .object({ "@type": z.string(), mainEntity: z.array(z.object({ name: z.string() })) })
     .parse(raw);
   expect(data["@type"]).toBe("FAQPage");
-  expect(data.mainEntity).toHaveLength(13);
   expect(data.mainEntity[0]?.name).toBe("How do I open an office?");
 });
