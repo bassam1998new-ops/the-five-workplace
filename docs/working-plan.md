@@ -70,7 +70,7 @@ Asked by the owner on 1 Jan 2027: clean code and clean lint rules, no tech debt 
 | Part of the app that reaches into another part | ESLint layers | `rules.py` | `source_check.py` |
 | Unfinished work, comments that say nothing, skipped tests | Own checks | `rules.py` | `source_check.py` |
 | Silenced rule without a reason | ESLint | `rules.py` | `source_check.py` |
-| Unused code | knip | Not checked: the tools need a full Mac build | detekt, private code only |
+| Unused code | knip | Not checked yet: the tools need a full Mac build for each run | detekt, private code only |
 
 1. **Fix the code, not the check.** A limit is never raised, and a rule never silenced, to get a pull request through. A real exception says why on the same line or the line above.
 2. **No "clean up later".** Code that a change makes useless is deleted in the same pull request. Something found outside the change becomes an issue.
