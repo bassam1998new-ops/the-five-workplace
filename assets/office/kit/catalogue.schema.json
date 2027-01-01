@@ -44,6 +44,7 @@
           },
           "height_m": { "type": "number", "minimum": 0, "maximum": 4 },
           "place": { "enum": ["floor", "wall", "opening", "surface", "decal"] },
+          "also_place": { "enum": ["floor", "wall", "opening", "surface", "decal"] },
           "surface": { "type": "boolean", "default": false },
           "surface_height_m": { "type": "number" },
           "blocks": { "type": "boolean" },

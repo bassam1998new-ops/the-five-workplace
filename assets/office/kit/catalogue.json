@@ -279,6 +279,72 @@
       "blocks": false,
       "layer": "object",
       "rot_step": 90
+    },
+    {
+      "key": "kit_plant_potted_v1",
+      "group": "plant",
+      "ui_category": "plants",
+      "name": {
+        "en": "Potted plant",
+        "ar": "نبتة في أصيص"
+      },
+      "footprint": [1, 1],
+      "height_m": 0.85,
+      "place": "floor",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90,
+      "tri_budget": 3000,
+      "byte_budget": 200000
+    },
+    {
+      "key": "kit_plant_flower_pot_v1",
+      "group": "plant",
+      "ui_category": "plants",
+      "name": {
+        "en": "Flower pot",
+        "ar": "أصيص زهور"
+      },
+      "footprint": [1, 1],
+      "height_m": 0.42,
+      "place": "floor",
+      "also_place": "surface",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90,
+      "tri_budget": 3000,
+      "byte_budget": 200000
+    },
+    {
+      "key": "kit_plant_tree_v1",
+      "group": "plant",
+      "ui_category": "plants",
+      "name": {
+        "en": "Tree",
+        "ar": "شجرة"
+      },
+      "footprint": [4, 4],
+      "height_m": 2.7,
+      "place": "floor",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90,
+      "tri_budget": 12000
+    },
+    {
+      "key": "kit_plant_pine_tree_v1",
+      "group": "plant",
+      "ui_category": "plants",
+      "name": {
+        "en": "Pine tree",
+        "ar": "شجرة صنوبر"
+      },
+      "footprint": [2, 2],
+      "height_m": 1.9,
+      "place": "floor",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90
     }
   ]
 }
