@@ -1,13 +1,14 @@
 /**
  * The schema guard (WP-126): a migration may change objects in Workplace's own schemas only, and
  * SQL the scan cannot judge is refused. It reads text, so it does not see what a called function
- * does, nor a write through a view whose name a later file changed: the database role of contract
- * item H3 is the real guard.
+ * does, nor a write through a view whose name a later file changed. The real guard is in the
+ * database: the role `workplace_migrator` and HR's own check after every change (contract item H3).
+ * The rules of that check are here too, so a file fails on its pull request and not at the deploy.
  */
 import { statements, symbol, tokens, type Token } from "./sql.ts";
 import { createdView, DDL, named, openings, skip, targets, word, writes } from "./targets.ts";
 
-const SCHEMAS = ["workplace", "workplace_api", "wp_dbos"];
+const SCHEMAS = ["workplace", "workplace_api"];
 const STARTS = [
   "create",
   "alter",
@@ -63,6 +64,16 @@ function isDynamic(s: readonly Token[], i: number): boolean {
   return !calls && !["on", ","].includes(s[i + 1]?.text ?? "");
 }
 
+/** `all` holds `create` too. What another role makes in our schemas would escape HR's check. */
+function letsCreate(s: readonly Token[], i: number): boolean {
+  const on = s.findIndex((_, at) => at > i && word(s, at) === "on");
+  return (
+    word(s, i) === "grant" &&
+    word(s, on + 1) === "schema" &&
+    s.slice(i, on).some((_, at) => ["create", "all"].includes(word(s, i + at)))
+  );
+}
+
 /** A DDL word `targets` did not read may only be a part of an ALTER, or a privilege of a GRANT. */
 function isStray(s: readonly Token[], i: number): boolean {
   if (!DDL.includes(word(s, i))) return false;
@@ -102,6 +113,11 @@ const RULES: readonly (readonly [(s: readonly Token[], i: number) => boolean, st
     (s, i) => named(s, i) && s[i]?.text === "search_path" && !emptiesSearchPath(s, i),
     "search_path may only be set to ''",
   ],
+  [letsCreate, "no other role may create in these schemas"],
+  [
+    (s, i) => named(s, i) && s[i]?.text === "auth" && symbol(s[i + 1], "."),
+    "our role cannot use auth; the caller is core.my_person(core.current_org())",
+  ],
   [(s, i) => word(s, i) === "owner" && word(s, i + 1) === "to", "the owner of an object never changes"],
   [(s, i) => word(s, i) === "disable" && word(s, i + 1) === "row", "every table keeps row level security"],
   [(s, i) => word(s, i) === "no" && word(s, i + 1) === "force", "every table keeps row level security"],
@@ -116,7 +132,16 @@ function routineShape(s: readonly Token[]): string | null {
   if (other) return "a routine may only set search_path to ''";
   const asOwner = s.some((_, i) => word(s, i) === "security" && word(s, i + 1) === "definer");
   const emptied = s.some((_, i) => word(s, i) === "set" && emptiesSearchPath(s, i + 1));
-  return asOwner && !emptied ? "a security definer routine must set search_path to ''" : null;
+  if (asOwner && !emptied) return "a security definer routine must set search_path to ''";
+  // HR's work can set these off: a deleted person, and the daily purge.
+  const setOffByHr = s.some(
+    (_, i) => (word(s, i) === "returns" && word(s, i + 1) === "trigger") || word(s, i) === "purge_org",
+  );
+  const asCaller = s.some((_, i) => word(s, i) === "security" && word(s, i + 1) === "invoker");
+  const created = s.some((_, i) => isRoutine(s, i) && word(s, i) === "create");
+  return setOffByHr && (asCaller || (created && !asOwner))
+    ? "a trigger function and purge_org must be security definer"
+    : null;
 }
 
 /** Past the words of plpgsql that lead up to a statement: `if .. then`, `for .. loop`, labels. */

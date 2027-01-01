@@ -389,10 +389,12 @@ jobs:
           sudo -u postgres psql -v ON_ERROR_STOP=1 <<'SQL'
           create role admin superuser login password 'throwaway';
           create role workplace_migrator login password 'throwaway';
+          create role wp_dbos_worker login password 'throwaway';
           create database wp_test;
           \connect wp_test
           create schema workplace authorization workplace_migrator;
           create schema workplace_api authorization workplace_migrator;
+          create schema wp_dbos authorization wp_dbos_worker;
           SQL
       - name: Apply the migrations and try what must stop
         run: pnpm exec vitest run --config vitest.db.config.ts

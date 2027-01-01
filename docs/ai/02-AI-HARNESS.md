@@ -612,7 +612,7 @@ alter table workplace.dina_thread_summaries enable row level security;
 create policy dina_thread_summaries_own on workplace.dina_thread_summaries
   for select to authenticated using (
     org_id = (select core.current_org())
-    and person_id in (select p.id from core.people p where p.user_id = (select auth.uid())));
+    and person_id = (select workplace.my_person()));
 ```
 
 When a `dina.chat` run ends and the thread's turns after `upto_run_id` pass `ai_actions.summarise_after_tokens`, the gateway enqueues job `dina_thread_summary` (idempotency key `thread_summary:<thread_id>:<version>`). The job runs `dina.thread_summary` as the person on `thread_summary` + `thread_history_full` and writes a new summary that keeps names, ids, dates, open asks and decisions. The next `dina.chat` call sends the summary plus the last `history_turns` turns. If the job has not finished, the call sends the old summary plus more turns, cut to budget (section 8.3). Provider compaction (Claude's API feature) may be used by the Anthropic route as a shortcut, but the stored summary is the source of truth.
@@ -803,7 +803,7 @@ Statuses (from the docs): `ENQUEUED`, `DELAYED`, `SUSPENDED`, `PENDING` (running
 
 Rules for the `wp_dbos` schema:
 - Supabase does not expose it through the Data API (not in "Exposed schemas"); the migration revokes everything from `public`, `anon` and `authenticated`.
-- The worker logs in as role `wp_dbos_worker`, which owns schema `wp_dbos` and nothing else in it is ours; DBOS creates and migrates its own tables when the worker starts (`runMigrations: true`, the default). The Next.js app's DBOS client uses the same role (it needs to write `workflow_status` to enqueue). The role is created by the deploy script `scripts/wp/ai-worker-role.sql` run with the service key, never in a migration (no secret in SQL files). **Proposed 25 Dec 2026, waits for the owner:** HR's core migration creates the role without a password and the schema `wp_dbos` it owns (contract item H3), and the script is never written. WP-105 then proves with the pinned DBOS version that the worker starts and upgrades its tables without the right to create a schema.
+- The worker logs in as role `wp_dbos_worker`, which owns schema `wp_dbos` and nothing else in it is ours; DBOS creates and migrates its own tables when the worker starts (`runMigrations: true`, the default). The Next.js app's DBOS client uses the same role (it needs to write `workflow_status` to enqueue). HR's core migration creates the role without a password, and the schema `wp_dbos` it owns (contract item H3, on staging since 1 Jan 2027). WP-105 then proves with the pinned DBOS version that the worker starts and upgrades its tables without the right to create a schema.
 - We never create views, triggers or functions that depend on `wp_dbos` objects: DBOS "may drop and recreate its system functions during updates" and Postgres dependencies would block that ([System tables](https://docs.dbos.dev/explanations/system-tables.md)). Our code reads the DBOS tables only with plain `select` statements in one repository file (`infra/jobs/dbos-status.repo.ts`), so a DBOS upgrade that changes a column breaks one file and its test, not the database.
 
 **What stays ours, what goes (beta rule: no duplicate machinery).**
