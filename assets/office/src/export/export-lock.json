@@ -41,6 +41,12 @@
     "glb_sha256": "f6ea47084d6e460cbc45fb386217b4c4752ffdf17edca6927c67a1f82319051b",
     "script_sha256": "16dd077996e210251eb241819ebe25e51ab5c2582d8b3ed3fd38a3b7f68a4f67"
   },
+  "kit_tech_desk_v1": {
+    "blender": "5.2.1",
+    "common_sha256": "fc08e0de627464ae4ca2e6f3bb0ccc0562e9cc3b9601285eec5970c48cd520f4",
+    "glb_sha256": "a099a77861b73090a4262fa2c1136d704605d18d011f1dd85f276ee9e2e5164f",
+    "script_sha256": "4540527636e0f3d82e584d717cd4d198f1e4df06af170439b0b93488ee5ac044"
+  },
   "kit_wall_corner_v1": {
     "blender": "5.2.1",
     "common_sha256": "fc08e0de627464ae4ca2e6f3bb0ccc0562e9cc3b9601285eec5970c48cd520f4",
