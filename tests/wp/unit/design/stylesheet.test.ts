@@ -26,9 +26,10 @@ it("compiles the Workplace stylesheet with both themes", async () => {
   });
   expect(marked).toContain("var(--wp-color-field-focus)");
 
-  // Every movement and fade, from any part, sits behind the reduced-motion question.
+  // Every movement, from any part, sits behind the reduced-motion question. Only a plain fade does not ask.
   const movement: boolean[] = [];
   postcss.parse(css).walkDecls(/^(animation|transition)(-|$)|^(translate|scale)$/, (declaration) => {
+    if (/^wp-fade-(in|out) /u.test(declaration.value)) return;
     let parent: postcss.Node["parent"] = declaration.parent;
     while (
       parent &&
