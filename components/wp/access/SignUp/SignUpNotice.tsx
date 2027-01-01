@@ -1,6 +1,6 @@
 import { TriangleAlert, WifiOff } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ReactElement } from "react";
+import { useEffect, useRef, type ReactElement } from "react";
 import { Notice } from "../../ui";
 import { minutesIn } from "../SignIn";
 
@@ -29,10 +29,17 @@ function useWords(problem: SignUpProblem): string {
 
 export function SignUpNotice({ problem }: { readonly problem: SignUpProblem }): ReactElement {
   const words = useWords(problem);
+  const refused = useRef<HTMLDivElement>(null);
+
+  // The button is at the end of a long form, so an answer above the form would be out of sight.
+  useEffect(() => {
+    refused.current?.scrollIntoView({ block: "center" });
+  }, [problem.kind]);
+
   return problem.kind === "offline" ? (
     <Notice icon={<WifiOff />}>{words}</Notice>
   ) : (
-    <Notice tone="bad" icon={<TriangleAlert />}>
+    <Notice ref={refused} tone="bad" icon={<TriangleAlert />}>
       {words}
     </Notice>
   );

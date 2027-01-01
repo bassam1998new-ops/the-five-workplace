@@ -97,6 +97,14 @@ describe("the form", () => {
     expect(await screen.findByText("You asked for many codes. Try again in 9 minutes.")).toBeTruthy();
   });
 
+  it("brings the answer above the long form into view", async () => {
+    const shown = vi.spyOn(Element.prototype, "scrollIntoView");
+    fill();
+    await submit();
+    const answer = await screen.findByText("Couldn't create your account. Try again in a moment.");
+    expect(shown.mock.contexts).toEqual([answer.closest("[role=alert]")]);
+  });
+
   it("does not ask while the computer is offline", async () => {
     fill();
     vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
