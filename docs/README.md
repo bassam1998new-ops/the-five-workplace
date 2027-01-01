@@ -4,7 +4,7 @@ The Five Workplace is being rebuilt from scratch, exactly as the owner's prototy
 
 Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workplace` (this repo, public). This plan moved here from `docs/plans/workplace-v2/` in the the-five-hr repo. The shared database and login stay shared with The Five HR (SPEC.md Q32, Q33, ADR-12).
 
-**Hard rule (owner, 15 and 26 Dec 2026): the [desktop, Android and marketing prototypes](../prototype/README.md) are frozen. Build and wire them exactly the same.** No redesign and no different UI ([the rule](../AGENTS.md#hard-rule-build-the-prototype-as-it-is)). The prototypes are the UI; the backend and engine follow SPEC.md, and the office scene looks like SoWork (2.5D moving to 3D, Blender assets, Bevy engine).
+**Hard rule (owner, 15, 26 and 27 Dec 2026): the [computer, Android, iPhone and marketing prototypes](../prototype/README.md) are frozen. Build and wire them exactly the same.** No redesign and no different UI ([the rule](../AGENTS.md#hard-rule-build-the-prototype-as-it-is)). The prototypes are the UI; the backend and engine follow SPEC.md, and the office scene looks like SoWork (2.5D moving to 3D, Blender assets, Bevy engine).
 
 ## Where things are
 
@@ -12,9 +12,11 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 |---|---|
 | **Product map: every feature, who it is for, how it must work, its screens and stories** | [product/](product/README.md) |
 | The frozen prototypes: desktop, Android, iPhone, marketing, with their versions (run offline) | [prototype/](../prototype/README.md) |
-| The same designs online | [desktop](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) · [Android](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) · [marketing](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8) |
+| **Design system: colours, letters, movement, ready parts and the rules on every screen** | [design-system.md](design-system.md) |
+| The same designs online | [desktop](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) · [Android](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) · [iPhone](https://claude.ai/artifact/ARQpLtkSYwHWkDbe5puE5e) · [marketing](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8) |
 | Every desktop screen in every state, with pictures | [SCREENS.md](../prototype/SCREENS.md), [DESIGNED.md](../prototype/DESIGNED.md), [agents-more.md](../prototype/agents-more.md) |
 | Every Android screen in every state, with pictures | [android/SCREENS.md](../prototype/android/SCREENS.md) |
+| Every iPhone screen in every state, with pictures | [ios/SCREENS.md](../prototype/ios/SCREENS.md) |
 | Every marketing page, with pictures | [marketing/SCREENS.md](../prototype/marketing/SCREENS.md) |
 | Which screens each issue must match | [ISSUE-SCREENS.md](ISSUE-SCREENS.md) |
 | What each extra screen has to do, and the few that are not drawn yet | [design-requests/](design-requests/README.md) |

@@ -70,7 +70,7 @@ The owner's prototypes in [prototype/](prototype/README.md) are the binding desi
 2. **Wire everything.** Every button, menu, field, shortcut and link does in the product what it does in the prototype, with real data behind it. A control that looks right and does nothing is not done.
 3. **Every state counts.** First day, loading, empty, problem, offline, not allowed, busy, Day and Night: all states drawn for your screen are part of the story, and so are its pop-ups.
 4. **Leave out only what belongs to the prototype itself:** sample people and numbers, the Test hub, the States list, the state list beside the phone, and links to claude.ai. None of these reach the product.
-5. **Each product has its own design.** Never turn the desktop into the phone app, or Android into iPhone.
+5. **Each product has its own design.** Never turn the desktop into the phone app, or Android into iPhone. Colours, letters, movement and ready parts of all three: [the design system](docs/design-system.md). Read it before your first screen, type no value in a page, and build no part that is already there.
 6. **Prove it.** Before the pull request, put your screen beside the picture for every state the issue names, in Day and Night, and for each pop-up, and post that on the issue. No match, no merge.
 7. **What each feature must do** is in the [product map](docs/product/README.md): every screen belongs to one feature, and every feature says how it must work.
 

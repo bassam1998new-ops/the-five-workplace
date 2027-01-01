@@ -51,6 +51,8 @@ On 25 Dec 2026 the owner said yes to what the prototypes show beyond the first s
 
 `pnpm wp:tokens` writes [`shared-colours.json`](../lib/wp/design/generated/shared-colours.json). A check in each phone repo reads that file from `main` here and fails when a soft colour differs. To change a brand colour (owner only): change `tokens.json`, merge it here, then change both phone theme files.
 
+The shared values are for the day. At night both phones have their own dark versions of these colours, from their frozen design ([the design system](design-system.md#colours)).
+
 ## Paying from the phone
 
 Owner, 27 Dec 2026: "no it opens webapp but show all details in the app". The phones show plans, prices, tax, bills and cards in full. Every pay button is "Pay on the web": it opens the web app at the chosen plan, already signed in. When the person comes back, the app asks the server whether it was paid ([2.10](../prototype/android/pages/02.md#s2-10)). Changing a card happens on the web too. Before version 1.0, check the store rules about a button that leads to paying outside the app ([#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89)).
