@@ -1,4 +1,4 @@
-/* One place for movement, so reduced motion switches all of it off here. */
+/* One place for movement. Under reduced motion what would arrive or leave fades, and the rest stands still. */
 @utility wp-press {
   @media (prefers-reduced-motion: no-preference) {
     transition-property: background-color, border-color, color, box-shadow, translate, scale;
@@ -64,21 +64,27 @@
 
 /* A room card growing into place out of a blur. */
 @utility wp-morph {
+  animation: wp-fade-in var(--wp-motion-duration-morph) var(--wp-motion-ease);
+
   @media (prefers-reduced-motion: no-preference) {
-    animation: wp-morph var(--wp-motion-duration-morph) var(--wp-motion-ease);
+    animation-name: wp-morph;
   }
 }
 
 @utility wp-rise {
+  animation: wp-fade-in var(--wp-motion-duration-rise) var(--wp-motion-ease);
+
   @media (prefers-reduced-motion: no-preference) {
-    animation: wp-rise var(--wp-motion-duration-rise) var(--wp-motion-ease);
+    animation-name: wp-rise;
   }
 }
 
 /* A sheet arriving from the edge it is fixed to. */
 @utility wp-slide-in {
+  animation: wp-fade-in var(--wp-motion-duration-slide) var(--wp-motion-ease);
+
   @media (prefers-reduced-motion: no-preference) {
-    animation: wp-slide-in var(--wp-motion-duration-slide) var(--wp-motion-ease);
+    animation-name: wp-slide-in;
   }
 }
 
@@ -95,23 +101,27 @@
 
 /* Radix keeps a closing popup in the page until this ends, so there is something to fade. */
 @utility wp-leave {
-  @media (prefers-reduced-motion: no-preference) {
-    &[data-state="closed"] {
-      animation: wp-leave var(--wp-motion-duration-leave) var(--wp-motion-ease) forwards;
+  &[data-state="closed"] {
+    animation: wp-fade-out var(--wp-motion-duration-leave) var(--wp-motion-ease) forwards;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation-name: wp-leave;
     }
   }
 }
 
-/* A hint fading in as it rises. It takes no rise, and no fade either, under reduced motion. */
+/* A hint fading in as it rises. */
 @utility wp-tip {
+  animation: wp-fade-in var(--wp-motion-duration-tip-fade) var(--wp-motion-ease);
+
   @media (prefers-reduced-motion: no-preference) {
     animation:
       wp-fade-in var(--wp-motion-duration-tip-fade) var(--wp-motion-ease),
       wp-lift-in var(--wp-motion-duration-tip-move) var(--wp-motion-ease);
+  }
 
-    &[data-state="closed"] {
-      animation: wp-leave var(--wp-motion-duration-tip-fade) var(--wp-motion-ease) forwards;
-    }
+  &[data-state="closed"] {
+    animation: wp-fade-out var(--wp-motion-duration-tip-fade) var(--wp-motion-ease) forwards;
   }
 }
 
@@ -156,6 +166,12 @@
 
 @keyframes wp-fade-in {
   from {
+    opacity: 0;
+  }
+}
+
+@keyframes wp-fade-out {
+  to {
     opacity: 0;
   }
 }

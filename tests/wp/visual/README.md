@@ -10,6 +10,8 @@ The preview puts every story on a white panel with room around it, so focus ring
 
 An open list or menu hides the page behind it from screen readers, which axe accepts for dialogs only. Where focus is inside an open popup, `popup.ts` drops that one finding on the page behind and instead presses Tab and Shift+Tab: focus on anything hidden fails the test. `popup.spec.ts` proves that it can fail.
 
+`motion.spec.ts` shows that a part which moves only fades for a reader who asks for less motion, and that a change of theme fades.
+
 ## Hover and pressed pictures
 
 A story asks for them with tags, written out in the story itself because Storybook indexes them from the source. The pointer goes to the story's `button`; a story with more than one, or with none, names its target:
