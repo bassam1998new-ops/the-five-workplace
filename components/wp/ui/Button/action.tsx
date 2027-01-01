@@ -10,7 +10,7 @@ const VARIANTS = {
     "text-quiet hover:bg-hover hover:text-head in-[.wp-popup]:text-head in-[.wp-popup]:inset-ring-[1.5px] in-[.wp-popup]:inset-ring-line",
   // For a coloured strip, where the soft fill of the others would not show.
   paper: "bg-signal-paper text-signal-ink",
-  danger: "bg-red text-signal-paper in-[.t-night]:text-signal-ink",
+  danger: "bg-danger text-signal-paper in-[.t-night]:text-signal-ink",
 };
 
 type ButtonVariant = keyof typeof VARIANTS;

@@ -15,6 +15,7 @@
   --color-cta-fg: var(--wp-color-cta-fg);
   --color-toast-bg: var(--wp-color-toast-bg);
   --color-toast-fg: var(--wp-color-toast-fg);
+  --color-danger: var(--wp-color-danger);
   --color-danger-text: var(--wp-color-danger-text);
   --color-veil: var(--wp-color-veil);
   --color-surface3: var(--wp-color-surface3);
@@ -33,6 +34,7 @@
   --color-signal-away: var(--wp-color-signal-away);
   --color-signal-focus: var(--wp-color-signal-focus);
   --color-signal-on: var(--wp-color-signal-on);
+  --color-signal-blocked: var(--wp-color-signal-blocked);
   --color-signal-good: var(--wp-color-signal-good);
   --color-signal-good-text: var(--wp-color-signal-good-text);
   --color-signal-bad: var(--wp-color-signal-bad);
@@ -118,6 +120,7 @@
   --wp-color-cta-fg: #FFFFFF;
   --wp-color-toast-bg: #111111;
   --wp-color-toast-fg: #FFFFFF;
+  --wp-color-danger: #D44338;
   --wp-color-danger-text: #C4352B;
   --wp-color-veil: rgb(17 17 17 / 26%);
   --wp-color-surface3: #E9E7E0;
@@ -136,6 +139,7 @@
   --wp-color-signal-away: #9A998F;
   --wp-color-signal-focus: #8B6FE0;
   --wp-color-signal-on: #2FA365;
+  --wp-color-signal-blocked: #D6453A;
   --wp-color-signal-good: #CBE9D3;
   --wp-color-signal-good-text: #0F4D25;
   --wp-color-signal-bad: #FBE2DE;
@@ -257,6 +261,7 @@
   --wp-color-cta-fg: #111111;
   --wp-color-toast-bg: #F7CB57;
   --wp-color-toast-fg: #111111;
+  --wp-color-danger: #FF8577;
   --wp-color-danger-text: #FF8A80;
   --wp-color-veil: rgb(0 0 0 / 55%);
   --wp-color-surface3: #3A3A3E;

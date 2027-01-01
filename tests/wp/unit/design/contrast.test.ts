@@ -101,12 +101,11 @@ it.each([
   expect(contrast(fore, back)).toBeCloseTo(ratio, 2);
 });
 
-// The owner chose the drawn red for Delete by day, which is a little under the floor of 4.5 (#75).
 it.each([
-  ["day", signal.paper, 4.4],
-  ["night", signal.ink, 8.02],
-] as const)("reads Delete by %s at %s, %f to 1", (theme, words, ratio) => {
-  expect(contrast(words, wpTokens.color[theme].red)).toBeCloseTo(ratio, 1);
+  ["day", signal.paper, day.danger],
+  ["night", signal.ink, night.danger],
+])("reads the words of Delete by %s", (_, words, red) => {
+  expect(contrast(words, red)).toBeGreaterThanOrEqual(TEXT);
 });
 
 /** What the eye gets where the veil lies over the page. */

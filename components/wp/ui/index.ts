@@ -17,6 +17,7 @@ export * from "./Input";
 export * from "./ListRow";
 export * from "./LiveChip";
 export * from "./Menu";
+export * from "./MovingCard";
 export * from "./Notice";
 export * from "./Panel";
 export * from "./PaperBar";
