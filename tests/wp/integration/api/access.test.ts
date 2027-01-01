@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as askCode } from "../../../../app/api/workplace/v1/auth/code/route";
 import { DELETE as signOut, POST as signIn } from "../../../../app/api/workplace/v1/auth/session/route";
+import { PUT as turnOnWorkplace } from "../../../../app/api/workplace/v1/companies/[companyId]/workplace/route";
 import { GET as getMe } from "../../../../app/api/workplace/v1/me/route";
 import { PUT as choose } from "../../../../app/api/workplace/v1/me/workspace/route";
 import { POST as createWorkspace } from "../../../../app/api/workplace/v1/workspaces/route";
@@ -9,17 +10,18 @@ import { zError } from "../../../../lib/wp/api/generated/zod.gen";
 import { visitorOfRequest } from "../../../../lib/wp/access/server";
 import type { FiveAccount } from "../../../../lib/wp/access/domain/account";
 import type { Accounts } from "../../../../lib/wp/access/ports";
-import { accountIn, fakeAccounts, fakeVisitor } from "../../unit/access/fake-accounts";
+import * as fakes from "../../unit/access/fake-accounts";
 
 vi.mock("../../../../lib/wp/access/server", async () => {
   const { looseGuards } = await import("../../unit/access/fake-accounts");
   return { visitorOfRequest: vi.fn(), guards: looseGuards() };
 });
 
-const ACME = { orgId: "0b0e6f0a-4a0e-4c55-9a55-3f6f0f1f0a01", name: "Acme", role: "owner" } as const;
-const BLUE = { orgId: "0b0e6f0a-4a0e-4c55-9a55-3f6f0f1f0a02", name: "Blue Harbor", role: "member" } as const;
-const HR_ONLY = { orgId: "0b0e6f0a-4a0e-4c55-9a55-3f6f0f1f0a03", name: "HR only", role: null } as const;
+const ACME = { ...fakes.ACME, orgId: "0b0e6f0a-4a0e-4c55-9a55-3f6f0f1f0a01" };
+const BLUE = { ...fakes.BLUE, orgId: "0b0e6f0a-4a0e-4c55-9a55-3f6f0f1f0a02" };
+const HR_ONLY = { ...fakes.HR_ONLY, orgId: "0b0e6f0a-4a0e-4c55-9a55-3f6f0f1f0a03" };
 const EMAIL = "sara@example.com";
+const { accountIn, fakeAccounts, fakeVisitor } = fakes;
 
 type Route = (req: NextRequest, segments: { params: Promise<Record<string, string>> }) => Promise<Response>;
 
@@ -31,6 +33,9 @@ function send(route: Route, body?: unknown, headers: Record<string, string> = {}
   });
   return route(request, { params: Promise.resolve({}) });
 }
+
+const turnOn: Route = (req) =>
+  turnOnWorkplace(req, { params: Promise.resolve({ companyId: HR_ONLY.orgId }) });
 
 function comesFrom(
   account: FiveAccount | null | "unavailable",
@@ -52,6 +57,7 @@ const ROUTES = [
   ["sign out", signOut, undefined],
   ["choose", choose, { id: ACME.orgId }],
   ["create", createWorkspace, { name: "New Co" }],
+  ["turn on Workplace", turnOn, undefined],
 ] as const satisfies readonly (readonly [string, Route, unknown])[];
 
 beforeEach(() => {
@@ -135,13 +141,20 @@ describe("POST /auth/code", () => {
 });
 
 describe("POST /auth/session", () => {
-  it("answers with the offices only, never with a company the person cannot enter", async () => {
+  it("answers with every company, and with the offices the person may enter", async () => {
     comesFrom(accountIn(ACME, HR_ONLY));
     const response = await send(signIn, { email: EMAIL, code: "123456" });
     expect(response.status).toBe(200);
+    const { orgId, ...acme } = ACME;
+    const { orgId: hrOnlyId, ...hrOnly } = HR_ONLY;
     await expect(response.json()).resolves.toEqual({
+      name: "Sara",
       email: EMAIL,
-      workspaces: [{ id: ACME.orgId, name: "Acme", role: "owner" }],
+      companies: [
+        { id: orgId, ...acme },
+        { id: hrOnlyId, ...hrOnly },
+      ],
+      workspaces: [{ id: orgId, name: "Acme", role: "owner" }],
     });
   });
 
@@ -204,6 +217,30 @@ describe("PUT /me/workspace", () => {
     expect((await send(choose, { id: HR_ONLY.orgId })).status).toBe(403);
     comesFrom(null);
     expect((await send(choose, { id: ACME.orgId })).status).toBe(401);
+  });
+});
+
+describe("PUT /companies/{companyId}/workplace", () => {
+  it("turns Workplace on and works there", async () => {
+    const visitor = comesFrom(accountIn(ACME, HR_ONLY));
+    expect((await send(turnOn)).status).toBe(204);
+    expect(visitor.accounts.turnOnWorkplace).toHaveBeenCalledExactlyOnceWith(HR_ONLY.orgId);
+    expect(visitor.chosen()).toBe(HR_ONLY.orgId);
+  });
+
+  it.each([
+    ["not-owner", 403, "WP_NOT_OWNER"],
+    ["failed", 500, "WP_WORKPLACE_NOT_TURNED_ON"],
+  ] as const)("turns %s into %i", async (answer, status, code) => {
+    vi.spyOn(process.stderr, "write").mockReturnValue(true);
+    comesFrom(accountIn(HR_ONLY), { turnOnWorkplace: () => Promise.resolve(answer) });
+    const response = await send(turnOn);
+    expect(response.status).toBe(status);
+    await expect(codeOf(response)).resolves.toBe(code);
+  });
+
+  it("asks for a session", async () => {
+    expect((await send(turnOn)).status).toBe(401);
   });
 });
 

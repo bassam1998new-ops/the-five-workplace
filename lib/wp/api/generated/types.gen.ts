@@ -60,8 +60,38 @@ export type Workspace = {
     role: 'owner' | 'admin' | 'team_lead' | 'member';
 };
 
+export type Company = {
+    id: string;
+    name: string;
+    /**
+     * What the person is in Workplace there. Null when they may not enter it.
+     */
+    role: 'owner' | 'admin' | 'team_lead' | 'member' | null;
+    /**
+     * Whether the person owns the company, also where Workplace is off.
+     */
+    isOwner: boolean;
+    ownerName: string | null;
+    workplaceOn: boolean;
+    /**
+     * Names of the other The Five products the company uses.
+     */
+    otherProducts: Array<string>;
+};
+
 export type Me = {
+    /**
+     * Null until the person has given one.
+     */
+    name: string | null;
     email: string;
+    /**
+     * Every company of the person, also where they may not enter Workplace.
+     */
+    companies: Array<Company>;
+    /**
+     * The companies where the person may enter Workplace.
+     */
     workspaces: Array<Workspace>;
 };
 
@@ -302,6 +332,49 @@ export type ChooseWorkspaceResponses = {
 };
 
 export type ChooseWorkspaceResponse = ChooseWorkspaceResponses[keyof ChooseWorkspaceResponses];
+
+export type TurnOnWorkplaceData = {
+    body?: never;
+    path: {
+        companyId: string;
+    };
+    query?: never;
+    url: '/companies/{companyId}/workplace';
+};
+
+export type TurnOnWorkplaceErrors = {
+    /**
+     * The request failed validation.
+     */
+    400: Error;
+    /**
+     * No valid sign-in.
+     */
+    401: Error;
+    /**
+     * The signed-in user may not do this.
+     */
+    403: Error;
+    /**
+     * The current state does not allow this.
+     */
+    409: Error;
+    /**
+     * Something failed on the server.
+     */
+    500: Error;
+};
+
+export type TurnOnWorkplaceError = TurnOnWorkplaceErrors[keyof TurnOnWorkplaceErrors];
+
+export type TurnOnWorkplaceResponses = {
+    /**
+     * On, and chosen in this browser.
+     */
+    204: void;
+};
+
+export type TurnOnWorkplaceResponse = TurnOnWorkplaceResponses[keyof TurnOnWorkplaceResponses];
 
 export type CreateWorkspaceData = {
     body: CreateWorkspace;

@@ -13,6 +13,8 @@ export interface Accounts {
   /** Null when nobody is signed in, or the session may not be used here. A service that is away says neither. */
   readonly current: () => Promise<FiveAccount | null | "unavailable">;
   readonly openOffice: (companyName: string) => Promise<OpenOfficeAnswer>;
+  /** Only the owner of the company may. Where Workplace is on already, the owner gets their place in it. */
+  readonly turnOnWorkplace: (orgId: string) => Promise<"on" | "not-owner" | "failed">;
   readonly signOut: () => Promise<void>;
 }
 

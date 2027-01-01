@@ -4,12 +4,26 @@ import { createLimit } from "../../../../lib/wp/access/domain/tries";
 import type { Guards, Visitor } from "../../../../lib/wp/access/application/sign-in";
 import type { Accounts } from "../../../../lib/wp/access/ports";
 
-export const ACME = { orgId: "org-acme", name: "Acme", role: "owner" } as const;
-export const BLUE = { orgId: "org-blue", name: "Blue Harbor", role: "member" } as const;
-export const HR_ONLY = { orgId: "org-hr", name: "HR only", role: null } as const;
+type Company = FiveAccount["companies"][number];
+
+/** A company that uses Workplace and belongs to somebody else, unless the test says otherwise. */
+function company(over: Partial<Company> & Pick<Company, "orgId" | "name" | "role">): Company {
+  return { isOwner: false, ownerName: "Karim", workplaceOn: true, otherProducts: [], ...over };
+}
+
+export const ACME = company({ orgId: "org-acme", name: "Acme", role: "owner", isOwner: true });
+export const BLUE = company({ orgId: "org-blue", name: "Blue Harbor", role: "member" });
+export const HR_ONLY = company({
+  orgId: "org-hr",
+  name: "HR only",
+  role: null,
+  isOwner: true,
+  workplaceOn: false,
+  otherProducts: ["The Five HR"],
+});
 
 export function accountIn(...companies: FiveAccount["companies"]): FiveAccount {
-  return { email: "sara@example.com", companies };
+  return { name: "Sara", email: "sara@example.com", companies };
 }
 
 type FakeAccounts = { readonly [Name in keyof Accounts]: Mock<Accounts[Name]> };
@@ -23,6 +37,7 @@ export function fakeAccounts(
     checkCode: vi.fn(over.checkCode ?? (() => Promise.resolve("signed-in"))),
     current: vi.fn(over.current ?? (() => Promise.resolve(account))),
     openOffice: vi.fn(over.openOffice ?? (() => Promise.resolve({ result: "opened", orgId: "org-new" }))),
+    turnOnWorkplace: vi.fn(over.turnOnWorkplace ?? (() => Promise.resolve("on"))),
     signOut: vi.fn(over.signOut ?? (() => Promise.resolve())),
   };
 }
