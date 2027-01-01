@@ -70,7 +70,10 @@ A call sits on `#141322`, by day too. An empty cell: the colour of the look that
 |---|---|---|---|
 | Page | `--bg` | Android `#FBFAF7`, iPhone `#F4F2ED` | Android `#121211`, iPhone `#0E0E0F` |
 | Card | `--c0` | `#FFFFFF` | Android `#1B1B19`, iPhone `#1D1D1F` |
-| Quiet button, field | `--c3` | Android `#E9E7E0`, iPhone `#E7E5DE` | Android `#2C2C29`, iPhone `#2A2A2D` |
+| Stronger surface | `--c3` | Android `#E9E7E0`, iPhone `#E7E5DE` | Android `#2C2C29`, iPhone `#2A2A2D` |
+| Quiet button, Android | `--c3` | `#E9E7E0` | `#2C2C29` |
+| Quiet button, iPhone | `--fillb` | `#787880` at 12% | `#787880` at 32% |
+| Quiet button on a soft colour | `.btn.white` | `#FFFFFF` at 53% | `#000000` at 27% |
 | Words | `--ink` | `#1A1A17` | `#F1F0EA` |
 | Quiet words | `--q` | Android `#5F5E57`, iPhone `#6B6A63` | Android `#B1AFA5`, iPhone `#A3A19B` |
 | Main button, and its words | `--cta`, `--ctf` | `#121211`, `#FFFFFF` | `#F4F3EE`, `#121211` |
