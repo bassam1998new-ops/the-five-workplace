@@ -1,4 +1,5 @@
 import type { Company, Person } from "../../../../components/wp/access/ChooseCompany";
+import type { WantedCompany } from "../../../../components/wp/access/NewCompany";
 import { createWorkplaceClient } from "../../../../lib/wp/api/client";
 
 const client = () =>
@@ -39,6 +40,12 @@ export function openCompany({ id }: Company): Promise<Done> {
 
 export function turnOnWorkplace({ id }: Company): Promise<Done> {
   return outcomeOf(client().PUT("/companies/{companyId}/workplace", { params: { path: { companyId: id } } }));
+}
+
+/** Safe to send twice: a company the person already owns under this name is opened instead. */
+export function createCompany(company: WantedCompany): Promise<Done> {
+  const params = { header: { "Idempotency-Key": crypto.randomUUID() } };
+  return outcomeOf(client().POST("/workspaces", { params, body: company }));
 }
 
 export function signOut(): Promise<Done> {

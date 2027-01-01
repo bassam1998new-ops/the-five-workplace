@@ -12,7 +12,8 @@
       "admin": "Admin",
       "team_lead": "Team lead",
       "member": "Member"
-    }
+    },
+    "close": "Close"
   },
   "chooseCompany": {
     "heroTitle": "Where to today?",
@@ -32,5 +33,21 @@
     "noAccess": "You don't have access to {company}.",
     "askForWorkplace": "Ask {owner} to give you Workplace.",
     "another": "Choose another company"
+  },
+  "newCompany": {
+    "title": "Create a new company?",
+    "alreadyInOne": "You already belong to {company}. A new company starts empty, with its own people, office and plan.",
+    "alreadyInMany": "You already belong to {company} and {others, plural, other {# more}}. A new company starts empty, with its own people, office and plan.",
+    "name": "Company name",
+    "nameMissing": "Enter your company name.",
+    "kind": "Company or freelancer",
+    "company": "A company",
+    "forTeam": "For your team",
+    "freelancer": "A freelancer",
+    "forClients": "For your clients",
+    "goTo": "Go to {company}",
+    "create": "Create a new company",
+    "creating": "Setting up…",
+    "failed": "Couldn't create the company. Try again."
   }
 }

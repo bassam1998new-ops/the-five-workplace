@@ -7,7 +7,15 @@ import {
   type Company,
   type Person,
 } from "../../../../components/wp/access/ChooseCompany";
-import { loadPerson, openCompany, signOut, turnOnWorkplace } from "./company-requests";
+import type { WantedCompany } from "../../../../components/wp/access/NewCompany";
+import {
+  createCompany,
+  loadPerson,
+  openCompany,
+  signOut,
+  turnOnWorkplace,
+  type Done,
+} from "./company-requests";
 
 const OFFICE = "/wp";
 const SIGN_IN = "/signin";
@@ -15,6 +23,19 @@ const SIGN_IN = "/signin";
 // A whole new page, because what the last person or company saw must not stay in memory.
 function goTo(address: string): void {
   window.location.assign(address);
+}
+
+async function leave(): Promise<void> {
+  await signOut();
+  goTo(SIGN_IN);
+}
+
+/** Into the office when it worked, and to the sign-in page when the session has ended. */
+async function goInAfter(request: Promise<Done>, onFailed: () => void): Promise<void> {
+  const answer = await request;
+  if (answer === "done") goTo(OFFICE);
+  else if (answer === "signed-out") goTo(SIGN_IN);
+  else onFailed();
 }
 
 export function ChooseCompanyPage(): ReactElement {
@@ -44,12 +65,18 @@ export function ChooseCompanyPage(): ReactElement {
     else setState({ kind: "failed" });
   };
 
-  const turnOn = async (person: Person, company: Company): Promise<void> => {
+  const turnOn = (person: Person, company: Company): void => {
     setState({ kind: "choose", person, turningOn: company.id });
-    const answer = await turnOnWorkplace(company);
-    if (answer === "done") goTo(OFFICE);
-    else if (answer === "signed-out") goTo(SIGN_IN);
-    else setState({ kind: "choose", person, turnOnFailed: true });
+    void goInAfter(turnOnWorkplace(company), () => {
+      setState({ kind: "choose", person, turnOnFailed: true });
+    });
+  };
+
+  const create = (person: Person, wanted: WantedCompany): void => {
+    setState({ kind: "choose", person, creating: "busy" });
+    void goInAfter(createCompany(wanted), () => {
+      setState({ kind: "choose", person, creating: "failed" });
+    });
   };
 
   useEffect(() => {
@@ -67,14 +94,13 @@ export function ChooseCompanyPage(): ReactElement {
       state={state}
       onOpen={(company) => void open(company)}
       onTurnOn={(company) => {
-        if (state.kind === "choose") void turnOn(state.person, company);
+        if (state.kind === "choose") turnOn(state.person, company);
+      }}
+      onCreate={(wanted) => {
+        if (state.kind === "choose") create(state.person, wanted);
       }}
       onRetry={() => void load()}
-      onSignOut={() => {
-        void signOut().then(() => {
-          goTo(SIGN_IN);
-        });
-      }}
+      onSignOut={() => void leave()}
     />
   );
 }

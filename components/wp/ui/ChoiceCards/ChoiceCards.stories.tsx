@@ -18,7 +18,7 @@ const meta = {
     className: "w-100",
     choices: [
       { value: "all", title: "Everyone", detail: "The whole company", icon: "#" },
-      { value: "team", title: "One team", detail: "You choose which", icon: "#" },
+      { value: "team", title: "One team", detail: "You choose which", icon: "#", tint: "butter" },
     ],
   },
   parameters: { look: "popup" },

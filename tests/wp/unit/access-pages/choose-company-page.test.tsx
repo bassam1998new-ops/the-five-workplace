@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 import { ChooseCompanyPage } from "../../../../app/wp/(auth)/choose-company/ChooseCompanyPage";
 import words from "../../../../lib/wp/shared/i18n/words/en.json";
+import { stubPopupLayout } from "../ui/popup-dom";
 
 const company = (id: string, name: string, over: object = {}) => ({
   id,
@@ -27,6 +28,8 @@ const ME = {
   ],
 };
 
+stubPopupLayout();
+
 type Answer = () => Response;
 const done: Answer = () => new Response(null, { status: 204 });
 const refused =
@@ -36,20 +39,24 @@ const refused =
 
 let answers: Record<string, Answer>;
 let goTo: Mock<(address: string) => void>;
+let sent: unknown[];
 
 beforeEach(() => {
   answers = { "GET /me": () => Response.json(ME) };
   goTo = vi.fn();
+  sent = [];
   vi.stubGlobal("matchMedia", () => ({
     matches: true,
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
   }));
   vi.stubGlobal("location", { origin: "https://workplace.example.com", assign: goTo });
-  vi.stubGlobal("fetch", (request: Request) => {
+  vi.stubGlobal("fetch", async (request: Request) => {
+    if (request.method === "POST") sent.push(await request.json());
     const answer =
       answers[`${request.method} ${new URL(request.url).pathname.replace("/api/workplace/v1", "")}`];
-    return answer ? Promise.resolve(answer()) : Promise.reject(new TypeError("no connection"));
+    if (!answer) throw new TypeError("no connection");
+    return answer();
   });
   vi.spyOn(HTMLMediaElement.prototype, "pause").mockReturnValue();
   render(
@@ -145,6 +152,50 @@ describe("a problem with the account", () => {
     await press(/Sign out/u);
     await vi.waitFor(() => {
       expect(goTo).toHaveBeenCalledExactlyOnceWith("/signin");
+    });
+  });
+});
+
+describe("creating a company", () => {
+  const name = () => screen.findByRole("textbox", { name: "Company name" });
+  const send = async (): Promise<void> => {
+    const buttons = await screen.findAllByRole("button", { name: "Create a new company" });
+    fireEvent.click(buttons.at(-1) ?? document.body);
+  };
+
+  beforeEach(async () => {
+    await press(/Create a new company/u);
+    await screen.findByText(/^You already belong to Blue Harbor and 3 more\./u);
+  });
+
+  it("sends the name and the kind, and opens the office", async () => {
+    answers["POST /workspaces"] = () => Response.json({ id: "new" }, { status: 201 });
+    fireEvent.change(await name(), { target: { value: "Karim Consulting" } });
+    fireEvent.click(screen.getByRole("radio", { name: "A freelancer" }));
+    await send();
+    await vi.waitFor(() => {
+      expect(goTo).toHaveBeenCalledExactlyOnceWith("/wp");
+    });
+    expect(sent).toEqual([{ name: "Karim Consulting", accountType: "freelancer" }]);
+  });
+
+  it("asks for a name first", async () => {
+    await send();
+    expect(await screen.findByText("Enter your company name.")).toBeTruthy();
+    expect(sent).toEqual([]);
+  });
+
+  it("keeps what was typed when it did not work", async () => {
+    fireEvent.change(await name(), { target: { value: "Karim Consulting" } });
+    await send();
+    expect(await screen.findByText("Couldn't create the company. Try again.")).toBeTruthy();
+    expect((await name()).getAttribute("value")).toBe("Karim Consulting");
+  });
+
+  it("goes back to the list", async () => {
+    await press(/^Choose company$/u);
+    await vi.waitFor(() => {
+      expect(screen.queryByRole("dialog")).toBeNull();
     });
   });
 });

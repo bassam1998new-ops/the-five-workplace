@@ -1,7 +1,9 @@
+import { Plus, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ReactElement } from "react";
+import { useState, type ReactElement } from "react";
 import { Button, Notice } from "../../ui";
 import { AccountFrame } from "../AccountFrame";
+import { NewCompany, type WantedCompany } from "../NewCompany";
 import type { Company, Person } from "./company";
 import { CompanyRow } from "./CompanyRow";
 
@@ -12,6 +14,7 @@ export type ChooseCompanyState =
       readonly person: Person;
       readonly turningOn?: string | undefined;
       readonly turnOnFailed?: boolean | undefined;
+      readonly creating?: "busy" | "failed" | undefined;
     }
   | { readonly kind: "opening" | "closed"; readonly company: Company };
 
@@ -19,6 +22,7 @@ export interface ChooseCompanyProps {
   readonly state: ChooseCompanyState;
   readonly onOpen: (company: Company) => void;
   readonly onTurnOn: (company: Company) => void;
+  readonly onCreate: (company: WantedCompany) => void;
   readonly onRetry: () => void;
   readonly onSignOut: () => void;
 }
@@ -72,7 +76,43 @@ function Closed({
 
 type ListProps = ChooseCompanyProps & { readonly state: Extract<ChooseCompanyState, { kind: "choose" }> };
 
-function List({ state, onOpen, onTurnOn, onSignOut }: ListProps): ReactElement {
+function CreateNew({
+  state: { person, creating },
+  onOpen,
+  onCreate,
+}: Pick<ListProps, "state" | "onOpen" | "onCreate">): ReactElement | null {
+  const t = useTranslations("newCompany");
+  const [asking, setAsking] = useState(false);
+  const [first, ...others] = person.companies;
+  if (first === undefined) return null;
+  return (
+    <>
+      <Button
+        className="flex-auto"
+        onClick={() => {
+          setAsking(true);
+        }}
+      >
+        <Plus aria-hidden="true" className="size-4" />
+        {t("create")}
+      </Button>
+      <NewCompany
+        open={asking}
+        companies={[first.name, ...others.map(({ name }) => name)]}
+        creating={creating}
+        onCreate={onCreate}
+        onGoTo={() => {
+          onOpen(first);
+        }}
+        onClose={() => {
+          setAsking(false);
+        }}
+      />
+    </>
+  );
+}
+
+function List({ state, onOpen, onTurnOn, onCreate, onSignOut }: ListProps): ReactElement {
   const t = useTranslations("chooseCompany");
   const access = useTranslations("access");
   const { person, turningOn, turnOnFailed = false } = state;
@@ -82,7 +122,11 @@ function List({ state, onOpen, onTurnOn, onSignOut }: ListProps): ReactElement {
       title={t("title")}
       line={person.name === null ? person.email : `${person.name} · ${person.email}`}
     >
-      {turnOnFailed && <Notice tone="bad">{t("turnOnFailed")}</Notice>}
+      {turnOnFailed && (
+        <Notice tone="bad" icon={<TriangleAlert />}>
+          {t("turnOnFailed")}
+        </Notice>
+      )}
       <ul className="divide-y divide-line">
         {person.companies.map((company, place) => (
           <li key={company.id}>
@@ -101,7 +145,12 @@ function List({ state, onOpen, onTurnOn, onSignOut }: ListProps): ReactElement {
           </li>
         ))}
       </ul>
-      <Button onClick={onSignOut}>{access("signOut")}</Button>
+      <div className="flex flex-wrap gap-2">
+        <CreateNew state={state} onOpen={onOpen} onCreate={onCreate} />
+        <Button className="flex-auto" onClick={onSignOut}>
+          {access("signOut")}
+        </Button>
+      </div>
     </AccountFrame>
   );
 }

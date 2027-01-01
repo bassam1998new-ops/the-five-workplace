@@ -37,7 +37,8 @@ export const zChooseWorkspace = z.object({
 }).strict();
 
 export const zCreateWorkspace = z.object({
-    name: z.string().max(120)
+    name: z.string().max(120),
+    accountType: z.enum(['company', 'freelancer']).optional()
 }).strict();
 
 export const zCreatedWorkspace = z.object({

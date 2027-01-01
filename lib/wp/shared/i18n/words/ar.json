@@ -12,7 +12,8 @@
       "admin": "مشرف",
       "team_lead": "قائد فريق",
       "member": "عضو"
-    }
+    },
+    "close": "إغلاق"
   },
   "chooseCompany": {
     "heroTitle": "أي شركة اليوم؟",
@@ -32,5 +33,21 @@
     "noAccess": "لا توجد لك صلاحية في {company}.",
     "askForWorkplace": "يمكنك طلب Workplace من {owner}.",
     "another": "اختيار شركة أخرى"
+  },
+  "newCompany": {
+    "title": "إنشاء شركة جديدة؟",
+    "alreadyInOne": "حسابك مضاف إلى {company}. الشركة الجديدة تبدأ فارغة، ولها أشخاصها ومكتبها وباقتها.",
+    "alreadyInMany": "حسابك مضاف إلى {company} {others, plural, one {وشركة أخرى} two {وشركتين غيرها} few {و# شركات غيرها} other {و# شركة غيرها}}. الشركة الجديدة تبدأ فارغة، ولها أشخاصها ومكتبها وباقتها.",
+    "name": "اسم الشركة",
+    "nameMissing": "اسم الشركة مطلوب.",
+    "kind": "شركة أم عمل حر",
+    "company": "شركة",
+    "forTeam": "لفريقك",
+    "freelancer": "عمل حر",
+    "forClients": "لعملائك",
+    "goTo": "الدخول إلى {company}",
+    "create": "إنشاء شركة جديدة",
+    "creating": "جارٍ الإعداد…",
+    "failed": "تعذّر إنشاء الشركة. يمكنك إعادة المحاولة."
   }
 }

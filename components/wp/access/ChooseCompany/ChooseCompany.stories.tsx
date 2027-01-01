@@ -35,6 +35,7 @@ const meta = {
     state: { kind: "choose", person },
     onOpen: nothing,
     onTurnOn: nothing,
+    onCreate: nothing,
     onRetry: nothing,
     onSignOut: nothing,
   },
