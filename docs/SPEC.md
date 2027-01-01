@@ -933,11 +933,13 @@ Three realtime paths, each used only for what it is good at. Postgres is the sou
 | --- | --- | --- |
 | `wp:org:<org_id>` | Any member | member.joined, member.left, member.status, office.layout\_published, plan.changed |
 | `wp:chan:<channel_id>` | Channel members | msg.new, msg.edit, msg.delete, react.add, react.remove, read.update, typing |
-| `wp:user:<user_id>` | That user only | notify.new, call.ring, call.cancel, dm.created, timer.changed |
+| `wp:user:<person_id>` | That person only | notify.new, call.ring, call.cancel, dm.created, timer.changed |
 | `wp:proj:<project_id>` | Project members | task.upsert, task.move, comment.new, milestone.upsert |
 | `wp:call:<call_id>` | Call participants | call.state, recording.state, notes.ready |
 
-**Payload rule:** a broadcast carries ids and the small fields a list needs (for msg.new: id, channel\_id, seq, author\_id, created\_at, a 140-character preview, attachment count). The client fetches anything larger by id. Payloads are versioned `{ v: 1, type, data }`.
+**The contract is one file:** [openapi/workplace-events.v1.json](../openapi/workplace-events.v1.json) holds the fields of every event and the topics it is sent on. `pnpm wp:openapi:gen` writes the code of the apps from it, and no app types an event by hand. A story that adds an event or a field changes that file and its samples first. Still missing there, until the story that owns the event names its fields: member.joined ([#97](https://github.com/bassam1998new-ops/the-five-workplace/issues/97)), member.left ([#23](https://github.com/bassam1998new-ops/the-five-workplace/issues/23)), plan.changed ([#18](https://github.com/bassam1998new-ops/the-five-workplace/issues/18)), notes.ready ([#58](https://github.com/bassam1998new-ops/the-five-workplace/issues/58)) and read.update on a channel's topic ([#46](https://github.com/bassam1998new-ops/the-five-workplace/issues/46)).
+
+**Payload rule:** a broadcast carries ids and the small fields a list needs (for msg.new: the ids, seq, created\_at, a 140-character preview, attachment count). The client fetches anything larger by id. Payloads are versioned `{ v: 1, type, data }`. Every field is always sent; an empty one is null. An app ignores an event, a field or a version it does not know, and reads a word it does not know as `unknown`.
 
 **Sending:** an `AFTER INSERT/UPDATE` trigger on each table calls `realtime.send(payload, event, topic, private => true)` in the same transaction, so a rolled-back write never broadcasts. Browsers and apps never broadcast directly, except `typing`, which goes through the office server for office and through a client broadcast on the channel topic (rate-limited, not stored).
 
