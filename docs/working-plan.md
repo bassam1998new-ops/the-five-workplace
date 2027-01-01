@@ -54,7 +54,28 @@ Sonnet hands an issue to Opus after two failed tries at the same problem.
 3. **A phone needs something from the server:** the phone agent writes it on the web issue that owns it. It never works around it.
 4. **HR work goes to HR staging only** (owner, 1 Jan 2027), as a pull request to the HR repo's `staging` branch, by HR's own rules. Nothing goes to HR's `main` or to production without the owner's yes.
 5. **The PC stays light.** At most one Astra job and one Gemini job at a time. They edit files and may open one Blender item to look at it. Gradle, Rust, full renders and test suites run on GitHub. With less than 4 GB of free memory, no new job starts there.
-6. **Every outside agent is checked.** Claude reads each change by Astra or Gemini and opens the pull request. Neither of them merges.
+6. **Who hands work on, owns it** (owner, 1 Jan 2027). An agent that gives work to Astra, Gemini or any other agent stays its owner and its reviewer: it reads every changed line itself, runs the checks, has faults fixed and opens the pull request. "The other agent said it passes" is not a review. The helper never merges.
+7. **One owner per file at a time.** Before changing shared files (design parts, contracts, check settings, CI), tell the lane that is working in them, and keep that pull request small and short-lived.
+8. **Say it where the next one looks.** A lane that finishes something another lane waits for writes it on the waiting issue the same day, with the link.
+
+## Clean code in every lane
+
+Asked by the owner on 1 Jan 2027: clean code and clean lint rules, no tech debt and no AI slop. Each repo's `AGENTS.md` lists its checks; this table shows that the three apps hold the same line.
+
+| What fails | Web | iPhone | Android |
+| --- | --- | --- | --- |
+| File over 400 lines, function over 60, complexity over 12 | ESLint | SwiftLint | `source_check.py`, detekt |
+| Block of code copied in the app | jscpd | jscpd | jscpd |
+| Swallowed error, unsafe null | ESLint | SwiftLint | detekt, `source_check.py` |
+| Part of the app that reaches into another part | ESLint layers | `rules.py` | `source_check.py` |
+| Unfinished work, comments that say nothing, skipped tests | Own checks | `rules.py` | `source_check.py` |
+| Silenced rule without a reason | ESLint | `rules.py` | `source_check.py` |
+| Unused code | knip | Not checked yet: the tools need a full Mac build for each run | detekt, private code only |
+
+1. **Fix the code, not the check.** A limit is never raised, and a rule never silenced, to get a pull request through. A real exception says why on the same line or the line above.
+2. **No "clean up later".** Code that a change makes useless is deleted in the same pull request. Something found outside the change becomes an issue.
+3. **Look before you write.** Search for an existing part or helper first. The second use of the same block moves it to the shared place.
+4. **Shared check settings change in their own pull request**, proven on a bad sample, and the same gap is looked for in the other two apps.
 
 ## How things go live
 
