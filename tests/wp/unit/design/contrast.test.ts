@@ -101,6 +101,13 @@ it.each([
   expect(contrast(fore, back)).toBeCloseTo(ratio, 2);
 });
 
+it.each([
+  ["day", signal.paper, day.danger],
+  ["night", signal.ink, night.danger],
+])("reads the words of Delete by %s", (_, words, red) => {
+  expect(contrast(words, red)).toBeGreaterThanOrEqual(TEXT);
+});
+
 /** What the eye gets where the veil lies over the page. */
 function veiled(page: string, veil: string): string {
   const under = parseColor(page);

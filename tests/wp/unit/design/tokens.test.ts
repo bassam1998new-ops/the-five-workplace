@@ -53,7 +53,7 @@ const themed = (day: string[], night: string[], names: string[]): Tree =>
 const group = (name: string, values: Record<string, unknown>): Tree =>
   Object.fromEntries(Object.entries(values).map(([key, value]) => [`${name}.${key}`, value]));
 
-/** The Data block of issue #75, value for value, and `danger-text`, approved later on the same issue.
+/** The Data block of issue #75, value for value, and `danger` and `danger-text`, approved later on the same issue.
  * `surface3`, red, green and the looks the focus ring and the switch are the `#xs` colours of docs/design-system.md. */
 const EXPECTED: Tree = {
   ...themed(
@@ -63,6 +63,7 @@ const EXPECTED: Tree = {
       "#FFFFFF",
       "#111111",
       "#FFFFFF",
+      "#D44338",
       "#C4352B",
       "rgb(17 17 17 / 26%)",
     ]),
@@ -72,6 +73,7 @@ const EXPECTED: Tree = {
       "#111111",
       "#F7CB57",
       "#111111",
+      "#FF8577",
       "#FF8A80",
       "rgb(0 0 0 / 55%)",
     ]),
@@ -81,6 +83,7 @@ const EXPECTED: Tree = {
       "cta-fg",
       "toast-bg",
       "toast-fg",
+      "danger",
       "danger-text",
       "veil",
     ]),
@@ -107,6 +110,7 @@ const EXPECTED: Tree = {
     away: "#9A998F",
     focus: "#8B6FE0",
     on: "#2FA365",
+    blocked: "#D6453A",
   }),
   ...group("color.signal", {
     good: "#CBE9D3",

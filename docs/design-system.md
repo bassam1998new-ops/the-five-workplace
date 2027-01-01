@@ -59,6 +59,7 @@ Arabic turns the layout around. The office map, pictures of people, the clock, P
 | Quiet words | `--q` | `#66655E` | `#A9A9A1` | `#B8B6CC` |
 | Line | `--ln` | `#E4E2DA` | `#38383B` | `#3B395A` |
 | Red, and its soft surface | `--red`, `--redb` | `#D6453A`, `#FBE2DE` | `#FF8577`, `#4A2824` | |
+| Delete button (`bg-danger`) | `--red` | `#D44338`, so its white words reach 4.5 to 1 | `#FF8577` | |
 | Green, and its soft surface | `--ok`, `--okb` | `#2F8F4E`, `#DDF2E2` | `#7FD39B`, `#213A2A` | |
 | Main button, and its words | `--cta`, `--ctf` | `#111111`, `#FFFFFF` | `#F7CB57`, `#111111` | |
 

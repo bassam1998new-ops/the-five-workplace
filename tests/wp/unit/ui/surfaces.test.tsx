@@ -3,7 +3,15 @@ import { composeStories } from "@storybook/react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import preview from "../../../../.storybook-wp/preview";
-import { EmptyState, ErrorState, Panel, Skeleton, Tile } from "../../../../components/wp/ui";
+import {
+  CardSpace,
+  EmptyState,
+  ErrorState,
+  MovingCard,
+  Panel,
+  Skeleton,
+  Tile,
+} from "../../../../components/wp/ui";
 import * as emptyStories from "../../../../components/wp/ui/EmptyState/EmptyState.stories";
 import * as errorStories from "../../../../components/wp/ui/ErrorState/ErrorState.stories";
 import * as panelStories from "../../../../components/wp/ui/Panel/Panel.stories";
@@ -27,6 +35,30 @@ describe("Panel and Tile", () => {
     render(<Panel aria-label="Rooms" />);
 
     expect(screen.getByRole("region").classList.contains("wp-rise")).toBe(true);
+  });
+});
+
+describe("moving a card", () => {
+  it("lifts the card only while it is held", () => {
+    const { rerender } = render(<MovingCard>Homepage copy</MovingCard>);
+    const lifted = (): boolean => screen.getByText("Homepage copy").classList.contains("-rotate-2");
+    expect(lifted()).toBe(false);
+    rerender(<MovingCard lifted>Homepage copy</MovingCard>);
+    expect(lifted()).toBe(true);
+  });
+
+  it.each([
+    ["can", "outline-signal-on"],
+    ["cannot", "outline-signal-blocked"],
+    ["here", "outline-signal-focus"],
+  ] as const)("marks a list where the card %s land", (drop, line) => {
+    render(<Panel aria-label="Doing" drop={drop} />);
+    expect(screen.getByRole("region").classList.contains(line)).toBe(true);
+  });
+
+  it("does not read the empty place out", () => {
+    const { container } = render(<CardSpace />);
+    expect(container.firstElementChild?.getAttribute("aria-hidden")).toBe("true");
   });
 });
 
