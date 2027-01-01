@@ -2,23 +2,30 @@ import { describe, expect, it } from "vitest";
 import { chooseOffice, openOffice, turnOnWorkplace } from "../../../../lib/wp/access/application/offices";
 import { ACME, accountIn, BLUE, fakeAccounts, fakeVisitor, HR_ONLY } from "./fake-accounts";
 
+const called = (name: string) => ({ name, accountType: "company" }) as const;
+
 describe("opening an office", () => {
   it("opens it under the tidied name and works in it", async () => {
     const accounts = fakeAccounts(accountIn());
     const visitor = fakeVisitor(accounts, "org-acme");
-    await expect(openOffice(visitor, "  New Co ")).resolves.toEqual({ result: "opened", orgId: "org-new" });
-    expect(accounts.openOffice).toHaveBeenCalledExactlyOnceWith("New Co");
+    await expect(openOffice(visitor, called("  New Co "))).resolves.toEqual({
+      result: "opened",
+      orgId: "org-new",
+    });
+    expect(accounts.openOffice).toHaveBeenCalledExactlyOnceWith(called("New Co"));
     expect(visitor.chosen()).toBe("org-new");
   });
 
   it("asks a signed-out person to sign in first", async () => {
     const accounts = fakeAccounts(null);
-    await expect(openOffice(fakeVisitor(accounts), "New Co")).resolves.toEqual({ result: "signed-out" });
+    await expect(openOffice(fakeVisitor(accounts), called("New Co"))).resolves.toEqual({
+      result: "signed-out",
+    });
     expect(accounts.openOffice).not.toHaveBeenCalled();
   });
 
   it.each(["   ", "x".repeat(29)])("refuses the name %j", async (name) => {
-    await expect(openOffice(fakeVisitor(fakeAccounts(accountIn())), name)).resolves.toEqual({
+    await expect(openOffice(fakeVisitor(fakeAccounts(accountIn())), called(name))).resolves.toEqual({
       result: "bad-name",
     });
   });
@@ -28,7 +35,7 @@ describe("opening an office", () => {
       openOffice: () => Promise.resolve({ result: "too-many" }),
     });
     const visitor = fakeVisitor(accounts, "org-acme");
-    await expect(openOffice(visitor, "New Co")).resolves.toEqual({ result: "too-many" });
+    await expect(openOffice(visitor, called("New Co"))).resolves.toEqual({ result: "too-many" });
     expect(visitor.chosen()).toBe("org-acme");
   });
 });

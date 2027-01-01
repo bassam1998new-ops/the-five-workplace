@@ -387,6 +387,10 @@ components:
         name:
           type: string
           maxLength: 120
+        accountType:
+          description: Whether the office is for the person's team or for their clients. A company when left out.
+          type: string
+          enum: [company, freelancer]
     CreatedWorkspace:
       type: object
       required: [id]

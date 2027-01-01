@@ -1,5 +1,5 @@
 import { officesOf } from "../domain/account";
-import type { OpenOfficeAnswer } from "../ports";
+import type { NewOffice, OpenOfficeAnswer } from "../ports";
 import type { Visitor } from "./sign-in";
 
 const LONGEST_NAME = 28;
@@ -7,13 +7,13 @@ const LONGEST_NAME = 28;
 export type NewOfficeAnswer = OpenOfficeAnswer | { readonly result: "signed-out" | "bad-name" };
 
 /** Opens an office for the signed-in person. A company they already own under this name is used, not copied. */
-export async function openOffice({ accounts, choice }: Visitor, typedName: string): Promise<NewOfficeAnswer> {
-  const name = typedName.trim();
+export async function openOffice({ accounts, choice }: Visitor, wanted: NewOffice): Promise<NewOfficeAnswer> {
+  const name = wanted.name.trim();
   if (name === "" || name.length > LONGEST_NAME) return { result: "bad-name" };
   const account = await accounts.current();
   if (account === null) return { result: "signed-out" };
   if (account === "unavailable") return { result: "failed" };
-  const office = await accounts.openOffice(name);
+  const office = await accounts.openOffice({ ...wanted, name });
   if (office.result === "opened") choice.remember(office.orgId);
   return office;
 }

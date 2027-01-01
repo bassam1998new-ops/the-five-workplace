@@ -13,7 +13,7 @@ export const POST = defineRoute({
   operationId: "createWorkspace",
   auth: "none",
   handler: async ({ req, body }) => {
-    const office = await openOffice(await visitorOf(req), body.name);
+    const office = await openOffice(await visitorOf(req), { accountType: "company", ...body });
     if (office.result !== "opened") {
       const [code, status] = REFUSED[office.result];
       throw new WpError(code, status);

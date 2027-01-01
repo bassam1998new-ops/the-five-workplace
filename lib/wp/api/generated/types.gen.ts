@@ -48,6 +48,10 @@ export type ChooseWorkspace = {
 
 export type CreateWorkspace = {
     name: string;
+    /**
+     * Whether the office is for the person's team or for their clients. A company when left out.
+     */
+    accountType?: 'company' | 'freelancer';
 };
 
 export type CreatedWorkspace = {

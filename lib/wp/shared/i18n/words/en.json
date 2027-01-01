@@ -12,7 +12,9 @@
       "admin": "Admin",
       "team_lead": "Team lead",
       "member": "Member"
-    }
+    },
+    "close": "Close",
+    "anotherCompany": "Choose another company"
   },
   "chooseCompany": {
     "heroTitle": "Where to today?",
@@ -28,9 +30,30 @@
     "opening": "Opening {company}",
     "openingLine": "Opening your other company…",
     "off": "Workplace is not on",
-    "askToTurnOn": "Ask {owner} to turn it on.",
-    "noAccess": "You don't have access to {company}.",
-    "askForWorkplace": "Ask {owner} to give you Workplace.",
-    "another": "Choose another company"
+    "askToTurnOn": "Ask {owner} to turn it on."
+  },
+  "newCompany": {
+    "title": "Create a new company?",
+    "alreadyInOne": "You already belong to {company}. A new company starts empty, with its own people, office and plan.",
+    "alreadyInMany": "You already belong to {company} and {others, plural, other {# more}}. A new company starts empty, with its own people, office and plan.",
+    "name": "Company name",
+    "nameMissing": "Enter your company name.",
+    "kind": "Company or freelancer",
+    "company": "A company",
+    "forTeam": "For your team",
+    "freelancer": "A freelancer",
+    "forClients": "For your clients",
+    "goTo": "Go to {company}",
+    "create": "Create a new company",
+    "creating": "Setting up…",
+    "failed": "Couldn't create the company. Try again."
+  },
+  "noAccess": {
+    "ended": "You no longer have access to {company}",
+    "endedLine": "Ask the Owner or an admin if you think this is a mistake.",
+    "never": "You don't have access to {company}.",
+    "neverLine": "Ask {owner} to give you Workplace.",
+    "noCompany": "You are not in a company yet",
+    "noCompanyLine": "Ask your team for an invite, or start your own."
   }
 }

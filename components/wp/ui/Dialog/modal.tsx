@@ -22,6 +22,8 @@ import { MoreBelow } from "./more-below";
 export interface ModalProps {
   /** Shown at the top, and the name a screen reader gives the popup. */
   readonly title: string;
+  /** What a screen reader adds to the title, and the eye sees under it. */
+  readonly line?: string | undefined;
   /** Names the close button, which shows a cross only. */
   readonly closeLabel: string;
   readonly children: ReactNode;
@@ -39,19 +41,28 @@ export interface ModalProps {
 // A closing popup only fades: what lies under it must already answer a pointer.
 const LEAVING = "wp-leave data-[state=closed]:pointer-events-none!";
 
-function Heading({ title, closeLabel }: Pick<ModalProps, "title" | "closeLabel">): ReactElement {
+function Heading({
+  title,
+  line,
+  closeLabel,
+}: Pick<ModalProps, "title" | "line" | "closeLabel">): ReactElement {
   return (
-    <div className="flex items-center gap-3">
-      <Primitive.Title className="min-w-0 flex-1 font-head text-title-m wrap-break-word">
-        {title}
-      </Primitive.Title>
-      <Primitive.Close asChild>
-        <IconButton label={closeLabel} variant="quiet">
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 fill-none stroke-current stroke-2">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </IconButton>
-      </Primitive.Close>
+    <div className="grid gap-1.5">
+      <div className="flex items-center gap-3">
+        <Primitive.Title className="min-w-0 flex-1 font-head text-title-m wrap-break-word">
+          {title}
+        </Primitive.Title>
+        <Primitive.Close asChild>
+          <IconButton label={closeLabel} variant="quiet">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 fill-none stroke-current stroke-2">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </IconButton>
+        </Primitive.Close>
+      </div>
+      {line !== undefined && (
+        <Primitive.Description className="text-body text-quiet wrap-anywhere">{line}</Primitive.Description>
+      )}
     </div>
   );
 }
@@ -142,6 +153,7 @@ function useTyping(): Typing {
 /** What Dialog and Sheet share; they differ only in where the box sits and how it arrives. */
 export function Modal({
   title,
+  line,
   closeLabel,
   children,
   footer,
@@ -165,7 +177,7 @@ export function Modal({
       <Primitive.Portal container={portal}>
         <Primitive.Overlay className={cx("fixed inset-0 z-50 bg-veil", LEAVING)} onMouseDown={stay} />
         <Primitive.Content
-          aria-describedby={undefined}
+          {...(line === undefined && { "aria-describedby": undefined })}
           onOpenAutoFocus={opener.remember}
           onCloseAutoFocus={opener.giveBack}
           className={cx(
@@ -176,7 +188,7 @@ export function Modal({
           )}
         >
           <ReachToasts />
-          <Heading title={title} closeLabel={closeLabel} />
+          <Heading title={title} line={line} closeLabel={closeLabel} />
           {/* Reachable by keyboard, so long text with nothing to press in it can still be scrolled. */}
           <div
             data-scroll

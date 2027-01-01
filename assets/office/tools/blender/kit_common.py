@@ -68,12 +68,7 @@ def material(name, roughness=0.8):
     return made
 
 
-def bevel_box(collection, name, size, centre, colour, bevel=0.01):
-    """A box of `size` metres around `centre`, with soft edges."""
-    shape = bmesh.new()
-    bmesh.ops.create_cube(shape, size=1.0)
-    bmesh.ops.scale(shape, vec=Vector(size), verts=shape.verts)
-    bmesh.ops.bevel(shape, geom=shape.edges, offset=bevel, segments=2, affect="EDGES", profile=0.5)
+def _make_part(collection, name, shape, centre, colour):
     bmesh.ops.translate(shape, vec=Vector(centre), verts=shape.verts)
     mesh = bpy.data.meshes.new(name)
     shape.to_mesh(mesh)
@@ -82,6 +77,29 @@ def bevel_box(collection, name, size, centre, colour, bevel=0.01):
     made = bpy.data.objects.new(name, mesh)
     collection.objects.link(made)
     return made
+
+
+def bevel_box(collection, name, size, centre, colour, bevel=0.01):
+    """A box of `size` metres around `centre`, with soft edges."""
+    shape = bmesh.new()
+    bmesh.ops.create_cube(shape, size=1.0)
+    bmesh.ops.scale(shape, vec=Vector(size), verts=shape.verts)
+    bmesh.ops.bevel(shape, geom=shape.edges, offset=bevel, segments=2, affect="EDGES", profile=0.5)
+    return _make_part(collection, name, shape, centre, colour)
+
+
+def bevel_cylinder(
+    collection, name, radius, height, centre, colour, bevel=0.01, *, top_radius=None, sides=20
+):
+    """An upright cylinder or tapered frustum with soft rims around `centre`."""
+    shape = bmesh.new()
+    bmesh.ops.create_cone(
+        shape, cap_ends=True, segments=sides, depth=height,
+        radius1=radius, radius2=radius if top_radius is None else top_radius,
+    )
+    rims = [edge for edge in shape.edges if edge.verts[0].co.z == edge.verts[1].co.z]
+    bmesh.ops.bevel(shape, geom=rims, offset=bevel, segments=2, affect="EDGES", profile=0.5)
+    return _make_part(collection, name, shape, centre, colour)
 
 
 def apply_and_join(parts, name):
