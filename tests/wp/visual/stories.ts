@@ -10,7 +10,7 @@ export interface Look {
   readonly locale: Locale;
 }
 
-export const LOOKS: readonly Look[] = [
+const LOOKS: readonly Look[] = [
   { theme: "day", locale: "en" },
   { theme: "day", locale: "ar" },
   { theme: "night", locale: "en" },
@@ -23,6 +23,7 @@ export type State = "rest" | (typeof POINTER_STATES)[number];
 
 export interface Story {
   readonly id: string;
+  readonly looks: readonly Look[];
   readonly states: readonly State[];
 }
 
@@ -40,6 +41,8 @@ export function allStories(): Story[] {
     .filter((entry) => entry.type === "story")
     .map(({ id, tags }): Story => ({
       id,
+      // A story written in Arabic has nothing to show in English.
+      looks: tags.includes("arabic-only") ? LOOKS.filter(({ locale }) => locale === "ar") : LOOKS,
       states: ["rest", ...POINTER_STATES.filter((state) => tags.includes(`picture-${state}`))],
     }));
   if (stories.length === 0) throw new Error("Storybook's index.json lists no story");

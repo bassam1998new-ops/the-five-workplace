@@ -33,3 +33,22 @@ export const LongContent: Story = { args: LONG_CONTENT };
 export const LongContentAtEnd: Story = { ...LongContent, play: scrollToEnd };
 export const UnsavedText: Story = { args: { ...UNSAVED_NOTE, title: "Add a note" } };
 export const AsksBeforeClosing: Story = { ...UnsavedText, play: askByEscape };
+
+// Arabic sample text, not reviewed by the owner; only the pictures need it.
+export const ArabicText: Story = {
+  tags: ["arabic-only"],
+  globals: { locale: "ar" },
+  args: {
+    defaultOpen: true,
+    title: "حذف المهمة؟",
+    closeLabel: "إلغاء",
+    trigger: <Button>حذف</Button>,
+    children: "لا يمكن التراجع عن الحذف.",
+    footer: (
+      <>
+        <Button>إلغاء</Button>
+        <Button variant="danger">حذف</Button>
+      </>
+    ),
+  },
+};

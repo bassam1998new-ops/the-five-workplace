@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 // Each package is named in full, so the unused-dependency check sees that it is used.
 const require = createRequire(import.meta.url);
 
-/** The faces of the design tokens; the weights are the ones issue #75 lists (Data, `font`). */
+/** The faces of the design tokens; the weights are the ones the frozen design draws. */
 const FAMILIES = [
   {
     id: "inter-tight",
@@ -23,10 +23,10 @@ const FAMILIES = [
   },
   // Latin text is drawn by the faces above, which come first in both stacks.
   {
-    id: "ibm-plex-sans-arabic",
-    manifest: require.resolve("@fontsource/ibm-plex-sans-arabic/package.json"),
-    name: "IBM Plex Sans Arabic",
-    weights: [400, 500, 600, 700],
+    id: "alexandria",
+    manifest: require.resolve("@fontsource/alexandria/package.json"),
+    name: "Alexandria",
+    weights: [400, 500, 600, 700, 800],
     subsets: ["arabic"],
   },
 ] as const;

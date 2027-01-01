@@ -1,12 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { focusEscapes, focusIsInPopup, withoutThePageBehind } from "./popup";
-import { allStories, LOOKS, openStory } from "./stories";
+import { allStories, openStory } from "./stories";
 
 const BLOCKING = new Set(["serious", "critical"]);
 
-for (const { id } of allStories()) {
-  for (const look of LOOKS) {
+for (const { id, looks } of allStories()) {
+  for (const look of looks) {
     test(`${id} has no serious accessibility issue in ${look.theme}, ${look.locale}`, async ({ page }) => {
       await openStory(page, id, look);
       const { violations } = await new AxeBuilder({ page }).analyze();

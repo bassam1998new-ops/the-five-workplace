@@ -74,7 +74,7 @@
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/css": "2.0.1",
     "@eslint/js": "10.0.1",
-    "@fontsource/ibm-plex-sans-arabic": "5.3.1",
+    "@fontsource/alexandria": "5.3.1",
     "@fontsource/inter-tight": "5.3.1",
     "@fontsource/poppins": "5.3.1",
     "@gltf-transform/core": "4.5.1",

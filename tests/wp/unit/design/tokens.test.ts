@@ -100,8 +100,8 @@ const EXPECTED: Tree = {
   "shadow.day.lift": "0 18px 50px rgb(17 17 17 / 14%)",
   "shadow.night.soft": "none",
   "shadow.night.lift": "0 24px 60px rgb(0 0 0 / 50%)",
-  "font.head": ["Inter Tight", "IBM Plex Sans Arabic", "sans-serif"],
-  "font.ui": ["Poppins", "IBM Plex Sans Arabic", "sans-serif"],
+  "font.head": ["Inter Tight", "Alexandria", "sans-serif"],
+  "font.ui": ["Poppins", "Alexandria", "sans-serif"],
   ...group("type", {
     "title-xl": "700 40px/1.1 head, -0.02em",
     "title-l": "700 26px/1.15 head, -0.02em",

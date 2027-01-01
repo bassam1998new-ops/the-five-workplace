@@ -11,7 +11,8 @@ afterEach(cleanup);
 const stories = [
   ...Object.entries(composeStories(buttonStories, preview)),
   ...Object.entries(composeStories(iconButtonStories, preview)),
-];
+  // Several buttons in one story; arabic-stories.test.tsx checks each of them.
+].filter(([name]) => name !== "ArabicText");
 
 it.each(stories)("renders the %s story as a named button", (_, Story) => {
   render(<Story />);
