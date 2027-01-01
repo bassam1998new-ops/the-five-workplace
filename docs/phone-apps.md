@@ -57,6 +57,30 @@ The shared values are for the day. At night both phones have their own dark vers
 
 Owner, 27 Dec 2026: "no it opens webapp but show all details in the app". The phones show plans, prices, tax, bills and cards in full. Every pay button is "Pay on the web": it opens the web app at the chosen plan, already signed in. When the person comes back, the app asks the server whether it was paid ([2.10](../prototype/android/pages/02.md#s2-10)). Changing a card happens on the web too. Before version 1.0, check the store rules about a button that leads to paying outside the app ([#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89)).
 
+## Links to one thing
+
+Web, iPhone and Android use one form, so a link copied in one opens in the others:
+
+`https://workplace.thefive.space/<kind>/<id>`, for example `/task/3f2b8c1e-5d47-4a90-8e6b-1c9f0a7d2e34`
+
+| Kind | Opens |
+|---|---|
+| `chat` | A chat or channel |
+| `task` | A task |
+| `project` | A project |
+| `report` | A report |
+| `person` | A person |
+| `room` | A room in the office |
+| `agent` | An agent |
+
+- The kind is one of these words: one thing, small letters. The id is the UUID from the API, in small or capital letters. A last `/`, a `?` part and a `#` part change nothing.
+- **These words never change.** Old mails, alerts and widgets hold them. A new kind is added here first, then in all three apps.
+- The link says nothing about its company or what it holds: no name, title or company in the address. The server decides who may open it.
+- Signed out: sign in first, then the page opens. Another company, not allowed or unknown: the designed page for it (3.3 and 11.3), which never says whether the thing exists.
+- The apps take only these addresses. Every other page stays in the browser, also `/chat` and `/agent` without an id.
+- Web builds the seven addresses ([#108](https://github.com/bassam1998new-ops/the-five-workplace/issues/108)). iPhone ([#169](https://github.com/bassam1998new-ops/the-five-workplace/issues/169)) and Android ([#173](https://github.com/bassam1998new-ops/the-five-workplace/issues/173)) open them by id.
+- **Opening the app without asking** needs two files on the site: `/.well-known/assetlinks.json` (Android) and `/.well-known/apple-app-site-association` (iPhone, as JSON and without a file ending). They name the app `space.thefive.workplace` with Android's signing fingerprint and Apple's team ID, so they come with the signed builds ([#89](https://github.com/bassam1998new-ops/the-five-workplace/issues/89)). Until then a link opens in the browser.
+
 ## Order
 
 The first four stories of each app need nothing from the server. The rest wait for the API, as their "blocked by" links say. An open iPhone issue never holds back Android, and the other way round.
