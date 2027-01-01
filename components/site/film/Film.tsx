@@ -4,7 +4,7 @@ import type { ReactElement } from "react";
 import "../site.css";
 import styles from "./film.module.css";
 import { CARD_FILMS, HERO_FILMS, type CardFilmName, type FilmFiles, type HeroFilmName } from "./films";
-import { playInView } from "./play-in-view";
+import { playInView } from "../../../lib/wp/design/play-in-view";
 
 function Video({ film }: { readonly film: FilmFiles }): ReactElement {
   return (

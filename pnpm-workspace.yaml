@@ -11,6 +11,9 @@ allowBuilds:
   # Storybook's bundler. Its script only re-checks the platform binary that the optional package already
   # ships, so it stays refused.
   esbuild: false
+  # next-intl's tools for reading words out of the code, which we do not use. Their scripts stay refused.
+  "@parcel/watcher": false
+  "@swc/core": false
 
 # Exact versions only (SPEC.md section 1): `pnpm add` writes "1.2.3", not "^1.2.3".
 saveExact: true

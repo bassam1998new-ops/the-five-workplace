@@ -58,6 +58,7 @@ A dependency is added only by the story that needs it, pinned exactly (`"1.2.3"`
 | npm | `lucide-react` | The icon set of the Workplace parts, at the version issue #75 names |
 | npm | `lefthook` | Runs the checks as git hooks on the agent's machine before commit and push |
 | npm | `next` | The web framework: App Router, server components and route handlers (SPEC.md section 1) |
+| npm | `next-intl` | The words of the app in English and Arabic, on the server and in the browser (SPEC.md section 21) |
 | npm | `openapi-fetch` | The typed fetch client of the Workplace API, typed by the generated types |
 | npm | `postcss` | Lets a test compile the Workplace stylesheet the way the build does |
 | npm | `prettier` | The one code formatter for TypeScript, JSON, YAML and CSS |

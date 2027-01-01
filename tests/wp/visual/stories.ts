@@ -8,6 +8,8 @@ import { directionOf, type Locale } from "../../../lib/wp/shared/i18n/locale";
 export interface Look {
   readonly theme: ThemeName;
   readonly locale: Locale;
+  /** A whole page in the window of a computer, asked for with the tag `wide`. */
+  readonly wide?: boolean;
 }
 
 const LOOKS: readonly Look[] = [
@@ -42,7 +44,10 @@ export function allStories(): Story[] {
     .map(({ id, tags }): Story => ({
       id,
       // A story written in Arabic has nothing to show in English.
-      looks: tags.includes("arabic-only") ? LOOKS.filter(({ locale }) => locale === "ar") : LOOKS,
+      looks: LOOKS.filter(({ locale }) => locale === "ar" || !tags.includes("arabic-only")).map((look) => ({
+        ...look,
+        wide: tags.includes("wide"),
+      })),
       states: ["rest", ...POINTER_STATES.filter((state) => tags.includes(`picture-${state}`))],
     }));
   if (stories.length === 0) throw new Error("Storybook's index.json lists no story");
@@ -70,9 +75,18 @@ async function loadFonts(page: Page): Promise<void> {
 }
 
 /** Opens one story and waits until it has rendered, played and loaded its fonts in the asked look. */
-export async function openStory(page: Page, id: string, { theme, locale }: Look): Promise<void> {
+export async function openStory(
+  page: Page,
+  id: string,
+  { theme, locale, wide = false }: Look,
+): Promise<void> {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  if (wide) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    // The film of the page would be somewhere else in every picture.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+  }
   await page.goto(`/iframe.html?id=${id}&viewMode=story&globals=theme:${theme};locale:${locale}`);
   await page.waitForFunction(() => {
     const { __STORYBOOK_PREVIEW__: preview } = window as unknown as {
