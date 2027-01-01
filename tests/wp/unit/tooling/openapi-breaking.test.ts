@@ -3,11 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { runCommand } from "../../../../scripts/quality/lib/exec";
-import {
-  breakingChanges,
-  withoutGitVariables,
-  type Oasdiff,
-} from "../../../../scripts/wp/lib/openapi-breaking";
+import { withoutGitVariables } from "../../../../scripts/wp/lib/base-file";
+import { breakingChanges, type Oasdiff } from "../../../../scripts/wp/lib/openapi-breaking";
 
 const PLAIN = "info: { title: a }\n";
 const FROZEN = "info: { title: a, x-wp-frozen: true }\n";
