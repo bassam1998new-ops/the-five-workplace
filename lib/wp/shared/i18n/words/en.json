@@ -1,0 +1,36 @@
+{
+  "access": {
+    "product": "The Five Workplace",
+    "heroTitle": "Your team, one floor.",
+    "heroLine": "Your office, online.",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "signOut": "Sign out",
+    "tryAgain": "Try again",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "team_lead": "Team lead",
+      "member": "Member"
+    }
+  },
+  "chooseCompany": {
+    "heroTitle": "Where to today?",
+    "heroLine": "One account, all your companies.",
+    "title": "Choose company",
+    "inside": "{role} · Workplace",
+    "outside": "{role} · No Workplace access",
+    "otherProduct": "{role} · Uses {product}",
+    "turnOn": "Turn on Workplace",
+    "turnOnFailed": "Couldn't turn it on. Try again.",
+    "loading": "Loading",
+    "loadFailed": "Couldn't load your companies",
+    "opening": "Opening {company}",
+    "openingLine": "Opening your other company…",
+    "off": "Workplace is not on",
+    "askToTurnOn": "Ask {owner} to turn it on.",
+    "noAccess": "You don't have access to {company}.",
+    "askForWorkplace": "Ask {owner} to give you Workplace.",
+    "another": "Choose another company"
+  }
+}

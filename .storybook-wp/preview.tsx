@@ -1,9 +1,14 @@
 import type { Decorator, Preview } from "@storybook/nextjs-vite";
+import { NextIntlClientProvider } from "next-intl";
 import type { CSSProperties } from "react";
 import { ThemeRoot } from "../components/wp/ui";
 import { themeFrom } from "../lib/wp/design/theme";
 import { directionOf, type Locale } from "../lib/wp/shared/i18n/locale";
+import arabic from "../lib/wp/shared/i18n/words/ar.json";
+import english from "../lib/wp/shared/i18n/words/en.json";
 import "../app/wp/wp.css";
+
+const WORDS = { en: english, ar: arabic };
 
 // Inline, because the app's stylesheet does not scan this folder for classes.
 const PANEL: CSSProperties = {
@@ -37,7 +42,9 @@ const inThemeRoot: Decorator = (Story, { globals }) => {
   return (
     // ThemeRoot keeps the theme it started with, so a toolbar change has to start a new one.
     <ThemeRoot key={theme} theme={theme} dir={directionOf(locale)} lang={locale}>
-      <Story />
+      <NextIntlClientProvider locale={locale} messages={WORDS[locale]} timeZone="UTC">
+        <Story />
+      </NextIntlClientProvider>
     </ThemeRoot>
   );
 };

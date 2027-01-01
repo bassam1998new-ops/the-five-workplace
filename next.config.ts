@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
 import { PRIVATE_SITE_PATHS } from "./lib/wp/shared/site-routes";
 
 const nextConfig: NextConfig = {
@@ -16,4 +17,4 @@ const nextConfig: NextConfig = {
     ),
 };
 
-export default nextConfig;
+export default createNextIntlPlugin("./lib/wp/shared/i18n/request.ts")(nextConfig);

@@ -146,6 +146,19 @@
   }
 }
 
+/* Still for a reader who asks for less motion: the words beside it say that something is happening. */
+@utility wp-spin {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wp-spin 800ms linear infinite;
+  }
+}
+
+@keyframes wp-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
 @keyframes wp-shine {
   0%,
   55% {

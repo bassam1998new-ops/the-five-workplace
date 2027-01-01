@@ -1942,7 +1942,7 @@ Workplace is sold globally, so the rules follow the strictest common ground (GDP
 
 ## 21. Arabic, right-to-left and languages
 
-**Launch languages:** English and Arabic. Strings live in `messages/en.json` and `messages/ar.json` (ICU message format, plural and gender rules), loaded with `next-intl` on the web (Assumed library; reuse whatever HR uses if it already has one), `String Catalog` (.xcstrings) on iPhone and `strings.xml` on Android, all generated from one source file in `lib/wp/i18n/source.json` by a CI script so the three never drift.
+**Launch languages:** English and Arabic. The design's list [words.json](../prototype/arabic/words.json) is the one source of the words and their Arabic. Each app keeps the words it shows in its own platform's file: `lib/wp/shared/i18n/words/en.json` and `ar.json` on the web (ICU message format, plural and gender rules, loaded with `next-intl`), `String Catalog` (.xcstrings) on iPhone and `strings.xml` on Android. On the web a test fails when a word misses its Arabic or differs from the design's list.
 
 **Layout:** CSS logical properties only (`margin-inline-start`, never `margin-left`); `dir="rtl"` on `<html>` for Arabic; icons that point (arrows, send, back) flip; numbers, code and English names stay left-to-right inside Arabic text with `<bdi>`. iPhone uses leading and trailing constraints; Android uses `start` and `end`. Lint rules block physical directions in CSS.
 

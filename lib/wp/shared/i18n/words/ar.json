@@ -1,0 +1,36 @@
+{
+  "access": {
+    "product": "The Five Workplace",
+    "heroTitle": "فريقك كله في طابق واحد.",
+    "heroLine": "مكتبك على الإنترنت.",
+    "terms": "الشروط",
+    "privacy": "الخصوصية",
+    "signOut": "تسجيل الخروج",
+    "tryAgain": "إعادة المحاولة",
+    "roles": {
+      "owner": "مالك الشركة",
+      "admin": "مشرف",
+      "team_lead": "قائد فريق",
+      "member": "عضو"
+    }
+  },
+  "chooseCompany": {
+    "heroTitle": "أي شركة اليوم؟",
+    "heroLine": "حساب واحد لكل شركاتك.",
+    "title": "اختيار الشركة",
+    "inside": "{role} · Workplace",
+    "outside": "{role} · دون Workplace",
+    "otherProduct": "{role} · على {product}",
+    "turnOn": "تشغيل Workplace",
+    "turnOnFailed": "تعذّر التشغيل، ويمكن إعادة المحاولة.",
+    "loading": "جارٍ التحميل",
+    "loadFailed": "تعذّر تحميل شركاتك",
+    "opening": "جارٍ فتح {company}",
+    "openingLine": "جارٍ فتح الشركة الأخرى…",
+    "off": "Workplace غير مفعّل",
+    "askToTurnOn": "التفعيل عن طريق {owner}.",
+    "noAccess": "لا توجد لك صلاحية في {company}.",
+    "askForWorkplace": "يمكنك طلب Workplace من {owner}.",
+    "another": "اختيار شركة أخرى"
+  }
+}
