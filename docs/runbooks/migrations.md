@@ -6,7 +6,7 @@ Workplace changes its own tables with its own runner and history (`workplace.sch
 
 1. Add `supabase/migrations/<YYYYMMDDHHMMSS>_wp_<short_name>.sql`, dated now.
 2. The first line is `-- requires-core-contract: <N>`: the lowest core contract number the file works with ([hr-core-contract.md](../requests/hr-core-contract.md)).
-3. Change objects in `workplace` and `workplace_api` only (`wp_dbos` belongs to the worker's own login), always written with their schema, with row level security on every table. The schemas themselves come from HR's core migrations (contract item H3); a file never creates, renames or drops one. The guard (`scripts/wp/migrate/guard.ts`) refuses anything else, and what it cannot read.
+3. Change objects in `workplace` and `workplace_api` only (`wp_dbos` belongs to the worker's own login), always written with their schema, with row level security on every table (`scripts/wp/rls-coverage.sql` lists what is open and must find nothing). The schemas themselves come from HR's core migrations (contract item H3); a file never creates, renames or drops one. The guard (`scripts/wp/migrate/guard.ts`) refuses anything else, and what it cannot read.
 4. Keep HR's work safe. HR's database refuses these as well:
    - Never name the schema `auth`: this login may not read it. The caller is `core.my_person(core.current_org())`.
    - A trigger function and `workplace.purge_org` are `security definer` with `search_path = ''`.

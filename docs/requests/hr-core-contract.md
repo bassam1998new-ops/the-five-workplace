@@ -5,7 +5,7 @@
 | From | Workplace team (product line The Five Workplace) |
 | To | HR team (owner of schema `core` and `lib/core`, HR v5 plan section 8 "S1.8 Shared core") |
 | Tracking issue | [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) |
-| Status | Open. The table below was checked on 1 Jan 2027 by the HR lane, in HR's `staging` branch and on the staging database. Each open item has its own HR issue since that day (#2935 to #2951), so a Workplace story waits only for the items it names; [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) stays as the list of them all. Nothing of 1 Jan 2027 is on HR's `main` or in production. The texts of the items further down keep the dates they were written on |
+| Status | Open. The table below was checked on 1 Jan 2027 by the HR lane, in HR's `staging` branch and on the staging database. Each open item has its own HR issue since that day (#2935 to #2951, and #2956), so a Workplace story waits only for the items it names; [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) stays as the list of them all. Nothing of 1 Jan 2027 is on HR's `main` or in production. The texts of the items further down keep the dates they were written on |
 | Repos | Workplace: `bassam1998new-ops/the-five-workplace` (own repo since 21 Dec 2026, owner decision Q32). HR and the shared core: `bassam1998new-ops/the-five-hr` |
 | Read against | the-five-hr `staging` at `a8d623f3`, migration `supabase/migrations/20261215112136_hr_v5_core_schema.sql` and `lib/core/public.ts` |
 
@@ -37,6 +37,7 @@ So the Workplace team does **not** build the core. It uses it. This page says ex
 | A5 | Read rules (RLS) safe for Workplace guests and members | [#2936](https://github.com/bassam1998new-ops/the-five-hr/issues/2936) | Part delivered 16 Dec ([#2284](https://github.com/bassam1998new-ops/the-five-hr/pull/2284)). Still missing since 22 Dec: the view `core.people_public`, and the guest's view of the `workplace` row in `core.org_products` | WP Sprint 3 |
 | **A6** | **Put Workplace back in the core** | [#2929](https://github.com/bassam1998new-ops/the-five-hr/pull/2929), [#2936](https://github.com/bassam1998new-ops/the-five-hr/issues/2936), [#2946](https://github.com/bassam1998new-ops/the-five-hr/issues/2946) | **Part delivered** 31 Dec: Workplace is a product again, with its own roles and its own limit of people on Free. Still missing on staging: `core.people_public` and the guest rule (A5), and `hr_api.leave_today` (F1) | WP Sprint 1 |
 | **A7** | **Let Workplace call the functions that change data** | [#2929](https://github.com/bassam1998new-ops/the-five-hr/pull/2929) | Delivered 31 Dec: `core.my_account` reads, and `core.workplace_open`, `workplace_create_company`, `workplace_add_person`, `workplace_set_role`, `workplace_remove_person` (out of Workplace; an unused invitation stops working), `workplace_end_membership` (out of the company; the owner, only while HR is off, otherwise `CORE_HR_MANAGES_PEOPLE`), `workplace_invite`, `workplace_revoke_invite` and `workplace_accept_invite` change data as the signed-in person | WP Sprint 1 |
+| **A8** | **Tell Workplace the caller's role, teams and company** | [#2956](https://github.com/bassam1998new-ops/the-five-hr/issues/2956) | Agreed 1 Jan 2027, not on staging yet. The contract number becomes 2 | WP Sprint 1 |
 | B1 | One sign-in cookie on `.thefive.space` | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) | Replaced 29 Dec by the owner's rule of one account with a separate session per app (#16). Workplace keeps its own cookie on its own host | WP Sprint 2 |
 | B2 | Company choice (`tf_org` cookie, `core.current_org()`) on every host | [#2937](https://github.com/bassam1998new-ops/the-five-hr/issues/2937) | Delivered 16 Dec ([#2304](https://github.com/bassam1998new-ops/the-five-hr/pull/2304)); only the proof below is still open | WP Sprint 2 |
 | B3 | Sign-up with `p_product => 'workplace'` | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) | Delivered again 31 Dec through `core.workplace_create_company` ([#2929](https://github.com/bassam1998new-ops/the-five-hr/pull/2929), see A7) | WP Sprint 2 |
@@ -188,6 +189,20 @@ A3 promised them to signed-in users, and Workplace is built on that: the functio
 For sign-up, `core.provision_company(p_user, ...)` called by our server is fine. It replaces `core.create_company` in A3 and B3.
 
 **Delivered when:** the persona test of A3 passes on staging in the way HR chose.
+
+### A8. The caller's role, teams and company (added 1 Jan 2027)
+
+Every read rule in Workplace asks which role the caller has and which teams they lead. The role `workplace_migrator` reads no core table (H3), and `core.my_account` builds a whole list for the app, which is too much for a rule that runs on every query. So the core answers three small questions. All are `stable`, `security definer` and read only.
+
+| Function | Answer | Who may call |
+| --- | --- | --- |
+| `core.my_role(p_org uuid, p_product text) returns text` | The role of the signed-in person, `guest` too. Null when they are not an active person there, the product is off, or the access was taken away | `authenticated`, `service_role`, `workplace_migrator` |
+| `core.leads_group(p_org uuid, p_group uuid) returns boolean` | True when the signed-in person is active in that company and leads that group, and the group is in the company and not archived | `authenticated`, `service_role`, `workplace_migrator` |
+| `core.person_org(p_person uuid) returns uuid` | The company of a person, for Workplace functions that are handed a person. Null when there is none | `service_role`, `workplace_migrator` |
+
+**Used by:** [#13](https://github.com/bassam1998new-ops/the-five-workplace/issues/13), and through it every table of Workplace.
+
+**Delivered when:** the three are on staging, `core.contract_version()` answers 2, and Workplace's migration `wp_access` applies there.
 
 ## B. Sign-in, company choice and sign-up
 

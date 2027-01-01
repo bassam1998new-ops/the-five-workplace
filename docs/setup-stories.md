@@ -134,7 +134,7 @@ All four follow the working rules in the root [AGENTS.md](../AGENTS.md). WP-1 (f
 
 **Where the code goes:** `scripts/wp/migrate/`, `supabase/migrations/`, `.github/workflows/ci.yml`, `.github/workflows/deploy.yml`, `docs/runbooks/migrations.md`.
 
-**Depends on:** WP-124, WP-125. Contract items H2 and H3 (HR team) for the order check and the role on the shared staging database (and on production later); until they are delivered, the runner and its tests run against the disposable database, the tests pass the contract number in, no stub of `core.contract_version()` is made anywhere, and the story stays open (`wp:gate-core-ready`). What waits for what: [runbooks/migrations.md](runbooks/migrations.md).
+**Depends on:** WP-124, WP-125. Contract items H2 and H3 (HR team), on the shared staging database since 1 Jan 2027 (production later). The story stays open until the runner has its login there. The tests run against the disposable database and pass the contract number in; no stub of `core.contract_version()` is made anywhere. What waits for what: [runbooks/migrations.md](runbooks/migrations.md).
 
 **Data:** `workplace.schema_migrations` as above. RLS on, no policies (only the migrator role reads it).
 

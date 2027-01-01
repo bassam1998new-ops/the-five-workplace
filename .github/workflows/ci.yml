@@ -369,8 +369,9 @@ jobs:
       PGHOST: localhost
       PGUSER: admin
       PGPASSWORD: throwaway
-      PGDATABASE: wp_test
+      PGDATABASE: wp_access
       WP_DB_URL: postgres://workplace_migrator:throwaway@localhost:5432/wp_test
+      WP_ACCESS_DB_URL: postgres://workplace_migrator:throwaway@localhost:5432/wp_access
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -386,16 +387,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y "postgresql-$version-pgtap" libtap-parser-sourcehandler-pgtap-perl
           sudo systemctl start postgresql
-          sudo -u postgres psql -v ON_ERROR_STOP=1 <<'SQL'
-          create role admin superuser login password 'throwaway';
-          create role workplace_migrator login password 'throwaway';
-          create role wp_dbos_worker login password 'throwaway';
-          create database wp_test;
-          \connect wp_test
-          create schema workplace authorization workplace_migrator;
-          create schema workplace_api authorization workplace_migrator;
-          create schema wp_dbos authorization wp_dbos_worker;
-          SQL
+          sudo -u postgres psql -v ON_ERROR_STOP=1 -c "create role admin superuser login password 'throwaway'"
+          psql -d postgres -v ON_ERROR_STOP=1 -f tests/wp/db/throwaway.sql
       - name: Apply the migrations and try what must stop
         run: pnpm exec vitest run --config vitest.db.config.ts
       - name: Check the tables (pgTAP)

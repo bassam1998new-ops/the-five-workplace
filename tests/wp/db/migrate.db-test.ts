@@ -12,7 +12,7 @@ const files = migrationFiles();
 const other = postgres(url, { max: 3 });
 const waiting = async () =>
   (await other`select count(*)::int as n from pg_locks where not granted`)[0]?.["n"] as number;
-const run = (contract = 1, extra: [string, string][] = []) =>
+const run = (contract = 2, extra: [string, string][] = []) =>
   migrate({
     files: new Map([...files, ...extra]),
     database,
@@ -26,7 +26,7 @@ afterAll(async () => {
 });
 
 describe("the runner on PostgreSQL, as a role that owns only Workplace's schemas", () => {
-  it("applies nothing on a database without core", async () => {
+  it("applies nothing on a database whose core has no number", async () => {
     await expect(main(["--database-url-env", "WP_DB_URL"], { WP_DB_URL: url })).rejects.toThrow(
       "has no core.contract_version()",
     );
@@ -56,9 +56,9 @@ describe("the runner on PostgreSQL, as a role that owns only Workplace's schemas
   });
 
   it("applies nothing when a file needs a newer core", async () => {
-    const newer = "-- requires-core-contract: 2\ncreate table workplace.newer (x int);\n";
+    const newer = "-- requires-core-contract: 3\ncreate table workplace.newer (x int);\n";
 
-    await expect(run(1, [["29990101000000_wp_newer.sql", newer]])).rejects.toThrow("database has 1");
+    await expect(run(2, [["29990101000000_wp_newer.sql", newer]])).rejects.toThrow("database has 2");
     expect(await database.history()).toHaveLength(files.size);
   });
 
@@ -73,7 +73,7 @@ describe("the runner on PostgreSQL, as a role that owns only Workplace's schemas
       const sql =
         "-- requires-core-contract: 1\ncreate table workplace.early (x int);\nalter table workplace.busy add column y int;\n";
 
-      const stopped = run(1, [["29990101000000_wp_busy.sql", sql]]).then(String, String);
+      const stopped = run(2, [["29990101000000_wp_busy.sql", sql]]).then(String, String);
       await expect.poll(waiting).toBe(1);
       const writer = other`insert into workplace.busy values (2)`.execute();
       await expect.poll(waiting).toBe(2);
@@ -93,7 +93,7 @@ describe("the runner on PostgreSQL, as a role that owns only Workplace's schemas
       "-- requires-core-contract: 1\ncreate table workplace.half (x int);\ncreate table workplace.half (x int);\n";
     const again = "-- requires-core-contract: 1\ncreate table workplace.half (x int);\n";
 
-    await expect(run(1, [["29990101000000_wp_half.sql", half]])).rejects.toThrow("already exists");
-    expect(await run(1, [["29990101000000_wp_half.sql", again]])).toEqual(["29990101000000_wp_half.sql"]);
+    await expect(run(2, [["29990101000000_wp_half.sql", half]])).rejects.toThrow("already exists");
+    expect(await run(2, [["29990101000000_wp_half.sql", again]])).toEqual(["29990101000000_wp_half.sql"]);
   });
 });

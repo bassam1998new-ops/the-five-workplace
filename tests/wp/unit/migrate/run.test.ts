@@ -21,8 +21,13 @@ function memory() {
   return { applied, database };
 }
 
-const run = (database: Database, files: Record<string, string>, checkOnly = false) =>
-  migrate({ files: new Map(Object.entries(files)), database, contract: () => Promise.resolve(1), checkOnly });
+const run = (database: Database, files: Record<string, string>, checkOnly = false, contract = 1) =>
+  migrate({
+    files: new Map(Object.entries(files)),
+    database,
+    contract: () => Promise.resolve(contract),
+    checkOnly,
+  });
 const two = { [SECOND]: file("workplace.b"), [FIRST]: file("workplace.a") };
 
 describe("a migration run", () => {
@@ -80,7 +85,8 @@ describe("a migration run", () => {
 
   it("accepts the migrations of this repository", async () => {
     const files = Object.fromEntries(migrationFiles());
+    const newestCore = Number.MAX_SAFE_INTEGER;
 
-    expect(await run(memory().database, files, true)).toEqual(Object.keys(files).sort());
+    expect(await run(memory().database, files, true, newestCore)).toEqual(Object.keys(files).sort());
   });
 });
