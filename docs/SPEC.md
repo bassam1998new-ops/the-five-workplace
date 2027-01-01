@@ -224,17 +224,17 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  P["Presentation: app/wp routes, React components, office canvas"] --> A[Application\nuse cases: one file per command or query]
+  P["Presentation: app/wp routes, React components, office canvas"] -- typed client --> R[Route handlers]
+  R --> A[Application\nuse cases: one file per command or query]
   A --> D[Domain\npure TS: entities, value objects, rules, state machines]
   A --> PORTS[Ports\nTS interfaces: repos, realtime, media, mail, ai]
   I[Infrastructure\nSupabase repos, LiveKit, office engine bridge, Resend, Dina] -- implements --> PORTS
-  R[Route handlers and server actions] --> A
   W[Workers: /api/cron, office server handlers] --> A
 ```
 
 | Layer | Lives in | May import | Must not import |
 | --- | --- | --- | --- |
-| Presentation | `app/wp/**`, `components/wp/**` | application (via server actions), `lib/wp/*/ui`, shared UI, `lib/wp/design` | infrastructure, Supabase clients |
+| Presentation | `app/wp/**`, `components/wp/**` | the HTTP API through its typed client (`lib/wp/api/client.ts`), a context's public API, `lib/wp/*/ui`, shared UI, `lib/wp/design` | infrastructure, Supabase clients |
 | HTTP API kit | `lib/wp/api/**` (route kit, generated types, validators and the fetch client) | `lib/wp/shared`, packages | contexts, apps, I/O SDKs |
 | Design | `lib/wp/design/**` (tokens, theme) | nothing but its own files | everything else |
 | Application | `lib/wp/<context>/application/**` | domain, ports, other contexts' application public API | infrastructure, React, Next.js |
