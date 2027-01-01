@@ -198,6 +198,23 @@
       "layer": "structure",
       "rot_step": 90,
       "animations": ["open"]
+    },
+    {
+      "key": "kit_tech_desk_v1",
+      "group": "tech",
+      "ui_category": "desk_tech",
+      "name": {
+        "en": "Desk",
+        "ar": "مكتب"
+      },
+      "footprint": [3, 2],
+      "height_m": 0.74,
+      "place": "floor",
+      "surface": true,
+      "surface_height_m": 0.74,
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90
     }
   ]
 }
