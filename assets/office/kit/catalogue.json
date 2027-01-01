@@ -345,6 +345,117 @@
       "blocks": true,
       "layer": "object",
       "rot_step": 90
+    },
+    {
+      "key": "kit_seating_chair_v1",
+      "group": "seating",
+      "ui_category": "seating",
+      "name": {
+        "en": "Chair",
+        "ar": "كرسي"
+      },
+      "footprint": [1, 1],
+      "height_m": 0.85,
+      "place": "floor",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90,
+      "sit_spots": [[0, 0.45, 0.03]],
+      "tri_budget": 3000,
+      "byte_budget": 200000
+    },
+    {
+      "key": "kit_seating_round_chair_v1",
+      "group": "seating",
+      "ui_category": "seating",
+      "name": {
+        "en": "Round chair",
+        "ar": "كرسي دائري"
+      },
+      "footprint": [1, 1],
+      "height_m": 0.75,
+      "place": "floor",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90,
+      "sit_spots": [[0, 0.45, 0.04]],
+      "tri_budget": 3000,
+      "byte_budget": 200000
+    },
+    {
+      "key": "kit_seating_sofa_v1",
+      "group": "seating",
+      "ui_category": "seating",
+      "name": {
+        "en": "Sofa",
+        "ar": "كنبة"
+      },
+      "footprint": [3, 2],
+      "height_m": 0.8,
+      "place": "floor",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90,
+      "sit_spots": [
+        [-0.27, 0.45, 0.12],
+        [0.27, 0.45, 0.12]
+      ]
+    },
+    {
+      "key": "kit_seating_long_sofa_v1",
+      "group": "seating",
+      "ui_category": "seating",
+      "name": {
+        "en": "Long sofa",
+        "ar": "كنبة طويلة"
+      },
+      "footprint": [5, 2],
+      "height_m": 0.8,
+      "place": "floor",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90,
+      "sit_spots": [
+        [-0.69, 0.45, 0.12],
+        [0, 0.45, 0.12],
+        [0.69, 0.45, 0.12]
+      ]
+    },
+    {
+      "key": "kit_seating_beanbag_blue_v1",
+      "group": "seating",
+      "ui_category": "seating",
+      "name": {
+        "en": "Blue beanbag",
+        "ar": "كيس جلوس أزرق"
+      },
+      "footprint": [1, 1],
+      "height_m": 0.62,
+      "place": "floor",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90,
+      "sit_spots": [[0, 0.45, 0.045]],
+      "tri_budget": 3000,
+      "byte_budget": 200000
+    },
+    {
+      "key": "kit_seating_beanbag_purple_v1",
+      "group": "seating",
+      "ui_category": "seating",
+      "name": {
+        "en": "Purple beanbag",
+        "ar": "كيس جلوس بنفسجي"
+      },
+      "footprint": [1, 1],
+      "height_m": 0.62,
+      "place": "floor",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90,
+      "sit_spots": [[0, 0.45, 0.045]],
+      "tri_budget": 3000,
+      "byte_budget": 200000
     }
   ]
 }

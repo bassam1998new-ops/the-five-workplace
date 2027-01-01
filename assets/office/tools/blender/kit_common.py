@@ -292,3 +292,91 @@ def build_glazed_wall(key, sill):
     glass.surface_render_method = "BLENDED"
     glass.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.34
     finish(parts, key)
+
+
+SEAT_HEIGHT = 0.45
+
+
+def cushion(export, name, size, centre, colour, bevel, *, lean=0):
+    """Rounded upholstery with a level top even when the back leans."""
+    made = bevel_box(export, name, size, centre, colour, bevel)
+    for vertex in made.data.vertices:
+        vertex.co.y += (vertex.co.z - centre[2]) * lean
+    for face in made.data.polygons:
+        face.use_smooth = True
+    return made
+
+
+def build_sofa(key, *, seats, width, pitch, frame, fabric):
+    """A low frame with one seat and one leaning back cushion per place."""
+    arm_width = (width - seats * pitch) / 2
+    cushion_width = pitch - 0.012
+    foot_height = 0.13
+    thickness = 0.17
+    back_height = 0.38
+    export = new_item()
+    parts = [
+        bevel_box(export, "base", (width - 0.05, 0.85, 0.2), (0, 0, 0.2), frame, 0.035),
+        bevel_box(export, "rail", (width - 0.06, 0.16, 0.49), (0, 0.37, 0.465), frame, 0.045),
+    ]
+    for side in (-1, 1):
+        arm_x = side * (width - arm_width) / 2
+        parts.append(bevel_box(export, "arm", (arm_width, 0.82, 0.35), (arm_x, -0.03, 0.405), frame, 0.055))
+        for y in (-0.33, 0.33):
+            centre = (side * (width / 2 - 0.13), y, foot_height / 2)
+            parts.append(bevel_cylinder(export, "foot", 0.055, foot_height, centre, "wood_dark",
+                                        top_radius=0.075, sides=12))
+
+    for index in range(seats):
+        x = (index - (seats - 1) / 2) * pitch
+        seat = (x, -0.12, SEAT_HEIGHT - thickness / 2)
+        back = (x, 0.215, 0.8 - back_height / 2)
+        parts += [
+            cushion(export, "seat", (cushion_width, 0.66, thickness), seat, fabric, 0.065),
+            cushion(export, "back", (cushion_width, 0.21, back_height), back, fabric, 0.075, lean=0.18),
+        ]
+    finish(parts, key)
+
+
+def build_beanbag(key, colour):
+    """A soft bag with a raised back and a hollow just forward of centre."""
+    sides = 40
+    seat_y = -0.045
+    # Rings from the floor up and then into the hollow: radius, y, height in front, height behind.
+    profile = [
+        (0.16, 0, 0, 0),
+        (0.205, 0, 0.012, 0.012),
+        (0.235, 0, 0.052, 0.052),
+        (0.245, 0, 0.12, 0.13),
+        (0.24, 0, 0.21, 0.25),
+        (0.213, 0.002, 0.335, 0.41),
+        (0.191, 0.005, 0.418, 0.54),
+        (0.171, 0.01, 0.455, 0.6),
+        (0.152, 0.008, 0.47, 0.62),
+        (0.134, -0.005, 0.468, 0.604),
+        (0.115, -0.02, 0.461, 0.543),
+        (0.09, -0.035, 0.455, 0.481),
+        (0.055, seat_y, SEAT_HEIGHT, SEAT_HEIGHT),
+    ]
+    export = new_item()
+    shape = bmesh.new()
+    previous = []
+    for radius, y, front, back in profile:
+        ring = []
+        for i in range(sides):
+            angle = math.tau * i / sides
+            rear = (1 + math.sin(angle)) / 2
+            z = front + (back - front) * rear ** 3
+            r = radius * (1 - 0.05 * math.sin(4 * angle) ** 6)
+            ring.append(shape.verts.new((r * math.cos(angle), y + r * math.sin(angle), z)))
+        if previous:
+            for i in range(sides):
+                shape.faces.new((previous[i - 1], previous[i], ring[i], ring[i - 1]))
+        else:
+            shape.faces.new(ring[::-1])
+        previous = ring
+    shape.faces.new(previous)
+    for face in shape.faces:
+        face.smooth = True
+    bag = _make_part(export, "bag", shape, (0, 0, 0), colour)
+    finish([bag], key)
