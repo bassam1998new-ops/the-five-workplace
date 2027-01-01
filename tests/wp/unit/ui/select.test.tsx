@@ -103,13 +103,15 @@ it.each(["Open", "OpenInvalid"] as const)(
   },
 );
 
-it.each(Object.values(composeStories(selectStories, preview)))(
-  "renders the %# select story",
-  async (Story) => {
-    const { container } = render(<Story />);
-    await Story.play?.({ canvasElement: container });
+// The Arabic story has its own label; arabic-stories.test.tsx checks it.
+const english = Object.entries(composeStories(selectStories, preview))
+  .filter(([name]) => name !== "ArabicText")
+  .map(([, story]) => story);
 
-    // Read as an attribute: an open popup hides the field, and a hidden element has no computed name.
-    expect(container.querySelector("[role=combobox]")?.getAttribute("aria-label")).toBe("Room");
-  },
-);
+it.each(english)("renders the %# select story", async (Story) => {
+  const { container } = render(<Story />);
+  await Story.play?.({ canvasElement: container });
+
+  // Read as an attribute: an open popup hides the field, and a hidden element has no computed name.
+  expect(container.querySelector("[role=combobox]")?.getAttribute("aria-label")).toBe("Room");
+});

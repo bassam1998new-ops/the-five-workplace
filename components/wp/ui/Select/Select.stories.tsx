@@ -53,3 +53,20 @@ export const OpenLongOption: Story = {
     ],
   },
 };
+
+// Arabic sample text, not reviewed by the owner; only the pictures need it.
+export const ArabicText: Story = {
+  tags: ["arabic-only"],
+  globals: { locale: "ar" },
+  args: {
+    label: "اسم المشروع",
+    placeholder: "اسم المشروع",
+    defaultValue: "progress",
+    options: [
+      { value: "progress", label: "قيد التنفيذ" },
+      { value: "late", label: "متأخرة" },
+      { value: "done", label: "مكتملة" },
+    ],
+  },
+  ...(Open.play && { play: Open.play }),
+};

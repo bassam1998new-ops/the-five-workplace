@@ -6,6 +6,10 @@ A picture and an accessibility test of every Storybook story, in Day and Night, 
 
 The preview puts every story on a white panel with room around it, so focus rings and shadows are whole. A story that is a whole page of its own sets `parameters: { frame: "page" }`. A part that is a white surface itself sets `parameters: { frame: "paper" }` and stands on the paper, so its edge shows.
 
+## Arabic
+
+Most stories keep their English words in the Arabic pictures, which shows the turned layout. Only an `ArabicText` story shows the Arabic letters. It carries the tag `arabic-only`, so it has no English pictures.
+
 ## Open popups
 
 An open list or menu hides the page behind it from screen readers, which axe accepts for dialogs only. Where focus is inside an open popup, `popup.ts` drops that one finding on the page behind and instead presses Tab and Shift+Tab: focus on anything hidden fails the test. `popup.spec.ts` proves that it can fail.
