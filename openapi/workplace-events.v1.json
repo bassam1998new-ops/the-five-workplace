@@ -1,0 +1,564 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workplace.thefive.space/schemas/workplace-events.v1.json",
+  "title": "Live events of The Five Workplace",
+  "description": "Every event the apps get over Supabase Realtime (docs/SPEC.md, section 7). All fields are always sent; an empty one is null. Ids are written in small letters.",
+  "x-wp-topics": {
+    "org": {
+      "topic": "wp:org:{org_id}",
+      "who": "Everyone in the company",
+      "events": ["member.status", "office.layout_published"]
+    },
+    "channel": {
+      "topic": "wp:chan:{channel_id}",
+      "who": "The people in the channel",
+      "events": ["msg.new", "msg.edit", "msg.delete", "react.add", "react.remove", "typing"]
+    },
+    "person": {
+      "topic": "wp:user:{person_id}",
+      "who": "That person only",
+      "events": [
+        "notify.new",
+        "read.update",
+        "call.ring",
+        "call.cancel",
+        "dm.created",
+        "timer.changed",
+        "task.upsert",
+        "task.move"
+      ]
+    },
+    "project": {
+      "topic": "wp:proj:{project_id}",
+      "who": "The people in the project",
+      "events": ["task.upsert", "task.move", "comment.new", "milestone.upsert"]
+    },
+    "call": {
+      "topic": "wp:call:{call_id}",
+      "who": "The people in the call",
+      "events": ["call.state", "recording.state"]
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/member.status" },
+    { "$ref": "#/$defs/office.layout_published" },
+    { "$ref": "#/$defs/msg.new" },
+    { "$ref": "#/$defs/msg.edit" },
+    { "$ref": "#/$defs/msg.delete" },
+    { "$ref": "#/$defs/react.add" },
+    { "$ref": "#/$defs/react.remove" },
+    { "$ref": "#/$defs/typing" },
+    { "$ref": "#/$defs/read.update" },
+    { "$ref": "#/$defs/notify.new" },
+    { "$ref": "#/$defs/call.ring" },
+    { "$ref": "#/$defs/call.cancel" },
+    { "$ref": "#/$defs/dm.created" },
+    { "$ref": "#/$defs/timer.changed" },
+    { "$ref": "#/$defs/task.upsert" },
+    { "$ref": "#/$defs/task.move" },
+    { "$ref": "#/$defs/comment.new" },
+    { "$ref": "#/$defs/milestone.upsert" },
+    { "$ref": "#/$defs/call.state" },
+    { "$ref": "#/$defs/recording.state" }
+  ],
+  "$defs": {
+    "member.status": {
+      "description": "A person chose another status or status text (#26).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "member.status" },
+        "data": {
+          "type": "object",
+          "required": ["person_id", "status", "status_text", "changed_at"],
+          "properties": {
+            "person_id": { "type": "string", "format": "uuid" },
+            "status": { "$ref": "#/$defs/MemberStatus" },
+            "status_text": { "type": ["string", "null"] },
+            "changed_at": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    },
+    "office.layout_published": {
+      "description": "An office has a new published layout (#102).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "office.layout_published" },
+        "data": {
+          "type": "object",
+          "required": ["office_id", "layout_version"],
+          "properties": {
+            "office_id": { "type": "string", "format": "uuid" },
+            "layout_version": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "msg.new": {
+      "description": "A new message in the channel (#45). Fetch the whole message by id.",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "msg.new" },
+        "data": {
+          "type": "object",
+          "required": [
+            "id",
+            "channel_id",
+            "seq",
+            "parent_id",
+            "author_kind",
+            "author_person_id",
+            "client_id",
+            "created_at",
+            "preview",
+            "attachment_count"
+          ],
+          "properties": {
+            "id": { "type": "string", "format": "uuid" },
+            "channel_id": { "type": "string", "format": "uuid" },
+            "seq": {
+              "type": "integer",
+              "format": "int64",
+              "description": "The place in the channel; a gap means a missed message."
+            },
+            "parent_id": {
+              "type": ["string", "null"],
+              "format": "uuid",
+              "description": "The first message of the thread, for a reply."
+            },
+            "author_kind": { "$ref": "#/$defs/AuthorKind" },
+            "author_person_id": { "type": ["string", "null"], "format": "uuid" },
+            "client_id": {
+              "type": ["string", "null"],
+              "format": "uuid",
+              "description": "The id the sending app made, to match its own unsent copy."
+            },
+            "created_at": { "type": "string", "format": "date-time" },
+            "preview": { "type": "string", "description": "The first 140 characters." },
+            "attachment_count": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "msg.edit": {
+      "description": "The text of a message changed (#45).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "msg.edit" },
+        "data": {
+          "type": "object",
+          "required": ["id", "channel_id", "seq", "edited_at", "preview"],
+          "properties": {
+            "id": { "type": "string", "format": "uuid" },
+            "channel_id": { "type": "string", "format": "uuid" },
+            "seq": { "type": "integer", "format": "int64" },
+            "edited_at": { "type": "string", "format": "date-time" },
+            "preview": { "type": "string", "description": "The first 140 characters." }
+          }
+        }
+      }
+    },
+    "msg.delete": {
+      "description": "A message was deleted (#45).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "msg.delete" },
+        "data": {
+          "type": "object",
+          "required": ["id", "channel_id", "seq"],
+          "properties": {
+            "id": { "type": "string", "format": "uuid" },
+            "channel_id": { "type": "string", "format": "uuid" },
+            "seq": { "type": "integer", "format": "int64" }
+          }
+        }
+      }
+    },
+    "react.add": {
+      "description": "A person added a reaction (#46).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "react.add" },
+        "data": {
+          "type": "object",
+          "required": ["message_id", "channel_id", "emoji", "person_id"],
+          "properties": {
+            "message_id": { "type": "string", "format": "uuid" },
+            "channel_id": { "type": "string", "format": "uuid" },
+            "emoji": { "type": "string" },
+            "person_id": { "type": "string", "format": "uuid" }
+          }
+        }
+      }
+    },
+    "react.remove": {
+      "description": "A person took a reaction away (#46).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "react.remove" },
+        "data": {
+          "type": "object",
+          "required": ["message_id", "channel_id", "emoji", "person_id"],
+          "properties": {
+            "message_id": { "type": "string", "format": "uuid" },
+            "channel_id": { "type": "string", "format": "uuid" },
+            "emoji": { "type": "string" },
+            "person_id": { "type": "string", "format": "uuid" }
+          }
+        }
+      }
+    },
+    "typing": {
+      "description": "A person is typing (#45). Apps send it at most once in 3 seconds and show it for 5.",
+      "x-wp-sent-by": "apps",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "typing" },
+        "data": {
+          "type": "object",
+          "required": ["person_id"],
+          "properties": {
+            "person_id": { "type": "string", "format": "uuid" }
+          }
+        }
+      }
+    },
+    "read.update": {
+      "description": "The person read a channel on one of their devices (#46).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "read.update" },
+        "data": {
+          "type": "object",
+          "required": ["channel_id", "last_read_seq"],
+          "properties": {
+            "channel_id": { "type": "string", "format": "uuid" },
+            "last_read_seq": { "type": "integer", "format": "int64" }
+          }
+        }
+      }
+    },
+    "notify.new": {
+      "description": "A new or grown notification (#48).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "notify.new" },
+        "data": {
+          "type": "object",
+          "required": ["id", "type", "ref_type", "ref_id", "channel_id", "count", "created_at"],
+          "properties": {
+            "id": { "type": "string", "format": "uuid" },
+            "type": { "$ref": "#/$defs/NotificationType" },
+            "ref_type": { "$ref": "#/$defs/NotificationRefType" },
+            "ref_id": { "type": "string", "format": "uuid" },
+            "channel_id": { "type": ["string", "null"], "format": "uuid" },
+            "count": {
+              "type": "integer",
+              "description": "How many things this one notification stands for."
+            },
+            "created_at": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    },
+    "call.ring": {
+      "description": "Someone calls the person (#54, #86).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "call.ring" },
+        "data": {
+          "type": "object",
+          "required": ["call_id", "kind", "caller", "expires_at"],
+          "properties": {
+            "call_id": { "type": "string", "format": "uuid" },
+            "kind": { "$ref": "#/$defs/CallKind" },
+            "caller": { "$ref": "#/$defs/Caller" },
+            "expires_at": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    },
+    "call.cancel": {
+      "description": "The call no longer rings (#54, #86).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "call.cancel" },
+        "data": {
+          "type": "object",
+          "required": ["call_id", "reason"],
+          "properties": {
+            "call_id": { "type": "string", "format": "uuid" },
+            "reason": { "$ref": "#/$defs/CallCancelReason" }
+          }
+        }
+      }
+    },
+    "dm.created": {
+      "description": "Someone started a direct chat with the person (#45).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "dm.created" },
+        "data": {
+          "type": "object",
+          "required": ["channel_id"],
+          "properties": {
+            "channel_id": { "type": "string", "format": "uuid" }
+          }
+        }
+      }
+    },
+    "timer.changed": {
+      "description": "The person's timer started, stopped or changed (#61).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "timer.changed" },
+        "data": {
+          "type": "object",
+          "required": ["running", "entry_id", "task_id", "project_id", "started_at"],
+          "properties": {
+            "running": { "type": "boolean" },
+            "entry_id": { "type": "string", "format": "uuid" },
+            "task_id": { "type": ["string", "null"], "format": "uuid" },
+            "project_id": { "type": ["string", "null"], "format": "uuid" },
+            "started_at": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    },
+    "task.upsert": {
+      "description": "A task is new or changed (#63). An older revision than the one on screen is ignored.",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "task.upsert" },
+        "data": {
+          "type": "object",
+          "required": [
+            "id",
+            "project_id",
+            "stage_id",
+            "state",
+            "assignee_kind",
+            "assignee_id",
+            "position",
+            "revision",
+            "archived",
+            "updated_at"
+          ],
+          "properties": {
+            "id": { "type": "string", "format": "uuid" },
+            "project_id": {
+              "type": ["string", "null"],
+              "format": "uuid",
+              "description": "Null for a personal task."
+            },
+            "stage_id": { "type": ["string", "null"], "format": "uuid" },
+            "state": { "$ref": "#/$defs/TaskState" },
+            "assignee_kind": { "anyOf": [{ "$ref": "#/$defs/AssigneeKind" }, { "type": "null" }] },
+            "assignee_id": { "type": ["string", "null"], "format": "uuid" },
+            "position": { "type": "number", "description": "The order inside the stage." },
+            "revision": { "type": "integer" },
+            "archived": { "type": "boolean" },
+            "updated_at": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    },
+    "task.move": {
+      "description": "Only the stage or the order of a task changed (#63).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "task.move" },
+        "data": {
+          "type": "object",
+          "required": [
+            "id",
+            "project_id",
+            "stage_id",
+            "state",
+            "assignee_kind",
+            "assignee_id",
+            "position",
+            "revision",
+            "archived",
+            "updated_at"
+          ],
+          "properties": {
+            "id": { "type": "string", "format": "uuid" },
+            "project_id": {
+              "type": ["string", "null"],
+              "format": "uuid",
+              "description": "Null for a personal task."
+            },
+            "stage_id": { "type": ["string", "null"], "format": "uuid" },
+            "state": { "$ref": "#/$defs/TaskState" },
+            "assignee_kind": { "anyOf": [{ "$ref": "#/$defs/AssigneeKind" }, { "type": "null" }] },
+            "assignee_id": { "type": ["string", "null"], "format": "uuid" },
+            "position": { "type": "number", "description": "The order inside the stage." },
+            "revision": { "type": "integer" },
+            "archived": { "type": "boolean" },
+            "updated_at": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    },
+    "comment.new": {
+      "description": "A new comment on a task (#63).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "comment.new" },
+        "data": {
+          "type": "object",
+          "required": ["id", "task_id", "author_person_id", "created_at"],
+          "properties": {
+            "id": { "type": "string", "format": "uuid" },
+            "task_id": { "type": "string", "format": "uuid" },
+            "author_person_id": { "type": "string", "format": "uuid" },
+            "created_at": { "type": "string", "format": "date-time" }
+          }
+        }
+      }
+    },
+    "milestone.upsert": {
+      "description": "A milestone is new, changed or deleted (#105).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "milestone.upsert" },
+        "data": {
+          "type": "object",
+          "required": ["id", "project_id", "due_on", "reached"],
+          "properties": {
+            "id": { "type": "string", "format": "uuid" },
+            "project_id": { "type": "string", "format": "uuid" },
+            "due_on": { "type": "string", "format": "date" },
+            "reached": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "call.state": {
+      "description": "The state of the call changed (#54, #86).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "call.state" },
+        "data": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": { "$ref": "#/$defs/CallStatus" }
+          }
+        }
+      }
+    },
+    "recording.state": {
+      "description": "The state of a recording changed (#59).",
+      "type": "object",
+      "required": ["v", "type", "data"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "const": "recording.state" },
+        "data": {
+          "type": "object",
+          "required": ["call_id", "recording_id", "state", "started_at", "started_by", "reason"],
+          "properties": {
+            "call_id": { "type": "string", "format": "uuid" },
+            "recording_id": { "type": "string", "format": "uuid" },
+            "state": { "$ref": "#/$defs/RecordingState" },
+            "started_at": {
+              "type": ["string", "null"],
+              "format": "date-time",
+              "description": "Null until it records."
+            },
+            "started_by": { "type": ["string", "null"], "format": "uuid" },
+            "reason": { "type": ["string", "null"], "description": "Why it failed." }
+          }
+        }
+      }
+    },
+    "Caller": {
+      "type": "object",
+      "required": ["person_id", "name", "avatar_key"],
+      "properties": {
+        "person_id": { "type": "string", "format": "uuid" },
+        "name": { "type": "string" },
+        "avatar_key": { "type": ["string", "null"], "description": "Null without a picture." }
+      }
+    },
+    "MemberStatus": { "type": "string", "enum": ["available", "busy", "focusing", "away"] },
+    "AuthorKind": { "type": "string", "enum": ["person", "dina", "system", "agent"] },
+    "NotificationType": {
+      "type": "string",
+      "enum": [
+        "dm",
+        "mention",
+        "thread_reply",
+        "channel_message",
+        "task_assigned",
+        "task_due",
+        "review_requested",
+        "call_missed",
+        "dina_action",
+        "monitoring_on"
+      ]
+    },
+    "NotificationRefType": {
+      "type": "string",
+      "enum": ["message", "channel", "task", "call", "dina_action", "settings"]
+    },
+    "CallKind": { "type": "string", "enum": ["direct", "huddle", "room", "meeting"] },
+    "CallStatus": {
+      "type": "string",
+      "enum": ["idle", "ringing", "live", "missed", "declined", "cancelled", "ended"]
+    },
+    "CallCancelReason": {
+      "type": "string",
+      "enum": ["answered_elsewhere", "cancelled", "missed", "declined"]
+    },
+    "RecordingState": {
+      "type": "string",
+      "enum": ["pending", "recording", "processing", "ready", "failed", "deleted"]
+    },
+    "TaskState": {
+      "type": "string",
+      "enum": ["todo", "in_progress", "in_review", "blocked", "done", "cancelled"]
+    },
+    "AssigneeKind": { "type": "string", "enum": ["person", "agent"] }
+  }
+}
