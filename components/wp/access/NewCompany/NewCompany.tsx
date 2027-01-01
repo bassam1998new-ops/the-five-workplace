@@ -1,9 +1,8 @@
 import { TriangleAlert, User, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useState, type ReactElement } from "react";
+import { LONGEST_OFFICE_NAME } from "../../../../lib/wp/shared/office-name";
 import { Button, ChoiceCards, Dialog, Field, Input, Notice } from "../../ui";
-
-const LONGEST_NAME = 28;
 
 export interface WantedCompany {
   readonly name: string;
@@ -12,11 +11,11 @@ export interface WantedCompany {
 
 export interface NewCompanyProps {
   readonly open: boolean;
-  /** The companies the person is in already, at least one. */
-  readonly companies: readonly [string, ...string[]];
+  /** The companies the person is in already. */
+  readonly companies: readonly string[];
   readonly creating?: "busy" | "failed" | undefined;
   readonly onCreate: (company: WantedCompany) => void;
-  /** Goes to their company. Left out when there is a choice, or nothing to go to yet. */
+  /** Goes to their company. Left out when there is a choice. */
   readonly onGoTo?: (() => void) | undefined;
   readonly onClose: () => void;
 }
@@ -47,7 +46,7 @@ function Questions({ formId, onCreate }: QuestionsProps): ReactElement {
           <Input
             {...control}
             value={name}
-            maxLength={LONGEST_NAME}
+            maxLength={LONGEST_OFFICE_NAME}
             autoComplete="organization"
             onChange={(event) => {
               setName(event.target.value);
@@ -91,6 +90,12 @@ export function NewCompany({
   const choose = useTranslations("chooseCompany");
   const formId = useId();
   const isBusy = creating === "busy";
+  const lineFor = (): string | undefined => {
+    if (first === undefined) return undefined;
+    return others.length === 0
+      ? t("alreadyInOne", { company: first })
+      : t("alreadyInMany", { company: first, others: others.length });
+  };
   return (
     <Dialog
       open={open}
@@ -99,11 +104,7 @@ export function NewCompany({
         if (!next && !isBusy) onClose();
       }}
       title={t("title")}
-      line={
-        others.length === 0
-          ? t("alreadyInOne", { company: first })
-          : t("alreadyInMany", { company: first, others: others.length })
-      }
+      line={lineFor()}
       closeLabel={access("close")}
       footer={
         isBusy ? (
@@ -112,9 +113,11 @@ export function NewCompany({
           </Button>
         ) : (
           <>
-            <Button className="px-4!" onClick={onGoTo ?? onClose}>
-              {onGoTo ? t("goTo", { company: first }) : choose("title")}
-            </Button>
+            {first !== undefined && (
+              <Button className="px-4!" onClick={onGoTo ?? onClose}>
+                {onGoTo ? t("goTo", { company: first }) : choose("title")}
+              </Button>
+            )}
             <Button variant="main" type="submit" form={formId} className="px-4!">
               {t("create")}
             </Button>

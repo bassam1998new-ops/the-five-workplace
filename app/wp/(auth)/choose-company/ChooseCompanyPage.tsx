@@ -1,25 +1,35 @@
 "use client";
 
-import type { ReactElement } from "react";
+import { useState, type ReactElement } from "react";
 import { ChooseCompany } from "../../../../components/wp/access/ChooseCompany";
+import { NewCompany } from "../../../../components/wp/access/NewCompany";
 import { NoAccess } from "../../../../components/wp/access/NoAccess";
-import { goTo, leave, useChoosing } from "./use-choosing";
-
-/** Where a person without a company opens their first one. */
-const START = "/start";
+import { leave, useChoosing } from "./use-choosing";
 
 export function ChooseCompanyPage(): ReactElement {
   const { state, load, open, turnOn, create } = useChoosing();
+  const [asksForNew, setAsksForNew] = useState(false);
   if (state.kind === "no-access") {
     return (
-      <NoAccess
-        reason={state.reason}
-        onChoose={() => void load()}
-        onCreate={() => {
-          goTo(START);
-        }}
-        onSignOut={() => void leave()}
-      />
+      <>
+        <NoAccess
+          reason={state.reason}
+          onChoose={() => void load()}
+          onCreate={() => {
+            setAsksForNew(true);
+          }}
+          onSignOut={() => void leave()}
+        />
+        <NewCompany
+          open={asksForNew}
+          companies={[]}
+          creating={state.creating}
+          onCreate={create}
+          onClose={() => {
+            setAsksForNew(false);
+          }}
+        />
+      </>
     );
   }
   return (

@@ -129,6 +129,192 @@ paths:
           $ref: "#/components/responses/Conflict"
         "500":
           $ref: "#/components/responses/ServerError"
+  /auth/password:
+    post:
+      operationId: signInWithPassword
+      tags: [access]
+      summary: Sign in with a password
+      description: >-
+        Sets the same session as the code. A refusal never says whether the email or the password was wrong.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignInWithPassword"
+      responses:
+        "200":
+          description: Signed in.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Me"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /auth/reset-link:
+    post:
+      operationId: askResetLink
+      tags: [access]
+      summary: Email a link to set a new password
+      description: >-
+        The answer is the same whether or not the address has an account.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AskResetLink"
+      responses:
+        "204":
+          description: A link is on its way when the address has an account.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /auth/new-password:
+    post:
+      operationId: setNewPassword
+      tags: [access]
+      summary: Set a new password with the link from the email
+      description: >-
+        The link works once. Every session of the account ends, and the person signs in again.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetNewPassword"
+      responses:
+        "204":
+          description: The new password works from now on.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/Gone"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /auth/new-account:
+    post:
+      operationId: startAccount
+      tags: [access]
+      summary: Sign up, and email a six-digit code
+      description: >-
+        Nothing exists until the code is right. The answer is the same for an address that has an account
+        already. Ask again for another code.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewAccount"
+      responses:
+        "204":
+          description: A code is on its way.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/Gone"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /auth/new-account/finish:
+    post:
+      operationId: finishAccount
+      tags: [access]
+      summary: Open the account with the code from the email
+      description: >-
+        Opens the account, signs in and opens the office. Send the same details as in the first step, because
+        the password is kept nowhere in between.
+      security: []
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FinishNewAccount"
+      responses:
+        "201":
+          description: The account is open.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OpenedAccount"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "410":
+          $ref: "#/components/responses/Gone"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "500":
+          $ref: "#/components/responses/ServerError"
   /me:
     get:
       operationId: getMe
@@ -371,6 +557,103 @@ components:
         code:
           type: string
           maxLength: 6
+    SignInWithPassword:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          maxLength: 254
+        password:
+          type: string
+          maxLength: 200
+    AskResetLink:
+      type: object
+      additionalProperties: false
+      required: [email]
+      properties:
+        email:
+          type: string
+          maxLength: 254
+    SetNewPassword:
+      type: object
+      additionalProperties: false
+      required: [token, password]
+      properties:
+        token:
+          description: The token_hash in the address of the link.
+          type: string
+          minLength: 1
+          maxLength: 200
+        password:
+          description: At least 12 characters, with upper and lower case, and a number or symbol.
+          type: string
+          maxLength: 200
+    NewAccount:
+      type: object
+      additionalProperties: false
+      required: [email, password, firstName, lastName, locale, termsAccepted]
+      properties:
+        email:
+          type: string
+          maxLength: 254
+        password:
+          description: At least 12 characters, with upper and lower case, and a number or symbol.
+          type: string
+          maxLength: 200
+        firstName:
+          type: string
+          minLength: 1
+          maxLength: 40
+        lastName:
+          type: string
+          minLength: 1
+          maxLength: 40
+        locale:
+          description: The language of the email.
+          type: string
+          enum: [en, ar]
+        termsAccepted:
+          description: The person agreed to the Terms and the Privacy Policy.
+          type: boolean
+          enum: [true]
+    FinishNewAccount:
+      type: object
+      additionalProperties: false
+      required: [person, code, office]
+      properties:
+        person:
+          $ref: "#/components/schemas/NewAccount"
+        code:
+          type: string
+          maxLength: 20
+        office:
+          $ref: "#/components/schemas/NewOffice"
+    NewOffice:
+      type: object
+      additionalProperties: false
+      required: [name, accountType]
+      properties:
+        name:
+          description: The name of the company, or of the freelancer.
+          type: string
+          minLength: 1
+          maxLength: 120
+        accountType:
+          type: string
+          enum: [company, freelancer]
+    OpenedAccount:
+      type: object
+      additionalProperties: false
+      required: [next]
+      properties:
+        next:
+          description: >-
+            Where the person goes on. Companies when the office could not be opened, and sign-in when they
+            could not be signed in. The account is there in every case.
+          type: string
+          enum: [office, companies, sign-in]
     ChooseWorkspace:
       type: object
       additionalProperties: false

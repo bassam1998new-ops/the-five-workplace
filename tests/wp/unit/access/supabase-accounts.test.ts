@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
-import { codeSender, supabaseAccounts } from "../../../../lib/wp/access/infra/supabase-accounts";
+import { supabaseAccounts } from "../../../../lib/wp/access/infra/supabase-accounts";
+import { codeSender } from "../../../../lib/wp/access/infra/supabase-sign-in";
 
 const ORG = "0b0e6f0a-4a0e-4c55-9a55-3f6f0f1f0a01";
 const EMAIL = "sara@example.com";
@@ -36,7 +37,7 @@ const ADDRESS = "https://accounts.example.com";
 type Answer = readonly [status: number, body: unknown];
 
 /** The real client library, talking to answers a test chooses per address. */
-function accountsAnswering(answers: Readonly<Record<string, Answer>>) {
+function accountsAnswering(answers: Readonly<Record<string, Answer>>, sendMs = 0) {
   const asked: { path: string; body: unknown }[] = [];
   const kept = new Map<string, string>();
   const global = {
@@ -44,7 +45,7 @@ function accountsAnswering(answers: Readonly<Record<string, Answer>>) {
       const path = new URL(input instanceof Request ? input.url : input).pathname;
       asked.push({ path, body: typeof init?.body === "string" ? JSON.parse(init.body) : undefined });
       const [status, body] = answers[path] ?? [404, { message: "no such address" }];
-      return Promise.resolve(Response.json(body, { status }));
+      return Promise.resolve(new Response(status === 204 ? null : JSON.stringify(body), { status }));
     },
   };
   const storage = {
@@ -56,7 +57,11 @@ function accountsAnswering(answers: Readonly<Record<string, Answer>>) {
     auth: { flowType: "pkce", persistSession: true, autoRefreshToken: false, storageKey: "test", storage },
     global,
   });
-  return { accounts: supabaseAccounts(session, codeSender(ADDRESS, "publishable", global)), asked, kept };
+  return {
+    accounts: supabaseAccounts(session, codeSender(ADDRESS, "publishable", global), sendMs),
+    asked,
+    kept,
+  };
 }
 
 let written: MockInstance<typeof process.stderr.write>;
@@ -65,6 +70,22 @@ beforeEach(() => {
 });
 
 describe("sending a code", () => {
+  it.each([
+    [200, {}],
+    [422, { code: "otp_disabled", message: "Signups not allowed" }],
+  ] as const)("takes as long for an address with an account as for one without: %i", async (status, body) => {
+    vi.useFakeTimers();
+    const { accounts } = accountsAnswering({ "/auth/v1/otp": [status, body] }, 2000);
+    const answered = vi.fn();
+    const sent = accounts.sendCode(EMAIL, false).then(answered);
+    await vi.advanceTimersByTimeAsync(1999);
+    expect(answered).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    await sent;
+    expect(answered).toHaveBeenCalledExactlyOnceWith("sent");
+    vi.useRealTimers();
+  });
+
   it.each([true, false])("lets an unknown address start an account only when asked: %s", async (mayStart) => {
     const { accounts, asked } = accountsAnswering({ "/auth/v1/otp": [200, {}] });
     await expect(accounts.sendCode(EMAIL, mayStart)).resolves.toBe("sent");
@@ -121,6 +142,68 @@ describe("checking a code", () => {
       "/auth/v1/verify": [403, { error_code: "otp_expired", msg: "Token has expired or is invalid" }],
     });
     await expect(accounts.checkCode(EMAIL, "123456")).resolves.toBe("wrong");
+  });
+});
+
+describe("checking a password", () => {
+  const token = "/auth/v1/token";
+
+  it("signs in", async () => {
+    const { accounts, asked } = accountsAnswering({ [token]: [200, SESSION] });
+    await expect(accounts.checkPassword(EMAIL, "secret")).resolves.toBe("signed-in");
+    expect(asked[0]?.body).toMatchObject({ email: EMAIL, password: "secret" });
+  });
+
+  it.each([
+    [400, "invalid_credentials", "wrong"],
+    [429, "over_request_rate_limit", "too-many"],
+    [500, "unexpected_failure", "failed"],
+  ] as const)("turns %i %s into %s", async (status, error_code, expected) => {
+    const { accounts } = accountsAnswering({ [token]: [status, { error_code, msg: EMAIL }] });
+    await expect(accounts.checkPassword(EMAIL, "secret")).resolves.toBe(expected);
+    expect(JSON.stringify(written.mock.calls)).not.toContain(EMAIL);
+  });
+});
+
+describe("a forgotten password", () => {
+  const PAGE = "https://workplace.example.com/reset";
+
+  it.each([
+    [200, "sent"],
+    // Only an address with an account gets this far, so this answer would give it away.
+    [429, "sent"],
+    [503, "failed"],
+  ] as const)("turns %i for the link into %s", async (status, expected) => {
+    const { accounts, kept } = accountsAnswering({ "/auth/v1/recover": [status, {}] });
+    await expect(accounts.sendResetLink(EMAIL, PAGE)).resolves.toBe(expected);
+    expect(kept.size).toBe(0);
+  });
+
+  const CHANGES = {
+    "/auth/v1/verify": [200, SESSION],
+    "/auth/v1/user": [200, USER],
+    "/auth/v1/logout": [204, null],
+  } as const satisfies Record<string, Answer>;
+
+  it("changes the password, ends every session and leaves none here", async () => {
+    const { accounts, asked, kept } = accountsAnswering(CHANGES);
+    await expect(accounts.changePassword("token", "new")).resolves.toBe("changed");
+    expect(asked).toMatchObject([
+      { path: "/auth/v1/verify", body: { token_hash: "token", type: "recovery" } },
+      { path: "/auth/v1/user", body: { password: "new" } },
+      { path: "/auth/v1/logout" },
+    ]);
+    expect(kept.size).toBe(0);
+  });
+
+  it.each([
+    ["/auth/v1/verify", 403, "otp_expired", "old-link"],
+    ["/auth/v1/verify", 500, "x", "failed"],
+    ["/auth/v1/user", 422, "same_password", "changed"],
+    ["/auth/v1/user", 500, "x", "failed"],
+  ] as const)("turns %s %i %s into %s", async (path, status, error_code, expected) => {
+    const { accounts } = accountsAnswering({ ...CHANGES, [path]: [status, { error_code, msg: "x" }] });
+    await expect(accounts.changePassword("token", "new")).resolves.toBe(expected);
   });
 });
 

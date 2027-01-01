@@ -1,10 +1,11 @@
+import { tidyEmail } from "../../shared/email";
 import { onlyOfficeOf, type FiveAccount } from "../domain/account";
-import type { Limit } from "../domain/tries";
-import type { Accounts, CompanyChoice, SendCodeAnswer } from "../ports";
+import { TooManyTries, type Limit } from "../domain/tries";
+import type { Accounts, CheckAnswer, CompanyChoice, SendCodeAnswer } from "../ports";
 
-const EMAIL = /^\S+@\S+\.\S{2,}$/u;
-const CODE = /^[0-9]{6}$/u;
-const LONGEST_EMAIL = 254;
+export const CODE = /^[0-9]{6}$/u;
+// The accounts service counts too, and does not say for how long.
+const ITS_WAIT_MS = 60_000;
 
 /** One request: whose session it carries, which company it works in, and where it came from. */
 export interface Visitor {
@@ -19,37 +20,53 @@ export interface Guards {
   readonly checks: Limit;
 }
 
-export type AskCodeAnswer = SendCodeAnswer | "bad-email";
-export type SignInProblem = "wrong" | "too-many" | "refused" | "failed" | "not-loaded";
+type SendAnswer = "sent" | "failed" | "bad-email" | TooManyTries;
+type SignInAnswer = FiveAccount | "wrong" | "refused" | "failed" | "not-loaded" | TooManyTries;
 
-function tidyEmail(value: string): string | undefined {
-  const email = value.trim().toLowerCase();
-  return email.length <= LONGEST_EMAIL && EMAIL.test(email) ? email : undefined;
+/** The answer of the accounts service, with a time to wait. */
+export function withWait<Answer extends string>(answer: Answer): Exclude<Answer, "too-many"> | TooManyTries {
+  return answer === "too-many" ? new TooManyTries(ITS_WAIT_MS) : (answer as Exclude<Answer, "too-many">);
 }
 
-export async function askCode(
-  { accounts, from, now }: Visitor,
+async function sendTo(
+  { from, now }: Visitor,
+  { sends }: Guards,
+  typedEmail: string,
+  send: (email: string) => Promise<SendCodeAnswer>,
+): Promise<SendAnswer> {
+  const email = tidyEmail(typedEmail);
+  if (email === undefined) return "bad-email";
+  return sends.take(email, from, now) ?? withWait(await send(email));
+}
+
+export function askCode(
+  visitor: Visitor,
   guards: Guards,
   typedEmail: string,
   mayStart: boolean,
-): Promise<AskCodeAnswer> {
-  const email = tidyEmail(typedEmail);
-  if (email === undefined) return "bad-email";
-  if (!guards.sends.take(email, from, now)) return "too-many";
-  return accounts.sendCode(email, mayStart);
+): Promise<SendAnswer> {
+  return sendTo(visitor, guards, typedEmail, (email) => visitor.accounts.sendCode(email, mayStart));
+}
+
+export function askResetLink(
+  visitor: Visitor,
+  guards: Guards,
+  typedEmail: string,
+  page: string,
+): Promise<SendAnswer> {
+  return sendTo(visitor, guards, typedEmail, (email) => visitor.accounts.sendResetLink(email, page));
 }
 
 /** Signs in and picks the company when there is only one. A session that may not be used is ended. */
-export async function signIn(
+async function enter(
   { accounts, choice, from, now }: Visitor,
-  guards: Guards,
+  { checks }: Guards,
   typedEmail: string,
-  code: string,
-): Promise<FiveAccount | SignInProblem> {
+  check: (email: string) => Promise<CheckAnswer>,
+): Promise<SignInAnswer> {
   const email = tidyEmail(typedEmail);
-  if (email === undefined || !CODE.test(code)) return "wrong";
-  if (!guards.checks.take(email, from, now)) return "too-many";
-  const checked = await accounts.checkCode(email, code);
+  if (email === undefined) return "wrong";
+  const checked = checks.take(email, from, now) ?? withWait(await check(email));
   if (checked !== "signed-in") return checked;
 
   choice.forget();
@@ -62,4 +79,25 @@ export async function signIn(
   const only = onlyOfficeOf(account);
   if (only !== undefined) choice.remember(only.orgId);
   return account;
+}
+
+export async function signIn(
+  visitor: Visitor,
+  guards: Guards,
+  typedEmail: string,
+  code: string,
+): Promise<SignInAnswer> {
+  if (!CODE.test(code)) return "wrong";
+  return enter(visitor, guards, typedEmail, (email) => visitor.accounts.checkCode(email, code));
+}
+
+/** Never says which of the two was wrong. */
+export async function signInWithPassword(
+  visitor: Visitor,
+  guards: Guards,
+  typedEmail: string,
+  password: string,
+): Promise<SignInAnswer> {
+  if (password === "") return "wrong";
+  return enter(visitor, guards, typedEmail, (email) => visitor.accounts.checkPassword(email, password));
 }

@@ -1,23 +1,6 @@
 import type { Company, Person } from "../../../../components/wp/access/ChooseCompany";
 import type { WantedCompany } from "../../../../components/wp/access/NewCompany";
-import { createWorkplaceClient } from "../../../../lib/wp/api/client";
-
-const client = () =>
-  createWorkplaceClient({ baseUrl: new URL("/api/workplace/v1", window.location.origin).href });
-
-interface Reply {
-  readonly response: Response;
-}
-
-/** Null when no answer came back, such as without a connection. */
-async function answerOf<Answer extends Reply>(request: Promise<Answer>): Promise<Answer | null> {
-  try {
-    return await request;
-  } catch (error: unknown) {
-    if (error instanceof TypeError) return null;
-    throw error;
-  }
-}
+import { answerOf, client, type Reply } from "../requests";
 
 export type Done = "done" | "signed-out" | "refused" | "failed";
 

@@ -15,7 +15,9 @@ for (const { id, state, look, name } of pictures) {
   test(`${name} looks as before`, async ({ page }) => {
     await openStory(page, id, look);
     await point(page, state);
-    await expect(page).toHaveScreenshot(name, { fullPage: true, clip: await storyBox(page) });
+    // A whole page is the window itself: what its frame scrolls is not on the screen.
+    const part = look.window === undefined ? { fullPage: true, clip: await storyBox(page) } : {};
+    await expect(page).toHaveScreenshot(name, part);
   });
 }
 

@@ -21,11 +21,15 @@ export class WpError extends Error {
   readonly status: ErrorStatus;
   readonly details: Record<string, unknown> | undefined;
 
-  constructor(code: string, status: ErrorStatus, details?: Record<string, unknown>) {
+  /** Seconds, for an answer that names a time to come back. */
+  readonly retryAfter: number | undefined;
+
+  constructor(code: string, status: ErrorStatus, details?: Record<string, unknown>, retryAfter?: number) {
     super(code);
     this.code = code;
     this.status = status;
     this.details = details;
+    this.retryAfter = retryAfter;
   }
 }
 
@@ -34,9 +38,11 @@ export const NOT_CACHED = "private, no-store";
 
 /** The error envelope of SPEC.md section 6. */
 export function errorResponse(error: WpError, requestId: string): Response {
-  const { code, status, details } = error;
+  const { code, status, details, retryAfter } = error;
+  const headers = new Headers({ "X-Request-Id": requestId, "Cache-Control": NOT_CACHED });
+  if (retryAfter !== undefined) headers.set("Retry-After", String(retryAfter));
   return Response.json(
     { error: { code, message: MESSAGES[status], details, request_id: requestId } },
-    { status, headers: { "X-Request-Id": requestId, "Cache-Control": NOT_CACHED } },
+    { status, headers },
   );
 }

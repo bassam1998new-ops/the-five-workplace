@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ChooseCompanyState, Company, Person } from "../../../../components/wp/access/ChooseCompany";
+import { OFFICE, SIGN_IN } from "../../../../components/wp/access/addresses";
 import type { NoAccessReason } from "../../../../components/wp/access/NoAccess";
 import type { WantedCompany } from "../../../../components/wp/access/NewCompany";
 import {
@@ -10,11 +11,14 @@ import {
   turnOnWorkplace,
   type Done,
 } from "./company-requests";
+import { goTo } from "../requests";
 
-const OFFICE = "/wp";
-const SIGN_IN = "/signin";
-
-type PageState = ChooseCompanyState | { readonly kind: "no-access"; readonly reason: NoAccessReason };
+interface NoAccessState {
+  readonly kind: "no-access";
+  readonly reason: NoAccessReason;
+  readonly creating?: "busy" | "failed";
+}
+type PageState = ChooseCompanyState | NoAccessState;
 
 function stateFor(person: Person): PageState {
   return person.companies.length === 0
@@ -27,11 +31,6 @@ function closedState(company: Company): PageState {
   return workplaceOn
     ? { kind: "no-access", reason: { why: "never", company: name, ownerName } }
     : { kind: "off", company };
-}
-
-// A whole new page, because what the last person or company saw must not stay in memory.
-export function goTo(address: string): void {
-  window.location.assign(address);
 }
 
 export async function leave(): Promise<void> {
@@ -94,11 +93,10 @@ export function useChoosing(): Choosing {
   };
 
   const create = (wanted: WantedCompany): void => {
-    if (state.kind !== "choose") return;
-    const { person } = state;
-    setState({ kind: "choose", person, creating: "busy" });
+    if (state.kind !== "choose" && state.kind !== "no-access") return;
+    setState({ ...state, creating: "busy" });
     void goInAfter(createCompany(wanted), () => {
-      setState({ kind: "choose", person, creating: "failed" });
+      setState({ ...state, creating: "failed" });
     });
   };
 

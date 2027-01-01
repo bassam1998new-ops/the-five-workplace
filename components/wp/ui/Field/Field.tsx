@@ -20,6 +20,27 @@ export interface FieldProps {
   readonly children: (control: FieldControl) => ReactNode;
 }
 
+export interface FieldErrorProps {
+  readonly id: string;
+  /** What is wrong, in words. */
+  readonly children: string | undefined;
+}
+
+/** Always there: a screen reader misses words that arrive together with their live region. */
+export function FieldError({ id, children }: FieldErrorProps): ReactElement {
+  const invalid = children !== undefined;
+  return (
+    <p
+      id={id}
+      role="alert"
+      className={cx("text-label text-danger-text", invalid && "mt-2 flex items-center gap-1.5")}
+    >
+      {invalid && <TriangleAlert aria-hidden="true" className="size-4 shrink-0" />}
+      {children}
+    </p>
+  );
+}
+
 export function Field({ label, optional, error, className, children }: FieldProps): ReactElement {
   const id = useId();
   const errorId = `${id}-error`;
@@ -37,15 +58,7 @@ export function Field({ label, optional, error, className, children }: FieldProp
         )}
       </label>
       {children({ id, "aria-invalid": invalid, ...(invalid && { "aria-describedby": errorId }) })}
-      {/* Always there: a screen reader misses words that arrive together with their live region. */}
-      <p
-        id={errorId}
-        role="alert"
-        className={cx("text-label text-danger-text", invalid && "mt-2 flex items-center gap-1.5")}
-      >
-        {invalid && <TriangleAlert aria-hidden="true" className="size-4 shrink-0" />}
-        {error}
-      </p>
+      <FieldError id={errorId}>{error}</FieldError>
     </div>
   );
 }

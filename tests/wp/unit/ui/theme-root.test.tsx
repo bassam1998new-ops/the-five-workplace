@@ -7,6 +7,8 @@ import { afterEach, expect, it, vi } from "vitest";
 import WorkplaceLayout from "../../../../app/wp/layout";
 import { ThemeRoot, useWpTheme } from "../../../../components/wp/ui";
 
+// Its words come from the request, which this test does not have.
+vi.mock("../../../../app/wp/Toasts", () => ({ Toasts: () => null }));
 vi.mock("next/headers", () => ({ cookies: vi.fn(), headers: vi.fn() }));
 
 afterEach(cleanup);
@@ -55,4 +57,11 @@ it.each([
   const jar = { get: () => (stored === undefined ? undefined : { name: "wp_theme", value: stored }) };
   vi.mocked(cookies).mockResolvedValue(jar as unknown as Awaited<ReturnType<typeof cookies>>);
   expect(renderToStaticMarkup(await WorkplaceLayout({ children: "page" }))).toBe(page);
+});
+
+it("speaks the language the person chose, not the one of the browser", async () => {
+  vi.mocked(headers).mockResolvedValue(new Headers({ "accept-language": "en" }));
+  const jar = { get: (name: string) => (name === "wp_locale" ? { name, value: "ar" } : undefined) };
+  vi.mocked(cookies).mockResolvedValue(jar as unknown as Awaited<ReturnType<typeof cookies>>);
+  expect(renderToStaticMarkup(await WorkplaceLayout({ children: "page" }))).toContain('lang="ar"');
 });
