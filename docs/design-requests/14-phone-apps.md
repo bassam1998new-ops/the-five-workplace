@@ -2,7 +2,7 @@
 
 [All design requests](README.md)
 
-Android is drawn and frozen (owner, 26 Dec 2026): every item below links to its Android screens. iPhone is not frozen yet. Where the frozen layout differs from "Drawn this way for now" below, the prototype wins; the words and states listed here still apply ([phone-apps.md](../phone-apps.md)).
+Android and iPhone are drawn and frozen ([their versions](../phone-apps.md#the-design)). Every item below links to its Android screens; the iPhone ones are in [ios/SCREENS.md](../../prototype/ios/SCREENS.md). Where the frozen layout differs from "Drawn this way for now" below, the prototype wins; the words and states listed here still apply ([phone-apps.md](../phone-apps.md)).
 
 No board is a phone screen. Draw each one once at 390 x 844 (iPhone) and mark what differs on Android (412 x 915).
 
