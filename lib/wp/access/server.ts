@@ -2,7 +2,8 @@ import { createServerClient, DEFAULT_COOKIE_OPTIONS } from "@supabase/ssr";
 import { cookies, headers } from "next/headers";
 import type { Guards, Visitor } from "./application/sign-in";
 import { createLimit } from "./domain/tries";
-import { codeSender, supabaseAccounts } from "./infra/supabase-accounts";
+import { supabaseAccounts } from "./infra/supabase-accounts";
+import { codeSender } from "./infra/supabase-sign-in";
 
 const COMPANY_COOKIE = "tf_org";
 // Its own name: an HR session shared over the parent domain reaches this host too.

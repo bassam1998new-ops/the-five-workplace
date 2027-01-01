@@ -35,6 +35,9 @@ export function fakeAccounts(
   return {
     sendCode: vi.fn(over.sendCode ?? (() => Promise.resolve("sent"))),
     checkCode: vi.fn(over.checkCode ?? (() => Promise.resolve("signed-in"))),
+    checkPassword: vi.fn(over.checkPassword ?? (() => Promise.resolve("signed-in"))),
+    sendResetLink: vi.fn(over.sendResetLink ?? (() => Promise.resolve("sent"))),
+    changePassword: vi.fn(over.changePassword ?? (() => Promise.resolve("changed"))),
     current: vi.fn(over.current ?? (() => Promise.resolve(account))),
     openOffice: vi.fn(over.openOffice ?? (() => Promise.resolve({ result: "opened", orgId: "org-new" }))),
     turnOnWorkplace: vi.fn(over.turnOnWorkplace ?? (() => Promise.resolve("on"))),

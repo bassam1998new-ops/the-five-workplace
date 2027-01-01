@@ -1,6 +1,9 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as askCode } from "../../../../app/api/workplace/v1/auth/code/route";
+import { POST as setNewPassword } from "../../../../app/api/workplace/v1/auth/new-password/route";
+import { POST as signInWithPassword } from "../../../../app/api/workplace/v1/auth/password/route";
+import { POST as askResetLink } from "../../../../app/api/workplace/v1/auth/reset-link/route";
 import { DELETE as signOut, POST as signIn } from "../../../../app/api/workplace/v1/auth/session/route";
 import { PUT as turnOnWorkplace } from "../../../../app/api/workplace/v1/companies/[companyId]/workplace/route";
 import { GET as getMe } from "../../../../app/api/workplace/v1/me/route";
@@ -54,6 +57,9 @@ async function codeOf(response: Response): Promise<string> {
 const ROUTES = [
   ["ask a code", askCode, { email: EMAIL, newAccount: false }],
   ["sign in", signIn, { email: EMAIL, code: "123456" }],
+  ["sign in with a password", signInWithPassword, { email: EMAIL, password: "secret" }],
+  ["ask a reset link", askResetLink, { email: EMAIL }],
+  ["set a new password", setNewPassword, { token: "token", password: "Correct horse 9" }],
   ["sign out", signOut, undefined],
   ["choose", choose, { id: ACME.orgId }],
   ["create", createWorkspace, { name: "New Co" }],
@@ -131,6 +137,7 @@ describe("POST /auth/code", () => {
     const response = await send(askCode, { email: EMAIL, newAccount: false });
     expect(response.status).toBe(status);
     await expect(codeOf(response)).resolves.toBe(code);
+    expect(response.headers.get("retry-after")).toBe(status === 429 ? "60" : null);
   });
 
   it("refuses an address that is not one", async () => {
@@ -159,21 +166,51 @@ describe("POST /auth/session", () => {
   });
 
   it.each([
-    ["wrong", 422, "WP_CODE_WRONG"],
-    ["too-many", 429, "WP_TOO_MANY_TRIES"],
-    ["failed", 500, "WP_CODE_NOT_CHECKED"],
-  ] as const)("turns %s into %i", async (answer, status, code) => {
+    ["wrong", 422, "WP_CODE_WRONG", "WP_PASSWORD_WRONG"],
+    ["too-many", 429, "WP_TOO_MANY_TRIES", "WP_TOO_MANY_TRIES"],
+    ["failed", 500, "WP_SIGN_IN_NOT_CHECKED", "WP_SIGN_IN_NOT_CHECKED"],
+  ] as const)("turns %s into %i, also for a password", async (answer, status, code, passwordCode) => {
     vi.spyOn(process.stderr, "write").mockReturnValue(true);
-    comesFrom(accountIn(ACME), { checkCode: () => Promise.resolve(answer) });
-    const response = await send(signIn, { email: EMAIL, code: "123456" });
-    expect(response.status).toBe(status);
-    await expect(codeOf(response)).resolves.toBe(code);
+    const check = () => Promise.resolve(answer);
+    comesFrom(accountIn(ACME), { checkCode: check, checkPassword: check });
+    const withCode = await send(signIn, { email: EMAIL, code: "123456" });
+    expect(withCode.status).toBe(status);
+    await expect(codeOf(withCode)).resolves.toBe(code);
+    const withPassword = await send(signInWithPassword, { email: EMAIL, password: "secret" });
+    expect(withPassword.status).toBe(status);
+    await expect(codeOf(withPassword)).resolves.toBe(passwordCode);
   });
 
   it("refuses an account that may not be used", async () => {
     const response = await send(signIn, { email: EMAIL, code: "123456" });
     expect(response.status).toBe(403);
     await expect(codeOf(response)).resolves.toBe("WP_ACCOUNT_REFUSED");
+  });
+});
+
+describe("a forgotten password", () => {
+  it("sends the link to our own page, whatever host the request names", async () => {
+    const visitor = comesFrom(null);
+    const response = await send(askResetLink, { email: EMAIL }, { host: "evil.example.net" });
+    expect(response.status).toBe(204);
+    expect(visitor.accounts.sendResetLink).toHaveBeenCalledExactlyOnceWith(
+      EMAIL,
+      "https://workplace.thefive.space/wp/reset",
+    );
+  });
+
+  it.each([
+    ["changed", "Correct horse 9", 204, undefined],
+    ["changed", "short", 422, "WP_PASSWORD_WEAK"],
+    ["old-link", "Correct horse 9", 410, "WP_LINK_OLD"],
+    ["too-many", "Correct horse 9", 429, "WP_TOO_MANY_TRIES"],
+    ["failed", "Correct horse 9", 500, "WP_PASSWORD_NOT_CHANGED"],
+  ] as const)("turns %s with %j into %i", async (answer, password, status, code) => {
+    vi.spyOn(process.stderr, "write").mockReturnValue(true);
+    comesFrom(null, { changePassword: () => Promise.resolve(answer) });
+    const response = await send(setNewPassword, { token: "token", password });
+    expect(response.status).toBe(status);
+    expect(code === undefined ? undefined : await codeOf(response)).toBe(code);
   });
 });
 

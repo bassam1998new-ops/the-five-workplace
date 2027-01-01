@@ -32,6 +32,20 @@ export const zSignIn = z.object({
     code: z.string().max(6)
 }).strict();
 
+export const zSignInWithPassword = z.object({
+    email: z.string().max(254),
+    password: z.string().max(200)
+}).strict();
+
+export const zAskResetLink = z.object({
+    email: z.string().max(254)
+}).strict();
+
+export const zSetNewPassword = z.object({
+    token: z.string().min(1).max(200),
+    password: z.string().max(200)
+}).strict();
+
 export const zChooseWorkspace = z.object({
     id: z.uuid()
 }).strict();
@@ -119,6 +133,39 @@ export const zSignInHeaders = z.object({
  * Signed in.
  */
 export const zSignInResponse = zMe;
+
+export const zSignInWithPasswordBody = zSignInWithPassword;
+
+export const zSignInWithPasswordHeaders = z.object({
+    'Idempotency-Key': z.uuid().optional()
+});
+
+/**
+ * Signed in.
+ */
+export const zSignInWithPasswordResponse = zMe;
+
+export const zAskResetLinkBody = zAskResetLink;
+
+export const zAskResetLinkHeaders = z.object({
+    'Idempotency-Key': z.uuid().optional()
+});
+
+/**
+ * A link is on its way when the address has an account.
+ */
+export const zAskResetLinkResponse = z.void();
+
+export const zSetNewPasswordBody = zSetNewPassword;
+
+export const zSetNewPasswordHeaders = z.object({
+    'Idempotency-Key': z.uuid().optional()
+});
+
+/**
+ * The new password works from now on.
+ */
+export const zSetNewPasswordResponse = z.void();
 
 /**
  * The signed-in person.

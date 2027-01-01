@@ -42,6 +42,26 @@ export type SignIn = {
     code: string;
 };
 
+export type SignInWithPassword = {
+    email: string;
+    password: string;
+};
+
+export type AskResetLink = {
+    email: string;
+};
+
+export type SetNewPassword = {
+    /**
+     * The token_hash in the address of the link.
+     */
+    token: string;
+    /**
+     * At least 12 characters, with upper and lower case, and a number or symbol.
+     */
+    password: string;
+};
+
 export type ChooseWorkspace = {
     id: string;
 };
@@ -262,6 +282,154 @@ export type SignInResponses = {
 };
 
 export type SignInResponse = SignInResponses[keyof SignInResponses];
+
+export type SignInWithPasswordData = {
+    body: SignInWithPassword;
+    headers?: {
+        'Idempotency-Key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/auth/password';
+};
+
+export type SignInWithPasswordErrors = {
+    /**
+     * The request failed validation.
+     */
+    400: Error;
+    /**
+     * The signed-in user may not do this.
+     */
+    403: Error;
+    /**
+     * The current state does not allow this.
+     */
+    409: Error;
+    /**
+     * A business rule refused the request.
+     */
+    422: Error;
+    /**
+     * The rate limit is reached.
+     */
+    429: Error;
+    /**
+     * Something failed on the server.
+     */
+    500: Error;
+};
+
+export type SignInWithPasswordError = SignInWithPasswordErrors[keyof SignInWithPasswordErrors];
+
+export type SignInWithPasswordResponses = {
+    /**
+     * Signed in.
+     */
+    200: Me;
+};
+
+export type SignInWithPasswordResponse = SignInWithPasswordResponses[keyof SignInWithPasswordResponses];
+
+export type AskResetLinkData = {
+    body: AskResetLink;
+    headers?: {
+        'Idempotency-Key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/auth/reset-link';
+};
+
+export type AskResetLinkErrors = {
+    /**
+     * The request failed validation.
+     */
+    400: Error;
+    /**
+     * The signed-in user may not do this.
+     */
+    403: Error;
+    /**
+     * The current state does not allow this.
+     */
+    409: Error;
+    /**
+     * A business rule refused the request.
+     */
+    422: Error;
+    /**
+     * The rate limit is reached.
+     */
+    429: Error;
+    /**
+     * Something failed on the server.
+     */
+    500: Error;
+};
+
+export type AskResetLinkError = AskResetLinkErrors[keyof AskResetLinkErrors];
+
+export type AskResetLinkResponses = {
+    /**
+     * A link is on its way when the address has an account.
+     */
+    204: void;
+};
+
+export type AskResetLinkResponse = AskResetLinkResponses[keyof AskResetLinkResponses];
+
+export type SetNewPasswordData = {
+    body: SetNewPassword;
+    headers?: {
+        'Idempotency-Key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/auth/new-password';
+};
+
+export type SetNewPasswordErrors = {
+    /**
+     * The request failed validation.
+     */
+    400: Error;
+    /**
+     * The signed-in user may not do this.
+     */
+    403: Error;
+    /**
+     * The current state does not allow this.
+     */
+    409: Error;
+    /**
+     * The resource has expired.
+     */
+    410: Error;
+    /**
+     * A business rule refused the request.
+     */
+    422: Error;
+    /**
+     * The rate limit is reached.
+     */
+    429: Error;
+    /**
+     * Something failed on the server.
+     */
+    500: Error;
+};
+
+export type SetNewPasswordError = SetNewPasswordErrors[keyof SetNewPasswordErrors];
+
+export type SetNewPasswordResponses = {
+    /**
+     * The new password works from now on.
+     */
+    204: void;
+};
+
+export type SetNewPasswordResponse = SetNewPasswordResponses[keyof SetNewPasswordResponses];
 
 export type GetMeData = {
     body?: never;
