@@ -35,3 +35,12 @@ export const OpenLongLabel: Story = {
     ],
   },
 };
+export const OpenWithDelete: Story = {
+  args: {
+    defaultOpen: true,
+    items: [
+      { label: "Rename", onSelect: () => undefined, icon: "#" },
+      { label: "Delete", onSelect: () => undefined, icon: "#", danger: true },
+    ],
+  },
+};

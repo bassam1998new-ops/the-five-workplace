@@ -6,7 +6,10 @@ import { cx } from "../cx";
 const VARIANTS = {
   main: "bg-cta-bg text-cta-fg",
   secondary: "bg-tint text-head",
-  quiet: "text-quiet hover:bg-hover hover:text-head",
+  quiet:
+    "text-quiet hover:bg-hover hover:text-head in-[.wp-popup]:text-head in-[.wp-popup]:inset-ring-[1.5px] in-[.wp-popup]:inset-ring-line",
+  // For a coloured strip, where the soft fill of the others would not show.
+  paper: "bg-signal-paper text-signal-ink",
   // Ink, not white: white on coral is too faint to read at this size.
   danger: "bg-signal-coral text-signal-ink",
 };
@@ -18,22 +21,13 @@ export interface ActionProps extends ComponentProps<"button"> {
   readonly loading?: boolean | undefined;
 }
 
-function Spinner(): ReactElement {
-  return (
-    <span
-      aria-hidden="true"
-      className="size-4 shrink-0 rounded-pill border-2 border-current border-e-transparent motion-safe:animate-spin"
-    />
-  );
-}
-
 // Also stops the form submit, which a browser starts as a click even when Enter was pressed.
 function swallow(event: MouseEvent): void {
   event.preventDefault();
   event.stopPropagation();
 }
 
-/** What Button and IconButton share: the fill, the states and the waiting mark. */
+/** What Button and IconButton share: the fill and the states. */
 export function Action({
   variant = "secondary",
   loading = false,
@@ -59,7 +53,6 @@ export function Action({
         className,
       )}
     >
-      {loading && <Spinner />}
       {children}
     </button>
   );
