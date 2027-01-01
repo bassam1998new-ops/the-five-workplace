@@ -24,7 +24,13 @@ export async function visitorOf(req: NextRequest): Promise<Visitor> {
 
 export function meOf(account: Account): ResponseOf<"getMe"> {
   return {
+    name: account.name,
     email: account.email,
+    companies: account.companies.map(({ orgId, otherProducts, ...company }) => ({
+      id: orgId,
+      otherProducts: [...otherProducts],
+      ...company,
+    })),
     workspaces: officesOf(account).map(({ orgId, name, role }) => ({ id: orgId, name, role })),
   };
 }

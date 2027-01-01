@@ -19,12 +19,17 @@ const SESSION = {
   expires_in: 3600,
   user: USER,
 };
-const ACCOUNT = {
-  version: 1,
-  userId: ORG,
-  email: EMAIL,
-  companies: [{ orgId: ORG, name: "Acme", role: "owner", isOwner: true, ownerName: "Sara" }],
+const COMPANY = {
+  orgId: ORG,
+  personId: ORG,
+  name: "Acme",
+  role: "owner",
+  isOwner: true,
+  ownerName: "Sara",
+  productState: "free",
+  otherProducts: ["The Five HR"],
 };
+const ACCOUNT = { version: 1, userId: ORG, name: null, email: EMAIL, companies: [COMPANY] };
 
 const ADDRESS = "https://accounts.example.com";
 
@@ -106,7 +111,7 @@ describe("checking a code", () => {
     await expect(accounts.checkCode(EMAIL, "123456")).resolves.toBe("signed-in");
     await expect(accounts.current()).resolves.toMatchObject({
       email: EMAIL,
-      companies: [{ orgId: ORG, name: "Acme", role: "owner" }],
+      companies: [{ orgId: ORG, name: "Acme", role: "owner", workplaceOn: true }],
     });
     expect(asked.at(-1)).toEqual({ path: "/rest/v1/rpc/my_account", body: { p_product: "workplace" } });
   });
@@ -139,6 +144,11 @@ describe("the signed-in person", () => {
   it("is nobody when the database refuses the account", async () => {
     const accounts = await signedInWith([403, { code: "42501", message: "authority_denied" }]);
     await expect(accounts.current()).resolves.toBeNull();
+  });
+
+  it.each([null, "off"])("has Workplace off in a company whose state is %s", async (productState) => {
+    const accounts = await signedInWith([200, { ...ACCOUNT, companies: [{ ...COMPANY, productState }] }]);
+    await expect(accounts.current()).resolves.toMatchObject({ companies: [{ workplaceOn: false }] });
   });
 
   it("is unavailable, not signed out, when the database is down", async () => {
@@ -178,5 +188,23 @@ describe("opening an office", () => {
       "/rest/v1/rpc/workplace_create_company": [400, { code: "P0001", message }],
     });
     await expect(accounts.openOffice("Acme")).resolves.toEqual({ result });
+  });
+});
+
+describe("turning on Workplace", () => {
+  const rpc = "/rest/v1/rpc/workplace_open";
+
+  it("asks for that company", async () => {
+    const { accounts, asked } = accountsAnswering({ [rpc]: [200, true] });
+    await expect(accounts.turnOnWorkplace(ORG)).resolves.toBe("on");
+    expect(asked[0]?.body).toEqual({ p_org: ORG });
+  });
+
+  it.each([
+    [403, "42501", "not-owner"],
+    [500, "XX000", "failed"],
+  ])("turns %i %s into %s", async (status, code, answer) => {
+    const { accounts } = accountsAnswering({ [rpc]: [status, { code, message: "x" }] });
+    await expect(accounts.turnOnWorkplace(ORG)).resolves.toBe(answer);
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseOffice, openOffice } from "../../../../lib/wp/access/application/offices";
+import { chooseOffice, openOffice, turnOnWorkplace } from "../../../../lib/wp/access/application/offices";
 import { ACME, accountIn, BLUE, fakeAccounts, fakeVisitor, HR_ONLY } from "./fake-accounts";
 
 describe("opening an office", () => {
@@ -48,5 +48,31 @@ describe("choosing an office", () => {
 
   it("asks a signed-out person to sign in first", async () => {
     await expect(chooseOffice(fakeVisitor(fakeAccounts(null)), "org-acme")).resolves.toBe("signed-out");
+  });
+});
+
+describe("turning on Workplace", () => {
+  it("works in the company from then on", async () => {
+    const accounts = fakeAccounts(accountIn(ACME, HR_ONLY));
+    const visitor = fakeVisitor(accounts, "org-acme");
+    await expect(turnOnWorkplace(visitor, "org-hr")).resolves.toBe("on");
+    expect(accounts.turnOnWorkplace).toHaveBeenCalledExactlyOnceWith("org-hr");
+    expect(visitor.chosen()).toBe("org-hr");
+  });
+
+  it.each(["not-owner", "failed"] as const)("keeps the old choice when the answer is %s", async (answer) => {
+    const accounts = fakeAccounts(accountIn(ACME), { turnOnWorkplace: () => Promise.resolve(answer) });
+    const visitor = fakeVisitor(accounts, "org-acme");
+    await expect(turnOnWorkplace(visitor, "org-hr")).resolves.toBe(answer);
+    expect(visitor.chosen()).toBe("org-acme");
+  });
+
+  it.each([
+    [null, "signed-out"],
+    ["unavailable", "failed"],
+  ] as const)("changes nothing while the account is %s", async (account, answer) => {
+    const accounts = fakeAccounts(account);
+    await expect(turnOnWorkplace(fakeVisitor(accounts), "org-hr")).resolves.toBe(answer);
+    expect(accounts.turnOnWorkplace).not.toHaveBeenCalled();
   });
 });

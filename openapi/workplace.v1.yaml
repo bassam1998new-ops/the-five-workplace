@@ -133,8 +133,7 @@ paths:
     get:
       operationId: getMe
       tags: [access]
-      summary: The signed-in person and the offices they may enter
-      description: A company where the person has no Workplace access is left out.
+      summary: The signed-in person, their companies and the offices they may enter
       responses:
         "200":
           description: The signed-in person.
@@ -166,6 +165,37 @@ paths:
       responses:
         "204":
           description: Chosen.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/ServerError"
+  /companies/{companyId}/workplace:
+    put:
+      operationId: turnOnWorkplace
+      tags: [access]
+      summary: Turn on Workplace in a company I own
+      description: >-
+        Starts on Free and is chosen in this browser. Where Workplace is on already, the owner gets their
+        place in it and nothing else changes, so it is safe to send twice.
+      parameters:
+        - name: companyId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: On, and chosen in this browser.
           headers:
             X-Request-Id:
               $ref: "#/components/headers/X-Request-Id"
@@ -376,13 +406,47 @@ components:
         role:
           type: string
           enum: [owner, admin, team_lead, member]
+    Company:
+      type: object
+      required: [id, name, role, isOwner, ownerName, workplaceOn, otherProducts]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        role:
+          description: What the person is in Workplace there. Null when they may not enter it.
+          type: [string, "null"]
+          enum: [owner, admin, team_lead, member, null]
+        isOwner:
+          description: Whether the person owns the company, also where Workplace is off.
+          type: boolean
+        ownerName:
+          type: [string, "null"]
+        workplaceOn:
+          type: boolean
+        otherProducts:
+          description: Names of the other The Five products the company uses.
+          type: array
+          items:
+            type: string
     Me:
       type: object
-      required: [email, workspaces]
+      required: [name, email, companies, workspaces]
       properties:
+        name:
+          description: Null until the person has given one.
+          type: [string, "null"]
         email:
           type: string
+        companies:
+          description: Every company of the person, also where they may not enter Workplace.
+          type: array
+          items:
+            $ref: "#/components/schemas/Company"
         workspaces:
+          description: The companies where the person may enter Workplace.
           type: array
           items:
             $ref: "#/components/schemas/Workspace"

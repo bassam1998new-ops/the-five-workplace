@@ -30,3 +30,16 @@ export async function chooseOffice(
   choice.remember(orgId);
   return "chosen";
 }
+
+/** Turns Workplace on in a company the person owns, and works there from now on. */
+export async function turnOnWorkplace(
+  { accounts, choice }: Visitor,
+  orgId: string,
+): Promise<"on" | "signed-out" | "not-owner" | "failed"> {
+  const account = await accounts.current();
+  if (account === null) return "signed-out";
+  if (account === "unavailable") return "failed";
+  const answer = await accounts.turnOnWorkplace(orgId);
+  if (answer === "on") choice.remember(orgId);
+  return answer;
+}

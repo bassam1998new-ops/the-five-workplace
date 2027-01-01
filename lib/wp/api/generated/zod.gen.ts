@@ -55,8 +55,25 @@ export const zWorkspace = z.object({
     ])
 });
 
+export const zCompany = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    role: z.enum([
+        'owner',
+        'admin',
+        'team_lead',
+        'member'
+    ]).nullable(),
+    isOwner: z.boolean(),
+    ownerName: z.string().nullable(),
+    workplaceOn: z.boolean(),
+    otherProducts: z.array(z.string())
+});
+
 export const zMe = z.object({
+    name: z.string().nullable(),
     email: z.string(),
+    companies: z.array(zCompany),
     workspaces: z.array(zWorkspace)
 });
 
@@ -113,6 +130,15 @@ export const zChooseWorkspaceBody = zChooseWorkspace;
  * Chosen.
  */
 export const zChooseWorkspaceResponse = z.void();
+
+export const zTurnOnWorkplacePath = z.object({
+    companyId: z.uuid()
+});
+
+/**
+ * On, and chosen in this browser.
+ */
+export const zTurnOnWorkplaceResponse = z.void();
 
 export const zCreateWorkspaceBody = zCreateWorkspace;
 

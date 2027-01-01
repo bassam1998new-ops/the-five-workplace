@@ -3,10 +3,25 @@ import { z } from "zod";
 import type { Accounts } from "../ports";
 
 const ROLES = ["owner", "admin", "team_lead", "member"] as const;
+const COMPANY = z
+  .object({
+    orgId: z.uuid(),
+    name: z.string(),
+    role: z.enum(ROLES).nullable(),
+    isOwner: z.boolean(),
+    ownerName: z.string().nullable(),
+    productState: z.string().nullable(),
+    otherProducts: z.array(z.string()),
+  })
+  .transform(({ productState, ...company }) => ({
+    ...company,
+    workplaceOn: productState !== null && productState !== "off",
+  }));
 const ACCOUNT = z.object({
   version: z.literal(1),
+  name: z.string().nullable(),
   email: z.string(),
-  companies: z.array(z.object({ orgId: z.uuid(), name: z.string(), role: z.enum(ROLES).nullable() })),
+  companies: z.array(COMPANY),
 });
 const OPENED = z.object({ orgId: z.uuid() });
 
@@ -91,6 +106,13 @@ export function supabaseAccounts(client: SupabaseClient, sender: SupabaseClient)
       if (answer.error.message === "CORE_TOO_MANY_COMPANIES") return { result: "too-many" };
       report("open_office", answer.error);
       return { result: "failed" };
+    },
+    turnOnWorkplace: async (orgId) => {
+      const answer: CoreAnswer = await core.rpc("workplace_open", { p_org: orgId });
+      if (answer.error === null) return "on";
+      if (answer.error.code === "42501") return "not-owner";
+      report("turn_on_workplace", answer.error);
+      return "failed";
     },
     signOut: async () => {
       const { error } = await client.auth.signOut({ scope: "local" });
