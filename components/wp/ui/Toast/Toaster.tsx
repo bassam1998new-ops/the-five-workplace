@@ -65,7 +65,7 @@ export function Toaster({ label, undoLabel }: ToasterProps): ReactElement {
         {/* The list's name carries the key that jumps to it, the quick way to Undo by keyboard. */}
         <Primitive.Viewport
           label={`${label} ({hotkey})`}
-          className="pointer-events-auto fixed inset-x-0 bottom-0 z-60 mx-auto flex w-[min(28rem,100%)] flex-col gap-2 p-4 outline-head empty:hidden focus-visible:outline-2 focus-visible:-outline-offset-2"
+          className="pointer-events-auto fixed inset-x-0 bottom-0 z-60 mx-auto flex w-[min(28rem,100%)] flex-col gap-2 p-4 wp-ring-inside empty:hidden"
         />
       </div>
     </Primitive.Provider>

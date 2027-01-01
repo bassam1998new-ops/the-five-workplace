@@ -169,7 +169,7 @@ export function Modal({
           onOpenAutoFocus={opener.remember}
           onCloseAutoFocus={opener.giveBack}
           className={cx(
-            "fixed z-50 flex flex-col gap-4 bg-surface p-6 text-head shadow-lift",
+            "wp-popup fixed z-50 flex flex-col gap-4 bg-surface p-6 text-head shadow-lift",
             NIGHT_EDGE,
             LEAVING,
             className,
@@ -183,7 +183,7 @@ export function Modal({
             ref={box}
             onFocus={remember}
             tabIndex={0}
-            className="min-h-0 scroll-pb-8 overflow-y-auto overscroll-contain outline-head focus-visible:outline-2"
+            className="min-h-0 scroll-pb-8 overflow-y-auto overscroll-contain wp-ring"
           >
             {children}
             <MoreBelow />

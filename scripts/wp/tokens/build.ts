@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import StyleDictionary from "style-dictionary";
 import { css } from "./css.ts";
-import type { Token } from "./model.ts";
+import { LOOKS, type Look, type Token } from "./model.ts";
 import { sharedColours } from "./shared-colours.ts";
 import { typescript } from "./typescript.ts";
 
@@ -30,14 +30,21 @@ const names = (group: unknown): string =>
     .sort()
     .join(" ");
 
-/** Every way the token file breaks its schema; a schema cannot compare two key sets, so that is here. */
+/** Every way the token file breaks its schema; a schema cannot compare key sets, so that is here. */
 export async function problemsIn(root: string, tokens: object): Promise<string[]> {
   const ajv = new Ajv2020({ allErrors: true });
   const validate = ajv.compile(await readJson(join(root, SCHEMA_FILE)));
   if (!validate(tokens))
     return (validate.errors ?? []).map((error) => `${error.instancePath || "/"} ${error.message ?? ""}`);
-  const { color } = tokens as { color: { day: unknown; night: unknown } };
-  return names(color.day) === names(color.night) ? [] : ["/color day and night must have the same names"];
+  const { color } = tokens as { color: Record<"day" | "night" | Look, object> };
+  const unknown = (Object.keys(LOOKS) as Look[]).flatMap((look) =>
+    Object.keys(color[look])
+      .filter((name) => !Object.hasOwn(color.day, name))
+      .map((name) => `/color/${look}/${name} must be a colour that day and night have`),
+  );
+  return names(color.day) === names(color.night)
+    ? unknown
+    : ["/color day and night must have the same names", ...unknown];
 }
 
 interface DictionaryToken {

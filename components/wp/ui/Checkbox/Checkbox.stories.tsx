@@ -16,3 +16,5 @@ export const Unchecked: Story = {};
 export const Checked: Story = STATES.on;
 export const Disabled: Story = STATES.disabled;
 export const Focused: Story = STATES.focused;
+export const InPopup: Story = STATES.inPopup;
+export const OnInPopup: Story = STATES.onInPopup;

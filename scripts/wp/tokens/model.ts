@@ -31,9 +31,24 @@ const isTheme = (part: string | undefined): part is Theme => THEMES.some((theme)
 export const themeOf = (token: Token): Theme | undefined =>
   isTheme(token.path[1]) ? token.path[1] : undefined;
 
-/** The token's name without its theme, so a part asks for one colour in both themes. */
+/**
+ * Parts of the app that give a few colours another value: the pop-ups with the guide and the newer pages,
+ * and a call. The selector is the class that the part wears.
+ */
+export const LOOKS = {
+  "popup-day": ".wp .wp-popup",
+  "popup-night": ".wp.t-night .wp-popup",
+  call: ".wp .wp-call",
+} as const;
+export type Look = keyof typeof LOOKS;
+
+const isLook = (part: string | undefined): part is Look => part !== undefined && Object.hasOwn(LOOKS, part);
+
+export const lookOf = (token: Token): Look | undefined => (isLook(token.path[1]) ? token.path[1] : undefined);
+
+/** The token's name without its theme or look, so a part asks for one colour everywhere. */
 export const nameOf = (token: Token): string[] =>
-  token.path.filter((part, index) => index !== 1 || !isTheme(part));
+  token.path.filter((part, index) => index !== 1 || !(isTheme(part) || isLook(part)));
 
 export function textOf(token: Token): string {
   if (typeof token.value === "string" || typeof token.value === "number") return String(token.value);

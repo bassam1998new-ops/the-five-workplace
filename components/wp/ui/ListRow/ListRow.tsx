@@ -32,7 +32,7 @@ export function ListRow({
       className={cx(
         "wp-tap flex w-full cursor-pointer items-center gap-3 rounded-2xl px-2.5 py-2 text-start",
         // Inside the row, because the ink outline of a selected row would vanish on a dark page.
-        "outline-head focus-visible:outline-2 focus-visible:-outline-offset-2 disabled:cursor-default disabled:opacity-40",
+        "wp-ring-inside disabled:cursor-default disabled:opacity-40",
         selected ? SELECTED : "text-head enabled:hover:bg-hover",
         className,
       )}

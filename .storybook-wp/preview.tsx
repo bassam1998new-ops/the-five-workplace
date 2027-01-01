@@ -14,6 +14,7 @@ const PANEL: CSSProperties = {
 };
 
 // Parts stand on a white panel, as on the Language board, with room for focus rings and shadows.
+// The look "popup" gives the panel the colours of a popup.
 // A part that is a white surface itself stands on the paper instead, or its edge would not show.
 const onPanel: Decorator = (Story, { parameters }) =>
   parameters["frame"] === "page" ? (
@@ -23,7 +24,7 @@ const onPanel: Decorator = (Story, { parameters }) =>
       {parameters["frame"] === "paper" ? (
         <Story />
       ) : (
-        <div style={PANEL}>
+        <div style={PANEL} className={parameters["look"] === "popup" ? "wp-popup" : undefined}>
           <Story />
         </div>
       )}

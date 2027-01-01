@@ -31,15 +31,46 @@ describe.each(THEMES)("%s", (theme) => {
     ["field error words on page", colors["danger-text"], colors.page],
     ["field error words on surface", colors["danger-text"], colors.surface],
     ["field error words on surface2", colors["danger-text"], colors.surface2],
-    ["a focused field's border on page", colors["field-focus"], colors.page],
-    ["a focused field's border on surface", colors["field-focus"], colors.surface],
-    ["a focused field's border on surface2", colors["field-focus"], colors.surface2],
-    ["an invalid field's border on page", signal.coral, colors.page],
-    ["an invalid field's border on surface", signal.coral, colors.surface],
-    ["an invalid field's border on surface2", signal.coral, colors.surface2],
+    ["the focus ring on page", signal.focus, colors.page],
+    ["the focus ring on surface", signal.focus, colors.surface],
+    ["an invalid field's border on page", colors.red, colors.page],
+    ["an invalid field's border on surface", colors.red, colors.surface],
+    ["an invalid field's border on surface2", colors.red, colors.surface2],
   ])("shows %s", (_, fore, back) => {
     expect(contrast(fore, back)).toBeGreaterThanOrEqual(LARGE_OR_CONTROL);
   });
+});
+
+const { day, night } = wpTokens.color;
+
+describe.each([
+  ["a popup by day", { ...day, ...wpTokens.color["popup-day"] }],
+  ["a popup by night", { ...night, ...wpTokens.color["popup-night"] }],
+  ["a call by day", { ...day, ...wpTokens.color.call }],
+  ["a call by night", { ...night, ...wpTokens.color.call }],
+])("%s", (_, colors) => {
+  it.each(["surface", "surface2"] as const)("reads every kind of words on %s", (back) => {
+    const words = [colors.head, colors.text, colors.quiet].map((fore) => contrast(fore, colors[back]));
+    expect(Math.min(...words)).toBeGreaterThanOrEqual(TEXT);
+  });
+
+  it("reads the chosen option of a pill", () => {
+    expect(contrast(colors["cta-fg"], colors.picked)).toBeGreaterThanOrEqual(TEXT);
+  });
+
+  it("shows red and green signs on surface", () => {
+    const signs = [colors.red, colors.green].map((fore) => contrast(fore, colors.surface));
+    expect(Math.min(...signs)).toBeGreaterThanOrEqual(LARGE_OR_CONTROL);
+  });
+});
+
+it.each([
+  ["red by day", day.text, day["red-soft"]],
+  ["green by day", day.text, day["green-soft"]],
+  ["red by night", night.text, night["red-soft"]],
+  ["green by night", night.text, night["green-soft"]],
+])("reads words on soft %s", (_, fore, back) => {
+  expect(contrast(fore, back)).toBeGreaterThanOrEqual(TEXT);
 });
 
 it.each(Object.entries(room))("reads ink on the %s room card", (_, color) => {

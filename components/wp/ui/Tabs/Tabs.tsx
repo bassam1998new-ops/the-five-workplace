@@ -25,11 +25,7 @@ export function Tabs({ label, tabs, value, onValueChange, className }: TabsProps
         ))}
       </Primitive.List>
       {tabs.map((tab) => (
-        <Primitive.Content
-          key={tab.value}
-          value={tab.value}
-          className="mt-3 outline-head focus-visible:outline-2"
-        >
+        <Primitive.Content key={tab.value} value={tab.value} className="mt-3 wp-ring">
           {tab.content}
         </Primitive.Content>
       ))}

@@ -125,7 +125,7 @@ it("wraps long words beside a whole Undo, and rings the list inside the screen",
   const list = document.querySelector("ol");
   expect(screen.getByRole("region", { name: "Notifications (F8)" })).toBeTruthy();
 
-  expect([...(list?.classList ?? [])]).toContain("focus-visible:-outline-offset-2");
+  expect([...(list?.classList ?? [])]).toContain("wp-ring-inside");
   expect([...screen.getByRole("button", { name: "Undo" }).classList]).toContain("shrink-0");
   expect(list?.querySelector(".wrap-anywhere")?.textContent).toBe("Room removed");
 });

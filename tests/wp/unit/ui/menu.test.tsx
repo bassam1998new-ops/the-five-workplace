@@ -86,7 +86,7 @@ it("stays within the screen and wraps long words beside a whole icon, ring insid
     "max-w-[min(20rem,var(--radix-dropdown-menu-content-available-width))]",
   );
   expect([...item("Copy link").classList]).toEqual(
-    expect.arrayContaining(["wrap-anywhere", "focus-visible:-outline-offset-2"]),
+    expect.arrayContaining(["wrap-anywhere", "wp-ring-inside"]),
   );
   expect([...(item("Copy link").querySelector("[aria-hidden]")?.classList ?? [])]).toContain("shrink-0");
 });

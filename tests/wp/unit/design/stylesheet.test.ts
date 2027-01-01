@@ -13,18 +13,15 @@ it("compiles the Workplace stylesheet with both themes", async () => {
 
   expect(css).toContain(".wp.t-night");
   expect(css).toContain("--wp-color-page");
+  // By night a popup must win over the theme, so its selector carries the theme's class too.
+  expect(css).toContain(".wp.t-night .wp-popup");
   expect(css).toContain('url("/wp/fonts/poppins-latin-400-normal.woff2")');
-  // The red border must win over the focus colour, so its rule comes second.
-  expect(css.indexOf("--wp-color-signal-coral)", css.indexOf(".wp-field"))).toBeGreaterThan(
-    css.indexOf("--wp-color-field-focus)", css.indexOf(".wp-field")),
-  );
-
   // An open list holds the focus, so the field needs the look without it.
   const marked: string[] = [];
   postcss.parse(css).walkRules(/\[data-state="open"\]/, (rule) => {
-    rule.walkDecls("border-color", (declaration) => void marked.push(declaration.value));
+    rule.walkDecls("outline", (declaration) => void marked.push(declaration.value));
   });
-  expect(marked).toContain("var(--wp-color-field-focus)");
+  expect(marked).toContain("3px solid var(--wp-color-signal-focus)");
 
   // Every movement, from any part, sits behind the reduced-motion question. Only a plain fade does not ask.
   const movement: boolean[] = [];

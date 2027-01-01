@@ -34,3 +34,4 @@ export const Focused: Story = {
     canvasElement.querySelector("button")?.focus();
   },
 };
+export const InPopup: Story = { parameters: { look: "popup" } };

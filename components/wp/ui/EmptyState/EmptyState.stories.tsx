@@ -21,4 +21,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Main: Story = {};
+export const WithPicture: Story = {
+  args: {
+    icon: undefined,
+    picture: (
+      <svg viewBox="0 0 120 100">
+        <rect x="20" y="10" width="80" height="60" rx="10" fill="#C3D9F1" />
+        <path d="M45 70l-12 25M75 70l12 25" stroke="#111" strokeWidth={5} strokeLinecap="round" />
+      </svg>
+    ),
+  },
+};
 export const WithAction: Story = { args: { action: <Button variant="main">Add a room</Button> } };

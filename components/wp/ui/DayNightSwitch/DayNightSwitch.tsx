@@ -35,7 +35,7 @@ export function DayNightSwitch({ label }: { readonly label: string }): ReactElem
       onCheckedChange={(night) => {
         setTheme(night ? "night" : "day");
       }}
-      className="wp-tap group relative flex h-14 w-23 shrink-0 cursor-pointer rounded-pill bg-surface p-2 shadow-soft outline-head focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="wp-tap group relative flex h-14 w-23 shrink-0 cursor-pointer rounded-pill bg-surface p-2 shadow-soft wp-ring"
     >
       <Sun className={`${TRACK_ICON} inset-s-4`} />
       <Moon className={`${TRACK_ICON} inset-e-4`} />

@@ -30,10 +30,8 @@ export function FaceStack({ label, faces, more, className, ...props }: FaceStack
       aria-label={label}
       // Focus spreads the faces for someone who has no pointer to hover with.
       tabIndex={0}
-      className={cx(
-        "group inline-flex items-center rounded-pill outline-head focus-visible:outline-2 focus-visible:outline-offset-4",
-        className,
-      )}
+      // The gap keeps the ring clear of the white edge around each face.
+      className={cx("group inline-flex items-center rounded-pill wp-ring [--wp-ring-gap:4px]", className)}
     >
       {faces.map(({ id, ...face }) => (
         <li key={id} className={cx(ITEM, "not-first:-ms-2.5")}>
