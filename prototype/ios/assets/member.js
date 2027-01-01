@@ -5,15 +5,16 @@
 
   const first = {
     yousef: () => ({
-      jobs: [
-        on_('q1', { ag: 'nova', t: 'Home page text', st: 'ready', v: 2, p: 1, pj: 'web', by: '28 words' }),
-        on_('q2', { ag: 'atlas', t: 'Photo styles for the About page', st: 'ask', p: .7, pj: 'web', q: 'Two styles fit our colours. Which one do you want?', opt: ['Warm light', 'Plain white', 'Show me both'] }),
-        on_('q3', { ag: 'forge', t: 'Crop 12 team photos to square', st: 'work', p: .55, at: '11:40', pj: 'web' }),
-        on_('q4', { ag: 'dina', t: 'Plan for the design review', st: 'done', p: 1, at: '9:20', pj: 'web' }), on_('q5', { ag: 'sage', t: 'Reply about the icon licence', st: 'done', p: 1, at: '8:50', pj: 'web' })
+      // his own two jobs: the text he checks now, and the photos
+      tj: [
+        on_('yh', { s: 'Home page', pid: 'web', by: 'yousef', due: 'Today, 2:00 PM', why: 'The old text is two years old.', end: 'The new home page text is on the page.', vars: { n: { l: 'Longest text, words', v: 30 } }, log: [], N: [[{ id: 'a', ag: 'nova', t: 'Write the text', k: 'text', dn: 1, at: '11:01', u: ['n'], src: 'your note', dr: ['One place for your whole team', 'Chat, tasks, meetings and your office, together in one app.', 'Start free and invite your team in a minute.'], f: 'The text is under {n} words.' }], [{ id: 'b', ag: 'you', mk: 'yousef', k: 'check', t: 'Check the text', of: 'a', jid: 'q1', j: 'q1', ask: 'The text is under {n} words. Can we use it?', y: 'You asked for it.' }], [{ id: 'c', ag: 'forge', t: 'Put it on the page', k: 'code', src: 'Nova’s text', dr: ['The new text is on the test page.', 'It fits on a phone.'], f: 'The text is on the test page.' }], [{ id: 'd', ag: 'atlas', t: 'Try it on 3 screens', k: 'check', src: 'the page', dr: ['Phone, tablet and laptop: it fits.'], ck: { of: 'c' }, f: 'It fits on 3 screens.' }]] }),
+        on_('yp', { s: 'About page photos', pid: 'web', by: 'yousef', due: 'Today, 3:00 PM', why: 'The old photos have people who left.', end: 'The new photos are on the page.', vars: { n: { l: 'Photos', v: 12 } }, log: [], N: [[{ id: 'a', ag: 'forge', t: 'Crop {n} photos', k: 'table', u: ['n'], src: 'the photo folder', jid: 'q3', j: 'q3', dr: ['{n} photos are square now.'], f: 'All {n} photos are square.' }, { id: 'b', ag: 'atlas', t: 'Find the style', k: 'search', src: 'our colours', jid: 'q2', j: 'q2', dr: ['Two styles fit our colours.'], f: 'The style is clear.' }], [{ id: 'c', ag: 'you', mk: 'yousef', k: 'check', t: 'Choose the best 6', of: 'a', ask: 'All {n} photos have the same style. Can we use the best 6?', y: 'Your team is in the photos.' }], [{ id: 'd', ag: 'forge', t: 'Put them on the page', k: 'code', src: 'your 6 photos', dr: ['6 photos are on the test page.'], f: 'The photos are on the page.' }]] })
       ],
-      flows: [
-        on_('fy1', { t: 'Home page', pj: 'web', end: '1:15 PM', N: [{ id: 'a', who: 'nova', t: 'The text', job: 'q1' }, { id: 'b', who: 'you', t: 'Check the text', chk: 'q1' }, { id: 'c', who: 'forge', t: 'Put it on the page' }, { id: 'd', who: 'lina', t: 'Last look' }] }),
-        on_('fy2', { t: 'About page photos', pj: 'web', end: '2:30 PM', N: [{ id: 'a', who: 'forge', t: 'Crop 12 photos', job: 'q3' }, { id: 'b', who: 'atlas', t: 'Find the style', job: 'q2' }, { id: 'c', who: 'you', t: 'Pick the best 6' }, { id: 'd', who: 'forge', t: 'Put them on the page' }] })
+      jobs: [
+        on_('q1', { tj: 'yh', stp: 'b', dc: 'b', ag: 'nova', t: 'Home page text', st: 'ready', v: 2, p: 1, pj: 'web', by: '28 words' }),
+        on_('q2', { tj: 'yp', stp: 'b', ag: 'atlas', t: 'Photo styles for the About page', st: 'ask', p: .7, pj: 'web', q: 'Two styles fit our colours. Which one do you want?', opt: ['Warm light', 'Plain white', 'Show me both'] }),
+        on_('q3', { tj: 'yp', stp: 'a', ag: 'forge', t: 'Crop 12 team photos to square', st: 'work', p: .55, at: '11:40', pj: 'web' }),
+        on_('q4', { ag: 'dina', t: 'Plan for the design review', st: 'done', p: 1, at: '9:20', pj: 'web' }), on_('q5', { ag: 'sage', t: 'Reply about the icon licence', st: 'done', p: 1, at: '8:50', pj: 'web' })
       ],
       sched: [
         on_('cy1', { t: 'Design news in five lines', ag: 'atlas', f: 'week', d: 1, s: 540, to: 'me', cr: 3, runs: 'oooooo' }), on_('cy2', { t: 'My plan for tomorrow', ag: 'dina', f: 'wd', s: 1170, to: 'me', cr: 2, runs: 'oooooo' }), on_('cy3', { t: 'Icons without a name', ag: 'forge', f: 'week', d: 1, s: 600, to: 'task', cr: 5, runs: 'ooxo' })
@@ -58,7 +59,7 @@
   Y.hist.find((n) => n.id === 'chat-sara').app = P.sara.n;
 
   // hand the phone's own things over when another person signs in
-  const own_ = (L, p) => L.filter((x) => x.mk === p), rest_ = (L, p) => L.filter((x) => x.mk !== p), box = {}, LISTS = [['jobs', () => S, 'jobs'], ['flows', () => S.ax, 'flows'], ['sched', () => S.ax, 'sched'], ['lib', () => S.ax, 'lib'], ['ev', () => S, 'ev'], ['wf', () => S.flw, 'L']];
+  const own_ = (L, p) => L.filter((x) => x.mk === p), rest_ = (L, p) => L.filter((x) => x.mk !== p), box = {}, LISTS = [['jobs', () => S, 'jobs'], ['tj', () => S, 'tj'], ['sched', () => S.ax, 'sched'], ['lib', () => S.ax, 'lib'], ['ev', () => S, 'ev'], ['wf', () => S.flw, 'L']];
   const put = (p) => {
     const b = box[p] = { ...(box[p] || {}), hm: S.hm, rev: S.ax.rev, ownsk: S.ax.ownsk, asked: S.asked, later: S.later, resp: S.resp, note: S.note, chkn: '', order: S.chats.map((c) => c.id), hrs: { w: S.hrs.w, d: S.hrs.d, who: S.hrs.who, sent: S.hrs.sent, weeks: S.hrs.weeks } };
     if (p !== 'karim') LISTS.forEach(([k, o, f]) => { b[k] = own_(o()[f], p); o()[f] = rest_(o()[f], p); });

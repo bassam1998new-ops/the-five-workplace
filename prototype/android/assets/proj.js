@@ -40,7 +40,7 @@
     const V = {
       over: () => `<h3 class="st">Stage</h3>${joined(id, cur, 'pstep')}
         <h3 class="st">Next${op.length ? `<span class="ct">${op.length} open</span>` : ''}</h3>${op.slice(0, 3).map((t) => bRow(t)).join('') || '<p class="px-no">No open tasks</p>'}${op.length > 3 ? `<div class="pad">${btn('See the board', 'pvw:board', 'tonal wx-full')}</div>` : ''}
-        <h3 class="st">Milestones</h3>${pjPath(id)}<div class="pad">${btn('Add milestone', `pma:${id}`, 'text', 'add')}</div>
+        ${TJ.proj(id)}<h3 class="st">Milestones</h3>${pjPath(id)}<div class="pad">${btn('Add milestone', `pma:${id}`, 'text', 'add')}</div>
         <div class="grp">${B ? li({ k: 'br', lead: ic('description'), t: B[0], s: `${nm(B[1])} wrote this`, a: `pbrief:${id}`, end: btn('Hand out', `phand:${id}`, 'tonal sm') }) : ''}${ch ? li({ k: 'ch', lead: ic('tag'), t: 'design-crit', s: 'Project chat', a: 'open:thread:crit', end: ic('chevron_right') }) : ''}${li({ k: 'rp', lead: ic('bar_chart'), t: 'Report', a: `reportfor:p-${id}`, end: ic('chevron_right') })}</div>`,
       board: () => { const L = op.filter((t) => tSt(t) === bs); return `<div style="height:12px"></div>${joined(id, bs, 'pbs', STG.map((_, i) => op.filter((t) => tSt(t) === i).length))}<div class="tp" data-k="bs${bs}">${L.map((t) => bRow(t, bs)).join('') || empty('k-idle', 'Nothing here')}</div>${dn.length ? `<h3 class="st">Done<span class="ct">${dn.length}</span></h3>${dn.map(tRow).join('')}` : ''}`; },
       files: () => `<div style="height:6px"></div>${F.map((f) => li({ k: 'f' + f[0], lead: fileTile(f[0], 40), t: esc(f[0]), s: `${f[1]}, ${nm(f[2])}, ${f[3]}`, a: `file:${f[0]}`, end: ib('download', 'copyf', 'Download') })).join('') || empty('k-text', 'No files yet')}`,

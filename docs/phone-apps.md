@@ -18,14 +18,14 @@ Same people, same words for the same thing, same colours and same data in both. 
 
 | App | Design | State |
 |---|---|---|
-| Android | [prototype/android/](../prototype/android/), [every screen and state with its picture](../prototype/android/SCREENS.md): 332 screens in 3,078 states | **Frozen** (owner, 31 Dec 2026) |
-| iPhone | [prototype/ios/](../prototype/ios/), [every screen and state with its picture](../prototype/ios/SCREENS.md): 340 screens in 3,096 states | **Frozen** (owner, 31 Dec 2026) |
+| Android | [prototype/android/](../prototype/android/), [every screen and state with its picture](../prototype/android/SCREENS.md): 334 screens in 3,131 states | **Frozen** (owner, 1 Jan 2027) |
+| iPhone | [prototype/ios/](../prototype/ios/), [every screen and state with its picture](../prototype/ios/SCREENS.md): 342 screens in 3,149 states | **Frozen** (owner, 1 Jan 2027) |
 
 **Hard rule:** build and wire the frozen design exactly the same ([the rule](../AGENTS.md#hard-rule-build-the-prototype-as-it-is)). The state list beside the phone belongs to the prototype, not to the app. Which screens each story builds: [Frozen screens per story](ISSUE-SCREENS.md#frozen-screens-per-story).
 
 **Arabic** is complete on both phones: [pictures](../prototype/ARABIC.md), [words](../prototype/arabic/words.json).
 
-**Not drawn on the phones yet:** agents who work as a team on one job, the new "Give a task" window, an agent who does everything, and long lists of skills and connections. The computer has them. Do not invent the phone look: build the drawn screens, with no fixed numbers in the data.
+**Agents on the phones, drawn since 1 Jan 2027:** agents who work as a team on one job (10.32), "Give a task" (10.70), an agent who does everything (10.39) and lists of any length (10.71). They follow the same rules as the computer, in the phones' own layout. Keep no fixed number of agents, skills, apps or facts in the data.
 
 The frozen design replaces the "drawn this way for now" layouts in [design-requests/14-phone-apps.md](design-requests/14-phone-apps.md). What each part does and why: [Android](../prototype/android/BUILD-NOTES.md), [iPhone](../prototype/ios/BUILD-NOTES.md).
 

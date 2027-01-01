@@ -296,3 +296,5 @@ svg text{letter-spacing:0}
 .edge.r{display:none;width:20px;top:110px}.g-ar .edge.r{display:block}.g-ar .edge.l{display:none}
 
 .g-ar .bar.big .bt>b{font-size:28px!important}
+.gv-q .fld.gtf:has(textarea){min-height:56px;align-items:center}.gv-q .fld.gtf:has(textarea) .ib{margin-bottom:0}
+.gv-hb{gap:10px}.gv-hb b{display:block}.gv-hb b .ic.mi{display:inline-block;vertical-align:-2px;margin-inline-start:2px;font-size:14px}

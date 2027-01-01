@@ -138,7 +138,7 @@
 
   // ---------- the states in the list ----------
   F8.show = (s) => {
-    S.ax = axNew(); S.jobs = []; S.used = {}; S.credits = 160; S.mk = null; S.gt = null; S.sc = null; S.chats = S.chats.filter((c) => !(c.k === 'agent' || c.id === 'crew')); fit(); const f = F(), lv = /^(plan|both|apps)/.test(s) ? 'mid' : /^(week|cred|key)/.test(s) ? 'pro' : 'new'; W.ask = 0; W.demo = s; W.look = '';
+    S.ax = axNew(); S.jobs = []; S.tj = []; S.used = {}; S.credits = 160; S.mk = null; S.gt = null; S.sc = null; S.chats = S.chats.filter((c) => !(c.k === 'agent' || c.id === 'crew')); fit(); const f = F(), lv = /^(plan|both|apps)/.test(s) ? 'mid' : /^(week|cred|key)/.test(s) ? 'pro' : 'new'; W.ask = 0; W.demo = s; W.look = '';
     popAll(true); goTab('agents'); S.atab = 'office'; if (s === 'dark') { f.tm = 1; sync(); return; } f.rdy = 1; if (s === 'hi') { sync(); return; } f.lit = 1; if (s === 'level') { sync(); return; } Object.assign(f, { met: 1, on: 1, lv, cd: 3 });
     const team_ = () => { hire('mkt'); if (lv !== 'new') hire('sales'); }, give = (st, p) => { const L = lv === 'new' ? [['nova', EX.mkt]] : parts(EX2()).map(([a]) => [a, `${PART[role(a)][0]} for “Plan our launch week”`]); L.forEach(([a, t]) => { const j = newJob(t, a); Object.assign(j, { res: F8.res(a, 1), st, p }); if (st !== 'work' || p) j.fast = 0; }); }, at = (k) => { ids().slice(0, ids().indexOf(k)).forEach(mark); run(k); };
     const c = { me: 0, tabs: 1, box: 2 }[s]; if (c != null) { f.cd = c; sync(); return; }

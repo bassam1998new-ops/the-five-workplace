@@ -103,4 +103,3 @@ One rule for both: **the words are in the page itself, true, and the same everyw
 
 - The address of the marketing site, and the address that receives customer email.
 - Which outside service runs the checks and the status page. It has to be free to start with, reach Slack, and not run on our servers. Better Stack already keeps [HR's server logs](https://github.com/bassam1998new-ops/the-five-hr/blob/main/docs/operations/coolify-better-stack-logging.md): look there first, and check what its free plan holds.
-- The help chat on the **phones** is not drawn yet. The chat, the emails, the tickets, the Slack notes and the status page are drawn for the computer and the marketing site: [group 20](../prototype/designed/20.md).

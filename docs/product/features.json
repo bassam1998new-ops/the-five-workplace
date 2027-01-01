@@ -1653,7 +1653,7 @@
    "who": "Members and up",
    "goal": "Hand work over as clearly as to a colleague.",
    "rules": [
-    "Projects with their open tasks are on the left, the team with what each one does now is on the right. Search finds a task or takes a new one.",
+    "On the computer, projects with their open tasks are on the left and the team with what each one does now is on the right. On the phones, projects are folders and \"Who has the rest\" opens the team. Search finds a task or takes a new one.",
     "Every task shows its best agent. One click gives it, and the row says who has it, with Undo. The window stays open for the next one.",
     "\"Give all\" shows the list before it starts. A task that needs a person's signature is never in it.",
     "A person can choose the agent, and add a note, a time and a repeat. The cost shows before the start.",
@@ -1677,7 +1677,8 @@
    ],
    "android": [
     "18.3",
-    "18.4"
+    "18.4",
+    "10.70"
    ],
    "marketing": []
   },
@@ -1826,7 +1827,8 @@
    ],
    "android": [
     "10.38",
-    "17.19"
+    "17.19",
+    "10.71"
    ],
    "marketing": [],
    "requests": [

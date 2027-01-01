@@ -3,9 +3,9 @@
 | Product | Online | Files | Every screen with its picture | State |
 | --- | --- | --- | --- | --- |
 | Desktop and web app | [open](https://claude.ai/artifact/LNSevGdNb9KV7fR1WVtHWD) | [project/](project/) | [SCREENS.md](SCREENS.md), [DESIGNED.md](DESIGNED.md), [agents-more.md](agents-more.md), [ARABIC.md](ARABIC.md) | **Frozen** 31 Dec 2026, V422 |
-| Android app | [open](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) | [android/index.html](android/index.html) | [android/SCREENS.md](android/SCREENS.md) | **Frozen** 31 Dec 2026 |
+| Android app | [open](https://claude.ai/artifact/CU6TJxHL3aBsr76DEY9JrZ) | [android/index.html](android/index.html) | [android/SCREENS.md](android/SCREENS.md) | **Frozen** 1 Jan 2027 |
 | Marketing site | [open](https://claude.ai/artifact/CDfJUjzztBG13ADGg3u6u8) | [marketing/index.html](marketing/index.html) | [marketing/SCREENS.md](marketing/SCREENS.md) | **Frozen** 30 Dec 2026, except the film at the top of the Office page |
-| iPhone app | [open](https://claude.ai/artifact/ARQpLtkSYwHWkDbe5puE5e) | [ios/index.html](ios/index.html) | [ios/SCREENS.md](ios/SCREENS.md) | **Frozen** 31 Dec 2026 |
+| iPhone app | [open](https://claude.ai/artifact/ARQpLtkSYwHWkDbe5puE5e) | [ios/index.html](ios/index.html) | [ios/SCREENS.md](ios/SCREENS.md) | **Frozen** 1 Jan 2027 |
 
 **Hard rule (owner, 15 and 26 Dec 2026): build and wire each prototype exactly the same.** The full rule, with its two exceptions, is in [AGENTS.md](../AGENTS.md#hard-rule-build-the-prototype-as-it-is). [FROZEN.sha256](FROZEN.sha256) holds the fingerprint of every frozen file; the check `prototype-frozen` fails when one changes.
 
