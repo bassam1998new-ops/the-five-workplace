@@ -65,6 +65,7 @@ export const CASES: readonly SelfTestCase[] = [
     "lint",
     "wp-presentation may not import @supabase/supabase-js",
   ),
+  good("boundaries/components/wp/chat/uses-api-client.ts", "lint"),
   good("boundaries/app/(site)/page.ts", "lint"),
   good("boundaries/app/not-found.tsx", "lint"),
   bad(
