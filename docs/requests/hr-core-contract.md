@@ -5,7 +5,7 @@
 | From | Workplace team (product line The Five Workplace) |
 | To | HR team (owner of schema `core` and `lib/core`, HR v5 plan section 8 "S1.8 Shared core") |
 | Tracking issue | [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) |
-| Status | Open. Every state below was read again in HR's code on 26 Dec 2026 (the-five-hr `staging` at `b6917586a0`). A read-only look at the production database the same day shows the same: `hr` is the only app in it. The staging database was not looked at. **A6 and A7 block Workplace sign-up, roles and access.** Items H1 to H5 added 21 Dec 2026 for the own repo: sent to the HR team on bassam1998new-ops/the-five-hr#2247. D5, D6, D7, F3 and F4 were put on the same list on 27 Dec 2026, so both repos now hold the same items |
+| Status | Open. The table below was checked on 1 Jan 2027 by the HR lane, in HR's `staging` branch and on the staging database. Each open item has its own HR issue since that day (#2935 to #2951), so a Workplace story waits only for the items it names; [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) stays as the list of them all. Nothing of 1 Jan 2027 is on HR's `main` or in production. The texts of the items further down keep the dates they were written on |
 | Repos | Workplace: `bassam1998new-ops/the-five-workplace` (own repo since 21 Dec 2026, owner decision Q32). HR and the shared core: `bassam1998new-ops/the-five-hr` |
 | Read against | the-five-hr `staging` at `a8d623f3`, migration `supabase/migrations/20261215112136_hr_v5_core_schema.sql` and `lib/core/public.ts` |
 
@@ -28,36 +28,39 @@ So the Workplace team does **not** build the core. It uses it. This page says ex
 
 ## Status at a glance
 
-| # | What Workplace needs | HR issue | State in HR's `staging` branch (26 Dec) | Needed by |
+| # | What Workplace needs | HR issue | State in HR's `staging` branch (1 Jan 2027) | Needed by |
 | --- | --- | --- | --- | --- |
 | A1 | Core tables and columns, frozen as listed | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) | Delivered | WP Sprint 1 |
-| A2 | Workplace roles in the table `core.product_roles`, read through `core.role_rank` | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216), migration 20261216150700 | Delivered 16 Dec, **removed 22 Dec**: the five Workplace roles are gone, see A6 | WP Sprint 1 |
+| A2 | Workplace roles in the table `core.product_roles`, read through `core.role_rank` | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216), migration 20261216150700 | Delivered 16 Dec, removed 22 Dec, delivered again 31 Dec ([#2929](https://github.com/bassam1998new-ops/the-five-hr/pull/2929), see A6) | WP Sprint 1 |
 | A3 | Core functions Workplace calls, with error codes | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) | Delivered 16 Dec, **changed 24 Dec**: signed-in users can no longer call the functions that change data, and `core.create_company` is gone, see A7 | WP Sprint 1 |
-| A4 | `lib/core` exports Workplace imports | [#2218](https://github.com/bassam1998new-ops/the-five-hr/issues/2218) | Part delivered: the package does not exist yet (H1), and `lib/core/public.ts` now exports fewer functions than on 16 Dec | WP Sprint 2 |
-| A5 | Read rules (RLS) safe for Workplace guests and members | none | Delivered 16 Dec ([#2284](https://github.com/bassam1998new-ops/the-five-hr/pull/2284)); the view `core.people_public` was removed 22 Dec, see A6 | WP Sprint 3 |
-| **A6** | **Put Workplace back in the core** | [#2929](https://github.com/bassam1998new-ops/the-five-hr/pull/2929) | Delivered 31 Dec: Workplace is a product again, with its own roles and its own limit of people on Free | WP Sprint 1 |
+| A4 | `lib/core` exports Workplace imports | [#2935](https://github.com/bassam1998new-ops/the-five-hr/issues/2935) | Part delivered: signed-in people can call the nine `core.workplace_*` functions of A7. Still open: groups, access rules, a person's details and turning the app off | WP Sprint 2 |
+| A5 | Read rules (RLS) safe for Workplace guests and members | [#2936](https://github.com/bassam1998new-ops/the-five-hr/issues/2936) | Part delivered 16 Dec ([#2284](https://github.com/bassam1998new-ops/the-five-hr/pull/2284)). Still missing since 22 Dec: the view `core.people_public`, and the guest's view of the `workplace` row in `core.org_products` | WP Sprint 3 |
+| **A6** | **Put Workplace back in the core** | [#2929](https://github.com/bassam1998new-ops/the-five-hr/pull/2929), [#2936](https://github.com/bassam1998new-ops/the-five-hr/issues/2936), [#2946](https://github.com/bassam1998new-ops/the-five-hr/issues/2946) | **Part delivered** 31 Dec: Workplace is a product again, with its own roles and its own limit of people on Free. Still missing on staging: `core.people_public` and the guest rule (A5), and `hr_api.leave_today` (F1) | WP Sprint 1 |
 | **A7** | **Let Workplace call the functions that change data** | [#2929](https://github.com/bassam1998new-ops/the-five-hr/pull/2929) | Delivered 31 Dec: `core.my_account` reads, and `core.workplace_open`, `workplace_create_company`, `workplace_add_person`, `workplace_set_role`, `workplace_remove_person` (out of Workplace; an unused invitation stops working), `workplace_end_membership` (out of the company; the owner, only while HR is off, otherwise `CORE_HR_MANAGES_PEOPLE`), `workplace_invite`, `workplace_revoke_invite` and `workplace_accept_invite` change data as the signed-in person | WP Sprint 1 |
 | B1 | One sign-in cookie on `.thefive.space` | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) | Replaced 29 Dec by the owner's rule of one account with a separate session per app (#16). Workplace keeps its own cookie on its own host | WP Sprint 2 |
-| B2 | Company choice (`tf_org` cookie, `core.current_org()`) on every host | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219), [#2304](https://github.com/bassam1998new-ops/the-five-hr/pull/2304) | Delivered 16 Dec; the proof below is still open | WP Sprint 2 |
-| B3 | Sign-up with `p_product => 'workplace'` | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) | Delivered 16 Dec ([#2281](https://github.com/bassam1998new-ops/the-five-hr/pull/2281)), **stopped 22 Dec**: sign-up now refuses `workplace`, see A6 | WP Sprint 2 |
-| C1 | Invites for any app, not only HR | [#2219](https://github.com/bassam1998new-ops/the-five-hr/issues/2219) (HR only) | Delivered 16 Dec for any app in the list; Workplace is not in the list now (A6), and signed-in users cannot call it (A7) | WP Sprint 2 |
+| B2 | Company choice (`tf_org` cookie, `core.current_org()`) on every host | [#2937](https://github.com/bassam1998new-ops/the-five-hr/issues/2937) | Delivered 16 Dec ([#2304](https://github.com/bassam1998new-ops/the-five-hr/pull/2304)); only the proof below is still open | WP Sprint 2 |
+| B3 | Sign-up with `p_product => 'workplace'` | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) | Delivered again 31 Dec through `core.workplace_create_company` ([#2929](https://github.com/bassam1998new-ops/the-five-hr/pull/2929), see A7) | WP Sprint 2 |
+| C1 | Invites for any app, not only HR | [#2929](https://github.com/bassam1998new-ops/the-five-hr/pull/2929) | Delivered again 31 Dec for Workplace: `core.workplace_invite`, `workplace_revoke_invite` and `workplace_accept_invite` (A7) | WP Sprint 2 |
+| C2 | See who invited you before you accept, and ask for a new link | [#2938](https://github.com/bassam1998new-ops/the-five-hr/issues/2938) | Open. New 1 Jan 2027 | WP Sprint 2 |
+| C3 | Delete my account from Workplace and the phone apps | [#2939](https://github.com/bassam1998new-ops/the-five-hr/issues/2939) | Open. New 1 Jan 2027 | WP Sprint 13 |
 | D1 | Turn an app off and the 90-day purge | none | Delivered 16 Dec ([#2296](https://github.com/bassam1998new-ops/the-five-hr/pull/2296)); works for Workplace after A6 and A7 | WP Sprint 3 |
-| D2 | Workplace plan versions with a people limit | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) item 3 (HR only) | Open. HR's two questions of 16 Dec are answered in D2 below | WP Sprint 3 |
-| D5 | Too many people for the plan: who keeps a place, who waits, and the way back | none | Open. On HR\'s list since 27 Dec 2026, no answer yet | WP Sprint 4 |
-| D6 | One bill for two apps | none | Open. On HR\'s list since 27 Dec 2026, no answer yet | WP Sprint 6 |
-| D7 | Give the company to someone else, and the backup owner | none | Open. On HR\'s list since 27 Dec 2026, no answer yet | WP Sprint 7 |
-| E1 | Event payloads and JSON Schemas for `core.*` events | [#2216](https://github.com/bassam1998new-ops/the-five-hr/issues/2216) (events written) | Schemas delivered 16 Dec; three are missing, see E1 | WP Sprint 3 |
+| D2 | Workplace plan versions with a people limit | [#2940](https://github.com/bassam1998new-ops/the-five-hr/issues/2940) | Open. HR's two questions of 16 Dec are answered in D2 below | WP Sprint 3 |
+| D5 | Too many people for the plan: who keeps a place, who waits, and the way back | [#2941](https://github.com/bassam1998new-ops/the-five-hr/issues/2941) | Open | WP Sprint 4 |
+| D6 | One bill for two apps | [#2942](https://github.com/bassam1998new-ops/the-five-hr/issues/2942) | Open | WP Sprint 6 |
+| D7 | Give the company to someone else, and the backup owner | [#2943](https://github.com/bassam1998new-ops/the-five-hr/issues/2943) | Open | WP Sprint 7 |
+| E1 | Event payloads and JSON Schemas for `core.*` events | [#2944](https://github.com/bassam1998new-ops/the-five-hr/issues/2944) | Delivered 16 Dec, except three schemas, see E1 | WP Sprint 3 |
 | E2 | Event delivery worker over `core.event_deliveries` | none | Delivered 16 Dec ([#2299](https://github.com/bassam1998new-ops/the-five-hr/pull/2299)) | WP Sprint 4 |
-| F1 | `hr_api.leave_today` view and `hr.leave.*` events | [#2221](https://github.com/bassam1998new-ops/the-five-hr/issues/2221) | Delivered 16 Dec; the events are still there, the view `hr_api.leave_today` was **removed 22 Dec**, see A6 | WP Sprint 6 |
-| F2 | HR imports approved Workplace timesheets for payroll | none | Owner said yes on 16 Dec (only when a company uses HR and Workplace together). Not built | WP Sprint 6 |
-| F3 | Check in from Workplace | none | Open. On HR\'s list since 27 Dec 2026, no answer yet | WP Sprint 7 |
-| F4 | Requests, documents and my details from Workplace | none | Open. On HR\'s list since 27 Dec 2026, no answer yet | WP Sprint 7 |
-| G1 | Merge two companies (`core.merge_orgs`) | none | Not planned; after general availability | WP Sprint 13 |
-| H1 | Publish `@thefive/core-client` by git tag | none | Not needed for sign-in: Workplace calls the core functions itself, as the signed-in person (`lib/wp/access/infra`) | WP Sprint 1 |
-| H2 | Migration order rule and `core.contract_version()` | none | Open: `core.contract_version()` does not exist | WP Sprint 1 |
-| H3 | Database role for Workplace's migration runner, limited to Workplace schemas, and those schemas | none | Open: the role and the three schemas do not exist | WP Sprint 1 |
+| E3 | Workplace writes its own events | [#2945](https://github.com/bassam1998new-ops/the-five-hr/issues/2945) | Open. New 1 Jan 2027 | WP Sprint 1 |
+| F1 | `hr_api.leave_today` view and `hr.leave.*` events | [#2946](https://github.com/bassam1998new-ops/the-five-hr/issues/2946) | Part delivered: the events are there. The view `hr_api.leave_today` is missing since 22 Dec | WP Sprint 6 |
+| F2 | HR imports approved Workplace timesheets for payroll | [#2947](https://github.com/bassam1998new-ops/the-five-hr/issues/2947) | Open. Owner said yes on 16 Dec (only when a company uses HR and Workplace together) | WP Sprint 6 |
+| F3 | Check in from Workplace | [#2948](https://github.com/bassam1998new-ops/the-five-hr/issues/2948) | Open | WP Sprint 7 |
+| F4 | Requests, documents and my details from Workplace | [#2949](https://github.com/bassam1998new-ops/the-five-hr/issues/2949) | Open | WP Sprint 7 |
+| G1 | Merge two companies (`core.merge_orgs`) | [#2950](https://github.com/bassam1998new-ops/the-five-hr/issues/2950) | Not planned; after general availability | WP Sprint 13 |
+| H1 | Publish `@thefive/core-client` by git tag | none | Not needed: Workplace calls the core functions itself, as the signed-in person (`lib/wp/access/infra`) | WP Sprint 1 |
+| H2 | Migration order rule and `core.contract_version()` | [#2934](https://github.com/bassam1998new-ops/the-five-hr/pull/2934) | Delivered 1 Jan 2027 on staging: `core.contract_version()` returns 1 | WP Sprint 1 |
+| H3 | Database role for Workplace's migration runner, limited to Workplace schemas, and those schemas | [#2934](https://github.com/bassam1998new-ops/the-five-hr/pull/2934) | Delivered 1 Jan 2027 on staging: `workplace_migrator` owns `workplace` and `workplace_api`, and `wp_dbos_worker` owns `wp_dbos`. All three schemas are empty. The logins have no password until an operator sets one | WP Sprint 1 |
 | H4 | Delete the old Workplace and old Teams chat in the HR repo (WP-92, WP-93) | none | Done: 22 Dec on `staging` ([#2699](https://github.com/bassam1998new-ops/the-five-hr/pull/2699)), 23 Dec on `main` ([#2765](https://github.com/bassam1998new-ops/the-five-hr/pull/2765)). The clean-up went too far, see A6 | WP Sprint 1 |
-| H5 | Workplace runs its own event consumers from its own repo | none | Part delivered: the functions exist with other names for their inputs, see H5 | WP Sprint 4 |
+| H5 | Workplace runs its own event consumers from its own repo | [#2951](https://github.com/bassam1998new-ops/the-five-hr/issues/2951) | Part delivered: the functions exist with other names for their inputs, see H5 | WP Sprint 4 |
 
 ## A. Data and functions
 
@@ -237,6 +240,21 @@ Access itself still comes only from `core.product_access`. Accepting an invite d
 
 **Delivered when:** pgTAP tests cover create, accept, accept twice, accept expired, revoke, and an invite for `workplace` accepted by a person who already has an HR login in another company.
 
+### C2. See who invited you (added 1 Jan 2027)
+
+| Function | Behaviour |
+| --- | --- |
+| `core.peek_invite(p_token text)` | Works before sign-in. Gives the company name, the inviter's name, the email, the app, the state and the end date. Is rate limited and never returns the token hash |
+| `core.request_new_invite(p_token text)` | Writes the event `core.invite.renew_requested` |
+
+**Delivered when:** a test reads a valid, an expired, a used and a wrong token, and none of them shows more than the list above.
+
+### C3. Delete my account from Workplace (added 1 Jan 2027)
+
+HR can delete an account (`public.delete_own_account`, server key only). Workplace's server needs a way to start the same deletion for the signed-in person without HR's server key, because Apple and Google ask for it in the app and on the web.
+
+**Delivered when:** a test person deletes the account from Workplace, and the result is the same as from HR.
+
 ## D. Apps on and off, plans and limits
 
 ### D1. Turn an app off, and the 90-day purge (owner decision Q27)
@@ -380,6 +398,14 @@ Delivered 16 Dec: HR's runner is the route `/api/cron/core-events`. Its list of 
 
 **Delivered when:** a test inserts an event, a test consumer records it once even when the runner runs twice, and a failing consumer ends `dead` after the last retry.
 
+### E3. Workplace writes its own events (added 1 Jan 2027)
+
+Workplace's login has no right on any core table, so its functions cannot write to `core.events`.
+
+`core.publish_event(p_org uuid, p_type text, p_version int, p_subject_type text, p_subject_id uuid, p_payload jsonb) returns uuid`: only types that start with `wp.`; the actor is the signed-in person; `execute` for `workplace_migrator` and `service_role`.
+
+**Delivered when:** a Workplace function writes a `wp.` event in its own transaction, a `core.` type is refused, and a rollback leaves no event.
+
 ## F. HR data Workplace shows, and Workplace data HR uses
 
 ### F1. Who is on leave
@@ -445,7 +471,7 @@ Workplace shows these and keeps no copy. They are never given to an AI model.
 
 ## H. Own repo for Workplace (added 21 Dec 2026)
 
-On 21 Dec 2026 the owner moved Workplace into its own repo, `bassam1998new-ops/the-five-workplace` (SPEC.md Q32, ADR-12). The database and the login stay shared. These five items let the two repos work together. **State of all five: Sent 21 Dec 2026 on bassam1998new-ops/the-five-hr#2247 to the HR team.** The owner decides when to send them (together with the other open items on [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247)).
+On 21 Dec 2026 the owner moved Workplace into its own repo, `bassam1998new-ops/the-five-workplace` (SPEC.md Q32, ADR-12). The database and the login stay shared. These five items let the two repos work together. The table at the top says where each one stands.
 
 ### H1. Publish `@thefive/core-client` by git tag
 
@@ -478,15 +504,17 @@ The HR repo publishes one small package that Workplace installs. It is free: no 
 | Part | Contract |
 | --- | --- |
 | Role | `workplace_migrator` (login role, password kept in the secret store, never in a repo), one on staging and one on production |
-| May | own and change every object in schemas `workplace`, `workplace_api` and the DBOS system schema `wp_dbos`; `create` on those schemas; `usage` on schema `core` and `execute` on `core.contract_version()` and on the `core.*` functions Workplace's migrations call in grants and policies (for example `core.has_access`); `references` on `core.people(id)` and `public.orgs(id)` so Workplace tables can point at them; grant on Workplace objects to `authenticated` and `service_role` |
+| May | own and change every object in schemas `workplace` and `workplace_api` (`wp_dbos_worker` owns the DBOS system schema `wp_dbos`, see below); `create` on those schemas; `usage` on schema `core` and `execute` on `core.contract_version()` and on the `core.*` functions Workplace's migrations call in grants and policies (for example `core.has_access`); `references` on `core.people(id)` and `public.orgs(id)` so Workplace tables can point at them; grant on Workplace objects to `authenticated` and `service_role` |
 | May not | create, change or drop anything in `core`, `public`, `auth`, `storage` or any HR schema; read or write HR's migration history |
 | Who creates it | the HR team, in a core migration, because roles are database-wide |
-| Schemas (owner, 25 Dec 2026) | HR creates the empty schemas `workplace`, `workplace_api` and `wp_dbos` in the **same tracked core migration** as the role, owned by the role. No SQL by hand and no one-time script: every database that runs the core migrations gets them. Workplace's runner never creates a schema; it stops with a clear message when one is missing |
+| Schemas (owner, 25 Dec 2026) | HR creates the empty schemas `workplace`, `workplace_api` and `wp_dbos` in the **same tracked core migration** as the roles, each owned by its role. No SQL by hand and no one-time script: every database that runs the core migrations gets them. Workplace's runner never creates a schema; it stops with a clear message when one is missing |
 | Note for the migration | since PostgreSQL 16 the role that runs `create schema ... authorization workplace_migrator` must be allowed to `set role` to it; a superuser is, `postgres` on Supabase is not one, so grant it the membership first |
 
-**Proposed, waits for the owner:** two owners instead of one. The same HR migration also creates the role `wp_dbos_worker`, and that role owns `wp_dbos`, because DBOS changes its own tables when the worker starts ([02-AI-HARNESS.md](../ai/02-AI-HARNESS.md), section 11). `workplace_migrator` then owns `workplace` and `workplace_api` only. HR's migration creates both roles without a password; the passwords are set outside the repo and live in the secret store. Until the owner answers, please do not build the `wp_dbos` part.
+**Two owners (owner, 25 Dec 2026).** `wp_dbos_worker` owns `wp_dbos`, because DBOS changes its own tables when the worker starts ([02-AI-HARNESS.md](../ai/02-AI-HARNESS.md), section 11). `workplace_migrator` owns `workplace` and `workplace_api` only. HR's migration creates both roles without a password; the passwords are set outside the repo and live in the secret store.
 
-**Delivered when:** a test connects as `workplace_migrator` on staging, creates and drops a table in `workplace`, and is refused when it tries the same in `core` and `public` and when it tries to create a schema. With the proposal, also: `workplace_migrator` is refused in `wp_dbos`, and `wp_dbos_worker` in `workplace` and `workplace_api`.
+**Good to know:** on Supabase, `postgres` may not pass on access to the schema `auth`, so a Workplace migration cannot name `auth.uid()`. It uses `core.my_person(core.current_org())`.
+
+**Delivered when:** a test connects as `workplace_migrator` on staging, creates and drops a table in `workplace`, and is refused when it tries the same in `core` and `public` and when it tries to create a schema. Also: `workplace_migrator` is refused in `wp_dbos`, and `wp_dbos_worker` in `workplace` and `workplace_api`.
 
 ### H4. Delete the old Workplace and old Teams chat in the HR repo
 
