@@ -46,6 +46,9 @@ jobs:
     name: wp-openapi-breaking
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # A pull request and a push name their base; by hand it is main, or the commit before on main.
+      BASE: ${{ github.event.pull_request.base.sha || github.event.before || (github.ref == 'refs/heads/main' && 'HEAD^' || 'origin/main') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -70,10 +73,11 @@ jobs:
           tar --extract --gzip --file "$archive" --directory "$RUNNER_TEMP/oasdiff" oasdiff
           echo "$RUNNER_TEMP/oasdiff" >> "$GITHUB_PATH"
       - name: Report breaking changes against main
-        env:
-          # A pull request and a push name their base; by hand it is main, or the commit before on main.
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before || (github.ref == 'refs/heads/main' && 'HEAD^' || 'origin/main') }}
         run: pnpm wp:openapi:breaking "$BASE"
+      - name: No live event loses or changes a field
+        # Also when the step above failed, so one run shows both.
+        if: ${{ !cancelled() }}
+        run: pnpm wp:events:breaking "$BASE"
 
   # Both phone clients are built from these files alone. The two jobs are skipped only when
   # scripts/wp/changed-since-green.sh says those files did not change.

@@ -30,6 +30,7 @@
     "wp:openapi:gen": "node scripts/wp/openapi-generate.ts",
     "wp:openapi:routes": "node scripts/wp/check-openapi-routes.ts",
     "wp:openapi:breaking": "node scripts/wp/openapi-breaking.ts",
+    "wp:events:breaking": "node scripts/wp/events-breaking.ts",
     "checks:self-test": "node scripts/quality/self-test.ts",
     "proof": "node scripts/quality/proof.ts",
     "wp:design-states": "node scripts/wp/design-states.ts",
