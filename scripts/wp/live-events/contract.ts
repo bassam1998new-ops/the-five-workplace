@@ -107,6 +107,16 @@ function topicOf([name, { topic, who, events }]: readonly [
   return { name, prefix: topic.slice(0, start), id: topic.slice(start + 1, -1), who, events };
 }
 
+/** The phone apps write only ids and text themselves; a time or a shared word would leave them in another form. */
+function refuseUnsendable(event: LiveEvent): void {
+  const other = event.fields.find(
+    ({ type }) => "named" in type || (type.scalar !== "id" && type.scalar !== "text"),
+  );
+  if (event.sentByApps && other !== undefined) {
+    throw new Error(`${event.type}.${other.name}: an event that apps send holds only ids and text`);
+  }
+}
+
 const sorted = (names: Iterable<string>): string => [...new Set(names)].sort().join(", ");
 
 function refuseGaps({ events, enums, objects, topics }: Contract, listed: readonly string[]): void {
@@ -141,6 +151,7 @@ export function parseContract(text: string): Contract {
     ),
     topics: Object.entries(parsed.data["x-wp-topics"]).map(topicOf),
   };
+  contract.events.forEach(refuseUnsendable);
   refuseGaps(
     contract,
     parsed.data.oneOf.map((entry) => target(entry.$ref)),

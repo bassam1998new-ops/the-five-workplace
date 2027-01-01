@@ -1,6 +1,6 @@
 name: wp-api
 
-# The API contract checks (SPEC.md section 6): openapi/workplace.v1.yaml and what is generated from it.
+# The API contract checks (SPEC.md section 6): the files in openapi/ and what is generated from them.
 
 # ci.yml calls this on every pull request to main and on main, so the gate waits for it.
 on:
@@ -37,7 +37,7 @@ jobs:
         run: pnpm wp:openapi:gen
       - name: The committed files are up to date
         run: |
-          git add --intent-to-add lib/wp/api/generated
+          git add --intent-to-add lib/wp/api/generated clients
           git diff --exit-code
       - name: Route handlers and the OpenAPI file describe the same API
         run: pnpm wp:openapi:routes
@@ -155,7 +155,7 @@ jobs:
           path: ~/.gradle/caches/modules-2
           key: wp-kotlin-gradle-${{ hashFiles('clients/kotlin/workplace-api/*.gradle') }}
           restore-keys: wp-kotlin-gradle-
-      - name: Compile it
+      - name: Compile it and read the samples of the live events
         working-directory: clients/kotlin/workplace-api
         run: gradle build --no-daemon
 
@@ -193,8 +193,8 @@ jobs:
         with:
           name: swift-package-resolved
           path: clients/swift/WorkplaceAPI/Package.resolved
-      - name: Generate the Swift client and compile it
-        run: swift build --only-use-versions-from-resolved-file
+      - name: Generate the Swift client, compile it and read the samples of the live events
+        run: swift test --only-use-versions-from-resolved-file
 
   # A job skipped by mistake must not look like a pass. Only the two client builds may be skipped, and
   # only when the comparison ran and said that no client file changed.

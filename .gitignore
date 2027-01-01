@@ -53,11 +53,14 @@ desktop.ini
 # Check reports written by scripts/quality (pnpm check)
 .quality/
 
-# Kotlin (generated code is never committed): only the generator config is ours
+# Kotlin: the client of the routes is never committed, the live events are
 clients/kotlin/workplace-api/*
 !clients/kotlin/workplace-api/openapi-generator-config.yaml
+!clients/kotlin/workplace-api/src/
+clients/kotlin/workplace-api/src/**/*.kt
+!clients/kotlin/workplace-api/src/**/api/events/*.kt
 
-# Swift (generated code is never committed)
+# Swift: the client of the routes is never committed, the live events are
 .build/
 .swiftpm/
 # A copy of openapi/workplace.v1.yaml, made before a build
