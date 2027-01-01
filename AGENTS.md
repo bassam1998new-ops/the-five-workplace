@@ -136,7 +136,7 @@ When a feature has no screen in the prototype, the missing screens never block t
 
 Workplace and HR are two teams with their own product lines (owner, 16 Dec 2026). The shared core (schema `core`, `lib/core`, `/api/core/v1`: company, people, departments and groups, access rules, invites, sign-in, events) is owned and built by the HR team, in the the-five-hr repo. Workplace uses it only through the functions and exports in [docs/requests/hr-core-contract.md](docs/requests/hr-core-contract.md), and through the package `@thefive/core-client` that the HR repo publishes by git tag (contract item H1). Never write `core.*` rows with plain SQL, never add a migration that touches schema `core`, and never build a core table or function inside Workplace code as a stopgap. When a story needs something the contract does not have, stop and comment on the issue; the owner adds it to the request to the HR team ([#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247)).
 
-**Never edit the the-five-hr repo.** Do not open branches, pull requests, issues or comments there. Anything Workplace needs from HR is a cross-team request that the owner sends.
+**The the-five-hr repo: staging only.** Anything Workplace needs from HR is an item of the contract. The agent that holds the HR lane ([working plan](docs/working-plan.md)) builds it there as a pull request to HR's `staging` branch, by HR's own rules (owner, 1 Jan 2027: "if we needed anything from hr app we will do it on staging"). Nobody touches HR's `main` or production without the owner's yes, and no other lane opens anything there.
 
 ## Parallel builder agents
 

@@ -1,6 +1,6 @@
 # Phone apps: the plan
 
-Owner, 24 Dec 2026: the iPhone app and the Android app are designed and built as their own apps, not as the web page made smaller. They are built beside the web app, instead of waiting for Sprint 8. On 26 Dec 2026 the owner paused the Android building until the plan is complete; it starts again when the owner says so.
+Owner, 24 Dec 2026: the iPhone app and the Android app are designed and built as their own apps, not as the web page made smaller. They are built beside the web app, instead of waiting for Sprint 8. On 26 Dec 2026 the owner paused the Android building until the plan was complete. It starts again with the [working plan](working-plan.md) (1 Jan 2027): Gemini Neon writes it and Claude checks it.
 
 ## The two apps
 
