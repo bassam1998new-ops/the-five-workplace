@@ -1,4 +1,4 @@
-import { isGoodPassword } from "../../shared/domain/new-password";
+import { isGoodPassword } from "../../shared/new-password";
 import type { TooManyTries } from "../domain/tries";
 import type { NewPasswordAnswer } from "../ports";
 import { withWait, type Guards, type Visitor } from "./sign-in";

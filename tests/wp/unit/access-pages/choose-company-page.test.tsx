@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { NextIntlClientProvider } from "next-intl";
-import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from "vitest";
+import { fireEvent, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ChooseCompanyPage } from "../../../../app/wp/(auth)/choose-company/ChooseCompanyPage";
-import words from "../../../../lib/wp/shared/i18n/words/en.json";
 import { stubPopupLayout } from "../ui/popup-dom";
+import { done, pageDom, press, refused, show, title } from "./page-dom";
 
 const company = (id: string, name: string, over: object = {}) => ({
   id,
@@ -30,50 +29,12 @@ const ME = {
 
 stubPopupLayout();
 
-type Answer = () => Response;
-const done: Answer = () => new Response(null, { status: 204 });
-const refused =
-  (status: number): Answer =>
-  () =>
-    Response.json({ error: { code: "WP_X" } }, { status });
-
-let answers: Record<string, Answer>;
-let goTo: Mock<(address: string) => void>;
-let sent: unknown[];
+const server = pageDom();
 
 beforeEach(() => {
-  answers = { "GET /me": () => Response.json(ME) };
-  goTo = vi.fn();
-  sent = [];
-  vi.stubGlobal("matchMedia", () => ({
-    matches: true,
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-  }));
-  vi.stubGlobal("location", { origin: "https://workplace.example.com", assign: goTo });
-  vi.stubGlobal("fetch", async (request: Request) => {
-    if (request.method === "POST") sent.push(await request.json());
-    const answer =
-      answers[`${request.method} ${new URL(request.url).pathname.replace("/api/workplace/v1", "")}`];
-    if (!answer) throw new TypeError("no connection");
-    return answer();
-  });
-  vi.spyOn(HTMLMediaElement.prototype, "pause").mockReturnValue();
-  render(
-    <NextIntlClientProvider locale="en" messages={words} timeZone="UTC">
-      <ChooseCompanyPage />
-    </NextIntlClientProvider>,
-  );
+  server.answers = { "GET /me": () => Response.json(ME) };
+  show(<ChooseCompanyPage />);
 });
-afterEach(() => {
-  cleanup();
-  vi.unstubAllGlobals();
-});
-
-const press = async (name: RegExp): Promise<void> => {
-  fireEvent.click(await screen.findByRole("button", { name }));
-};
-const title = (name: string) => screen.findByRole("heading", { level: 1, name });
 
 describe("choosing a company", () => {
   it("says what the person is in each one", async () => {
@@ -84,11 +45,11 @@ describe("choosing a company", () => {
   });
 
   it("opens the office of the pressed company", async () => {
-    answers["PUT /me/workspace"] = done;
+    server.answers["PUT /me/workspace"] = done;
     await press(/Blue Harbor/u);
     await title("Opening Blue Harbor");
     await vi.waitFor(() => {
-      expect(goTo).toHaveBeenCalledExactlyOnceWith("/wp");
+      expect(server.goTo).toHaveBeenCalledExactlyOnceWith("/wp");
     });
   });
 
@@ -104,7 +65,7 @@ describe("choosing a company", () => {
   });
 
   it("says so when access ended since the list was read", async () => {
-    answers["PUT /me/workspace"] = refused(403);
+    server.answers["PUT /me/workspace"] = refused(403);
     await press(/Blue Harbor/u);
     expect(await title("You no longer have access to Blue Harbor")).toBeTruthy();
   });
@@ -112,15 +73,15 @@ describe("choosing a company", () => {
 
 describe("turning on Workplace", () => {
   it("opens the office", async () => {
-    answers["PUT /companies/bakery/workplace"] = done;
+    server.answers["PUT /companies/bakery/workplace"] = done;
     await press(/Turn on Workplace/u);
     await vi.waitFor(() => {
-      expect(goTo).toHaveBeenCalledExactlyOnceWith("/wp");
+      expect(server.goTo).toHaveBeenCalledExactlyOnceWith("/wp");
     });
   });
 
   it("keeps the list and says so when it failed", async () => {
-    answers["PUT /companies/bakery/workplace"] = refused(500);
+    server.answers["PUT /companies/bakery/workplace"] = refused(500);
     await press(/Turn on Workplace/u);
     expect((await screen.findByRole("alert")).textContent).toBe("Couldn't turn it on. Try again.");
     await press(/Blue Harbor/u);
@@ -131,37 +92,37 @@ describe("a problem with the account", () => {
   it("offers to try again when the list did not load", async () => {
     await title("Choose company");
     await press(/Cedar Studio/u);
-    delete answers["GET /me"];
+    delete server.answers["GET /me"];
     await press(/Choose another company/u);
     await title("Couldn't load your companies");
-    answers["GET /me"] = () => Response.json(ME);
+    server.answers["GET /me"] = () => Response.json(ME);
     await press(/Try again/u);
     expect(await title("Choose company")).toBeTruthy();
   });
 
   it("goes to sign-in when the session ended", async () => {
-    answers["PUT /me/workspace"] = refused(401);
+    server.answers["PUT /me/workspace"] = refused(401);
     await press(/Blue Harbor/u);
     await vi.waitFor(() => {
-      expect(goTo).toHaveBeenCalledExactlyOnceWith("/signin");
+      expect(server.goTo).toHaveBeenCalledExactlyOnceWith("/wp/signin");
     });
   });
 
   it("sends a person without a company to open their first one", async () => {
     await title("Choose company");
     await press(/Cedar Studio/u);
-    answers["GET /me"] = () => Response.json({ ...ME, companies: [] });
+    server.answers["GET /me"] = () => Response.json({ ...ME, companies: [] });
     await press(/Choose another company/u);
     await title("You are not in a company yet");
     await press(/Create a new company/u);
-    expect(goTo).toHaveBeenCalledExactlyOnceWith("/start");
+    expect(server.goTo).toHaveBeenCalledExactlyOnceWith("/start");
   });
 
   it("signs out", async () => {
-    answers["DELETE /auth/session"] = done;
+    server.answers["DELETE /auth/session"] = done;
     await press(/Sign out/u);
     await vi.waitFor(() => {
-      expect(goTo).toHaveBeenCalledExactlyOnceWith("/signin");
+      expect(server.goTo).toHaveBeenCalledExactlyOnceWith("/wp/signin");
     });
   });
 });
@@ -179,20 +140,20 @@ describe("creating a company", () => {
   });
 
   it("sends the name and the kind, and opens the office", async () => {
-    answers["POST /workspaces"] = () => Response.json({ id: "new" }, { status: 201 });
+    server.answers["POST /workspaces"] = () => Response.json({ id: "new" }, { status: 201 });
     fireEvent.change(await name(), { target: { value: "Karim Consulting" } });
     fireEvent.click(screen.getByRole("radio", { name: "A freelancer" }));
     await send();
     await vi.waitFor(() => {
-      expect(goTo).toHaveBeenCalledExactlyOnceWith("/wp");
+      expect(server.goTo).toHaveBeenCalledExactlyOnceWith("/wp");
     });
-    expect(sent).toEqual([{ name: "Karim Consulting", accountType: "freelancer" }]);
+    expect(server.sent).toEqual([{ name: "Karim Consulting", accountType: "freelancer" }]);
   });
 
   it("asks for a name first", async () => {
     await send();
     expect(await screen.findByText("Enter your company name.")).toBeTruthy();
-    expect(sent).toEqual([]);
+    expect(server.sent).toEqual([]);
   });
 
   it("keeps what was typed when it did not work", async () => {

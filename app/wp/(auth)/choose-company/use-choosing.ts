@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ChooseCompanyState, Company, Person } from "../../../../components/wp/access/ChooseCompany";
+import { OFFICE, SIGN_IN } from "../../../../components/wp/access/addresses";
 import type { NoAccessReason } from "../../../../components/wp/access/NoAccess";
 import type { WantedCompany } from "../../../../components/wp/access/NewCompany";
 import {
@@ -10,9 +11,7 @@ import {
   turnOnWorkplace,
   type Done,
 } from "./company-requests";
-
-const OFFICE = "/wp";
-const SIGN_IN = "/signin";
+import { goTo } from "../requests";
 
 type PageState = ChooseCompanyState | { readonly kind: "no-access"; readonly reason: NoAccessReason };
 
@@ -27,11 +26,6 @@ function closedState(company: Company): PageState {
   return workplaceOn
     ? { kind: "no-access", reason: { why: "never", company: name, ownerName } }
     : { kind: "off", company };
-}
-
-// A whole new page, because what the last person or company saw must not stay in memory.
-export function goTo(address: string): void {
-  window.location.assign(address);
 }
 
 export async function leave(): Promise<void> {

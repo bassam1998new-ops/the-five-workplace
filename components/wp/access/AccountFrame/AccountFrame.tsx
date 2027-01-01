@@ -1,14 +1,24 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import type { ReactElement, ReactNode } from "react";
 import { playInView } from "../../../../lib/wp/design/play-in-view";
+import { LanguageSwitch } from "./LanguageSwitch";
+import { StepDots, type Step } from "./StepDots";
 
 interface AccountFrameProps {
   /** Words on the picture. The pages that greet a person have their own. */
   readonly hero?: { readonly title: string; readonly line: string };
   readonly title: string;
-  readonly line?: string | undefined;
+  readonly line?: ReactNode;
+  /** A picture above the title, which then stands in the middle. */
+  readonly art?: string;
+  readonly steps?: readonly Step[];
+  /** At the end of the top bar. */
+  readonly aside?: ReactNode;
+  /** For a page somebody may open before we know their language. */
+  readonly switchesLanguage?: boolean;
   readonly children?: ReactNode;
 }
 
@@ -45,34 +55,76 @@ function Brand({ name }: { readonly name: string }): ReactElement {
   );
 }
 
-/** The frame of every page before the office: the floating office, the mark and one column of content. */
-export function AccountFrame({ hero, title, line, children }: AccountFrameProps): ReactElement {
+type HeadingProps = Pick<AccountFrameProps, "title" | "line" | "art">;
+
+function Heading({ title, line, art }: HeadingProps): ReactElement {
+  return (
+    <div className={`grid gap-2.5 ${art === undefined ? "" : "justify-items-center text-center"}`}>
+      {art !== undefined && (
+        // The pictures have a white ground, so by night they stand on a white disc.
+        <Image
+          src={art}
+          alt=""
+          width={124}
+          height={124}
+          className="size-31 rounded-pill object-cover mix-blend-multiply in-[.t-night]:mix-blend-normal"
+        />
+      )}
+      <h1 className="font-head text-title-xl font-extrabold text-balance text-head wrap-anywhere">{title}</h1>
+      {line !== undefined && <p className="text-body text-quiet wrap-anywhere">{line}</p>}
+    </div>
+  );
+}
+
+function Foot({ switchesLanguage }: Pick<AccountFrameProps, "switchesLanguage">): ReactElement {
   const t = useTranslations("access");
   return (
-    <div className="grid h-dvh gap-3 bg-surface in-[.t-night]:bg-black p-3 lg:grid-cols-[52%_1fr]">
+    <footer className="flex justify-center gap-1 p-3.5 text-caption text-quiet">
+      <a className="wp-ring rounded-md hover:text-head" href="/terms">
+        {t("terms")}
+      </a>
+      <span aria-hidden="true">·</span>
+      <a className="wp-ring rounded-md hover:text-head" href="/privacy">
+        {t("privacy")}
+      </a>
+      {switchesLanguage && (
+        <>
+          <span aria-hidden="true" className="me-4">
+            ·
+          </span>
+          <LanguageSwitch />
+        </>
+      )}
+    </footer>
+  );
+}
+
+/** The frame of every page before the office: the floating office, the mark and one column of content. */
+export function AccountFrame({
+  hero,
+  steps,
+  aside,
+  switchesLanguage,
+  children,
+  ...heading
+}: AccountFrameProps): ReactElement {
+  const t = useTranslations("access");
+  return (
+    <div className="grid h-dvh gap-3 bg-surface p-3 in-[.t-night]:bg-black lg:grid-cols-[52%_1fr]">
       <Hero {...(hero ?? { title: t("heroTitle"), line: t("heroLine") })} />
       <div className="flex min-h-0 flex-col overflow-auto">
-        <Brand name={t("product")} />
+        <div className="flex flex-wrap items-center justify-between pe-4">
+          <Brand name={t("product")} />
+          {aside !== undefined && <div className="px-4 text-label font-semibold sm:px-0">{aside}</div>}
+        </div>
         <main className="grid flex-1 place-items-center px-4 py-4 sm:px-8">
           <div className="grid w-full max-w-102.5 gap-4">
-            <div className="grid gap-2.5">
-              <h1 className="font-head text-title-xl font-extrabold text-balance text-head wrap-anywhere">
-                {title}
-              </h1>
-              {line !== undefined && <p className="text-body text-quiet wrap-anywhere">{line}</p>}
-            </div>
+            {steps !== undefined && <StepDots steps={steps} />}
+            <Heading {...heading} />
             {children}
           </div>
         </main>
-        <footer className="flex justify-center gap-1 p-3.5 text-caption text-quiet">
-          <a className="wp-ring rounded-md hover:text-head" href="/terms">
-            {t("terms")}
-          </a>
-          <span aria-hidden="true">·</span>
-          <a className="wp-ring rounded-md hover:text-head" href="/privacy">
-            {t("privacy")}
-          </a>
-        </footer>
+        <Foot {...(switchesLanguage !== undefined && { switchesLanguage })} />
       </div>
     </div>
   );

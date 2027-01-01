@@ -1,10 +1,9 @@
+import { tidyEmail } from "../../shared/email";
 import { onlyOfficeOf, type FiveAccount } from "../domain/account";
 import { TooManyTries, type Limit } from "../domain/tries";
 import type { Accounts, CheckAnswer, CompanyChoice, SendCodeAnswer } from "../ports";
 
-const EMAIL = /^\S+@\S+\.\S{2,}$/u;
 const CODE = /^[0-9]{6}$/u;
-const LONGEST_EMAIL = 254;
 // The accounts service counts too, and does not say for how long.
 const ITS_WAIT_MS = 60_000;
 
@@ -27,11 +26,6 @@ type SignInAnswer = FiveAccount | "wrong" | "refused" | "failed" | "not-loaded" 
 /** The answer of the accounts service, with a time to wait. */
 export function withWait<Answer extends string>(answer: Answer): Exclude<Answer, "too-many"> | TooManyTries {
   return answer === "too-many" ? new TooManyTries(ITS_WAIT_MS) : (answer as Exclude<Answer, "too-many">);
-}
-
-function tidyEmail(value: string): string | undefined {
-  const email = value.trim().toLowerCase();
-  return email.length <= LONGEST_EMAIL && EMAIL.test(email) ? email : undefined;
 }
 
 async function sendTo(

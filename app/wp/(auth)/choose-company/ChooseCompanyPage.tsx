@@ -1,12 +1,11 @@
 "use client";
 
 import type { ReactElement } from "react";
+import { START } from "../../../../components/wp/access/addresses";
 import { ChooseCompany } from "../../../../components/wp/access/ChooseCompany";
 import { NoAccess } from "../../../../components/wp/access/NoAccess";
-import { goTo, leave, useChoosing } from "./use-choosing";
-
-/** Where a person without a company opens their first one. */
-const START = "/start";
+import { goTo } from "../requests";
+import { leave, useChoosing } from "./use-choosing";
 
 export function ChooseCompanyPage(): ReactElement {
   const { state, load, open, turnOn, create } = useChoosing();
