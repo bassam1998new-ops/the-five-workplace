@@ -102,6 +102,32 @@ def bevel_cylinder(
     return _make_part(collection, name, shape, centre, colour)
 
 
+def leaf_ball(collection, name, radius, centre, colour, *, squash=1.0):
+    """A low-poly clump with a round silhouette and an optional vertical scale."""
+    shape = bmesh.new()
+    bmesh.ops.create_icosphere(shape, subdivisions=2, radius=radius)
+    bmesh.ops.scale(shape, vec=Vector((1, 1, squash)), verts=shape.verts)
+    for face in shape.faces:
+        face.smooth = True
+    return _make_part(collection, name, shape, centre, colour)
+
+
+def plant_pot(export, radius, height):
+    """A tapered pot measured to the outer edge and top of the rim."""
+    rim_height = radius * 0.35
+    rim_centre = (0, 0, height - rim_height / 2)
+    overlap = 0.01
+    body_height = height - rim_height + overlap
+    body_centre = (0, 0, body_height / 2)
+    base_radius = radius * 0.68
+    neck_radius = radius * 0.9
+    return [
+        bevel_cylinder(export, "pot", base_radius, body_height, body_centre, "wood_light",
+                       top_radius=neck_radius),
+        bevel_cylinder(export, "rim", radius, rim_height, rim_centre, "wood_dark"),
+    ]
+
+
 def apply_and_join(parts, name):
     """One object, so one item costs one draw call per material."""
     bpy.ops.object.select_all(action="DESELECT")
