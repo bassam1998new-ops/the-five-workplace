@@ -9,6 +9,7 @@ Binding for every item of the kit (#37). The pipeline is [SPEC.md](../../docs/SP
 - The origin is at the footprint centre, at floor height 0. Nothing reaches below the floor or past the footprint (2 cm tolerance).
 - Blender -Y forward exports to glTF +Z forward.
 - Walls: a segment is 1.0 m long, 0.10 m thick and 2.40 m high. The low cutaway wall is 0.90 m high, so the camera looks over it.
+- Wall items share their wall's cells. Their back sits on the wall face, 0.05 m in front of the origin line.
 - The door leaf has one animation, `open`: 0.4 s, 0 to 90 degrees.
 
 ## Look

@@ -215,6 +215,70 @@
       "blocks": true,
       "layer": "object",
       "rot_step": 90
+    },
+    {
+      "key": "kit_tech_monitor_v1",
+      "group": "tech",
+      "ui_category": "desk_tech",
+      "name": {
+        "en": "Monitor",
+        "ar": "شاشة"
+      },
+      "footprint": [1, 1],
+      "height_m": 0.42,
+      "place": "surface",
+      "blocks": false,
+      "layer": "object",
+      "rot_step": 90,
+      "tri_budget": 3000,
+      "byte_budget": 200000
+    },
+    {
+      "key": "kit_tech_whiteboard_v1",
+      "group": "tech",
+      "ui_category": "desk_tech",
+      "name": {
+        "en": "Whiteboard",
+        "ar": "سبورة بيضاء"
+      },
+      "footprint": [3, 1],
+      "height_m": 1.75,
+      "place": "floor",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_tech_flipchart_v1",
+      "group": "tech",
+      "ui_category": "desk_tech",
+      "name": {
+        "en": "Flip chart",
+        "ar": "لوح ورقي قلاب"
+      },
+      "footprint": [1, 1],
+      "height_m": 1.65,
+      "place": "floor",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90,
+      "tri_budget": 3000,
+      "byte_budget": 200000
+    },
+    {
+      "key": "kit_tech_wall_screen_v1",
+      "group": "tech",
+      "ui_category": "desk_tech",
+      "name": {
+        "en": "Wall screen",
+        "ar": "شاشة حائط"
+      },
+      "footprint": [3, 1],
+      "height_m": 1.85,
+      "place": "wall",
+      "blocks": false,
+      "layer": "object",
+      "rot_step": 90
     }
   ]
 }
