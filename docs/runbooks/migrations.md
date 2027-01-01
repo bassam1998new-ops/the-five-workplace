@@ -6,8 +6,12 @@ Workplace changes its own tables with its own runner and history (`workplace.sch
 
 1. Add `supabase/migrations/<YYYYMMDDHHMMSS>_wp_<short_name>.sql`, dated now.
 2. The first line is `-- requires-core-contract: <N>`: the lowest core contract number the file works with ([hr-core-contract.md](../requests/hr-core-contract.md)).
-3. Change objects in `workplace`, `workplace_api` and `wp_dbos` only, always written with their schema, with row level security on every table. The schemas themselves come from HR's core migrations (contract item H3); a file never creates, renames or drops one. The guard (`scripts/wp/migrate/guard.ts`) refuses anything else, and what it cannot read.
-4. Forward only. Never edit a pushed migration: add a new file.
+3. Change objects in `workplace` and `workplace_api` only (`wp_dbos` belongs to the worker's own login), always written with their schema, with row level security on every table. The schemas themselves come from HR's core migrations (contract item H3); a file never creates, renames or drops one. The guard (`scripts/wp/migrate/guard.ts`) refuses anything else, and what it cannot read.
+4. Keep HR's work safe. HR's database refuses these as well:
+   - Never name the schema `auth`: this login may not read it. The caller is `core.my_person(core.current_org())`.
+   - A trigger function and `workplace.purge_org` are `security definer` with `search_path = ''`.
+   - No custom cast, and no grant of `create` on the schemas.
+5. Forward only. Never edit a pushed migration: add a new file.
 
 ## Run
 
@@ -34,9 +38,9 @@ A file that fails leaves nothing behind; the files before it stay applied.
 
 ## Still to do (#145)
 
+HR delivered H2 and H3 on the shared staging database on 1 Jan 2027: `core.contract_version()` returns 1, and the schemas and both logins exist ([#2934](https://github.com/bassam1998new-ops/the-five-hr/pull/2934)). Production has none of it yet.
+
 | Waits for | What |
 | --- | --- |
-| H2: `core.contract_version()` on the shared staging database | A test of the real read; the read-only order check on every push to `main`; the step in `deploy.yml` that runs the migrations before the app deploy. Until then that step would fail and stop every deploy of the beta, so it is not added. |
-| H3: the role `workplace_migrator` and the schemas, in one HR core migration | Running as that role, which is the real limit behind the text scan. |
-| The owner's answer on who owns `wp_dbos` ([contract item H3](../requests/hr-core-contract.md)) | If the worker role owns it: take `wp_dbos` off the guard's list. |
-| The owner | Add the secret `WP_STAGING_MIGRATOR_DB_URL` once H3 is there. Decide whether to give the runner the database's certificate authority, so that `verify-full` can check the server. |
+| A password for `workplace_migrator` on staging, and the secret `WP_STAGING_MIGRATOR_DB_URL` | A test of the real read of `core.contract_version()`; the read-only order check on every push to `main`; the step in `deploy.yml` that runs the migrations before the app deploy. Until the secret is there that step would fail and stop every deploy of the beta, so it is not added. |
+| The owner | Decide whether to give the runner the database's certificate authority, so that `verify-full` can check the server. |
