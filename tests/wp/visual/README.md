@@ -6,6 +6,8 @@ A picture and an accessibility test of every Storybook story, in Day and Night, 
 
 The preview puts every story on a white panel with room around it, so focus rings and shadows are whole. A story that is a whole page of its own sets `parameters: { frame: "page" }`. A part that is a white surface itself sets `parameters: { frame: "paper" }` and stands on the paper, so its edge shows.
 
+A whole page with the tag `wide` is pictured in the window of a computer. With `tall` the window is high enough for a long form, whose end the usual window hides.
+
 ## Arabic
 
 Most stories keep their English words in the Arabic pictures, which shows the turned layout. Only an `ArabicText` story shows the Arabic letters. It carries the tag `arabic-only`, so it has no English pictures.

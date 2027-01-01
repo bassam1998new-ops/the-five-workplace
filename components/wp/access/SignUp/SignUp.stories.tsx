@@ -18,6 +18,7 @@ const TYPED = {
 
 const meta = {
   title: "Sign up",
+  tags: ["tall"],
   component: SignUp,
   args: { onGoogle: nothing, onCompany: nothing, onCreate: nothing },
   parameters: { frame: "page" },

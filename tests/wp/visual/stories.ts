@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Page, type ViewportSize } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { wpTokens } from "../../../lib/wp/design/generated/tokens";
@@ -8,9 +8,15 @@ import { directionOf, type Locale } from "../../../lib/wp/shared/i18n/locale";
 export interface Look {
   readonly theme: ThemeName;
   readonly locale: Locale;
-  /** A whole page in the window of a computer, asked for with the tag `wide`. */
-  readonly wide?: boolean;
+  /** A whole page in a window of this size, asked for with one of the tags in `WINDOWS`. */
+  readonly window?: ViewportSize;
 }
+
+/** `wide` is the window of a computer, `tall` shows a long form without scrolling. */
+const WINDOWS: Readonly<Record<string, ViewportSize>> = {
+  wide: { width: 1440, height: 900 },
+  tall: { width: 800, height: 1360 },
+};
 
 const LOOKS: readonly Look[] = [
   { theme: "day", locale: "en" },
@@ -41,15 +47,17 @@ export function allStories(): Story[] {
   const index = JSON.parse(readFileSync(file, "utf8")) as StoryIndex;
   const stories = Object.values(index.entries)
     .filter((entry) => entry.type === "story")
-    .map(({ id, tags }): Story => ({
-      id,
-      // A story written in Arabic has nothing to show in English.
-      looks: LOOKS.filter(({ locale }) => locale === "ar" || !tags.includes("arabic-only")).map((look) => ({
-        ...look,
-        wide: tags.includes("wide"),
-      })),
-      states: ["rest", ...POINTER_STATES.filter((state) => tags.includes(`picture-${state}`))],
-    }));
+    .map(({ id, tags }): Story => {
+      const window = Object.entries(WINDOWS).find(([tag]) => tags.includes(tag))?.[1];
+      return {
+        id,
+        // A story written in Arabic has nothing to show in English.
+        looks: LOOKS.filter(({ locale }) => locale === "ar" || !tags.includes("arabic-only")).map((look) =>
+          window === undefined ? look : { ...look, window },
+        ),
+        states: ["rest", ...POINTER_STATES.filter((state) => tags.includes(`picture-${state}`))],
+      };
+    });
   if (stories.length === 0) throw new Error("Storybook's index.json lists no story");
   return stories;
 }
@@ -75,15 +83,11 @@ async function loadFonts(page: Page): Promise<void> {
 }
 
 /** Opens one story and waits until it has rendered, played and loaded its fonts in the asked look. */
-export async function openStory(
-  page: Page,
-  id: string,
-  { theme, locale, wide = false }: Look,
-): Promise<void> {
+export async function openStory(page: Page, id: string, { theme, locale, window }: Look): Promise<void> {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  if (wide) {
-    await page.setViewportSize({ width: 1440, height: 900 });
+  if (window !== undefined) {
+    await page.setViewportSize(window);
     // The film of the page would be somewhere else in every picture.
     await page.emulateMedia({ reducedMotion: "reduce" });
   }
