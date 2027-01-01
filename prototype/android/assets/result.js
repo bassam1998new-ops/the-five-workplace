@@ -25,7 +25,7 @@
     sound: { ag: 'nova', t: 'Welcome message for calls', kind: 'sound', len: '0:18', L: 'Hello, and thank you for calling The Five. Someone will be with you in a moment.' },
     other: { ag: 'atlas', t: 'Desk plan for the third floor', kind: 'other', n: 'Desk plan.dwg', size: '2.4 MB', L: ['24 desks, 4 more than now', 'Two quiet corners by the window', 'The printer moved to the hall'] }
   };
-  window.RESX = RES; const rs = (id) => RES[job(id)?.res || id] || { kind: 'other', L: ['Made from your note and the project files'] }, act = (id) => ACT[rs(id).act || 'approve'];
+  window.RESX = RES; const rs = (id) => RES[job(id)?.res || id] || { kind: 'other', L: ['Made from your note and the project files'] }, act = (id) => { const y = !rs(id).act && job(id)?.yes; return y ? [y, 'Approved'] : ACT[rs(id).act || 'approve']; };
   let ui = {}; const U = (id) => (ui.id === id ? ui : (ui = { id, side: '', ln: 'en', pick: 0, when: '', play: 0 }));
   window.RWORD = (j) => (rs(j.id).act === 'post' && U(j.id).when ? `Goes out ${U(j.id).when}` : act(j.id)[1]);
   window.RCHIP = (id) => ({ text: ['Make it shorter', 'Warmer tone', ...(rs(id).langs?.ar ? ['Fix the Arabic'] : []), ...(id === 'j1' ? ['Add the salary range'] : [])], pics: ['Another style', 'Brighter', 'Less detail'], table: ['Check the numbers', 'Add a column'], mail: ['Make it shorter', 'Warmer tone'], post: ['Make it shorter', 'Another picture'], web: ['Bigger button', 'Fewer boxes'], plan: ['Fewer steps', 'More time'], sound: ['Slower', 'Another voice'] }[rs(id).kind] || ['Make it shorter', 'More detail', 'Check the numbers']);

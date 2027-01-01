@@ -35,7 +35,7 @@ What The Five Workplace is, every feature in it, and how each one must work. It 
 | [Calls and meetings](call.md) | Talk face to face in one press, and leave with notes. | 6 | 55 | 466 |
 | [Work](work.md) | Projects, tasks, calendar and time that always agree with each other. | 6 | 99 | 770 |
 | [Dina](dina.md) | An assistant that knows the work and always asks before changing something. | 10 | 77 | 732 |
-| [AI agents](agent.md) | A team of AI workers that people lead like colleagues. | 13 | 113 | 1018 |
+| [AI agents](agent.md) | A team of AI workers that people lead like colleagues. | 13 | 117 | 1124 |
 | [People, teams and guests](people.md) | The right people, with the right access, in one list for all apps. | 5 | 57 | 447 |
 | [Plans and billing](plan.md) | Simple prices, clear sums and no surprise. | 6 | 75 | 690 |
 | [Places](place.md) | When a company has more people than its plan allows, nobody is lost. | 4 | 48 | 417 |
@@ -45,7 +45,7 @@ What The Five Workplace is, every feature in it, and how each one must work. It 
 | [Phones and computers](device.md) | The same Workplace, made for the device in hand. | 3 | 20 | 118 |
 | [The Five console](ops.md) | Our own team runs the AI and the launch safely. | 7 | 23 | 222 |
 | [Marketing site and legal](site.md) | A visitor understands Workplace in a minute and starts for free. | 4 | 17 | 37 |
-| **All** | | **103** | **1052** | **8630** |
+| **All** | | **103** | **1056** | **8736** |
 
 Screens count the computer, Android, iPhone and the marketing site.
 

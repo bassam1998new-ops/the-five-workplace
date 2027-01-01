@@ -1,6 +1,6 @@
 # Android: every screen and state
 
-332 screens in 3078 states, from the frozen Android prototype.
+334 screens in 3131 states, from the frozen Android prototype.
 
 Open any state with its link: `android/index.html#<number>:<state>`, for example `android/index.html#17.1:off`. For scripts: [../tools/android.json](../tools/android.json).
 
@@ -196,22 +196,22 @@ Android and iPhone use the same numbers for the same thing. Numbers 1 to 13 and 
 | [10.20 Call Dina](pages/10.md#s10-20) | 14 | [#88](https://github.com/bassam1998new-ops/the-five-workplace/issues/88) |
 | [10.21 Let this agent in?](pages/10.md#s10-21) | 10 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.22 Agents list for the owner and admins](pages/10.md#s10-22) | 12 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
-| [10.23 Connect an agent: what can go wrong](pages/10.md#s10-23) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| [10.23 Connect an agent: what can go wrong](pages/10.md#s10-23) | 7 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.24 Connect an agent on my computer](pages/10.md#s10-24) | 5 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.25 Share a channel or a project with an agent](pages/10.md#s10-25) | 11 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.26 My agent's page](pages/10.md#s10-26) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.27 Agent asks for one more yes](pages/10.md#s10-27) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.28 Agent posts and drafts in chat](pages/10.md#s10-28) | 14 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
-| [10.30 The agents’ office](pages/10.md#s10-30) | 11 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
-| [10.31 Crew, the chat of all agents](pages/10.md#s10-31) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
-| [10.32 Live work](pages/10.md#s10-32) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| [10.30 The agents’ office](pages/10.md#s10-30) | 13 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| [10.31 Crew, the chat of all agents](pages/10.md#s10-31) | 9 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| [10.32 Jobs of the team](pages/10.md#s10-32) | 21 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.33 Look in while it works](pages/10.md#s10-33) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.34 When a step fails](pages/10.md#s10-34) | 5 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.35 Scheduled](pages/10.md#s10-35) | 14 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.36 Library](pages/10.md#s10-36) | 11 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.37 Reviews](pages/10.md#s10-37) | 8 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.38 Team and one agent](pages/10.md#s10-38) | 17 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
-| [10.39 A new agent](pages/10.md#s10-39) | 20 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| [10.39 A new agent](pages/10.md#s10-39) | 23 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.40 Toolbox](pages/10.md#s10-40) | 14 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.41 Connect an app](pages/10.md#s10-41) | 14 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 | [10.42 Your own brain](pages/10.md#s10-42) | 6 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
@@ -234,6 +234,8 @@ Android and iPhone use the same numbers for the same thing. Numbers 1 to 13 and 
 | [10.60 Dina, quick settings](pages/10.md#s10-60) | 7 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) |
 | [10.62 A big goal for Dina](pages/10.md#s10-62) | 17 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297) |
 | [10.63 A campaign by voice, in Arabic](pages/10.md#s10-63) | 3 | [#297](https://github.com/bassam1998new-ops/the-five-workplace/issues/297), [#351](https://github.com/bassam1998new-ops/the-five-workplace/issues/351) |
+| [10.70 Give a task](pages/10.md#s10-70) | 17 | [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
+| [10.71 Many of everything](pages/10.md#s10-71) | 18 | [#87](https://github.com/bassam1998new-ops/the-five-workplace/issues/87), [#254](https://github.com/bassam1998new-ops/the-five-workplace/issues/254) |
 
 ## 11. The app on the phone
 

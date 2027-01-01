@@ -1,6 +1,6 @@
 # Arabic: every main screen
 
-120 screens of the frozen prototypes in Arabic. Every other screen and state has its Arabic too: open it in the running prototype with the language on العربية. The words: [arabic/words.json](arabic/words.json). How they sound: [arabic/README.md](arabic/README.md).
+128 screens of the frozen prototypes in Arabic. Every other screen and state has its Arabic too: open it in the running prototype with the language on العربية. The words: [arabic/words.json](arabic/words.json). How they sound: [arabic/README.md](arabic/README.md).
 
 ## Computer
 
@@ -80,6 +80,10 @@
 <img src="screens/arabic/android-10.63--start.webp" alt="A campaign by voice, in Arabic: Empty chat, team is free" title="A campaign by voice, in Arabic: Empty chat, team is free" width="200">
 <img src="screens/arabic/android-10.63--done.webp" alt="A campaign by voice, in Arabic: Ready, waits for your yes" title="A campaign by voice, in Arabic: Ready, waits for your yes" width="200">
 <img src="screens/arabic/android-10.63--week.webp" alt="A campaign by voice, in Arabic: Scheduled" title="A campaign by voice, in Arabic: Scheduled" width="200">
+<img src="screens/arabic/android-10.32--plan.webp" alt="Jobs of the team: Plan" title="Jobs of the team: Plan" width="200">
+<img src="screens/arabic/android-10.70--open.webp" alt="Give a task: Open" title="Give a task: Open" width="200">
+<img src="screens/arabic/android-10.70--given.webp" alt="Give a task: Given" title="Give a task: Given" width="200">
+<img src="screens/arabic/android-10.71--page.webp" alt="Many of everything: Agent with many" title="Many of everything: Agent with many" width="200">
 <img src="screens/arabic/android-12.14--people.webp" alt="Bell notices about people and access: People" title="Bell notices about people and access: People" width="200">
 <img src="screens/arabic/android-19.2--wait.webp" alt="Sign in: email: Checking" title="Sign in: email: Checking" width="200">
 <img src="screens/arabic/android-20.1--lock.webp" alt="Messages: On the lock screen" title="Messages: On the lock screen" width="200">
@@ -119,6 +123,10 @@
 <img src="screens/arabic/ios-10.63--start.webp" alt="A campaign by voice, in Arabic: Empty chat, team is free" title="A campaign by voice, in Arabic: Empty chat, team is free" width="200">
 <img src="screens/arabic/ios-10.63--done.webp" alt="A campaign by voice, in Arabic: Ready, waits for your yes" title="A campaign by voice, in Arabic: Ready, waits for your yes" width="200">
 <img src="screens/arabic/ios-10.63--week.webp" alt="A campaign by voice, in Arabic: Scheduled" title="A campaign by voice, in Arabic: Scheduled" width="200">
+<img src="screens/arabic/ios-10.32--plan.webp" alt="Jobs of the team: Plan" title="Jobs of the team: Plan" width="200">
+<img src="screens/arabic/ios-10.70--open.webp" alt="Give a task: Open" title="Give a task: Open" width="200">
+<img src="screens/arabic/ios-10.70--given.webp" alt="Give a task: Given" title="Give a task: Given" width="200">
+<img src="screens/arabic/ios-10.71--page.webp" alt="Many of everything: Agent with many" title="Many of everything: Agent with many" width="200">
 <img src="screens/arabic/ios-12.14--people.webp" alt="Bell notices about people and access: People" title="Bell notices about people and access: People" width="200">
 <img src="screens/arabic/ios-19.2--wait.webp" alt="Sign in: email: Checking" title="Sign in: email: Checking" width="200">
 <img src="screens/arabic/ios-20.1--lock.webp" alt="Messages: On the lock screen" title="Messages: On the lock screen" width="200">

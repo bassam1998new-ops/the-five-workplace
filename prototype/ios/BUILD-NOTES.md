@@ -131,11 +131,32 @@ File: `result.js`. One page for every kind of work. The agent sends three answer
 - Send back is always on the left and asks "What should change?".
 - The work starts right under a small header, and both buttons stay in place.
 
+## Agents work as a team (10.32, 10.30, 10.31, 10.62)
+Files: `jobs.js` (the job and its steps), `jobbook.js` (the page), `jobs.css`.
+
+- A job has steps. One agent does a step, a different agent checks it, and the person decides. Dina never checks her own work.
+- There is one record of a job. The office, Agents, Now, alerts, the project, the task and Crew read that record, never a copy.
+- The page has Talk, Task, Plan and Files. The steps stay on top.
+- A date or a number can change on Plan, or in a line the person writes. Only the steps that used it are done again. All jobs of a project share the project's day.
+- The decision says why it comes to this person, who asked and who checked it.
+- A private project: others see "A private job" and can't open it. People who don't decide see who the job waits for.
+
+## Give a task (10.70)
+Files: `give.js`, `give.css`. A full page. Projects are folders; tasks are grouped by Late, Today and Next; each row shows its best agent.
+
+- One tap gives the task, with Undo. The page stays open for the next one.
+- "Give all" shows the list first. A task that needs a person's signature is never in it.
+- The same field finds a task or starts a new one.
+- 18.3 is this page while it waits, fails, is offline or has no credits. Only the first-day tour still uses a small sheet.
+
+## Any number of everything (10.71)
+File: `many.css`, and the lists in each page. No limit on agents, skills, apps or facts. A list shows the first few, then "N more"; from 8 it has a search. A picture of an agent shows 3 and "+N". Meetings at the same time stand side by side. From 13 steps the marks become one line. Build every list for none, a few and 40.
+
 ## AI agents: the first day (25.19, 25.20)
 File: `first.js`. A dark office, Dina says who she is, one question: New, Normal or Advanced. Then steps on the real buttons, ending in a real first job. Stopped steps wait as a list in the office. Only hired agents are shown anywhere. An employee cannot start the agents, they ask the owner.
 
 ## Making an agent (10.39)
-File: `maker.js`. The character stays in the middle, the place around it changes: 1 look and name, 2 job and goal, 3 skills, 4 apps, 5 brain, 6 voice, 7 ready. Any step can be opened at any time and closing keeps the draft. The job is a ready one or the owner's own words. An agent has 6 places for skills; at 6 the next one swaps. At the end: Bring to the crew (Dina introduces it, first practice, one question) or Save for later.
+File: `maker.js`. The character stays in the middle, the place around it changes: 1 look and name, 2 job and goal, 3 skills, 4 apps, 5 brain, 6 voice, 7 ready. Any step can be opened at any time and closing keeps the draft. The job is a ready one or the owner's own words. "Does everything" is the first choice, with every skill and app. Job title and work are free text. Any look goes with any job, in six colours. There is no limit on skills or apps. At the end: Bring to the crew (Dina introduces it, first practice, one question) or Save for later.
 
 - One ring shows how far a job is, everywhere: the Today line, the office, plan steps, Dina's team card.
 - Skills: search, filters, a short look, tap for the full text.
@@ -162,7 +183,7 @@ Notifications and Quiet hours stay open. Below them five sections open in place,
 | Office | `world.js` (floor and drawing), `office.js`, `floor.js`, `enter.js`, `knock.js` |
 | Chat, calls | `chat.js`, `call.js` |
 | Work | `work.js`, `daily.js`, `proj.js`, `plan.js`, `hours.js`, `flows.js`, `meet.js`, `review.js` |
-| Agents | `agents.js`, `crew.js`, `desk.js`, `squad.js`, `toolbox.js`, `result.js`, `maker.js`, `first.js`, `logos.js` |
+| Agents | `agents.js`, `crew.js`, `desk.js`, `squad.js`, `toolbox.js`, `result.js`, `maker.js`, `jobs.js`, `jobbook.js`, `give.js`, `first.js`, `logos.js` |
 | Dina | `dina.js`, `team.js` |
 | People, account, settings | `teams.js`, `me.js`, `member.js`, `setup.js` |
 | Check in and HR pages | `checkin.js`, `mywork.js` |
