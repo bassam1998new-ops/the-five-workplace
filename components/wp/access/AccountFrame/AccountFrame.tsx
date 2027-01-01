@@ -56,7 +56,9 @@ export function AccountFrame({ hero, title, line, children }: AccountFrameProps)
         <main className="grid flex-1 place-items-center px-4 py-4 sm:px-8">
           <div className="grid w-full max-w-102.5 gap-4">
             <div className="grid gap-2.5">
-              <h1 className="font-head text-title-xl font-extrabold text-head wrap-anywhere">{title}</h1>
+              <h1 className="font-head text-title-xl font-extrabold text-balance text-head wrap-anywhere">
+                {title}
+              </h1>
               {line !== undefined && <p className="text-body text-quiet wrap-anywhere">{line}</p>}
             </div>
             {children}

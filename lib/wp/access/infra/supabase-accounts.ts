@@ -100,8 +100,11 @@ export function supabaseAccounts(client: SupabaseClient, sender: SupabaseClient)
       report("read_account", answer.error ?? { code: "unknown_shape" });
       return "unavailable";
     },
-    openOffice: async (companyName) => {
-      const answer: CoreAnswer = await core.rpc("workplace_create_company", { p_name: companyName });
+    openOffice: async ({ name, accountType }) => {
+      const answer: CoreAnswer = await core.rpc("workplace_create_company", {
+        p_name: name,
+        p_account_type: accountType,
+      });
       if (answer.error === null) return { result: "opened", orgId: OPENED.parse(answer.data).orgId };
       if (answer.error.message === "CORE_TOO_MANY_COMPANIES") return { result: "too-many" };
       report("open_office", answer.error);

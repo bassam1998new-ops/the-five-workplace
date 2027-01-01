@@ -15,18 +15,20 @@ function flat(words: Words, before = ""): [key: string, line: string][] {
 }
 
 const VALUE = /\{\w+\}/gu;
-const valuesIn = (line: string): string[] => (line.match(VALUE) ?? []).toSorted();
-/** The design calls every value `{t}`; ours have names. */
-const withoutNames = (line: string): string => line.replaceAll(VALUE, "{}");
+/** Counted values too, such as `{others, plural, …}`. */
+const valuesIn = (line: string): string[] =>
+  Array.from(line.matchAll(/\{(\w+)[,}]/gu), ([, name = ""]) => name).toSorted();
+/** The design calls a value `{t}`, or writes the name of its sample company; ours have names. */
+const withoutNames = (line: string): string =>
+  line.replaceAll(VALUE, "{}").replaceAll("The Five Space", "{}");
 
 const LIST = join(import.meta.dirname, "../../../../prototype/arabic/words.json");
 const designed = JSON.parse(readFileSync(LIST, "utf8")) as Record<string, string | string[]>;
-const inDesign = new Map(
-  Object.entries(designed).map(([line, translation]) => [
-    withoutNames(line),
-    [translation].flat().map(withoutNames),
-  ]),
-);
+const inDesign = new Map<string, string[]>();
+for (const [line, translation] of Object.entries(designed)) {
+  const key = withoutNames(line);
+  inDesign.set(key, [...(inDesign.get(key) ?? []), ...[translation].flat().map(withoutNames)]);
+}
 
 const ours = new Map(flat(arabic));
 

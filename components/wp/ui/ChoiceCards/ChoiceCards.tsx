@@ -4,12 +4,16 @@ import * as Primitive from "@radix-ui/react-radio-group";
 import { useId, type ReactElement, type ReactNode } from "react";
 import { cx } from "../cx";
 
+const TINTS = { lilac: "bg-room-focus-booths", butter: "bg-signal-butter" };
+
 interface Choice {
   readonly value: string;
   readonly title: string;
   readonly detail?: string;
   /** Drawn on the card and hidden from screen readers, which have the title. */
   readonly icon?: ReactNode;
+  /** The colour behind the icon. */
+  readonly tint?: keyof typeof TINTS;
   readonly disabled?: boolean;
 }
 
@@ -32,7 +36,7 @@ export function ChoiceCards({ label, choices, className, ...props }: ChoiceCards
       aria-label={label}
       className={cx("grid auto-cols-fr grid-flow-col gap-2.5", className)}
     >
-      {choices.map(({ value, title, detail, icon, disabled = false }) => (
+      {choices.map(({ value, title, detail, icon, tint = "lilac", disabled = false }) => (
         <Primitive.Item
           key={value}
           value={value}
@@ -44,7 +48,10 @@ export function ChoiceCards({ label, choices, className, ...props }: ChoiceCards
           {icon !== undefined && (
             <span
               aria-hidden="true"
-              className="grid size-13 place-items-center rounded-row bg-room-focus-booths text-signal-ink [&>svg]:size-5"
+              className={cx(
+                "grid size-13 place-items-center rounded-row text-signal-ink [&>svg]:size-5",
+                TINTS[tint],
+              )}
             >
               {icon}
             </span>

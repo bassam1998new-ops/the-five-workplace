@@ -172,12 +172,15 @@ describe("the signed-in person", () => {
 });
 
 describe("opening an office", () => {
-  it("asks for it by name", async () => {
+  it("asks for it by name and kind", async () => {
     const { accounts, asked } = accountsAnswering({
       "/rest/v1/rpc/workplace_create_company": [200, { orgId: ORG, personId: ORG }],
     });
-    await expect(accounts.openOffice("Acme")).resolves.toEqual({ result: "opened", orgId: ORG });
-    expect(asked[0]?.body).toEqual({ p_name: "Acme" });
+    await expect(accounts.openOffice({ name: "Acme", accountType: "freelancer" })).resolves.toEqual({
+      result: "opened",
+      orgId: ORG,
+    });
+    expect(asked[0]?.body).toEqual({ p_name: "Acme", p_account_type: "freelancer" });
   });
 
   it.each([
@@ -187,7 +190,7 @@ describe("opening an office", () => {
     const { accounts } = accountsAnswering({
       "/rest/v1/rpc/workplace_create_company": [400, { code: "P0001", message }],
     });
-    await expect(accounts.openOffice("Acme")).resolves.toEqual({ result });
+    await expect(accounts.openOffice({ name: "Acme", accountType: "company" })).resolves.toEqual({ result });
   });
 });
 

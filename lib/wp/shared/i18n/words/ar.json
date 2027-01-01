@@ -12,7 +12,9 @@
       "admin": "مشرف",
       "team_lead": "قائد فريق",
       "member": "عضو"
-    }
+    },
+    "close": "إغلاق",
+    "anotherCompany": "اختيار شركة أخرى"
   },
   "chooseCompany": {
     "heroTitle": "أي شركة اليوم؟",
@@ -28,9 +30,30 @@
     "opening": "جارٍ فتح {company}",
     "openingLine": "جارٍ فتح الشركة الأخرى…",
     "off": "Workplace غير مفعّل",
-    "askToTurnOn": "التفعيل عن طريق {owner}.",
-    "noAccess": "لا توجد لك صلاحية في {company}.",
-    "askForWorkplace": "يمكنك طلب Workplace من {owner}.",
-    "another": "اختيار شركة أخرى"
+    "askToTurnOn": "التفعيل عن طريق {owner}."
+  },
+  "newCompany": {
+    "title": "إنشاء شركة جديدة؟",
+    "alreadyInOne": "حسابك مضاف إلى {company}. الشركة الجديدة تبدأ فارغة، ولها أشخاصها ومكتبها وباقتها.",
+    "alreadyInMany": "حسابك مضاف إلى {company} {others, plural, one {وشركة أخرى} two {وشركتين غيرها} few {و# شركات غيرها} other {و# شركة غيرها}}. الشركة الجديدة تبدأ فارغة، ولها أشخاصها ومكتبها وباقتها.",
+    "name": "اسم الشركة",
+    "nameMissing": "اسم الشركة مطلوب.",
+    "kind": "شركة أم عمل حر",
+    "company": "شركة",
+    "forTeam": "لفريقك",
+    "freelancer": "عمل حر",
+    "forClients": "لعملائك",
+    "goTo": "الدخول إلى {company}",
+    "create": "إنشاء شركة جديدة",
+    "creating": "جارٍ الإعداد…",
+    "failed": "تعذّر إنشاء الشركة. يمكنك إعادة المحاولة."
+  },
+  "noAccess": {
+    "ended": "انتهت صلاحية دخولك إلى {company}",
+    "endedLine": "إن كان هذا خطأ، يمكنك التواصل مع مالك الشركة أو أحد المشرفين.",
+    "never": "لا توجد لك صلاحية في {company}.",
+    "neverLine": "يمكنك طلب Workplace من {owner}.",
+    "noCompany": "لا توجد شركة في حسابك بعد",
+    "noCompanyLine": "يمكنك طلب دعوة من فريقك أو إنشاء شركتك."
   }
 }
