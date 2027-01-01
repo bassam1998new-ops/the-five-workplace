@@ -115,7 +115,7 @@ data class TypingEvent(
 @Serializable
 data class ReadUpdateEvent(
     @SerialName("channel_id") val channelId: Id,
-    @SerialName("last_read_seq") val lastReadSeq: Long,
+    @SerialName("last_seen_seq") val lastSeenSeq: Long,
 ) : LiveEvent
 
 /** A new or grown notification (#48). */

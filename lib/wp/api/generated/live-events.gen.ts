@@ -147,7 +147,7 @@ export const zReadUpdateEvent = z.object({
   type: z.literal("read.update"),
   data: z.object({
     channel_id: z.uuid(),
-    last_read_seq: z.int(),
+    last_seen_seq: z.int(),
   }),
 });
 

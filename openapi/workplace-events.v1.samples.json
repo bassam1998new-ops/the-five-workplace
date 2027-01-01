@@ -99,9 +99,9 @@
     "good": {
       "v": 1,
       "type": "read.update",
-      "data": { "channel_id": "018f3a5c-1004-7000-8000-000000000004", "last_read_seq": 41 }
+      "data": { "channel_id": "018f3a5c-1004-7000-8000-000000000004", "last_seen_seq": 41 }
     },
-    "bad": { "last_read_seq": "many" }
+    "bad": { "last_seen_seq": "many" }
   },
   "notify.new": {
     "good": {

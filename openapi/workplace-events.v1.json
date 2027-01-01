@@ -248,10 +248,10 @@
         "type": { "const": "read.update" },
         "data": {
           "type": "object",
-          "required": ["channel_id", "last_read_seq"],
+          "required": ["channel_id", "last_seen_seq"],
           "properties": {
             "channel_id": { "type": "string", "format": "uuid" },
-            "last_read_seq": { "type": "integer", "format": "int64" }
+            "last_seen_seq": { "type": "integer", "format": "int64" }
           }
         }
       }

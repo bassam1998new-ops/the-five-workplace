@@ -1,4 +1,4 @@
-// Generated from openapi/workplace-events.v1.json by "pnpm wp:openapi:gen". Do not edit.
+// Generated from openapi/workplace-events.v1.json by "pnpm wp:openapi:gen". Do not edit. Changed by hand.
 
 import Foundation
 
@@ -250,16 +250,16 @@ public struct TypingEvent: Codable, Equatable, Sendable {
 /// The person read a channel on one of their devices (#46).
 public struct ReadUpdateEvent: Decodable, Equatable, Sendable {
     public let channelId: String
-    public let lastReadSeq: Int64
+    public let lastSeenSeq: Int64
 
-    public init(channelId: String, lastReadSeq: Int64) {
+    public init(channelId: String, lastSeenSeq: Int64) {
         self.channelId = channelId
-        self.lastReadSeq = lastReadSeq
+        self.lastSeenSeq = lastSeenSeq
     }
 
     enum CodingKeys: String, CodingKey {
         case channelId = "channel_id"
-        case lastReadSeq = "last_read_seq"
+        case lastSeenSeq = "last_seen_seq"
     }
 }
 
