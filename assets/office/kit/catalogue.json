@@ -456,6 +456,75 @@
       "sit_spots": [[0, 0.45, 0.045]],
       "tri_budget": 3000,
       "byte_budget": 200000
+    },
+    {
+      "key": "kit_table_round_v1",
+      "group": "table",
+      "ui_category": "tables_storage",
+      "name": {
+        "en": "Round table",
+        "ar": "طاولة دائرية"
+      },
+      "footprint": [2, 2],
+      "height_m": 0.74,
+      "place": "floor",
+      "surface": true,
+      "surface_height_m": 0.74,
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_table_meeting_v1",
+      "group": "table",
+      "ui_category": "tables_storage",
+      "name": {
+        "en": "Meeting table",
+        "ar": "طاولة اجتماعات"
+      },
+      "footprint": [5, 2],
+      "height_m": 0.744,
+      "place": "floor",
+      "surface": true,
+      "surface_height_m": 0.74,
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_storage_bookshelf_v1",
+      "group": "storage",
+      "ui_category": "tables_storage",
+      "name": {
+        "en": "Bookshelf",
+        "ar": "رف كتب"
+      },
+      "footprint": [3, 1],
+      "height_m": 1.8,
+      "place": "floor",
+      "also_place": "wall",
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90
+    },
+    {
+      "key": "kit_storage_cabinet_v1",
+      "group": "storage",
+      "ui_category": "tables_storage",
+      "name": {
+        "en": "Cabinet",
+        "ar": "خزانة"
+      },
+      "footprint": [1, 1],
+      "height_m": 0.74,
+      "place": "floor",
+      "surface": true,
+      "surface_height_m": 0.74,
+      "blocks": true,
+      "layer": "object",
+      "rot_step": 90,
+      "tri_budget": 3000,
+      "byte_budget": 200000
     }
   ]
 }
