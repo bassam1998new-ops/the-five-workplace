@@ -25,6 +25,7 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 | Owner decisions Q1 to Q31 and design decision records ADR-01 to ADR-13 | SPEC.md, section 0 and "Decision records" |
 | Backlog (import file) | [backlog.csv](backlog.csv) |
 | Research: native vs cross-platform phone apps | [research/native-vs-cross-platform-phone-apps.md](research/native-vs-cross-platform-phone-apps.md) |
+| **Working plan: the lanes, which agent and model takes what, where it runs, and the order** | [working-plan.md](working-plan.md) |
 | Phone apps: the two apps, their design, the order and who builds what | [phone-apps.md](phone-apps.md) |
 | Running the product: help for customers, tickets, Slack, watching, updates, being found, and where project knowledge lives | [operations.md](operations.md) |
 | Rules for agents working on Workplace (one file, for parallel builder agents) | [AGENTS.md](../AGENTS.md) |
@@ -49,7 +50,7 @@ Since 21 Dec 2026 Workplace has its own repo, `bassam1998new-ops/the-five-workpl
 
 ## Cross-team requests
 
-Workplace and HR are two teams with their own product lines. The HR team owns the shared core (schema `core`, `lib/core`, `/api/core/v1`). Workplace asks for what it needs and never builds the core itself. The core's code stays in the the-five-hr repo; Workplace never edits that repo.
+Workplace and HR are two teams with their own product lines. The HR team owns the shared core (schema `core`, `lib/core`, `/api/core/v1`). Workplace asks for what it needs and never builds the core itself. The core's code stays in the the-five-hr repo; only the HR lane changes it, on HR's `staging` ([working plan](working-plan.md#rules-between-lanes)).
 
 | Request | Issue | Contract |
 | --- | --- | --- |

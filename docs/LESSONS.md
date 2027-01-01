@@ -47,7 +47,7 @@ Do these in order. Nothing new starts before step 6.
 - **A test that runs git drops every `GIT_*` variable first.** Inside a hook they point at the real repository, and all worktrees share one `.git` folder.
 - **One helper, one branch, one folder.** The main session reads every change before it merges it. Reading found an Undo that ran twice on a double click, and gaps in the migration guard.
 - **A helper that is silent for 15 minutes** with nothing running is stuck: restart it with the state of its branch.
-- **Tests, builds and Blender run on GitHub**, not on the owner's PC.
+- **Tests, builds and full Blender renders run on GitHub**, not on the owner's PC. The 3D agent may open one item there to look at it ([working plan](working-plan.md#rules-between-lanes)).
 
 ### Screens
 
