@@ -37,7 +37,7 @@ const ADDRESS = "https://accounts.example.com";
 type Answer = readonly [status: number, body: unknown];
 
 /** The real client library, talking to answers a test chooses per address. */
-function accountsAnswering(answers: Readonly<Record<string, Answer>>) {
+function accountsAnswering(answers: Readonly<Record<string, Answer>>, sendMs = 0) {
   const asked: { path: string; body: unknown }[] = [];
   const kept = new Map<string, string>();
   const global = {
@@ -57,7 +57,11 @@ function accountsAnswering(answers: Readonly<Record<string, Answer>>) {
     auth: { flowType: "pkce", persistSession: true, autoRefreshToken: false, storageKey: "test", storage },
     global,
   });
-  return { accounts: supabaseAccounts(session, codeSender(ADDRESS, "publishable", global)), asked, kept };
+  return {
+    accounts: supabaseAccounts(session, codeSender(ADDRESS, "publishable", global), sendMs),
+    asked,
+    kept,
+  };
 }
 
 let written: MockInstance<typeof process.stderr.write>;
@@ -66,6 +70,22 @@ beforeEach(() => {
 });
 
 describe("sending a code", () => {
+  it.each([
+    [200, {}],
+    [422, { code: "otp_disabled", message: "Signups not allowed" }],
+  ] as const)("takes as long for an address with an account as for one without: %i", async (status, body) => {
+    vi.useFakeTimers();
+    const { accounts } = accountsAnswering({ "/auth/v1/otp": [status, body] }, 2000);
+    const answered = vi.fn();
+    const sent = accounts.sendCode(EMAIL, false).then(answered);
+    await vi.advanceTimersByTimeAsync(1999);
+    expect(answered).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    await sent;
+    expect(answered).toHaveBeenCalledExactlyOnceWith("sent");
+    vi.useRealTimers();
+  });
+
   it.each([true, false])("lets an unknown address start an account only when asked: %s", async (mayStart) => {
     const { accounts, asked } = accountsAnswering({ "/auth/v1/otp": [200, {}] });
     await expect(accounts.sendCode(EMAIL, mayStart)).resolves.toBe("sent");

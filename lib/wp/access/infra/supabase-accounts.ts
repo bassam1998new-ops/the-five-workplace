@@ -38,10 +38,10 @@ function isEndedSession({ status = 0 }: Problem): boolean {
 }
 
 /** The Five accounts through the shared sign-in and the `core` functions that act as the signed-in person. */
-export function supabaseAccounts(client: SupabaseClient, sender: SupabaseClient): Accounts {
+export function supabaseAccounts(client: SupabaseClient, sender: SupabaseClient, sendMs: number): Accounts {
   const core = client.schema("core");
   return {
-    ...signInSteps(client, sender),
+    ...signInSteps(client, sender, sendMs),
     current: async () => {
       const { error } = await client.auth.getUser();
       if (error !== null) {

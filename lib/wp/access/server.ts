@@ -11,6 +11,9 @@ const SESSION_COOKIE = "wp-account";
 // As long as the library keeps the session cookie, so the choice lasts as long as the sign-in.
 const CHOICE_SECONDS = DEFAULT_COOKIE_OPTIONS.maxAge;
 
+// Longer than the accounts service needs to hand an email over.
+const SEND_MS = 2_000;
+
 export const guards: Guards = {
   sends: createLimit({ place: 30, pair: 4, email: 12 }),
   checks: createLimit({ place: 60, pair: 6, email: 30 }),
@@ -44,7 +47,7 @@ export async function visitorOfRequest(): Promise<Visitor | null> {
     },
   });
   return {
-    accounts: supabaseAccounts(client, codeSender(url, key)),
+    accounts: supabaseAccounts(client, codeSender(url, key), SEND_MS),
     choice: {
       remember: (orgId) => {
         jar.set(COMPANY_COOKIE, orgId, { ...hostOnly(), maxAge: CHOICE_SECONDS });

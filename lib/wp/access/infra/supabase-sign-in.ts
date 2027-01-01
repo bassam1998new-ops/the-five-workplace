@@ -37,16 +37,23 @@ function hiddenAnswer(step: string, error: Problem | null): SendCodeAnswer {
   return isAboutTheAddress(error) ? "sent" : "failed";
 }
 
+/** An email to send takes longer than none, so without this the time would show who has an account. */
+async function atLeast<Answer>(ms: number, answer: Promise<Answer>): Promise<Answer> {
+  const [given] = await Promise.all([answer, new Promise((resolve) => setTimeout(resolve, ms))]);
+  return given;
+}
+
 type SignInSteps = Pick<
   Accounts,
   "sendCode" | "checkCode" | "checkPassword" | "sendResetLink" | "changePassword"
 >;
 
-/** The steps that prove who somebody is, or give them a new way to. */
-export function signInSteps(client: SupabaseClient, sender: SupabaseClient): SignInSteps {
+/** The steps that prove who somebody is, or give them a new way to. Every email takes at least `sendMs`. */
+export function signInSteps(client: SupabaseClient, sender: SupabaseClient, sendMs: number): SignInSteps {
   return {
     sendCode: async (email, mayStart) => {
-      const { error } = await sender.auth.signInWithOtp({ email, options: { shouldCreateUser: mayStart } });
+      const sent = sender.auth.signInWithOtp({ email, options: { shouldCreateUser: mayStart } });
+      const { error } = await atLeast(sendMs, sent);
       if (!mayStart || error === null) return hiddenAnswer("send_code", error);
       if (NO_SUCH_ACCOUNT.includes(error.code ?? "")) return "sent";
       report("send_code", error);
@@ -61,7 +68,8 @@ export function signInSteps(client: SupabaseClient, sender: SupabaseClient): Sig
       return checkAnswer("check_password", error);
     },
     sendResetLink: async (email, page) => {
-      const { error } = await sender.auth.resetPasswordForEmail(email, { redirectTo: page });
+      const sent = sender.auth.resetPasswordForEmail(email, { redirectTo: page });
+      const { error } = await atLeast(sendMs, sent);
       return hiddenAnswer("send_reset_link", error);
     },
     changePassword: async (token, password) => {
