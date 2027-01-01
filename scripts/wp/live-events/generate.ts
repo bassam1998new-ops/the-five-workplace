@@ -1,11 +1,20 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { EVENTS_FILE, parseContract } from "./contract.ts";
+import { kotlin } from "./kotlin.ts";
+import { swift } from "./swift.ts";
 import { typescript } from "./typescript.ts";
 
 const HEADER = `Generated from ${EVENTS_FILE} by "pnpm wp:openapi:gen". Do not edit.`;
 
-const FILES = [{ path: "lib/wp/api/generated/live-events.gen.ts", print: typescript }] as const;
+const SWIFT = "clients/swift/WorkplaceAPI/Sources/WorkplaceAPI/LiveEvents.swift";
+const KOTLIN =
+  "clients/kotlin/workplace-api/src/main/kotlin/space/thefive/workplace/api/events/LiveEvents.kt";
+const FILES = [
+  { path: "lib/wp/api/generated/live-events.gen.ts", print: typescript },
+  { path: SWIFT, print: swift },
+  { path: KOTLIN, print: kotlin },
+] as const;
 
 /** Writes the live events of every app from the one contract file. */
 export async function generateLiveEvents(root: string): Promise<void> {

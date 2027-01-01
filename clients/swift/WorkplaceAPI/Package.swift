@@ -18,6 +18,7 @@ let package = Package(
                 .product(name: "OpenAPIURLSession", package: "swift-openapi-urlsession"),
             ],
             plugins: [.plugin(name: "OpenAPIGenerator", package: "swift-openapi-generator")]
-        )
+        ),
+        .testTarget(name: "WorkplaceAPITests", dependencies: ["WorkplaceAPI"]),
     ]
 )

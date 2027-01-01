@@ -53,6 +53,12 @@ describe("parseContract", () => {
     ["an event that is not listed", '{ "$ref": "#/$defs/msg.edit" },', "", "oneOf"],
     ["an event without a topic", '"msg.edit", ', "", "x-wp-topics"],
     ["a shared type that does not exist", "#/$defs/CallStatus", "#/$defs/CallMood", "shared type"],
+    [
+      "a time in an event that apps send",
+      '"description": "A new message in the channel (#45). Fetch the whole message by id.",',
+      '"description": "", "x-wp-sent-by": "apps",',
+      "msg.new.seq",
+    ],
     ["a word the apps use themselves", '"idle"', '"unknown"', "CallStatus"],
   ])("refuses %s", (_what, from, to, message) => {
     expect(() => parseContract(changed(from, to))).toThrow(message);
