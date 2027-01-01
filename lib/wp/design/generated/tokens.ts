@@ -77,7 +77,11 @@ export const wpTokens = {
       "ok": "#3E9B4F",
       "away": "#9A998F",
       "focus": "#8B6FE0",
-      "on": "#2FA365"
+      "on": "#2FA365",
+      "good": "#CBE9D3",
+      "good-text": "#0F4D25",
+      "bad": "#FBE2DE",
+      "bad-text": "#96291F"
     },
     "room": {
       "meeting": "#F6D06A",

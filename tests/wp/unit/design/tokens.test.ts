@@ -108,6 +108,12 @@ const EXPECTED: Tree = {
     focus: "#8B6FE0",
     on: "#2FA365",
   }),
+  ...group("color.signal", {
+    good: "#CBE9D3",
+    "good-text": "#0F4D25",
+    bad: "#FBE2DE",
+    "bad-text": "#96291F",
+  }),
   ...group("color.room", { meeting: "#F6D06A", "open-workspace": "#D5E39C", "team-desks": "#C3D9F1" }),
   ...group("color.room", { "focus-booths": "#D3CDF6", lounge: "#F5CBB6", "game-corner": "#E6E5DF" }),
   ...group("color.room", { garden: "#CBE9D3", "front-desk": "#FFFFFF" }),

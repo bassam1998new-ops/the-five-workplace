@@ -15,6 +15,7 @@ type Story = StoryObj<typeof meta>;
 export const Main: Story = { tags: ["picture-hover", "picture-pressed"] };
 export const Secondary: Story = { args: { variant: "secondary", children: "Copy link" } };
 export const Quiet: Story = { args: { variant: "quiet", children: "Invite" } };
+export const QuietInPopup: Story = { ...Quiet, parameters: { look: "popup" } };
 export const Danger: Story = { args: { variant: "danger", children: "Leave" } };
 export const Small: Story = { args: { size: "sm" } };
 export const Shine: Story = { args: { shine: true, children: "Walk over" } };

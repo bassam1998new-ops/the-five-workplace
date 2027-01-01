@@ -80,6 +80,8 @@ it.each(Object.entries(room))("reads ink on the %s room card", (_, color) => {
 it.each([
   ["ink on coral", signal.ink, signal.coral],
   ["ink on butter", signal.ink, signal.butter],
+  ["a good state", signal["good-text"], signal.good],
+  ["a bad state", signal["bad-text"], signal.bad],
   ["glass text", glass.fg, glass.bg],
   ["glass text on its second fill", glass.fg, glass.bg2],
   ["quiet glass text", glass.quiet, glass.bg],

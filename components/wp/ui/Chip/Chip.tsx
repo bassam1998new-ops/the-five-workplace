@@ -4,6 +4,9 @@ import { cx } from "../cx";
 const TONES = {
   soft: "bg-tint text-head",
   ink: "bg-signal-ink text-signal-paper",
+  good: "bg-signal-good text-signal-good-text",
+  waiting: "bg-signal-butter text-signal-ink",
+  bad: "bg-signal-bad text-signal-bad-text",
 };
 
 export interface ChipProps extends ComponentProps<"span"> {

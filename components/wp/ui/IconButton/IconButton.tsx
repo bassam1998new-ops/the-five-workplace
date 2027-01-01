@@ -24,7 +24,14 @@ export function IconButton({
   return (
     <Action {...props} loading={loading} aria-label={label} className={cx(SIZES[size], className)}>
       {/* The waiting mark takes the icon's place, so the circle keeps its size. */}
-      {!loading && children}
+      {loading ? (
+        <span
+          aria-hidden="true"
+          className="size-4 rounded-pill border-2 border-current border-e-transparent motion-safe:animate-spin"
+        />
+      ) : (
+        children
+      )}
     </Action>
   );
 }

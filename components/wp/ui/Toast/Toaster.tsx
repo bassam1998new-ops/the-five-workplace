@@ -29,7 +29,7 @@ function Toast({ shown, undoLabel }: { shown: ShownToast; undoLabel: string }): 
       onResume={() => {
         setPaused(false);
       }}
-      className="wp-rise wp-leave relative flex items-center gap-4 overflow-hidden rounded-tile bg-toast-bg px-5 py-3 text-body text-toast-fg shadow-lift"
+      className="wp-rise wp-leave relative mx-auto flex w-fit max-w-full items-center gap-3 rounded-card bg-toast-bg px-6 pt-3 pb-4 text-body font-semibold text-toast-fg shadow-lift has-[button]:pe-3"
     >
       <Primitive.Title className="min-w-0 flex-1 wrap-anywhere">{shown.text}</Primitive.Title>
       {shown.undo && (
@@ -38,7 +38,7 @@ function Toast({ shown, undoLabel }: { shown: ShownToast; undoLabel: string }): 
           onClick={() => {
             takeBack(shown.id);
           }}
-          className="wp-tap shrink-0 cursor-pointer rounded-pill px-2 py-1 text-body font-semibold underline outline-current focus-visible:outline-2"
+          className="wp-tap h-8.5 shrink-0 cursor-pointer rounded-pill bg-signal-paper/18 px-3.75 outline-current focus-visible:outline-2"
         >
           {undoLabel}
         </Primitive.Action>
@@ -47,7 +47,7 @@ function Toast({ shown, undoLabel }: { shown: ShownToast; undoLabel: string }): 
         aria-hidden="true"
         data-paused={paused || undefined}
         style={{ "--wp-drain": `${String(ms)}ms` } as CSSProperties}
-        className="wp-drain absolute inset-x-0 bottom-0 h-1 origin-left bg-current opacity-40 rtl:origin-right"
+        className="wp-drain absolute inset-x-5 bottom-1.25 h-0.5 origin-left rounded-pill bg-current opacity-35 rtl:origin-right"
       />
     </Primitive.Root>
   );

@@ -33,6 +33,10 @@
   --color-signal-away: var(--wp-color-signal-away);
   --color-signal-focus: var(--wp-color-signal-focus);
   --color-signal-on: var(--wp-color-signal-on);
+  --color-signal-good: var(--wp-color-signal-good);
+  --color-signal-good-text: var(--wp-color-signal-good-text);
+  --color-signal-bad: var(--wp-color-signal-bad);
+  --color-signal-bad-text: var(--wp-color-signal-bad-text);
   --color-room-meeting: var(--wp-color-room-meeting);
   --color-room-open-workspace: var(--wp-color-room-open-workspace);
   --color-room-team-desks: var(--wp-color-room-team-desks);
@@ -132,6 +136,10 @@
   --wp-color-signal-away: #9A998F;
   --wp-color-signal-focus: #8B6FE0;
   --wp-color-signal-on: #2FA365;
+  --wp-color-signal-good: #CBE9D3;
+  --wp-color-signal-good-text: #0F4D25;
+  --wp-color-signal-bad: #FBE2DE;
+  --wp-color-signal-bad-text: #96291F;
   --wp-color-room-meeting: #F6D06A;
   --wp-color-room-open-workspace: #D5E39C;
   --wp-color-room-team-desks: #C3D9F1;

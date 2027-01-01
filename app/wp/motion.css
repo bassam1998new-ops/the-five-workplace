@@ -47,6 +47,21 @@
   }
 }
 
+/* A soft light passing over a line that is still loading. */
+@utility wp-shimmer {
+  background: linear-gradient(
+      90deg,
+      var(--wp-color-surface2) 25%,
+      var(--wp-color-surface3) 50%,
+      var(--wp-color-surface2) 75%
+    )
+    0 0 / 200% 100%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wp-shimmer 1.3s linear infinite;
+  }
+}
+
 /* A knob or a pill gliding to its new place. */
 @utility wp-slide {
   @media (prefers-reduced-motion: no-preference) {
@@ -139,6 +154,12 @@
 
   100% {
     transform: translateX(130%);
+  }
+}
+
+@keyframes wp-shimmer {
+  to {
+    background-position: -200% 0;
   }
 }
 
