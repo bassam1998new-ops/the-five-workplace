@@ -24,7 +24,7 @@ describe("the schema guard allows", () => {
     ),
     "create table workplace.t (a text default $$x$$); /* it's fine */",
     "alter table workplace.t alter column a drop default, alter column b drop not null; alter type workplace.k drop attribute a;",
-    "grant create on schema workplace to anon; revoke grant option for select on workplace.t from anon;",
+    "revoke create on schema workplace from anon; revoke grant option for select on workplace.t from anon;",
     "alter function workplace.f() security definer set search_path = '';",
     "grant execute on function workplace.f() to anon; revoke execute on function workplace.f() from public;",
     "alter function workplace.f() set search_path to ''; alter table workplace.t enable row level security, force row level security;",
@@ -34,6 +34,10 @@ describe("the schema guard allows", () => {
     routine(
       "begin if a then return query select 1; elsif b then raise exception 'no'; else perform 1; end if; exception when others then null; end",
     ),
+    "create function workplace.g() returns trigger language plpgsql security definer set search_path = '' as $$ begin return new; end $$;",
+    "create function workplace.purge_org(p uuid) returns void language sql security definer set search_path = '' as $$ select 1 $$;",
+    "create table workplace.o (auth text, org_id uuid references public.orgs(id) deferrable initially deferred);",
+    "create policy p on workplace.t using (person_id = (select core.my_person((select core.current_org()))));",
     "do $$ begin create type workplace.k as enum ('a'); exception when duplicate_object then null; end $$;",
   ])("%s", (sql) => {
     expect(refusals(sql)).toEqual([]);
@@ -41,6 +45,20 @@ describe("the schema guard allows", () => {
 });
 
 const REFUSED = [
+  "create table wp_dbos.t (a int);",
+  "grant create on schema workplace to anon;",
+  "grant usage, create on schema workplace to anon;",
+  "grant all on schema workplace to anon;",
+  "grant all privileges on schema workplace_api to service_role;",
+  "create policy p on workplace.t using (person_id = (select auth.uid()));",
+  routine("select auth.uid()", "sql"),
+  'create table workplace.t (a uuid default "auth".uid());',
+  "create table workplace.t (a uuid references auth.users(id));",
+  "create function workplace.g() returns trigger language plpgsql as $$ begin return new; end $$;",
+  "create function workplace.g() returns trigger language plpgsql security invoker set search_path = '' as $$ begin return new; end $$;",
+  "create function workplace.purge_org(p uuid) returns void language sql set search_path = '' as $$ select 1 $$;",
+  "alter function workplace.purge_org(uuid) security invoker;",
+  "create cast (workplace.kind as text) with inout as implicit;",
   "truncate workplace.t cascade;",
   "drop table workplace.t cascade;",
   "alter table workplace.t drop column a cascade;",

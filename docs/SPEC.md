@@ -209,7 +209,7 @@ flowchart LR
 
 | Context | Owns (entities) | Upstream of / talks to | How it talks |
 | --- | --- | --- | --- |
-| Identity and tenancy (HR, not rebuilt) | `auth.users`, `public.profiles`, `public.orgs` | everyone | `core.current_org()`, `auth.uid()`, profile role |
+| Identity and tenancy (HR, not rebuilt) | `auth.users`, `public.profiles`, `public.orgs` | everyone | `core.current_org()`, `core.my_person()`, `core.my_role()` |
 | Access and products | OrgProduct, WorkspaceMember, Invite, Guest | all Workplace contexts | `workplace.can(action, resource)` SQL function + TS policy module |
 | Office and presence | Office, Floor, Room, Desk, ObjectPlacement, LayoutVersion; Presence (memory only) | Calls (room entered), Work (room booking) | Office server events; RPC for layout |
 | Chat | Channel, Membership, Message, Thread, Reaction, Mention, Poll, Decision, ReadState, Attachment | Calls (huddle), Work (task from message), Notifications | RPC writes; Realtime broadcast; `jobs` events |
@@ -401,25 +401,23 @@ Owner decision Q5: Workplace calls and the office server run on the existing AWS
 **Workplace role:** stored in core.product\_access (product 'workplace') with role in ('owner','admin','team\_lead','member','guest') (Q31, decided 11 Dec). Access and role come only from Workplace's access rules and manual grants (section 11, Company directory and access rules); nothing is read from HR, and Workplace works the same with or without the HR app. Owner here means the company Owner (public.orgs.owner\_person\_id), who always holds the Workplace owner role while Workplace is on. A Team lead runs the teams they lead: core.group\_members.is\_lead = true marks the lead of a group, and Team lead rights in section 4a apply to those groups, their channels and projects. Guests exist only in Workplace. SQL helper:
 
 ```sql
+create function workplace.my_person() returns uuid
+language sql stable security definer set search_path = '' as $$
+  select core.my_person((select core.current_org()))
+$$;
+
 create function workplace.my_role() returns text
 language sql stable security definer set search_path = '' as $$
-  select a.role from core.product_access a
-  join core.people p on p.id = a.person_id
-  where p.org_id = (select core.current_org())
-    and p.user_id = (select auth.uid())
-    and a.product = 'workplace'
-    and a.revoked_at is null
-    and p.state = 'active'
-    and core.has_product(p.org_id, 'workplace')
+  select core.my_role((select core.current_org()), 'workplace')
 $$;
 
 create function workplace.leads_group(p_group uuid) returns boolean
 language sql stable security definer set search_path = '' as $$
-  select workplace.my_role() = 'team_lead' and exists (
-    select 1 from core.group_members gm join core.people p on p.id = gm.person_id
-    where gm.group_id = p_group and gm.is_lead and p.user_id = (select auth.uid()))
+  select workplace.my_role() = 'team_lead' and core.leads_group((select core.current_org()), p_group)
 $$;
 ```
+
+Workplace's database role reads no `core` table and cannot use `auth.uid()`. Who is calling is always `core.my_person(core.current_org())`, and role and lead come from `core.my_role` and `core.leads_group` (contract item A8).
 
 **Sign-up from workplace.thefive.space:** server action access.createCompany runs one RPC core.create\_company(p\_name, p\_account\_type, p\_product => 'workplace') in one transaction: inserts public.orgs (account\_type company or freelancer); the founder's core.people row (user\_id = auth.uid()); sets public.orgs.owner\_person\_id to it; inserts core.org\_products(product 'workplace', state 'free') and every other product as 'off'; adds one manual grant giving the founder the Workplace role owner (Q29: no access rules are created); runs core.apply\_access; emits core.company.created. HR's sign-up calls the same RPC with p\_product => 'hr'. A person who already has a The Five account and signs up again creates a second company only after confirming "Create a new company"; the normal path for an existing company is the Owner turning the app on in Settings, The Five tab.
 
@@ -520,7 +518,7 @@ create table workplace.office_layouts (            -- immutable once published
   office_id uuid not null references workplace.offices(id) on delete cascade,
   version int not null,
   manifest jsonb not null,                       -- rooms, desks, walls, objects; validated by Zod OfficeManifest
-  published_by uuid not null references auth.users(id),
+  published_by uuid not null references core.people(id),
   published_at timestamptz not null default now(),
   unique (office_id, version)
 );
@@ -542,7 +540,7 @@ create table workplace.room_bookings (
   org_id uuid not null,
   room_id uuid not null references workplace.rooms(id) on delete cascade,
   event_id uuid,                                 -- optional link to workplace.events
-  booked_by uuid not null references auth.users(id),
+  booked_by uuid not null references core.people(id),
   during tstzrange not null,
   created_at timestamptz not null default now(),
   exclude using gist (room_id with =, during with &&)   -- no double booking (btree_gist)
@@ -559,7 +557,7 @@ create table workplace.channels (
   name text,                                     -- null for dm and group
   purpose text,
   project_id uuid,                               -- set when kind = 'project'
-  created_by uuid not null references auth.users(id),
+  created_by uuid not null references core.people(id),
   post_policy text not null default 'everyone' check (post_policy in ('everyone','admins')),
   created_at timestamptz not null default now(),
   archived_at timestamptz,
@@ -569,15 +567,15 @@ create table workplace.channels (
 create table workplace.channel_members (
   org_id uuid not null,
   channel_id uuid not null references workplace.channels(id) on delete cascade,
-  user_id uuid not null references auth.users(id) on delete cascade,
+  person_id uuid not null references core.people(id) on delete cascade,
   role text not null default 'member' check (role in ('manager','member')),
   notify text not null default 'mentions' check (notify in ('all','mentions','none')),
   last_read_seq bigint not null default 0,
   joined_at timestamptz not null default now(),
   left_at timestamptz,
-  primary key (channel_id, user_id)
+  primary key (channel_id, person_id)
 );
-create index on workplace.channel_members (org_id, user_id) where left_at is null;
+create index on workplace.channel_members (org_id, person_id) where left_at is null;
 
 create table workplace.messages (
   id uuid primary key default gen_random_uuid(),
@@ -599,8 +597,8 @@ create index on workplace.messages (channel_id, seq desc);
 create index on workplace.messages (parent_id, created_at) where parent_id is not null;
 create index on workplace.messages using gin (body_tsv);
 
-create table workplace.message_reactions (org_id uuid not null, message_id uuid not null references workplace.messages(id) on delete cascade, user_id uuid not null, emoji text not null, created_at timestamptz not null default now(), primary key (message_id, user_id, emoji));
-create table workplace.message_mentions  (org_id uuid not null, message_id uuid not null references workplace.messages(id) on delete cascade, user_id uuid not null, primary key (message_id, user_id));
+create table workplace.message_reactions (org_id uuid not null, message_id uuid not null references workplace.messages(id) on delete cascade, person_id uuid not null, emoji text not null, created_at timestamptz not null default now(), primary key (message_id, person_id, emoji));
+create table workplace.message_mentions  (org_id uuid not null, message_id uuid not null references workplace.messages(id) on delete cascade, person_id uuid not null, primary key (message_id, person_id));
 create table workplace.message_attachments (
   id uuid primary key default gen_random_uuid(), org_id uuid not null,
   message_id uuid references workplace.messages(id) on delete cascade,
@@ -609,12 +607,12 @@ create table workplace.message_attachments (
   scan_state text not null default 'pending' check (scan_state in ('pending','clean','blocked')),
   uploaded_by uuid not null, created_at timestamptz not null default now());
 create table workplace.polls (message_id uuid primary key references workplace.messages(id) on delete cascade, org_id uuid not null, options jsonb not null, multi boolean not null default false, closes_at timestamptz);
-create table workplace.poll_votes (message_id uuid not null references workplace.polls(message_id) on delete cascade, org_id uuid not null, user_id uuid not null, option_ix smallint not null, primary key (message_id, user_id, option_ix));
+create table workplace.poll_votes (message_id uuid not null references workplace.polls(message_id) on delete cascade, org_id uuid not null, person_id uuid not null, option_ix smallint not null, primary key (message_id, person_id, option_ix));
 create table workplace.decisions (id uuid primary key default gen_random_uuid(), org_id uuid not null, channel_id uuid not null, message_id uuid not null references workplace.messages(id), saved_by uuid not null, created_at timestamptz not null default now());
 create table workplace.pins (org_id uuid not null, channel_id uuid not null, message_id uuid not null references workplace.messages(id) on delete cascade, pinned_by uuid not null, created_at timestamptz not null default now(), primary key (channel_id, message_id));
 create table workplace.scheduled_messages (id uuid primary key default gen_random_uuid(), org_id uuid not null, channel_id uuid not null, author_id uuid not null, body text not null, send_at timestamptz not null, state text not null default 'scheduled' check (state in ('scheduled','sent','cancelled')));
 create index on workplace.scheduled_messages (send_at) where state = 'scheduled';
-create table workplace.reminders (id uuid primary key default gen_random_uuid(), org_id uuid not null, user_id uuid not null, message_id uuid references workplace.messages(id) on delete cascade, task_id uuid, remind_at timestamptz not null, done_at timestamptz);
+create table workplace.reminders (id uuid primary key default gen_random_uuid(), org_id uuid not null, person_id uuid not null, message_id uuid references workplace.messages(id) on delete cascade, task_id uuid, remind_at timestamptz not null, done_at timestamptz);
 create index on workplace.reminders (remind_at) where done_at is null;
 ```
 
@@ -634,7 +632,7 @@ create table workplace.recordings (
   id uuid primary key default gen_random_uuid(), org_id uuid not null,
   call_id uuid not null references workplace.calls(id) on delete cascade,
   egress_id text not null unique, started_by uuid not null,
-  present_user_ids uuid[] not null,              -- frozen at start; only these may play it
+  present_person_ids uuid[] not null,              -- frozen at start; only these may play it
   state text not null default 'recording' check (state in ('recording','processing','ready','failed','deleted')),
   storage_path text, duration_s int, delete_after timestamptz,
   created_at timestamptz not null default now());
@@ -650,11 +648,11 @@ create table workplace.meeting_notes (
 ```sql
 create table workplace.projects (
   id uuid primary key default gen_random_uuid(), org_id uuid not null references public.orgs(id) on delete cascade,
-  name text not null, goal text, colour text not null, lead_id uuid references auth.users(id),
+  name text not null, goal text, colour text not null, lead_id uuid references core.people(id),
   visibility text not null default 'members' check (visibility in ('everyone','members')),
   channel_id uuid references workplace.channels(id), state text not null default 'active' check (state in ('active','done','archived')),
   created_by uuid not null, created_at timestamptz not null default now(), archived_at timestamptz);
-create table workplace.project_members (org_id uuid not null, project_id uuid not null references workplace.projects(id) on delete cascade, user_id uuid not null, role text not null default 'member' check (role in ('lead','member','guest')), primary key (project_id, user_id));
+create table workplace.project_members (org_id uuid not null, project_id uuid not null references workplace.projects(id) on delete cascade, person_id uuid not null, role text not null default 'member' check (role in ('lead','member','guest')), primary key (project_id, person_id));
 create table workplace.stages (id uuid primary key default gen_random_uuid(), org_id uuid not null, project_id uuid not null references workplace.projects(id) on delete cascade, name text not null, position int not null, is_done_stage boolean not null default false, unique (project_id, position) deferrable initially deferred);
 create table workplace.milestones (id uuid primary key default gen_random_uuid(), org_id uuid not null, project_id uuid not null references workplace.projects(id) on delete cascade, name text not null, due_on date not null, reached_at timestamptz);
 
@@ -692,15 +690,15 @@ create table workplace.events (
   external_provider text check (external_provider in ('google','microsoft')), external_id text,
   created_at timestamptz not null default now(), cancelled_at timestamptz);
 create index on workplace.events (org_id, starts_at);
-create table workplace.event_attendees (event_id uuid not null references workplace.events(id) on delete cascade, org_id uuid not null, user_id uuid not null, response text not null default 'none' check (response in ('none','yes','no','maybe')), primary key (event_id, user_id));
-create table workplace.calendar_connections (id uuid primary key default gen_random_uuid(), org_id uuid not null, user_id uuid not null, provider text not null check (provider in ('google','microsoft')), token_ref text not null, sync_cursor text, state text not null default 'active', unique (user_id, provider));  -- token_ref points to Supabase Vault, never the token
+create table workplace.event_attendees (event_id uuid not null references workplace.events(id) on delete cascade, org_id uuid not null, person_id uuid not null, response text not null default 'none' check (response in ('none','yes','no','maybe')), primary key (event_id, person_id));
+create table workplace.calendar_connections (id uuid primary key default gen_random_uuid(), org_id uuid not null, person_id uuid not null, provider text not null check (provider in ('google','microsoft')), token_ref text not null, sync_cursor text, state text not null default 'active', unique (person_id, provider));  -- token_ref points to Supabase Vault, never the token
 
-create table workplace.time_entries (id uuid primary key default gen_random_uuid(), org_id uuid not null, user_id uuid not null, task_id uuid references workplace.tasks(id), project_id uuid references workplace.projects(id), started_at timestamptz not null, ended_at timestamptz, minutes int generated always as (case when ended_at is null then null else (extract(epoch from ended_at - started_at)/60)::int end) stored, note text, timesheet_id uuid);
-create unique index one_running_timer on workplace.time_entries (user_id) where ended_at is null;
-create table workplace.timesheets (id uuid primary key default gen_random_uuid(), org_id uuid not null, user_id uuid not null, week_start date not null, state text not null default 'draft' check (state in ('draft','submitted','approved','rejected')), approver_id uuid, submitted_at timestamptz, decided_at timestamptz, unique (user_id, week_start));
+create table workplace.time_entries (id uuid primary key default gen_random_uuid(), org_id uuid not null, person_id uuid not null, task_id uuid references workplace.tasks(id), project_id uuid references workplace.projects(id), started_at timestamptz not null, ended_at timestamptz, minutes int generated always as (case when ended_at is null then null else (extract(epoch from ended_at - started_at)/60)::int end) stored, note text, timesheet_id uuid);
+create unique index one_running_timer on workplace.time_entries (person_id) where ended_at is null;
+create table workplace.timesheets (id uuid primary key default gen_random_uuid(), org_id uuid not null, person_id uuid not null, week_start date not null, state text not null default 'draft' check (state in ('draft','submitted','approved','rejected')), approver_id uuid, submitted_at timestamptz, decided_at timestamptz, unique (person_id, week_start));
 
-create table workplace.notes (id uuid primary key default gen_random_uuid(), org_id uuid not null, user_id uuid not null, page text not null, body text not null, colour text, created_at timestamptz not null default now(), archived_at timestamptz);
-create table workplace.pins_home (id uuid primary key default gen_random_uuid(), org_id uuid not null, user_id uuid not null, item_kind text not null, item_id uuid not null, position int not null);
+create table workplace.notes (id uuid primary key default gen_random_uuid(), org_id uuid not null, person_id uuid not null, page text not null, body text not null, colour text, created_at timestamptz not null default now(), archived_at timestamptz);
+create table workplace.pins_home (id uuid primary key default gen_random_uuid(), org_id uuid not null, person_id uuid not null, item_kind text not null, item_id uuid not null, position int not null);
 ```
 
 **AI and agents**
@@ -708,7 +706,7 @@ create table workplace.pins_home (id uuid primary key default gen_random_uuid(),
 ```sql
 create table workplace.agents (id uuid primary key default gen_random_uuid(), org_id uuid not null, owner_id uuid not null, name text not null, kind text not null check (kind in ('cloud','workspace','local')), scopes jsonb not null, oauth_client_id uuid, state text not null default 'active' check (state in ('active','paused','revoked')), memory jsonb not null default '[]', created_at timestamptz not null default now());
 create table workplace.agent_deliveries (id uuid primary key default gen_random_uuid(), org_id uuid not null, agent_id uuid not null references workplace.agents(id), task_id uuid not null references workplace.tasks(id) on delete cascade, version int not null, body text not null, files jsonb not null default '[]', state text not null default 'waiting' check (state in ('waiting','approved','changes_requested','rejected')), decided_by uuid, decided_at timestamptz, created_at timestamptz not null default now(), unique (task_id, version));
-create table workplace.dina_actions (id uuid primary key default gen_random_uuid(), org_id uuid not null, user_id uuid not null, kind text not null, draft jsonb not null, state text not null default 'drafted' check (state in ('drafted','confirmed','executed','failed','discarded')), result jsonb, created_at timestamptz not null default now(), expires_at timestamptz not null default now() + interval '30 minutes');
+create table workplace.dina_actions (id uuid primary key default gen_random_uuid(), org_id uuid not null, person_id uuid not null, kind text not null, draft jsonb not null, state text not null default 'drafted' check (state in ('drafted','confirmed','executed','failed','discarded')), result jsonb, created_at timestamptz not null default now(), expires_at timestamptz not null default now() + interval '30 minutes');
 
 create table workplace.outbox (                    -- domain events (section 9a)
   id bigint generated always as identity primary key, org_id uuid not null,
@@ -727,7 +725,7 @@ grant select on workplace.messages to authenticated;
 create function workplace.is_channel_member(p_channel uuid) returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from workplace.channel_members cm
-    where cm.channel_id = p_channel and cm.user_id = (select auth.uid()) and cm.left_at is null)
+    where cm.channel_id = p_channel and cm.person_id = (select workplace.my_person()) and cm.left_at is null)
 $$;
 
 create policy messages_read on workplace.messages for select to authenticated using (
@@ -735,8 +733,8 @@ create policy messages_read on workplace.messages for select to authenticated us
   and (select workplace.my_role()) is not null
   and workplace.is_channel_member(channel_id)
 );
--- same shape: tasks (project member or assignee), recordings (auth.uid() = any(present_user_ids)),
--- meeting_notes (auth.uid() = any(visible_to)), time_entries (own row or project lead or admin).
+-- same shape: tasks (project member or assignee), recordings (workplace.my_person() = any(present_person_ids)),
+-- meeting_notes (workplace.my_person() = any(visible_to)), time_entries (own row or project lead or admin).
 ```
 
 ## 5a. State machines
@@ -1167,7 +1165,7 @@ flowchart LR
 | Monitoring switched on in your workspace | Banner | Yes | Immediately | Always |
 | Dina action waiting for your confirmation | Yes | Yes | No | On |
 
-**Tables:** `notifications(id, org_id, user_id, type, ref_type, ref_id, payload jsonb, created_at, read_at, delivered jsonb)`, `notification_prefs(user_id, org_id, type, in_app, push, email, quiet_hours jsonb)`, `devices(id, user_id, platform web|ios|android|desktop, token, voip_token, app_version, last_seen_at, revoked_at)`.
+**Tables:** `notifications(id, org_id, person_id, type, ref_type, ref_id, payload jsonb, created_at, read_at, delivered jsonb)`, `notification_prefs(person_id, org_id, type, in_app, push, email, quiet_hours jsonb)`, `devices(id, person_id, platform web|ios|android|desktop, token, voip_token, app_version, last_seen_at, revoked_at)`.
 
 **Senders:** Web Push with VAPID keys (`WP_VAPID_PUBLIC_KEY`, `WP_VAPID_PRIVATE_KEY`); APNs token auth (`WP_APNS_KEY_ID`, `WP_APNS_TEAM_ID`, `WP_APNS_PRIVATE_KEY`); FCM HTTP v1 with a service account (`WP_FCM_SERVICE_ACCOUNT`); email through the existing `enqueue_email_operation` RPC (Resend). Push bodies carry no message text when the workspace turns on private previews.
 
@@ -2026,7 +2024,7 @@ Workplace is sold globally, so the rules follow the strictest common ground (GDP
 | Files | `supabase/migrations/<YYYYMMDDHHMMSS>_wp_<short_name>.sql`, forward only, never edited after it is pushed |
 | Header | the first line of every file is `-- requires-core-contract: <N>`, the lowest core contract version the file needs |
 | History table | `workplace.schema_migrations (version text primary key, name text not null, checksum text not null, applied_at timestamptz not null default now(), applied_by text not null, core_contract int not null)`; HR's migration history is never read or written |
-| Runner | `scripts/wp/migrate` (Node, part of this repo), run by CI and by the deploy job before the app deploy. It connects as the database role from contract item H3, which may create and change objects only in `workplace`, `workplace_api` and the DBOS schema `wp_dbos`. HR's core migration creates those schemas (owner, 25 Dec 2026); the runner never does, and stops when one it fills is missing. A file that touches `core`, `public` or any HR schema fails the CI check and fails the role's grants |
+| Runner | `scripts/wp/migrate` (Node, part of this repo), run by CI and by the deploy job before the app deploy. It connects as the database role from contract item H3, which may create and change objects only in `workplace` and `workplace_api`; the worker's role owns the DBOS schema `wp_dbos`. HR's core migration creates the three schemas (owner, 25 Dec 2026); the runner never does, and stops when one it fills is missing. A file that touches `core`, `public` or any HR schema fails the CI check and fails the role's grants. HR's own check in the database refuses custom casts, trigger functions and `workplace.purge_org` that are not `security definer`, and the right to create given to another role |
 | Order check | before applying anything, the runner reads `select core.contract_version()` (contract item H2). If any pending file's `requires-core-contract` is higher, the runner stops with an error that names the file, the version it needs and the version the database has; nothing is applied. CI runs the same check against the shared staging database on every pull request and on `main`, and agents run it before they push |
 | Local and CI database | the disposable Postgres in CI first loads the core schema from the `@thefive/core-client` tag pinned in `package.json` (the package ships the core schema SQL for tests), then runs Workplace's migrations from empty |
 

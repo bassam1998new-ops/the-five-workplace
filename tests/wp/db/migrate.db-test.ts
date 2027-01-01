@@ -45,6 +45,10 @@ describe("the runner on PostgreSQL, as a role that owns only Workplace's schemas
     await expect(other`create schema workplace_extra`).rejects.toThrow("permission denied for database");
   });
 
+  it("may not change the schema of the job worker", async () => {
+    await expect(other`create table wp_dbos.extra (x int)`).rejects.toThrow("permission denied for schema");
+  });
+
   it("applies every file to an empty database, records each and applies none twice", async () => {
     expect(await run()).toEqual([...files.keys()].sort());
     expect(await database.history()).toHaveLength(files.size);
