@@ -106,7 +106,7 @@ describe("choosing a company", () => {
   it("says so when access ended since the list was read", async () => {
     answers["PUT /me/workspace"] = refused(403);
     await press(/Blue Harbor/u);
-    expect(await title("You don't have access to Blue Harbor.")).toBeTruthy();
+    expect(await title("You no longer have access to Blue Harbor")).toBeTruthy();
   });
 });
 
@@ -145,6 +145,16 @@ describe("a problem with the account", () => {
     await vi.waitFor(() => {
       expect(goTo).toHaveBeenCalledExactlyOnceWith("/signin");
     });
+  });
+
+  it("sends a person without a company to open their first one", async () => {
+    await title("Choose company");
+    await press(/Cedar Studio/u);
+    answers["GET /me"] = () => Response.json({ ...ME, companies: [] });
+    await press(/Choose another company/u);
+    await title("You are not in a company yet");
+    await press(/Create a new company/u);
+    expect(goTo).toHaveBeenCalledExactlyOnceWith("/start");
   });
 
   it("signs out", async () => {

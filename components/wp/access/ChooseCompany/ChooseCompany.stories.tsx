@@ -52,7 +52,4 @@ export const TurnOnFailed: Story = { args: { state: { kind: "choose", person, tu
 export const Loading: Story = { args: { state: { kind: "loading" } } };
 export const Failed: Story = { args: { state: { kind: "failed" } } };
 export const Opening: Story = { args: { state: { kind: "opening", company: HARBOR } } };
-export const WorkplaceIsOff: Story = { args: { state: { kind: "closed", company: CEDAR } } };
-export const NoAccess: Story = {
-  args: { state: { kind: "closed", company: { ...CEDAR, workplaceOn: true } } },
-};
+export const WorkplaceIsOff: Story = { args: { state: { kind: "off", company: CEDAR } } };

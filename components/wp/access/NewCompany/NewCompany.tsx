@@ -16,8 +16,8 @@ export interface NewCompanyProps {
   readonly companies: readonly [string, ...string[]];
   readonly creating?: "busy" | "failed" | undefined;
   readonly onCreate: (company: WantedCompany) => void;
-  /** Goes to their company, when they have one only. */
-  readonly onGoTo: () => void;
+  /** Goes to their company. Left out when there is a choice, or nothing to go to yet. */
+  readonly onGoTo?: (() => void) | undefined;
   readonly onClose: () => void;
 }
 
@@ -91,7 +91,6 @@ export function NewCompany({
   const choose = useTranslations("chooseCompany");
   const formId = useId();
   const isBusy = creating === "busy";
-  const hasOne = others.length === 0;
   return (
     <Dialog
       open={open}
@@ -101,7 +100,7 @@ export function NewCompany({
       }}
       title={t("title")}
       line={
-        hasOne
+        others.length === 0
           ? t("alreadyInOne", { company: first })
           : t("alreadyInMany", { company: first, others: others.length })
       }
@@ -113,8 +112,8 @@ export function NewCompany({
           </Button>
         ) : (
           <>
-            <Button className="px-4!" onClick={hasOne ? onGoTo : onClose}>
-              {hasOne ? t("goTo", { company: first }) : choose("title")}
+            <Button className="px-4!" onClick={onGoTo ?? onClose}>
+              {onGoTo ? t("goTo", { company: first }) : choose("title")}
             </Button>
             <Button variant="main" type="submit" form={formId} className="px-4!">
               {t("create")}

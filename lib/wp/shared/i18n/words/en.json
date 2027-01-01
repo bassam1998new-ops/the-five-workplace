@@ -13,7 +13,8 @@
       "team_lead": "Team lead",
       "member": "Member"
     },
-    "close": "Close"
+    "close": "Close",
+    "anotherCompany": "Choose another company"
   },
   "chooseCompany": {
     "heroTitle": "Where to today?",
@@ -29,10 +30,7 @@
     "opening": "Opening {company}",
     "openingLine": "Opening your other company…",
     "off": "Workplace is not on",
-    "askToTurnOn": "Ask {owner} to turn it on.",
-    "noAccess": "You don't have access to {company}.",
-    "askForWorkplace": "Ask {owner} to give you Workplace.",
-    "another": "Choose another company"
+    "askToTurnOn": "Ask {owner} to turn it on."
   },
   "newCompany": {
     "title": "Create a new company?",
@@ -49,5 +47,13 @@
     "create": "Create a new company",
     "creating": "Setting up…",
     "failed": "Couldn't create the company. Try again."
+  },
+  "noAccess": {
+    "ended": "You no longer have access to {company}",
+    "endedLine": "Ask the Owner or an admin if you think this is a mistake.",
+    "never": "You don't have access to {company}.",
+    "neverLine": "Ask {owner} to give you Workplace.",
+    "noCompany": "You are not in a company yet",
+    "noCompanyLine": "Ask your team for an invite, or start your own."
   }
 }

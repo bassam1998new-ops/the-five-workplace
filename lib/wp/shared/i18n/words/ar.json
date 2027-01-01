@@ -13,7 +13,8 @@
       "team_lead": "قائد فريق",
       "member": "عضو"
     },
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "anotherCompany": "اختيار شركة أخرى"
   },
   "chooseCompany": {
     "heroTitle": "أي شركة اليوم؟",
@@ -29,10 +30,7 @@
     "opening": "جارٍ فتح {company}",
     "openingLine": "جارٍ فتح الشركة الأخرى…",
     "off": "Workplace غير مفعّل",
-    "askToTurnOn": "التفعيل عن طريق {owner}.",
-    "noAccess": "لا توجد لك صلاحية في {company}.",
-    "askForWorkplace": "يمكنك طلب Workplace من {owner}.",
-    "another": "اختيار شركة أخرى"
+    "askToTurnOn": "التفعيل عن طريق {owner}."
   },
   "newCompany": {
     "title": "إنشاء شركة جديدة؟",
@@ -49,5 +47,13 @@
     "create": "إنشاء شركة جديدة",
     "creating": "جارٍ الإعداد…",
     "failed": "تعذّر إنشاء الشركة. يمكنك إعادة المحاولة."
+  },
+  "noAccess": {
+    "ended": "انتهت صلاحية دخولك إلى {company}",
+    "endedLine": "إن كان هذا خطأ، يمكنك التواصل مع مالك الشركة أو أحد المشرفين.",
+    "never": "لا توجد لك صلاحية في {company}.",
+    "neverLine": "يمكنك طلب Workplace من {owner}.",
+    "noCompany": "لا توجد شركة في حسابك بعد",
+    "noCompanyLine": "يمكنك طلب دعوة من فريقك أو إنشاء شركتك."
   }
 }

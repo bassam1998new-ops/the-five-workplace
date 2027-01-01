@@ -16,7 +16,7 @@ export type ChooseCompanyState =
       readonly turnOnFailed?: boolean | undefined;
       readonly creating?: "busy" | "failed" | undefined;
     }
-  | { readonly kind: "opening" | "closed"; readonly company: Company };
+  | { readonly kind: "opening" | "off"; readonly company: Company };
 
 export interface ChooseCompanyProps {
   readonly state: ChooseCompanyState;
@@ -50,23 +50,18 @@ function Opening({ line }: { readonly line: string }): ReactElement {
   );
 }
 
-function Closed({
-  company,
+function WorkplaceIsOff({
+  company: { ownerName: owner },
   onRetry,
   onSignOut,
 }: { readonly company: Company } & Pick<ChooseCompanyProps, "onRetry" | "onSignOut">): ReactElement {
   const t = useTranslations("chooseCompany");
   const access = useTranslations("access");
-  const { name, ownerName: owner, workplaceOn } = company;
-  const ask = workplaceOn ? "askForWorkplace" : "askToTurnOn";
   return (
-    <AccountFrame
-      title={workplaceOn ? t("noAccess", { company: name }) : t("off")}
-      line={owner === null ? undefined : t(ask, { owner })}
-    >
+    <AccountFrame title={t("off")} line={owner === null ? undefined : t("askToTurnOn", { owner })}>
       <div className="grid gap-2">
         <Button variant="main" onClick={onRetry}>
-          {t("another")}
+          {access("anotherCompany")}
         </Button>
         <Button onClick={onSignOut}>{access("signOut")}</Button>
       </div>
@@ -101,9 +96,13 @@ function CreateNew({
         companies={[first.name, ...others.map(({ name }) => name)]}
         creating={creating}
         onCreate={onCreate}
-        onGoTo={() => {
-          onOpen(first);
-        }}
+        onGoTo={
+          others.length === 0 && first.role !== null
+            ? () => {
+                onOpen(first);
+              }
+            : undefined
+        }
         onClose={() => {
           setAsking(false);
         }}
@@ -180,8 +179,10 @@ export function ChooseCompany({ state, ...actions }: ChooseCompanyProps): ReactE
           <Opening line={t("openingLine")} />
         </AccountFrame>
       );
-    case "closed":
-      return <Closed company={state.company} onRetry={actions.onRetry} onSignOut={actions.onSignOut} />;
+    case "off":
+      return (
+        <WorkplaceIsOff company={state.company} onRetry={actions.onRetry} onSignOut={actions.onSignOut} />
+      );
     case "choose":
       return <List state={state} {...actions} />;
   }
