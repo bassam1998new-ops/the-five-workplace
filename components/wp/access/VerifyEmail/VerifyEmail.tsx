@@ -3,11 +3,11 @@ import { useTranslations } from "next-intl";
 import type { ReactElement } from "react";
 import { Chip } from "../../ui";
 import { AccountFrame } from "../AccountFrame";
-import { SIGN_IN } from "../addresses";
+import { HaveAccount } from "../HaveAccount";
 import { CodeForm } from "../CodeInput";
 import { clockOf } from "../SignIn";
 import { SignUpNotice, type SignUpProblem } from "../SignUp";
-import { TextButton, TextLink } from "../TextLink";
+import { TextButton } from "../TextLink";
 
 export interface VerifyEmailProps {
   readonly email: string;
@@ -44,12 +44,7 @@ export function VerifyEmail({
         strong: (words) => <strong className="font-semibold text-head">{words}</strong>,
         change: (words) => <TextButton onClick={onChangeEmail}>{words}</TextButton>,
       })}
-      aside={
-        <>
-          <span className="text-quiet">{t("haveAccount")}</span>{" "}
-          <TextLink href={SIGN_IN}>{signIn("signIn")}</TextLink>
-        </>
-      }
+      aside={<HaveAccount />}
     >
       {problem !== undefined && <SignUpNotice problem={problem} />}
       <CodeForm

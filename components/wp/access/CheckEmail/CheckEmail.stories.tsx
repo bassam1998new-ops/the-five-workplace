@@ -1,11 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { screen, userEvent } from "storybook/test";
+import { typingCode } from "../CodeInput/type-code";
 import { CheckEmail } from "./CheckEmail";
 
 const nothing = (): void => undefined;
-const typing = (code: string) => async (): Promise<void> => {
-  await userEvent.type(screen.getByRole("textbox"), code);
-};
 
 const meta = {
   title: "Check your email",
@@ -18,6 +15,6 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const WholeWindow: Story = { tags: ["wide"], play: typing("481") };
-export const WrongCode: Story = { args: { problem: { kind: "wrong" } }, play: typing("481920{Enter}") };
+export const WholeWindow: Story = { tags: ["wide"], play: typingCode("481") };
+export const WrongCode: Story = { args: { problem: { kind: "wrong" } }, play: typingCode("481920{Enter}") };
 export const TooManyCodes: Story = { args: { problem: { kind: "too-many-codes", seconds: 540 } } };

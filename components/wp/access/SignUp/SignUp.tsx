@@ -3,9 +3,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactElement, type SubmitEvent } from "react";
 import { Button, Notice } from "../../ui";
 import { AccountFrame } from "../AccountFrame";
-import { SIGN_IN } from "../addresses";
+import { HaveAccount } from "../HaveAccount";
 import { OtherWays, type OtherWaysProps } from "../OtherWays";
-import { TextLink } from "../TextLink";
 import { LoginFields } from "./LoginFields";
 import { EMPTY_SIGN_UP, errorsOf, type Refusal, type SignUpForm } from "./sign-up-form";
 import { SignUpNotice, type SignUpProblem } from "./SignUpNotice";
@@ -74,20 +73,9 @@ export function SignUp({
   ...ways
 }: SignUpProps): ReactElement {
   const t = useTranslations("signUp");
-  const signIn = useTranslations("signIn");
   const { page, fields, wrongFields, isTaken, submit } = useForm({ before, refusal, onCreate });
   return (
-    <AccountFrame
-      title={t("title")}
-      line={t("line")}
-      switchesLanguage
-      aside={
-        <>
-          <span className="text-quiet">{t("haveAccount")}</span>{" "}
-          <TextLink href={SIGN_IN}>{signIn("signIn")}</TextLink>
-        </>
-      }
-    >
+    <AccountFrame title={t("title")} line={t("line")} switchesLanguage aside={<HaveAccount />}>
       {problem !== undefined && <SignUpNotice problem={problem} />}
       {wrongFields > 1 && (
         <Notice tone="bad" icon={<TriangleAlert />}>
