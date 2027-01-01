@@ -1,9 +1,9 @@
 import { TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useId, useState, type ReactElement, type SubmitEvent } from "react";
-import { Button, Notice } from "../../ui";
+import type { ReactElement } from "react";
+import { Notice } from "../../ui";
 import { AccountFrame } from "../AccountFrame";
-import { CODE_LENGTH, CodeInput } from "../CodeInput";
+import { CodeForm } from "../CodeInput";
 import { SignInNotice, minutesIn, type SignInProblem } from "../SignIn";
 import { TextButton } from "../TextLink";
 
@@ -42,18 +42,7 @@ export function CheckEmail({
   onChangeEmail,
 }: CheckEmailProps): ReactElement {
   const t = useTranslations("signIn");
-  const wrongId = useId();
-  const [code, setCode] = useState("");
-  const [tried, setTried] = useState("");
-  const isWrong = problem?.kind === "wrong" && code === tried;
   const nothingSent = problem?.kind === "too-many-codes";
-
-  const submit = (event: SubmitEvent): void => {
-    event.preventDefault();
-    if (code.length < CODE_LENGTH) return;
-    setTried(code);
-    onCode(code);
-  };
 
   return (
     <AccountFrame
@@ -62,15 +51,13 @@ export function CheckEmail({
       steps={["done", "now", "next"]}
     >
       {problem !== undefined && problem.kind !== "wrong" && <CodeNotice problem={problem} />}
-      <form noValidate className="grid gap-4" onSubmit={submit}>
-        <CodeInput label={t("code")} code={code} onCode={setCode} isWrong={isWrong} describedBy={wrongId} />
-        <p id={wrongId} role="alert" className="text-label font-semibold text-danger-text empty:hidden">
-          {isWrong && t("codeWrong")}
-        </p>
-        <Button variant="main" type="submit" loading={isBusy} disabled={!canTry(problem)}>
-          {t(isBusy ? "signingIn" : "signIn")}
-        </Button>
-      </form>
+      <CodeForm
+        wrong={problem?.kind === "wrong" ? t("codeWrong") : undefined}
+        button={t(isBusy ? "signingIn" : "signIn")}
+        isBusy={isBusy}
+        isDisabled={!canTry(problem)}
+        onCode={onCode}
+      />
       <div className="flex flex-wrap justify-between gap-x-4 text-label">
         <TextButton onClick={onChangeEmail}>{t("changeEmail")}</TextButton>
         {!nothingSent && <TextButton onClick={onResend}>{t("resendCode")}</TextButton>}

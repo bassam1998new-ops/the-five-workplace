@@ -21,7 +21,7 @@ export function CompanySignIn(): ReactElement {
           if (email.read() !== undefined) email.refuse("noCompanySignIn");
         }}
       >
-        <EmailField entry={email} />
+        <EmailField value={email.typed} error={email.error} onType={email.type} />
         <Button variant="main" type="submit">
           {t("continue")}
         </Button>

@@ -28,7 +28,7 @@ export function AskLink({ problem, isBusy = false, onAsk }: AskLinkProps): React
           if (email !== undefined) onAsk(email);
         }}
       >
-        <EmailField entry={entry} />
+        <EmailField value={entry.typed} error={entry.error} onType={entry.type} />
         <Button variant="main" type="submit" loading={isBusy} disabled={problem?.kind === "too-many"}>
           {t(isBusy ? "sending" : "send")}
         </Button>

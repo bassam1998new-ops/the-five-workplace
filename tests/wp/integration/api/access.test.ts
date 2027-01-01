@@ -1,6 +1,8 @@
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as askCode } from "../../../../app/api/workplace/v1/auth/code/route";
+import { POST as finishAccount } from "../../../../app/api/workplace/v1/auth/new-account/finish/route";
+import { POST as startAccount } from "../../../../app/api/workplace/v1/auth/new-account/route";
 import { POST as setNewPassword } from "../../../../app/api/workplace/v1/auth/new-password/route";
 import { POST as signInWithPassword } from "../../../../app/api/workplace/v1/auth/password/route";
 import { POST as askResetLink } from "../../../../app/api/workplace/v1/auth/reset-link/route";
@@ -10,21 +12,31 @@ import { GET as getMe } from "../../../../app/api/workplace/v1/me/route";
 import { PUT as choose } from "../../../../app/api/workplace/v1/me/workspace/route";
 import { POST as createWorkspace } from "../../../../app/api/workplace/v1/workspaces/route";
 import { zError } from "../../../../lib/wp/api/generated/zod.gen";
-import { visitorOfRequest } from "../../../../lib/wp/access/server";
+import { signUpOfRequest, visitorOfRequest } from "../../../../lib/wp/access/server";
+import { TooManyTries } from "../../../../lib/wp/access/domain/tries";
 import type { FiveAccount } from "../../../../lib/wp/access/domain/account";
 import type { Accounts } from "../../../../lib/wp/access/ports";
 import * as fakes from "../../unit/access/fake-accounts";
 
 vi.mock("../../../../lib/wp/access/server", async () => {
   const { looseGuards } = await import("../../unit/access/fake-accounts");
-  return { visitorOfRequest: vi.fn(), guards: looseGuards() };
+  return { visitorOfRequest: vi.fn(), signUpOfRequest: vi.fn(), guards: looseGuards() };
 });
 
 const ACME = { ...fakes.ACME, orgId: "0b0e6f0a-4a0e-4c55-9a55-3f6f0f1f0a01" };
 const BLUE = { ...fakes.BLUE, orgId: "0b0e6f0a-4a0e-4c55-9a55-3f6f0f1f0a02" };
 const HR_ONLY = { ...fakes.HR_ONLY, orgId: "0b0e6f0a-4a0e-4c55-9a55-3f6f0f1f0a03" };
 const EMAIL = "sara@example.com";
-const { accountIn, fakeAccounts, fakeVisitor } = fakes;
+const { accountIn, ATTEMPT, fakeAccounts, fakeSignUp, fakeVisitor } = fakes;
+const PERSON = {
+  email: EMAIL,
+  password: "Correct horse 9",
+  firstName: "Sara",
+  lastName: "Nabil",
+  locale: "en",
+  termsAccepted: true,
+};
+const FINISH = { person: PERSON, code: "481920", office: { name: "Harbor Studio", accountType: "company" } };
 
 type Route = (req: NextRequest, segments: { params: Promise<Record<string, string>> }) => Promise<Response>;
 
@@ -60,6 +72,8 @@ const ROUTES = [
   ["sign in with a password", signInWithPassword, { email: EMAIL, password: "secret" }],
   ["ask a reset link", askResetLink, { email: EMAIL }],
   ["set a new password", setNewPassword, { token: "token", password: "Correct horse 9" }],
+  ["start an account", startAccount, PERSON],
+  ["finish an account", finishAccount, FINISH],
   ["sign out", signOut, undefined],
   ["choose", choose, { id: ACME.orgId }],
   ["create", createWorkspace, { name: "New Co" }],
@@ -211,6 +225,44 @@ describe("a forgotten password", () => {
     const response = await send(setNewPassword, { token: "token", password });
     expect(response.status).toBe(status);
     expect(code === undefined ? undefined : await codeOf(response)).toBe(code);
+  });
+});
+
+describe("a new account", () => {
+  it("sends the code, and opens account and office with it", async () => {
+    const visitor = comesFrom(accountIn());
+    const signUp = fakeSignUp();
+    vi.mocked(signUpOfRequest).mockResolvedValue(signUp);
+    expect((await send(startAccount, PERSON)).status).toBe(204);
+    expect(signUp.kept()).toEqual(ATTEMPT);
+    const opened = await send(finishAccount, FINISH);
+    expect([opened.status, await opened.json()]).toEqual([201, { next: "office" }]);
+    expect(visitor.chosen()).toBe("org-new");
+  });
+
+  it.each([
+    ["password-leaked", 422, "WP_PASSWORD_LEAKED"],
+    ["code-old", 410, "WP_CODE_OLD"],
+    ["has-account", 409, "WP_ACCOUNT_EXISTS"],
+    ["failed", 500, "WP_ACCOUNT_NOT_OPENED"],
+    [new TooManyTries(61_000), 429, "WP_TOO_MANY_TRIES"],
+  ] as const)("answers %s with %i", async (refusal, status, code) => {
+    comesFrom(null);
+    const finish = () => Promise.resolve(refusal);
+    vi.mocked(signUpOfRequest).mockResolvedValue(fakeSignUp({ finish }, ATTEMPT));
+    const answer = await send(finishAccount, FINISH);
+    expect([answer.status, await codeOf(answer)]).toEqual([status, code]);
+  });
+
+  it("asks for the agreement to the terms", async () => {
+    vi.mocked(signUpOfRequest).mockResolvedValue(fakeSignUp());
+    expect((await send(startAccount, { ...PERSON, termsAccepted: false })).status).toBe(400);
+  });
+
+  it("stays closed while Workplace may not open accounts", async () => {
+    vi.mocked(signUpOfRequest).mockResolvedValue(null);
+    const answer = await send(startAccount, PERSON);
+    expect([answer.status, await codeOf(answer)]).toEqual([409, "WP_SIGN_UP_NOT_CONNECTED"]);
   });
 });
 

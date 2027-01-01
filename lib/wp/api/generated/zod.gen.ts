@@ -46,6 +46,34 @@ export const zSetNewPassword = z.object({
     password: z.string().max(200)
 }).strict();
 
+export const zNewAccount = z.object({
+    email: z.string().max(254),
+    password: z.string().max(200),
+    firstName: z.string().min(1).max(40),
+    lastName: z.string().min(1).max(40),
+    locale: z.enum(['en', 'ar']),
+    termsAccepted: z.literal(true)
+}).strict();
+
+export const zNewOffice = z.object({
+    name: z.string().min(1).max(120),
+    accountType: z.enum(['company', 'freelancer'])
+}).strict();
+
+export const zFinishNewAccount = z.object({
+    person: zNewAccount,
+    code: z.string().max(20),
+    office: zNewOffice
+}).strict();
+
+export const zOpenedAccount = z.object({
+    next: z.enum([
+        'office',
+        'companies',
+        'sign-in'
+    ])
+}).strict();
+
 export const zChooseWorkspace = z.object({
     id: z.uuid()
 }).strict();
@@ -166,6 +194,28 @@ export const zSetNewPasswordHeaders = z.object({
  * The new password works from now on.
  */
 export const zSetNewPasswordResponse = z.void();
+
+export const zStartAccountBody = zNewAccount;
+
+export const zStartAccountHeaders = z.object({
+    'Idempotency-Key': z.uuid().optional()
+});
+
+/**
+ * A code is on its way.
+ */
+export const zStartAccountResponse = z.void();
+
+export const zFinishAccountBody = zFinishNewAccount;
+
+export const zFinishAccountHeaders = z.object({
+    'Idempotency-Key': z.uuid().optional()
+});
+
+/**
+ * The account is open.
+ */
+export const zFinishAccountResponse = zOpenedAccount;
 
 /**
  * The signed-in person.

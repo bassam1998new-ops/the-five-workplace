@@ -7,7 +7,8 @@ type EmailError = "emailMissing" | "emailInvalid" | "noCompanySignIn";
 
 export interface EmailEntry {
   readonly typed: string;
-  readonly error: EmailError | undefined;
+  /** What is wrong, in words. */
+  readonly error: string | undefined;
   readonly type: (typed: string) => void;
   readonly refuse: (error: EmailError) => void;
   /** The address to use. Without one, the field says what is missing. */
@@ -15,11 +16,12 @@ export interface EmailEntry {
 }
 
 export function useEmail(before = ""): EmailEntry {
+  const t = useTranslations("signIn");
   const [typed, setTyped] = useState(before);
   const [error, setError] = useState<EmailError>();
   return {
     typed,
-    error,
+    error: error && t(error),
     type: (next) => {
       setTyped(next);
       setError(undefined);
@@ -33,10 +35,17 @@ export function useEmail(before = ""): EmailEntry {
   };
 }
 
-export function EmailField({ entry }: { readonly entry: EmailEntry }): ReactElement {
+export interface EmailFieldProps {
+  readonly value: string;
+  /** What is wrong, in words. */
+  readonly error: string | undefined;
+  readonly onType: (typed: string) => void;
+}
+
+export function EmailField({ value, error, onType }: EmailFieldProps): ReactElement {
   const t = useTranslations("signIn");
   return (
-    <Field label={t("email")} error={entry.error && t(entry.error)}>
+    <Field label={t("email")} error={error}>
       {(control) => (
         <Input
           {...control}
@@ -44,9 +53,9 @@ export function EmailField({ entry }: { readonly entry: EmailEntry }): ReactElem
           name="email"
           autoComplete="username"
           placeholder={t("emailExample")}
-          value={entry.typed}
+          value={value}
           onChange={({ target }) => {
-            entry.type(target.value);
+            onType(target.value);
           }}
         />
       )}

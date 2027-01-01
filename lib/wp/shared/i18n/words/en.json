@@ -93,7 +93,8 @@
     "companyTitle": "Sign in with your company",
     "companyLine": "Use the email your company gave you.",
     "back": "Back to sign in",
-    "continue": "Continue"
+    "continue": "Continue",
+    "codeShort": "Enter the 6-digit code."
   },
   "resetPassword": {
     "title": "Reset your password",
@@ -130,5 +131,38 @@
     "oldLine": "Reset links work once and for a short time.",
     "sendNew": "Send a new link",
     "passwordMissing": "Create a password."
+  },
+  "signUp": {
+    "title": "Create your account",
+    "line": "Start free. No credit card needed.",
+    "haveAccount": "Already have an account?",
+    "accountType": "Account type",
+    "forTeam": "Your team works here together.",
+    "forClients": "Just you and your clients.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "firstMissing": "Enter your first name.",
+    "lastMissing": "Enter your last name.",
+    "workMail": "Use your work email so teammates can find you.",
+    "agree": "I agree to the <terms>Terms</terms> and the <privacy>Privacy Policy</privacy>",
+    "termsMissing": "Accept the Terms and Privacy Policy to continue.",
+    "manyWrong": "Fill in the {count} highlighted fields.",
+    "create": "Create account",
+    "creating": "Creating…",
+    "emailTaken": "This email already has an account.",
+    "signInInstead": "Sign in instead",
+    "invited": "Your company has invited you. Use the link in the invite email.",
+    "passwordLeaked": "This password appears in known data breaches. Choose a different one.",
+    "failed": "Couldn't create your account. Try again in a moment.",
+    "offline": "You are offline. Connect to create your account.",
+    "tooManyTries": "Too many tries. Wait {minutes, plural, one {# minute} other {# minutes}}.",
+    "codeSent": "Enter the 6-digit code we sent to <strong>{email}</strong>. <change>Change email</change>",
+    "codeWrong": "That code doesn't match. Check it and try again.",
+    "codeOld": "That code has expired. We sent you a new one.",
+    "verify": "Verify email",
+    "verifying": "Verifying…",
+    "verified": "Email verified",
+    "opening": "Setting up…",
+    "resendIn": "Resend in {wait}"
   }
 }

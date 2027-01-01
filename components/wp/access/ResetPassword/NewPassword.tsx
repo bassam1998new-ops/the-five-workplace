@@ -1,12 +1,10 @@
-import { Check, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactElement, type SubmitEvent } from "react";
-import { isGoodPassword } from "../../../../lib/wp/shared/new-password";
 import { Button, Notice } from "../../ui";
 import { AccountFrame } from "../AccountFrame";
-import { PasswordField } from "../PasswordField";
 import { BackToSignIn } from "../BackToSignIn";
-import { PasswordChecks } from "./PasswordChecks";
+import { PasswordPair, passwordErrorsOf } from "../PasswordPair";
 
 export interface NewPasswordProps {
   readonly hasFailed?: boolean;
@@ -14,30 +12,17 @@ export interface NewPasswordProps {
   readonly onSave: (password: string) => void;
 }
 
-type Error = "passwordMissing" | "passwordWeak" | "againMissing" | "differ";
-
-function errorsOf(password: string, again: string): { readonly password?: Error; readonly again?: Error } {
-  if (password === "") return { password: "passwordMissing" };
-  if (!isGoodPassword(password)) return { password: "passwordWeak" };
-  if (again === "") return { again: "againMissing" };
-  return again === password ? {} : { again: "differ" };
-}
-
 /** Set a new password, from the link in the email. */
 export function NewPassword({ hasFailed = false, isBusy = false, onSave }: NewPasswordProps): ReactElement {
   const t = useTranslations("resetPassword");
-  const [password, setPassword] = useState("");
-  const [again, setAgain] = useState("");
-  const [isShown, setIsShown] = useState(false);
+  const [typed, setTyped] = useState({ password: "", again: "" });
   const [wasSent, setWasSent] = useState(false);
-  const errors = errorsOf(password, again);
-  const wordsOf = (error: Error | undefined): string | undefined =>
-    wasSent && error !== undefined ? t(error) : undefined;
+  const { password, again } = passwordErrorsOf(typed);
 
   const submit = (event: SubmitEvent): void => {
     event.preventDefault();
     setWasSent(true);
-    if (errors.password === undefined && errors.again === undefined) onSave(password);
+    if (password === undefined && again === undefined) onSave(typed.password);
   };
 
   return (
@@ -48,30 +33,14 @@ export function NewPassword({ hasFailed = false, isBusy = false, onSave }: NewPa
         </Notice>
       )}
       <form noValidate className="grid gap-4" onSubmit={submit}>
-        <PasswordField
+        <PasswordPair
+          {...typed}
           label={t("password")}
-          placeholder={t("passwordExample")}
-          value={password}
-          error={wordsOf(errors.password)}
-          onType={setPassword}
-          isShown={isShown}
-          onShow={setIsShown}
+          errors={wasSent ? { password: password && t(password), again: again && t(again) } : {}}
+          onType={(part) => {
+            setTyped((before) => ({ ...before, ...part }));
+          }}
         />
-        <PasswordChecks password={password} />
-        <PasswordField
-          label={t("again")}
-          placeholder={t("againExample")}
-          value={again}
-          error={wordsOf(errors.again)}
-          onType={setAgain}
-          isShown={isShown}
-        />
-        {again !== "" && again === password && (
-          <p role="status" className="-mt-2 flex items-center gap-1.5 text-label font-medium text-green">
-            <Check aria-hidden="true" className="size-4" />
-            {t("match")}
-          </p>
-        )}
         <Button variant="main" type="submit" loading={isBusy}>
           {t(isBusy ? "updating" : "update")}
         </Button>

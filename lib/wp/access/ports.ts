@@ -1,4 +1,6 @@
 import type { FiveAccount } from "./domain/account";
+import type { Attempt, NewPerson } from "./domain/new-account";
+import type { TooManyTries } from "./domain/tries";
 
 export type SendCodeAnswer = "sent" | "too-many" | "failed";
 export type CheckAnswer = "signed-in" | "wrong" | "too-many" | "failed";
@@ -32,5 +34,40 @@ export interface Accounts {
 /** Remembers which company this browser works in. The database checks it again on every request. */
 export interface CompanyChoice {
   readonly remember: (orgId: string) => void;
+  readonly forget: () => void;
+}
+
+export type AccountRefusal =
+  | "bad-email"
+  | "bad-name"
+  | "password-weak"
+  | "password-leaked"
+  | "code-wrong"
+  | "code-old"
+  | "start-again"
+  | "has-account"
+  | "invited"
+  | "failed";
+
+/** Opens The Five accounts. Nothing exists, and no password is kept, until the code from the email is right. */
+export interface NewAccounts {
+  /** With an earlier attempt it sends another code for the same try. */
+  readonly start: (
+    person: NewPerson,
+    from: string,
+    again: Attempt | undefined,
+  ) => Promise<{ readonly attempt: Attempt } | AccountRefusal | TooManyTries>;
+  readonly finish: (
+    person: NewPerson,
+    from: string,
+    attempt: Attempt,
+    code: string,
+  ) => Promise<"made" | AccountRefusal | TooManyTries>;
+}
+
+/** Keeps the attempt between the two steps, where no script of the page can read it. */
+export interface AttemptMemory {
+  readonly read: () => Attempt | undefined;
+  readonly keep: (attempt: Attempt) => void;
   readonly forget: () => void;
 }

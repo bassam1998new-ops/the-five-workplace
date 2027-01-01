@@ -1,41 +1,23 @@
-import { KeyRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactElement, type ReactNode, type SubmitEvent } from "react";
 import { Button, Field, Input } from "../../ui";
 import { AccountFrame } from "../AccountFrame";
-import { FORGOT, START } from "../addresses";
+import { FORGOT, SIGN_UP } from "../addresses";
 import { EmailField, useEmail } from "../EmailField";
+import { OtherWays, type OtherWaysProps } from "../OtherWays";
 import { TextButton, TextLink } from "../TextLink";
 import { clockOf } from "./clock";
 import { SignInNotice, type SignInProblem } from "./SignInNotice";
 
-export interface SignInProps {
+export interface SignInProps extends OtherWaysProps {
   /** What was typed before, when the person comes back from the code page. */
   readonly email?: string;
   readonly problem?: SignInProblem | undefined;
   /** In place of a problem: what went well before the person came here. */
   readonly news?: ReactNode;
   readonly isBusy?: boolean;
-  /** Left out while Google sign-in is switched off for The Five accounts. */
-  readonly onGoogle?: () => void;
-  readonly onCompany: () => void;
   readonly onCode: (email: string) => void;
   readonly onSignIn: (email: string, password: string) => void;
-}
-
-function OtherWays({ onGoogle, onCompany }: Pick<SignInProps, "onGoogle" | "onCompany">): ReactElement {
-  const t = useTranslations("signIn");
-  return (
-    <div className="grid grid-cols-2 gap-2">
-      <Button className="px-4!" disabled={onGoogle === undefined} onClick={onGoogle}>
-        {t("google")}
-      </Button>
-      <Button className="px-4!" onClick={onCompany}>
-        <KeyRound aria-hidden="true" className="size-4" />
-        {t("company")}
-      </Button>
-    </div>
-  );
 }
 
 interface PasswordEntry {
@@ -120,14 +102,14 @@ export function SignIn({
       switchesLanguage
       aside={
         <>
-          <span className="text-quiet">{t("newHere")}</span> <TextLink href={START}>{t("start")}</TextLink>
+          <span className="text-quiet">{t("newHere")}</span> <TextLink href={SIGN_UP}>{t("start")}</TextLink>
         </>
       }
     >
       {problem === undefined ? news : <SignInNotice problem={problem} />}
       <OtherWays {...ways} />
       <form noValidate className="grid gap-4" onSubmit={submit}>
-        <EmailField entry={email} />
+        <EmailField value={email.typed} error={email.error} onType={email.type} />
         <Password
           entry={password}
           isWrong={problem?.kind === "wrong"}

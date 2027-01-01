@@ -62,6 +62,45 @@ export type SetNewPassword = {
     password: string;
 };
 
+export type NewAccount = {
+    email: string;
+    /**
+     * At least 12 characters, with upper and lower case, and a number or symbol.
+     */
+    password: string;
+    firstName: string;
+    lastName: string;
+    /**
+     * The language of the email.
+     */
+    locale: 'en' | 'ar';
+    /**
+     * The person agreed to the Terms and the Privacy Policy.
+     */
+    termsAccepted: true;
+};
+
+export type FinishNewAccount = {
+    person: NewAccount;
+    code: string;
+    office: NewOffice;
+};
+
+export type NewOffice = {
+    /**
+     * The name of the company, or of the freelancer.
+     */
+    name: string;
+    accountType: 'company' | 'freelancer';
+};
+
+export type OpenedAccount = {
+    /**
+     * Where the person goes on. Companies when the office could not be opened, and sign-in when they could not be signed in. The account is there in every case.
+     */
+    next: 'office' | 'companies' | 'sign-in';
+};
+
 export type ChooseWorkspace = {
     id: string;
 };
@@ -430,6 +469,110 @@ export type SetNewPasswordResponses = {
 };
 
 export type SetNewPasswordResponse = SetNewPasswordResponses[keyof SetNewPasswordResponses];
+
+export type StartAccountData = {
+    body: NewAccount;
+    headers?: {
+        'Idempotency-Key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/auth/new-account';
+};
+
+export type StartAccountErrors = {
+    /**
+     * The request failed validation.
+     */
+    400: Error;
+    /**
+     * The signed-in user may not do this.
+     */
+    403: Error;
+    /**
+     * The current state does not allow this.
+     */
+    409: Error;
+    /**
+     * The resource has expired.
+     */
+    410: Error;
+    /**
+     * A business rule refused the request.
+     */
+    422: Error;
+    /**
+     * The rate limit is reached.
+     */
+    429: Error;
+    /**
+     * Something failed on the server.
+     */
+    500: Error;
+};
+
+export type StartAccountError = StartAccountErrors[keyof StartAccountErrors];
+
+export type StartAccountResponses = {
+    /**
+     * A code is on its way.
+     */
+    204: void;
+};
+
+export type StartAccountResponse = StartAccountResponses[keyof StartAccountResponses];
+
+export type FinishAccountData = {
+    body: FinishNewAccount;
+    headers?: {
+        'Idempotency-Key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/auth/new-account/finish';
+};
+
+export type FinishAccountErrors = {
+    /**
+     * The request failed validation.
+     */
+    400: Error;
+    /**
+     * The signed-in user may not do this.
+     */
+    403: Error;
+    /**
+     * The current state does not allow this.
+     */
+    409: Error;
+    /**
+     * The resource has expired.
+     */
+    410: Error;
+    /**
+     * A business rule refused the request.
+     */
+    422: Error;
+    /**
+     * The rate limit is reached.
+     */
+    429: Error;
+    /**
+     * Something failed on the server.
+     */
+    500: Error;
+};
+
+export type FinishAccountError = FinishAccountErrors[keyof FinishAccountErrors];
+
+export type FinishAccountResponses = {
+    /**
+     * The account is open.
+     */
+    201: OpenedAccount;
+};
+
+export type FinishAccountResponse = FinishAccountResponses[keyof FinishAccountResponses];
 
 export type GetMeData = {
     body?: never;

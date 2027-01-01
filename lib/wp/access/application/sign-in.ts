@@ -3,7 +3,7 @@ import { onlyOfficeOf, type FiveAccount } from "../domain/account";
 import { TooManyTries, type Limit } from "../domain/tries";
 import type { Accounts, CheckAnswer, CompanyChoice, SendCodeAnswer } from "../ports";
 
-const CODE = /^[0-9]{6}$/u;
+export const CODE = /^[0-9]{6}$/u;
 // The accounts service counts too, and does not say for how long.
 const ITS_WAIT_MS = 60_000;
 

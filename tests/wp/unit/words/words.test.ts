@@ -22,6 +22,13 @@ const valuesIn = (line: string): string[] =>
 const withoutNames = (line: string): string =>
   line.replaceAll(VALUE, "{}").replaceAll("The Five Space", "{}");
 
+/** Every form of a line that is counted as a whole, or the line itself. */
+function formsOf(line: string): string[] {
+  const [, forms] = /^\{\w+, plural, (.+)\}$/u.exec(line) ?? [];
+  if (forms === undefined) return [withoutNames(line)];
+  return Array.from(forms.matchAll(/\w+ \{([^{}]+)\}/gu), ([, form = ""]) => form.replaceAll("#", "{}"));
+}
+
 const LIST = join(import.meta.dirname, "../../../../prototype/arabic/words.json");
 const designed = JSON.parse(readFileSync(LIST, "utf8")) as Record<string, string | string[]>;
 const inDesign = new Map<string, string[]>();
@@ -48,7 +55,7 @@ describe("the words of the app", () => {
   it.each(flat(english).filter(([, line]) => inDesign.has(withoutNames(line))))(
     "%s has the Arabic of the design",
     (key, line) => {
-      expect(inDesign.get(withoutNames(line))).toContain(withoutNames(ours.get(key) ?? ""));
+      expect(inDesign.get(withoutNames(line))).toEqual(expect.arrayContaining(formsOf(ours.get(key) ?? "")));
     },
   );
 });

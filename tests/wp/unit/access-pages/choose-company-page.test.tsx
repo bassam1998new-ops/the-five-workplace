@@ -3,7 +3,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ChooseCompanyPage } from "../../../../app/wp/(auth)/choose-company/ChooseCompanyPage";
 import { stubPopupLayout } from "../ui/popup-dom";
-import { done, pageDom, press, refused, show, title } from "./page-dom";
+import { done, pageDom, press, refused, show, title, type } from "./page-dom";
 
 const company = (id: string, name: string, over: object = {}) => ({
   id,
@@ -115,7 +115,15 @@ describe("a problem with the account", () => {
     await press(/Choose another company/u);
     await title("You are not in a company yet");
     await press(/Create a new company/u);
-    expect(server.goTo).toHaveBeenCalledExactlyOnceWith("/start");
+    expect(screen.queryByText(/You already belong/u)).toBeNull();
+    type("Company name", "Harbor Studio");
+    await press(/Create a new company/u);
+    await screen.findByText("Couldn't create the company. Try again.");
+    server.answers["POST /workspaces"] = done;
+    await press(/Create a new company/u);
+    await vi.waitFor(() => {
+      expect(server.goTo).toHaveBeenCalledExactlyOnceWith("/wp");
+    });
   });
 
   it("signs out", async () => {
