@@ -127,7 +127,7 @@ All four follow the working rules in the root [AGENTS.md](../AGENTS.md). WP-1 (f
 - Schema check: HR creates the schemas in a core migration (contract item H3; owner, 25 Dec 2026). When `workplace` or `workplace_api` is missing, or the role may not create in it, the runner stops with a clear message and applies nothing. A migration that creates, renames or drops a schema is refused.
 - Checksum check: a file already applied whose checksum changed fails the run (files are never edited after they are pushed).
 - Schema guard: an allowlist. A file may change objects in `workplace` and `workplace_api` only, written with their schema; anything else, and SQL the scan cannot judge, is refused. It reads text, so the database role from contract item H3 is the real guard.
-- CI job `db-migrate-check` (added to `wp-gate`): on a disposable Postgres, run the runner from empty. On every push to `main`, once H2 and H3 are delivered, also run the order check (read only) against the shared staging database with `WP_STAGING_MIGRATOR_DB_URL`.
+- CI job `db-migrate-check` (added to `wp-gate`): on a disposable Postgres, run the runner from empty. On the shared staging database the order check and the run are done by hand on its own server, which CI cannot reach ([how](runbooks/migrations.md#on-the-shared-staging-database)).
 - Deploy: `deploy.yml` (WP-125) runs the runner against the shared staging database (the beta's database) before calling the Coolify webhook. A production database comes later, when there are users.
 
 **Scope out:** Workplace tables beyond the history table (WP-1 and later stories); `core.contract_version()`, the role `workplace_migrator` and the schemas (HR team, contract items H2 and H3).

@@ -36,11 +36,15 @@ For a database on another machine the connection is always encrypted, and `sslmo
 
 A file that fails leaves nothing behind; the files before it stay applied.
 
-## Still to do (#145)
+## On the shared staging database
 
-HR delivered H2 and H3 on the shared staging database on 1 Jan 2027: `core.contract_version()` returns 1, and the schemas and both logins exist ([#2934](https://github.com/bassam1998new-ops/the-five-hr/pull/2934)). Production has none of it yet.
+That database listens only on its own server, and the firewall keeps GitHub's runners out. So a migration is run there by hand, like HR's own, by the thread that owns HR staging:
 
-| Waits for | What |
-| --- | --- |
-| A password for `workplace_migrator` on staging, and the secret `WP_STAGING_MIGRATOR_DB_URL` | A test of the real read of `core.contract_version()`; the read-only order check on every push to `main`; the step in `deploy.yml` that runs the migrations before the app deploy. Until the secret is there that step would fail and stop every deploy of the beta, so it is not added. |
-| The owner | Decide whether to give the runner the database's certificate authority, so that `verify-full` can check the server. |
+1. Merge the migration. The app that is live must keep working with it, because the app deploys first.
+2. Send the commit to the thread that owns HR staging, and say which core contract number it needs.
+3. That thread runs `pnpm wp:migrate --check-only` and then `pnpm wp:migrate` on the server as `workplace_migrator`, and sends back both outputs.
+4. Put the output on the issue. Only then merge code that needs the new tables.
+
+An automatic way in from CI would be a new way into the server, so it is the owner's decision. Until then no job uses the secret `WP_STAGING_MIGRATOR_DB_URL`, and CI proves every migration on an empty database of its own (`db-migrate-check`).
+
+Production has neither the schemas nor the logins yet. Whether the runner gets the database's certificate authority, so that `verify-full` can check the server, is the owner's decision too.
