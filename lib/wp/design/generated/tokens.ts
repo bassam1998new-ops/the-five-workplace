@@ -82,12 +82,12 @@ export const wpTokens = {
   "font": {
     "head": [
       "Inter Tight",
-      "IBM Plex Sans Arabic",
+      "Alexandria",
       "sans-serif"
     ],
     "ui": [
       "Poppins",
-      "IBM Plex Sans Arabic",
+      "Alexandria",
       "sans-serif"
     ]
   },
@@ -95,7 +95,7 @@ export const wpTokens = {
     "title-xl": {
       "fontFamily": [
         "Inter Tight",
-        "IBM Plex Sans Arabic",
+        "Alexandria",
         "sans-serif"
       ],
       "fontWeight": 700,
@@ -106,7 +106,7 @@ export const wpTokens = {
     "title-l": {
       "fontFamily": [
         "Inter Tight",
-        "IBM Plex Sans Arabic",
+        "Alexandria",
         "sans-serif"
       ],
       "fontWeight": 700,
@@ -117,7 +117,7 @@ export const wpTokens = {
     "title-m": {
       "fontFamily": [
         "Inter Tight",
-        "IBM Plex Sans Arabic",
+        "Alexandria",
         "sans-serif"
       ],
       "fontWeight": 700,
@@ -128,7 +128,7 @@ export const wpTokens = {
     "title-s": {
       "fontFamily": [
         "Inter Tight",
-        "IBM Plex Sans Arabic",
+        "Alexandria",
         "sans-serif"
       ],
       "fontWeight": 700,
@@ -139,7 +139,7 @@ export const wpTokens = {
     "body": {
       "fontFamily": [
         "Poppins",
-        "IBM Plex Sans Arabic",
+        "Alexandria",
         "sans-serif"
       ],
       "fontWeight": 400,
@@ -150,7 +150,7 @@ export const wpTokens = {
     "label": {
       "fontFamily": [
         "Poppins",
-        "IBM Plex Sans Arabic",
+        "Alexandria",
         "sans-serif"
       ],
       "fontWeight": 500,
@@ -161,7 +161,7 @@ export const wpTokens = {
     "caption": {
       "fontFamily": [
         "Poppins",
-        "IBM Plex Sans Arabic",
+        "Alexandria",
         "sans-serif"
       ],
       "fontWeight": 400,
@@ -172,7 +172,7 @@ export const wpTokens = {
     "overline": {
       "fontFamily": [
         "Poppins",
-        "IBM Plex Sans Arabic",
+        "Alexandria",
         "sans-serif"
       ],
       "fontWeight": 600,

@@ -70,7 +70,7 @@ Run the GitHub engine checks after changing this crate. Native tests and Chrome 
 
 ## Office rendering
 
-The room map uses the same Poppins and IBM Plex Sans Arabic semibold fonts as the web app. The TrueType files in `crates/office-client/fonts` are the Latin and Arabic WOFF2 subsets from `public/wp/fonts` decompressed for Bevy, with the shaping tables intact. Distribute both copyright and licence notices with the client ([Poppins](../public/wp/fonts/LICENSE-poppins.txt), [IBM Plex Sans Arabic](../public/wp/fonts/LICENSE-ibm-plex-sans-arabic.txt)).
+The room map uses Poppins and IBM Plex Sans Arabic semibold. The web app has Alexandria for Arabic; the map still has to follow (#82). The TrueType files in `crates/office-client/fonts` are the Latin and Arabic WOFF2 subsets of both, decompressed for Bevy, with the shaping tables intact. Distribute both copyright and licence notices with the client ([Poppins](../public/wp/fonts/LICENSE-poppins.txt), [IBM Plex Sans Arabic](crates/office-client/fonts/LICENSE-ibm-plex-sans-arabic.txt)).
 
 Place each door or furniture model in `<asset_base>/<kit_key>.glb`, scene 0, at real scale with its origin at the base centre. If KTX2 loading fails, the renderer tries `<kit_key>.png.glb` with PNG textures. Absent objects keep their rotated footprint. Missing doors leave an open threshold.
 
