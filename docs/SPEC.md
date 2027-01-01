@@ -434,7 +434,7 @@ The office server re-checks membership every 5 minutes with `POST /api/workplace
 
 ### 4a. Permissions matrix
 
-Y = allowed, own = only rows the person created or is assigned to, member = only in channels, projects or rooms the person belongs to, N = denied. Enforced three times: `access.can()` in TS, `workplace.can(action, resource_id)` in SQL used by RLS, and UI hiding. A test table (`tests/wp/rls/permissions.matrix.test.ts`) generates one RLS test per cell.
+Y = allowed, own = only rows the person created or is assigned to, member = only in channels, projects or rooms the person belongs to, N = denied. Enforced three times: `access.can()` in TS, `workplace.can(action, resource_id)` in SQL used by RLS, and UI hiding. `lib/wp/access/domain/permissions.ts` and `workplace.role_rule` hold the same list, and a test compares every cell (`tests/wp/db/access.db-test.ts`).
 
 | Action | Owner | Admin | Team lead | Member | Guest |
 | --- | --- | --- | --- | --- | --- |
@@ -2105,7 +2105,7 @@ Bassam runs more than one builder agent at once. GitHub holds the order, so agen
 - **Lane labels** (`wp:lane-L0` to `wp:lane-L10`, `wp:lane-QA`, and `wp:lane-L6a` / `wp:lane-L6b` for the two AI tracks). One agent per lane label. AI stories keep `wp:lane-L6` too.
 - **Blocked-by links.** Every story lists the stories it needs as GitHub "blocked by" links (taken from its "Depends on" section). A story is not started while one of its Workplace blockers is open.
 - **`wp:parallel-ready`.** The story has no open Workplace blocker: an agent can start it now, next to others. A story that waits for HR only keeps the label, together with its gate label. The agent that closes a story adds the label to the stories this leaves without an open blocker.
-- **Gate labels.** `wp:gate-core-ready`: the story needs items from the HR team's shared core ([#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247)); build against the contract and close the story only when those items are ticked. `wp:gate-billing-ready`: needs Workplace plans and billing (WP-6 and [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) D2) before it can be finished. `wp:gate-pilot-ready`: must be done before the pilot (launch blockers).
+- **Gate labels.** `wp:gate-core-ready`: the story has an open item of the HR team under "blocked by"; build against the [contract](requests/hr-core-contract.md) and close the story only when that item is delivered. `wp:gate-billing-ready`: needs Workplace plans and billing (WP-6 and [#2247](https://github.com/bassam1998new-ops/the-five-hr/issues/2247) D2) before it can be finished. `wp:gate-pilot-ready`: must be done before the pilot (launch blockers).
 - **What to finish first** (owner, 25 Dec 2026). Being ready does not make a story the most urgent. A started story comes before a new one, and within a sprint the story that most other stories wait for comes first: count its GitHub "blocking" links and the stories behind those. A story that cannot close before HR or the owner delivers something gives first place to the next one that can.
 - **Sprint milestones** stay the plan. No story sits in an earlier sprint than any of its blockers (checked 21 Dec 2026).
 

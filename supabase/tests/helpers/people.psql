@@ -1,0 +1,43 @@
+-- Two made-up companies for the tests of a table's rules. Include it after `begin;`: the rollback
+-- at the end of the test takes it all away. `become('member')` makes the next queries that person's.
+create extension if not exists pgtap;
+create schema wp_test;
+create table wp_test.people (name text primary key, org_id uuid not null, person_id uuid not null, user_id uuid not null);
+
+do $$
+declare
+  v_org uuid;
+  v_other uuid;
+  v_group uuid := gen_random_uuid();
+  v_name text;
+  v_person core.people;
+begin
+  insert into public.orgs default values returning id into v_org;
+  insert into public.orgs default values returning id into v_other;
+  insert into core.org_products values (v_org, 'workplace'), (v_other, 'workplace');
+  foreach v_name in array array['owner', 'admin', 'team_lead', 'member', 'guest', 'stranger'] loop
+    insert into core.people (org_id) values (case v_name when 'stranger' then v_other else v_org end)
+      returning * into v_person;
+    insert into core.product_access values
+      (v_person.id, 'workplace', case v_name when 'stranger' then 'owner' else v_name end);
+    insert into wp_test.people values (v_name, v_person.org_id, v_person.id, v_person.user_id);
+    insert into core.group_members values (v_group, v_person.org_id, v_person.id, v_name = 'team_lead');
+  end loop;
+  update public.orgs o set owner_person_id = p.person_id
+    from wp_test.people p where p.org_id = o.id and p.name in ('owner', 'stranger');
+  perform set_config('wp_test.group', v_group::text, true);
+end $$;
+
+create function wp_test.id_of(p_name text) returns uuid language sql stable security definer set search_path = '' as $$
+  select person_id from wp_test.people where name = p_name
+$$;
+-- The company is the person's own, unless a test lets them name another one.
+create function wp_test.become(p_name text, p_company_of text default null) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', user_id, 'role', 'authenticated')::text, true)
+    from wp_test.people where name = p_name;
+  perform set_config('request.headers', json_build_object('x-workplace-id', org_id)::text, true)
+    from wp_test.people where name = coalesce(p_company_of, p_name);
+end $$;
+grant usage on schema wp_test to public;
