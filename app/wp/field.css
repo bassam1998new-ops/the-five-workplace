@@ -1,34 +1,21 @@
 /*
- * The look of every text field (#75): no ring and no box. Focus colours the field's own border and lifts
- * its fill; size and corners stay. A field made of several controls wears this once, on its outer box.
+ * The look of every text field (#75): a quiet fill with no line, and the focus ring of every control.
+ * A field made of several controls wears this once, on its outer box.
  */
-.wp {
-  --wp-field-fill: var(--wp-color-surface2);
-  --wp-field-fill-focus: var(--wp-color-surface);
-}
-
-/* By night "one step up" runs the other way, because the raised surface is the lighter one. */
-.wp.t-night {
-  --wp-field-fill: var(--wp-color-surface);
-  --wp-field-fill-focus: var(--wp-color-surface2);
-}
-
 @utility wp-field {
-  border: 1px solid var(--wp-color-line);
-  background-color: var(--wp-field-fill);
+  /* Unseen until the field is wrong, but forced-colors mode paints it, where the fill is gone. */
+  border: 2px solid transparent;
+  background-color: var(--wp-color-surface2);
 
   /* An open list takes the focus out of its field, which must not look left alone. */
   &:focus-within,
   &[data-state="open"] {
-    border-color: var(--wp-color-field-focus);
-    background-color: var(--wp-field-fill-focus);
-    /* Unseen, but forced-colors mode still paints it. */
-    outline: 2px solid transparent;
+    outline: 3px solid var(--wp-color-signal-focus);
+    outline-offset: 2px;
   }
 
-  /* After the focus rule, so the red border stays while the field has focus. */
   &[aria-invalid="true"],
   &:has([aria-invalid="true"]) {
-    border-color: var(--wp-color-signal-coral);
+    border-color: var(--wp-color-red);
   }
 }

@@ -1,4 +1,14 @@
-import { nameOf, textOf, themeOf, type TextStyle, type Theme, type Token } from "./model.ts";
+import {
+  LOOKS,
+  lookOf,
+  nameOf,
+  textOf,
+  themeOf,
+  type TextStyle,
+  type Look,
+  type Theme,
+  type Token,
+} from "./model.ts";
 
 const variable = (parts: readonly string[]): string => `--wp-${parts.join("-")}`;
 
@@ -62,7 +72,9 @@ const block = (selector: string, entries: readonly [string, string][]): string =
   `${selector} {\n${entries.map(([name, value]) => `  ${name}: ${value};`).join("\n")}\n}\n`;
 
 export function css(tokens: readonly Token[], header: string): string {
-  const of = (theme: Theme | undefined): Token[] => tokens.filter((token) => themeOf(token) === theme);
+  const everywhere = tokens.filter((token) => lookOf(token) === undefined);
+  const of = (theme: Theme | undefined): Token[] => everywhere.filter((token) => themeOf(token) === theme);
+  const inLook = (look: Look): Token[] => tokens.filter((token) => lookOf(token) === look);
   const day = [...of("day"), ...of(undefined)];
   const base = tokens.find((token) => token.path.join(".") === "space.base");
   if (base === undefined) throw new Error("The space.base token is missing");
@@ -73,5 +85,6 @@ export function css(tokens: readonly Token[], header: string): string {
     block("@theme inline", theme),
     block(".wp", day.flatMap(declarations)),
     block(".wp.t-night", of("night").flatMap(declarations)),
+    ...(Object.keys(LOOKS) as Look[]).map((look) => block(LOOKS[look], inLook(look).flatMap(declarations))),
   ].join("\n");
 }

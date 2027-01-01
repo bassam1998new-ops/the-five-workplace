@@ -54,7 +54,7 @@ export function Action({
       onClick={loading ? swallow : onClick}
       className={cx(
         "wp-press inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-pill whitespace-nowrap",
-        "outline-head focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40",
+        "wp-ring disabled:cursor-default disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40",
         VARIANTS[variant],
         className,
       )}

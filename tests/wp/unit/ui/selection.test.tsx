@@ -68,7 +68,7 @@ it.each([
   await Story.play?.({ canvasElement: container });
 
   expect(document.activeElement?.getAttribute("role")).toBe(role);
-  expect(document.activeElement?.classList.contains("focus-visible:outline-2")).toBe(true);
+  expect(document.activeElement?.classList.contains("wp-ring")).toBe(true);
 });
 
 it("turns the whole Workplace to night and back", () => {
@@ -128,8 +128,7 @@ it("gives the knob and every option the press", () => {
   expect(controls.filter((control) => !control.classList.contains("wp-tap"))).toStrictEqual([]);
 });
 
-// Without the gap the ring of the chosen option melts into the thumb under it, ink on ink in Day.
-it("keeps a gap between every option and its focus ring", () => {
+it("gives every option the focus ring", () => {
   const { FirstOpen } = composeStories(tabsStories, preview);
   render(
     <>
@@ -138,22 +137,17 @@ it("keeps a gap between every option and its focus ring", () => {
     </>,
   );
   const options = [...screen.getAllByRole("radio"), ...screen.getAllByRole("tab")];
-  const gapless = options.filter(
-    (option) =>
-      !["focus-visible:outline-2", "focus-visible:outline-offset-2"].every((name) =>
-        option.classList.contains(name),
-      ),
-  );
+  const ringless = options.filter((option) => !option.classList.contains("wp-ring"));
 
-  expect(gapless).toStrictEqual([]);
+  expect(ringless).toStrictEqual([]);
 });
 
-it("paints the chosen option like the main action, readable in both themes", () => {
+it("paints the chosen option in its own colour, readable in both themes", () => {
   const { container } = render(
     <SegmentedPill label="Range" options={OPTIONS} value="day" onValueChange={vi.fn()} />,
   );
 
-  expect(container.querySelector(".wp-thumb")?.classList.contains("bg-cta-bg")).toBe(true);
+  expect(container.querySelector(".wp-thumb")?.classList.contains("bg-picked")).toBe(true);
   expect(
     screen.getByRole("radio", { name: "day" }).classList.contains("data-[state=checked]:text-cta-fg"),
   ).toBe(true);

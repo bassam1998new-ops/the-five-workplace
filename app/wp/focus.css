@@ -1,0 +1,14 @@
+/* The keyboard focus ring of every control (#75). The one in a clipped list runs inside the row's edge. */
+@utility wp-ring {
+  &:focus-visible {
+    outline: 3px solid var(--wp-color-signal-focus);
+    outline-offset: 2px;
+  }
+}
+
+@utility wp-ring-inside {
+  &:focus-visible {
+    outline: 3px solid var(--wp-color-signal-focus);
+    outline-offset: -3px;
+  }
+}

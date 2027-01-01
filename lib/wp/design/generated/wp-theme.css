@@ -15,9 +15,14 @@
   --color-cta-fg: var(--wp-color-cta-fg);
   --color-toast-bg: var(--wp-color-toast-bg);
   --color-toast-fg: var(--wp-color-toast-fg);
-  --color-field-focus: var(--wp-color-field-focus);
   --color-danger-text: var(--wp-color-danger-text);
   --color-veil: var(--wp-color-veil);
+  --color-surface3: var(--wp-color-surface3);
+  --color-red: var(--wp-color-red);
+  --color-red-soft: var(--wp-color-red-soft);
+  --color-green: var(--wp-color-green);
+  --color-green-soft: var(--wp-color-green-soft);
+  --color-picked: var(--wp-color-picked);
   --shadow-soft: var(--wp-shadow-soft);
   --shadow-lift: var(--wp-shadow-lift);
   --color-signal-butter: var(--wp-color-signal-butter);
@@ -26,6 +31,8 @@
   --color-signal-paper: var(--wp-color-signal-paper);
   --color-signal-ok: var(--wp-color-signal-ok);
   --color-signal-away: var(--wp-color-signal-away);
+  --color-signal-focus: var(--wp-color-signal-focus);
+  --color-signal-on: var(--wp-color-signal-on);
   --color-room-meeting: var(--wp-color-room-meeting);
   --color-room-open-workspace: var(--wp-color-room-open-workspace);
   --color-room-team-desks: var(--wp-color-room-team-desks);
@@ -107,9 +114,14 @@
   --wp-color-cta-fg: #FFFFFF;
   --wp-color-toast-bg: #111111;
   --wp-color-toast-fg: #FFFFFF;
-  --wp-color-field-focus: #7C6CD6;
   --wp-color-danger-text: #C4352B;
   --wp-color-veil: rgb(17 17 17 / 26%);
+  --wp-color-surface3: #E9E7E0;
+  --wp-color-red: #D6453A;
+  --wp-color-red-soft: #FBE2DE;
+  --wp-color-green: #2F8F4E;
+  --wp-color-green-soft: #DDF2E2;
+  --wp-color-picked: #111111;
   --wp-shadow-soft: 0 1px 2px rgb(17 17 17 / 5%), 0 10px 30px rgb(17 17 17 / 6%);
   --wp-shadow-lift: 0 18px 50px rgb(17 17 17 / 14%);
   --wp-color-signal-butter: #F6D06A;
@@ -118,6 +130,8 @@
   --wp-color-signal-paper: #FFFFFF;
   --wp-color-signal-ok: #3E9B4F;
   --wp-color-signal-away: #9A998F;
+  --wp-color-signal-focus: #8B6FE0;
+  --wp-color-signal-on: #2FA365;
   --wp-color-room-meeting: #F6D06A;
   --wp-color-room-open-workspace: #D5E39C;
   --wp-color-room-team-desks: #C3D9F1;
@@ -235,9 +249,39 @@
   --wp-color-cta-fg: #111111;
   --wp-color-toast-bg: #F7CB57;
   --wp-color-toast-fg: #111111;
-  --wp-color-field-focus: #8E7FE0;
   --wp-color-danger-text: #FF8A80;
   --wp-color-veil: rgb(0 0 0 / 55%);
+  --wp-color-surface3: #3A3A3E;
+  --wp-color-red: #FF8577;
+  --wp-color-red-soft: #4A2824;
+  --wp-color-green: #7FD39B;
+  --wp-color-green-soft: #213A2A;
+  --wp-color-picked: #F7CB57;
   --wp-shadow-soft: none;
   --wp-shadow-lift: 0 24px 60px rgb(0 0 0 / 50%);
+}
+
+.wp .wp-popup {
+  --wp-color-surface2: #F4F3EF;
+  --wp-color-quiet: #66655E;
+  --wp-color-line: #E4E2DA;
+}
+
+.wp.t-night .wp-popup {
+  --wp-color-surface: #222224;
+  --wp-color-surface2: #2D2D30;
+  --wp-color-quiet: #A9A9A1;
+  --wp-color-line: #38383B;
+  --wp-color-picked: #F6F5F1;
+}
+
+.wp .wp-call {
+  --wp-color-page: #141322;
+  --wp-color-surface: #24223A;
+  --wp-color-surface2: #302E49;
+  --wp-color-surface3: #45426A;
+  --wp-color-text: #EDEDE8;
+  --wp-color-quiet: #B8B6CC;
+  --wp-color-line: #3B395A;
+  --wp-color-head: #FFFFFF;
 }

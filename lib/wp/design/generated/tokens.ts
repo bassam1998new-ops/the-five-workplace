@@ -15,9 +15,14 @@ export const wpTokens = {
       "cta-fg": "#FFFFFF",
       "toast-bg": "#111111",
       "toast-fg": "#FFFFFF",
-      "field-focus": "#7C6CD6",
       "danger-text": "#C4352B",
-      "veil": "rgb(17 17 17 / 26%)"
+      "veil": "rgb(17 17 17 / 26%)",
+      "surface3": "#E9E7E0",
+      "red": "#D6453A",
+      "red-soft": "#FBE2DE",
+      "green": "#2F8F4E",
+      "green-soft": "#DDF2E2",
+      "picked": "#111111"
     },
     "night": {
       "page": "#161616",
@@ -33,9 +38,36 @@ export const wpTokens = {
       "cta-fg": "#111111",
       "toast-bg": "#F7CB57",
       "toast-fg": "#111111",
-      "field-focus": "#8E7FE0",
       "danger-text": "#FF8A80",
-      "veil": "rgb(0 0 0 / 55%)"
+      "veil": "rgb(0 0 0 / 55%)",
+      "surface3": "#3A3A3E",
+      "red": "#FF8577",
+      "red-soft": "#4A2824",
+      "green": "#7FD39B",
+      "green-soft": "#213A2A",
+      "picked": "#F7CB57"
+    },
+    "popup-day": {
+      "surface2": "#F4F3EF",
+      "quiet": "#66655E",
+      "line": "#E4E2DA"
+    },
+    "popup-night": {
+      "surface": "#222224",
+      "surface2": "#2D2D30",
+      "quiet": "#A9A9A1",
+      "line": "#38383B",
+      "picked": "#F6F5F1"
+    },
+    "call": {
+      "page": "#141322",
+      "surface": "#24223A",
+      "surface2": "#302E49",
+      "surface3": "#45426A",
+      "text": "#EDEDE8",
+      "quiet": "#B8B6CC",
+      "line": "#3B395A",
+      "head": "#FFFFFF"
     },
     "signal": {
       "butter": "#F6D06A",
@@ -43,7 +75,9 @@ export const wpTokens = {
       "ink": "#111111",
       "paper": "#FFFFFF",
       "ok": "#3E9B4F",
-      "away": "#9A998F"
+      "away": "#9A998F",
+      "focus": "#8B6FE0",
+      "on": "#2FA365"
     },
     "room": {
       "meeting": "#F6D06A",

@@ -53,7 +53,8 @@ const themed = (day: string[], night: string[], names: string[]): Tree =>
 const group = (name: string, values: Record<string, unknown>): Tree =>
   Object.fromEntries(Object.entries(values).map(([key, value]) => [`${name}.${key}`, value]));
 
-/** The Data block of issue #75, value for value, and `field-focus` and `danger-text`, approved later on the same issue. */
+/** The Data block of issue #75, value for value, and `danger-text`, approved later on the same issue.
+ * `surface3`, red, green and the looks the focus ring and the switch are the `#xs` colours of docs/design-system.md. */
 const EXPECTED: Tree = {
   ...themed(
     ["#F3F2EE", "#FFFFFF", "#F4F4F6", "#F1F1F4", "#E6E4DD", "#2B2B28", "#6B6A63", "#111111"].concat([
@@ -62,7 +63,6 @@ const EXPECTED: Tree = {
       "#FFFFFF",
       "#111111",
       "#FFFFFF",
-      "#7C6CD6",
       "#C4352B",
       "rgb(17 17 17 / 26%)",
     ]),
@@ -72,7 +72,6 @@ const EXPECTED: Tree = {
       "#111111",
       "#F7CB57",
       "#111111",
-      "#8E7FE0",
       "#FF8A80",
       "rgb(0 0 0 / 55%)",
     ]),
@@ -82,13 +81,33 @@ const EXPECTED: Tree = {
       "cta-fg",
       "toast-bg",
       "toast-fg",
-      "field-focus",
       "danger-text",
       "veil",
     ]),
   ),
+  ...themed(
+    ["#E9E7E0", "#D6453A", "#FBE2DE", "#2F8F4E", "#DDF2E2", "#111111"],
+    ["#3A3A3E", "#FF8577", "#4A2824", "#7FD39B", "#213A2A", "#F7CB57"],
+    ["surface3", "red", "red-soft", "green", "green-soft", "picked"],
+  ),
+  ...group("color.popup-day", { surface2: "#F4F3EF", quiet: "#66655E", line: "#E4E2DA" }),
+  ...group("color.popup-night", {
+    surface: "#222224",
+    surface2: "#2D2D30",
+    quiet: "#A9A9A1",
+    line: "#38383B",
+    picked: "#F6F5F1",
+  }),
+  ...group("color.call", { page: "#141322", surface: "#24223A", surface2: "#302E49", surface3: "#45426A" }),
+  ...group("color.call", { text: "#EDEDE8", quiet: "#B8B6CC", line: "#3B395A", head: "#FFFFFF" }),
   ...group("color.signal", { butter: "#F6D06A", coral: "#E8574B", ink: "#111111" }),
-  ...group("color.signal", { paper: "#FFFFFF", ok: "#3E9B4F", away: "#9A998F" }),
+  ...group("color.signal", {
+    paper: "#FFFFFF",
+    ok: "#3E9B4F",
+    away: "#9A998F",
+    focus: "#8B6FE0",
+    on: "#2FA365",
+  }),
   ...group("color.room", { meeting: "#F6D06A", "open-workspace": "#D5E39C", "team-desks": "#C3D9F1" }),
   ...group("color.room", { "focus-booths": "#D3CDF6", lounge: "#F5CBB6", "game-corner": "#E6E5DF" }),
   ...group("color.room", { garden: "#CBE9D3", "front-desk": "#FFFFFF" }),
@@ -150,6 +169,11 @@ it.each([
     "a colour that only Day has",
     { color: { day: { extra: { $value: "#000000" } } } },
     "day and night must have the same names",
+  ],
+  [
+    "a look with a colour that the themes lack",
+    { color: { call: { extra: { $value: "#000000" } } } },
+    "/color/call/extra must be a colour that day and night have",
   ],
 ])("rejects %s", async (_, change, problem) => {
   expect((await problemsIn(root, merge(source(), change))).join("\n")).toContain(problem);

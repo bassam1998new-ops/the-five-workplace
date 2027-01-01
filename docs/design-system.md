@@ -62,6 +62,8 @@ Arabic turns the layout around. The office map, pictures of people, the clock, P
 | Green, and its soft surface | `--ok`, `--okb` | `#2F8F4E`, `#DDF2E2` | `#7FD39B`, `#213A2A` | |
 | Main button, and its words | `--cta`, `--ctf` | `#111111`, `#FFFFFF` | `#F7CB57`, `#111111` | |
 
+In the web code these are the same colour names, such as `bg-surface`. They take the values of this table inside an element with the class `wp-popup`, or `wp-call` for a call. `Dialog` and `Sheet` have it already.
+
 A call sits on `#141322`, by day too. An empty cell: the colour of the look that is on.
 
 **Phones.** Where the two differ, both are named.

@@ -51,6 +51,14 @@ describe("EmptyState and ErrorState", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
+  it("lets a drawing stand without the square", () => {
+    render(<EmptyState title="No tasks yet" picture={<svg data-testid="drawing" />} />);
+
+    const holder = screen.getByTestId("drawing").parentElement;
+    expect(holder?.getAttribute("aria-hidden")).toBe("true");
+    expect(holder?.classList.contains("bg-room-focus-booths")).toBe(false);
+  });
+
   it("announces the error and tries again when asked", () => {
     const retry = vi.fn();
     render(<ErrorState title="Couldn't load" icon={null} retryLabel="Try again" onRetry={retry} />);

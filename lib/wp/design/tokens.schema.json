@@ -9,7 +9,7 @@
     "color": {
       "type": "object",
       "allOf": [{ "$ref": "#/$defs/themed" }],
-      "required": ["day", "night", "signal", "room", "presence", "glass"],
+      "required": ["day", "night", "popup-day", "popup-night", "call", "signal", "room", "presence", "glass"],
       "additionalProperties": {
         "type": "object",
         "additionalProperties": { "$ref": "#/$defs/color" }
